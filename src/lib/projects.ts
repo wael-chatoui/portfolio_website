@@ -8,6 +8,18 @@ export type Project = {
 export function getProjects(english: boolean): Project[] {
   return [
     {
+      id: 'notifai', title: 'Notifai', tags: ['React', 'TypeScript', 'Node.js', 'PostgreSQL', 'AI / LLMs', 'Capacitor'], kind: 'live', link: 'https://notifai.fr', image: '/projects/notifai.jpg', privateCode: true,
+      description: english ? 'An AI assistant for beauty salons: Nora answers clients on Instagram and WhatsApp and books them in.' : 'Assistante IA pour salons de beauté : Nora répond aux clientes sur Instagram et WhatsApp et les fait réserver.',
+      problem: english ? 'Salon owners lose bookings because they cannot answer messages while working with clients.' : 'Les gérantes de salon perdent des réservations faute de pouvoir répondre aux messages pendant leurs prestations.',
+      delivery: english ? 'Web and mobile app, AI messaging, sync with Planity, Fresha and Treatwell calendars, salon admin.' : 'Application web et mobile, messagerie IA, synchronisation des agendas Planity, Fresha et Treatwell, administration des salons.',
+    },
+    {
+      id: 'phoenix', title: 'Phoenix Oasis', tags: ['Next.js', 'TypeScript', 'Prisma', 'next-intl', 'AI / LLMs'], kind: 'live', link: 'https://becomephoenix.com', image: '/projects/phoenix.jpg', privateCode: true,
+      description: english ? 'The website of a women-only fitness retreat centre in Colombia, in French, English and Spanish.' : 'Site d’un centre de séjours sportifs 100 % féminins en Colombie, en français, anglais et espagnol.',
+      problem: english ? 'Present the project, the retreats and the pre-booking before the opening, for an international audience.' : 'Présenter le projet, les séjours et la pré-réservation avant l’ouverture, pour un public international.',
+      delivery: english ? 'Multilingual site, retreat pre-booking, journal and blog, operations dashboard and production hosting.' : 'Site multilingue, pré-réservation des séjours, journal et blog, dashboard d’exploitation et hébergement en production.',
+    },
+    {
       id: 'miria', title: 'Miria.ai', tags: ['Next.js', 'TypeScript', 'Supabase', 'AI / LLMs', 'Stripe'], kind: 'live', link: 'https://miria.ai', image: '/projects/miria.jpg', privateCode: true,
       description: english ? 'My work on the AI expert platform: chat, voice, subscriptions and an operations backoffice.' : 'Mon travail sur la plateforme d’experts IA : chat, voix, abonnements et backoffice.',
       problem: english ? 'Connect expert knowledge, customer conversations and recurring subscriptions in one product.' : 'Relier les connaissances des experts, les conversations clients et les abonnements dans un même produit.',
