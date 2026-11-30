@@ -4,7 +4,9 @@
     "name": "Wael Chatoui",
     "tagline": "Freelance product engineer for business tools, CRM, SaaS and AI automation.",
     "cta": "View projects",
-    "contact": "Discuss your project"
+    "contact": "Discuss your project",
+    "book": "Book a call",
+    "live": "In production"
   },
   "nav": {
     "about": "Services",
@@ -22,7 +24,7 @@
   "about": {
     "title": "From a business need to a working tool",
     "p1": "A CRM to structure, an internal tool to build, or a workflow to automate? We define the scope and deliverables before starting.",
-    "p2": "On Miria.ai, I built chat flows, subscriptions and CRM workflows. My lead generation CRM and Attio Bridge also show how I connect data, interfaces and business tools.",
+    "p2": "Notifai, the AI assistant for beauty salons, Phoenix Oasis, a multilingual site with pre-booking, and Miria.ai, an AI expert platform, run in production. On each one, I shipped user flows, integrations and features used in production.",
     "p3": "Next.js, React, TypeScript, Python and PostgreSQL/Supabase. Remote work, with possible visits in Paris. Fixed-scope projects quoted after a first discussion.",
     "offers": [
       {
@@ -32,10 +34,16 @@
         "href": "#project-leads"
       },
       {
-        "title": "SaaS and product features",
-        "description": "Build a product flow, dashboard, API integration or subscription feature.",
-        "proof": "See my work on Miria.ai",
-        "href": "#project-miria"
+        "title": "SaaS and AI applications",
+        "description": "Build a full product: user flows, subscriptions, mobile app, an AI assistant connected to your tools.",
+        "proof": "See Notifai",
+        "href": "#project-notifai"
+      },
+      {
+        "title": "Multilingual websites and platforms",
+        "description": "A fast site in several languages, with booking, editable content and an operations dashboard.",
+        "proof": "See Phoenix Oasis",
+        "href": "#project-phoenix"
       },
       {
         "title": "Automation and AI workflows",

@@ -1,11 +1,15 @@
 'use client';
 
 import { motion } from 'motion/react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import Image from 'next/image';
+import { CalendarDays } from 'lucide-react';
+import { calendlyUrl } from '@/lib/site';
+import { getProjects } from '@/lib/projects';
 
 export default function Hero() {
   const t = useTranslations('hero');
+  const live = getProjects(useLocale() === 'en').filter((project) => project.kind === 'live');
 
   return (
     <section id="hero" className="snap-section relative min-h-screen flex items-center justify-center overflow-hidden py-28 lg:py-20">
@@ -63,20 +67,39 @@ export default function Hero() {
               className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start"
             >
               <a
-                href="#contact"
-                className="cursor-pointer inline-flex items-center justify-center px-7 py-3.5 bg-text text-bg font-body text-sm font-medium rounded-full hover:bg-accent transition-colors duration-300 no-underline"
+                href={calendlyUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="cursor-pointer inline-flex items-center justify-center gap-2 min-h-11 px-7 py-3.5 bg-text text-bg font-body text-sm font-medium rounded-full hover:bg-accent transition-colors duration-300 no-underline"
               >
-                {t('contact')}
-                <svg className="ml-2 w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-                </svg>
+                <CalendarDays size={16} aria-hidden="true" />
+                {t('book')}
               </a>
               <a
                 href="#projects"
-                className="cursor-pointer inline-flex items-center justify-center px-7 py-3.5 border border-border text-text-muted font-body text-sm font-medium rounded-full hover:text-text hover:border-text-subtle transition-all duration-300 no-underline"
+                className="cursor-pointer inline-flex min-h-11 items-center justify-center px-7 py-3.5 border border-border text-text-muted font-body text-sm font-medium rounded-full hover:text-text hover:border-text-subtle transition-all duration-300 no-underline"
               >
                 {t('cta')}
               </a>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.6, delay: 0.9 }}
+              className="mt-10"
+            >
+              <p className="text-text-subtle text-xs tracking-[0.2em] uppercase font-body mb-3">{t('live')}</p>
+              <ul className="flex flex-wrap gap-2 justify-center lg:justify-start">
+                {live.map((project) => (
+                  <li key={project.id}>
+                    <a href={`#project-${project.id}`} className="inline-flex items-center gap-2 min-h-11 px-4 rounded-full border border-border text-sm text-text-muted hover:text-text hover:border-text-subtle transition-colors no-underline">
+                      <span className="size-1.5 rounded-full bg-emerald-400" aria-hidden="true" />
+                      {project.title}
+                    </a>
+                  </li>
+                ))}
+              </ul>
             </motion.div>
           </div>
 

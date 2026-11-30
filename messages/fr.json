@@ -4,7 +4,9 @@
     "name": "Wael Chatoui",
     "tagline": "Développeur freelance : outils métier, CRM, SaaS et automatisation IA.",
     "cta": "Voir les projets",
-    "contact": "Parler du projet"
+    "contact": "Parler du projet",
+    "book": "Réserver un appel",
+    "live": "En production"
   },
   "nav": {
     "about": "Prestations",
@@ -22,7 +24,7 @@
   "about": {
     "title": "Du besoin métier à l’outil livré",
     "p1": "Un CRM à structurer, un outil interne à créer ou un processus à automatiser ? Nous définissons le périmètre et les livrables avant de démarrer.",
-    "p2": "Sur Miria.ai, j’ai développé des parcours de chat, des abonnements et des workflows CRM. Mon CRM de prospection et Attio Bridge montrent aussi comment je relie données, interfaces et outils métier.",
+    "p2": "Notifai, l’assistante IA des salons de beauté, Phoenix Oasis, un site multilingue avec pré-réservation, et Miria.ai, une plateforme d’experts IA, tournent en production. Sur chacun, j’ai livré des parcours, des intégrations et des fonctionnalités utilisées en production.",
     "p3": "Next.js, React, TypeScript, Python et PostgreSQL/Supabase. À distance, avec interventions possibles à Paris. Prestations au forfait, chiffrées après un premier échange.",
     "offers": [
       {
@@ -32,10 +34,16 @@
         "href": "#project-leads"
       },
       {
-        "title": "SaaS et fonctionnalités produit",
-        "description": "Construire un parcours, un dashboard, une intégration API ou un abonnement.",
-        "proof": "Voir mon travail sur Miria.ai",
-        "href": "#project-miria"
+        "title": "SaaS et applications IA",
+        "description": "Construire un produit complet : parcours, abonnements, application mobile, assistant IA branché sur vos outils.",
+        "proof": "Voir Notifai",
+        "href": "#project-notifai"
+      },
+      {
+        "title": "Sites et plateformes multilingues",
+        "description": "Un site rapide en plusieurs langues, avec réservation, contenus éditables et dashboard d’exploitation.",
+        "proof": "Voir Phoenix Oasis",
+        "href": "#project-phoenix"
       },
       {
         "title": "Automatisation et workflows IA",

@@ -9,6 +9,7 @@ import { siteUrl } from '@/lib/site';
 import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
 import Products from '@/components/products';
+import MobileBooking from '@/components/mobile-booking';
 import SystemShowcase from '@/components/system-showcase';
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -31,6 +32,7 @@ export default function Home() {
         <Products />
         <ContactFooter />
       </main>
+      <MobileBooking />
     </>
   );
 }

@@ -31,7 +31,7 @@ export default function About() {
 
           {/* Content */}
           <div className="lg:col-span-8 space-y-6">
-            {['p1'].map((key, i) => (
+            {['p1', 'p2'].map((key, i) => (
               <motion.p
                 key={key}
                 initial={{ opacity: 0, y: 20 }}
