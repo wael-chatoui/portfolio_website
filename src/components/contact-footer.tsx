@@ -1,40 +1,13 @@
 'use client';
 
-import { useState } from 'react';
+import { CalendarDays } from 'lucide-react';
+import { calendlyUrl } from '@/lib/site';
 import { motion } from 'motion/react';
 import { useTranslations } from 'next-intl';
 
 export default function ContactFooter() {
   const t = useTranslations('contact');
   const tf = useTranslations('footer');
-
-  const [formData, setFormData] = useState({ name: '', email: '', message: '', website: '' });
-  const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-
-    if (status === 'loading' || !formData.name.trim() || !formData.email.trim() || !formData.message.trim()) return;
-
-    setStatus('loading');
-
-    try {
-      const res = await fetch('/api/contact', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(formData),
-        signal: AbortSignal.timeout(15_000),
-      });
-
-      const data = await res.json();
-      if (!res.ok || data.success !== true) throw new Error(t('formError'));
-
-      setStatus('success');
-      setFormData({ name: '', email: '', message: '', website: '' });
-    } catch {
-      setStatus('error');
-    }
-  };
 
   return (
     <div>
@@ -64,95 +37,26 @@ export default function ContactFooter() {
                 </p>
               </motion.div>
 
-              {/* Contact Form */}
-              <motion.form
+              {/* Booking */}
+              <motion.div
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.7, delay: 0.5, ease: [0.22, 1, 0.36, 1] }}
-                className="flex flex-col gap-4 mb-14 text-left"
-                onSubmit={handleSubmit}
-                aria-busy={status === 'loading'}
+                className="flex flex-col items-center gap-4 mb-14"
               >
-                <div className="flex flex-col sm:flex-row gap-4">
-                  <label htmlFor="contact-name" className="sr-only">{t('formName')}</label>
-                  <input
-                    id="contact-name"
-                    type="text"
-                    name="name"
-                    autoComplete="name"
-                    maxLength={120}
-                    disabled={status === 'loading'}
-                    placeholder={t('formName')}
-                    required
-                    value={formData.name}
-                    onChange={(e) => setFormData((prev) => ({ ...prev, name: e.target.value }))}
-                    className="flex-1 bg-white/[0.04] border border-border/50 rounded-lg px-4 py-3 text-base sm:text-sm font-body text-text placeholder:text-text-subtle focus:outline-none focus:border-text-subtle transition-colors duration-300"
-                  />
-                  <label htmlFor="contact-email" className="sr-only">{t('formEmail')}</label>
-                  <input
-                    id="contact-email"
-                    type="email"
-                    name="email"
-                    autoComplete="email"
-                    maxLength={254}
-                    disabled={status === 'loading'}
-                    placeholder={t('formEmail')}
-                    required
-                    value={formData.email}
-                    onChange={(e) => setFormData((prev) => ({ ...prev, email: e.target.value }))}
-                    className="flex-1 bg-white/[0.04] border border-border/50 rounded-lg px-4 py-3 text-base sm:text-sm font-body text-text placeholder:text-text-subtle focus:outline-none focus:border-text-subtle transition-colors duration-300"
-                  />
-                </div>
-                <label htmlFor="contact-message" className="sr-only">{t('formMessageLabel')}</label>
-                <textarea
-                  id="contact-message"
-                  name="message"
-                  placeholder={t('formMessage')}
-                  required
-                  maxLength={6000}
-                  disabled={status === 'loading'}
-                  rows={5}
-                  value={formData.message}
-                  onChange={(e) => setFormData((prev) => ({ ...prev, message: e.target.value }))}
-                  className="w-full bg-white/[0.04] border border-border/50 rounded-lg px-4 py-3 text-base sm:text-sm font-body text-text placeholder:text-text-subtle focus:outline-none focus:border-text-subtle transition-colors duration-300 resize-none"
-                />
-                <div hidden aria-hidden="true">
-                  <label htmlFor="contact-website">Website</label>
-                  <input id="contact-website" name="website" tabIndex={-1} autoComplete="off" value={formData.website} onChange={(e) => setFormData((prev) => ({ ...prev, website: e.target.value }))} />
-                </div>
-                <p className="text-xs text-text-muted">{t('formPrivacy')}</p>
-                <button
-                  type="submit"
-                  disabled={status === 'loading'}
-                  className="cursor-pointer self-center inline-flex items-center justify-center gap-2 px-8 py-3.5 bg-text text-bg font-body text-sm font-medium rounded-full hover:bg-accent transition-colors duration-300 mt-2 disabled:opacity-50 disabled:cursor-not-allowed"
+                <a
+                  href={calendlyUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 min-h-12 px-8 py-3.5 bg-text text-bg font-body text-sm font-medium rounded-full hover:bg-accent transition-colors duration-300"
                 >
-                  {status === 'loading' ? (
-                    <svg className="w-4 h-4 animate-spin" fill="none" viewBox="0 0 24 24">
-                      <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
-                      <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
-                    </svg>
-                  ) : (
-                    <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-                    </svg>
-                  )}
-                  {status === 'loading' ? t('formSending') : t('formSend')}
-                </button>
-
-                {/* Feedback */}
-                {status === 'success' && (
-                  <p role="status" className="text-center text-sm font-body text-green-400 mt-2">
-                    {t('formSuccess')}
-                  </p>
-                )}
-                {status === 'error' && (
-                  <p role="alert" className="text-center text-sm font-body text-red-400 mt-2">
-                    {t('formError')}
-                  </p>
-                )}
-                <a href="mailto:chatoui.wael40@gmail.com" className="self-center inline-flex min-h-11 items-center text-sm text-text-muted underline underline-offset-4 hover:text-text">{t('directEmail')}</a>
-              </motion.form>
+                  <CalendarDays size={18} aria-hidden="true" />
+                  {t('book')}
+                </a>
+                <p className="text-xs text-text-muted">{t('bookHint')}</p>
+                <a href="mailto:chatoui.wael40@gmail.com" className="inline-flex min-h-11 items-center text-sm text-text-muted underline underline-offset-4 hover:text-text">{t('directEmail')}</a>
+              </motion.div>
 
               {/* Contact links */}
               <motion.div

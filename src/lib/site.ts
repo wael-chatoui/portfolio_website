@@ -9,3 +9,4 @@ export function campaignUrl(base: string, product: string, path = '/') {
   url.searchParams.set('utm_content', product);
   return url.toString();
 }
+export const calendlyUrl = 'https://calendly.com/chatoui-wael';
