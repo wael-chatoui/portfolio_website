@@ -24,7 +24,7 @@ test('collection summary sums amounts to collect and late amounts, ignoring fict
     { kind: 'invoice', data: { declared: 'yes', status: 'Non payé', amount: '700', dueDate: '2026-01-01' } },
     { kind: 'expense', data: { status: 'À payer', amount: '20' } },
   ];
-  assert.deepEqual(collectionSummary(records, today), { toCollect: 139550, toCollectCount: 2, late: 27050, lateCount: 1, unconfirmedCount: 1 });
+  assert.deepEqual(collectionSummary(records, today), { toCollect: 139550, toCollectCount: 2, late: 27050, lateCount: 1, unconfirmedCount: 1, unsent: 0, unsentCount: 0 });
 });
 
 test('days late counts calendar days', () => {
@@ -70,4 +70,15 @@ test('potential revenue counts every issued invoice of the period as if paid, in
     { kind: 'invoice', data: { declared: 'yes', amount: '999', issueDate: '2026-11-02' } },
   ];
   assert.deepEqual(potentialRevenue(records, 'quarter', today), { total: 645000, count: 3, undeclared: 500000, undeclaredCount: 1 });
+});
+
+test('unsent invoices are neither due nor late until they are sent', () => {
+  const records: { kind: string; data: Record<string, string> }[] = [
+    invoice({ declared: 'yes', status: 'Non payé', unsent: 'yes', amount: '800', dueDate: '2026-11-01' }),
+    invoice({ declared: 'yes', status: 'Non payé', amount: '450', dueDate: '2026-11-01' }),
+    invoice({ status: 'Non payé', unsent: 'yes', amount: '5000', dueDate: '2026-11-01' }),
+  ];
+  assert.equal(collectionState(records[0].data, today), 'unsent');
+  assert.equal(collectionState(records[2].data, today), 'fictive');
+  assert.deepEqual(collectionSummary(records, today), { toCollect: 45000, toCollectCount: 1, late: 45000, lateCount: 1, unconfirmedCount: 0, unsent: 80000, unsentCount: 1 });
 });

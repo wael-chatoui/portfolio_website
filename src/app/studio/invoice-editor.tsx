@@ -17,9 +17,11 @@ type Props = {
   onChange: (key: string, value: string) => void;
   onSelectClient: (id: string) => void;
   onLinesChange: (lines: InvoiceLine[]) => void;
+  /** True while a created invoice has not been sent: its content stays editable. */
+  editable?: boolean;
 };
 
-export default function InvoiceEditor({ data, contacts, onChange, onSelectClient, onLinesChange, suggestedNumber, onOriginal, fieldError }: Props) {
+export default function InvoiceEditor({ data, contacts, onChange, onSelectClient, onLinesChange, suggestedNumber, onOriginal, fieldError, editable = false }: Props) {
   const errorId = useId();
   const errorProps = (field: string) => ({
     'data-invoice-field': field,
@@ -27,7 +29,8 @@ export default function InvoiceEditor({ data, contacts, onChange, onSelectClient
     'aria-describedby': fieldError?.field === field ? `${errorId}-${field}` : undefined,
   });
   const fieldMessage = (field: string) => fieldError?.field === field ? <p id={`${errorId}-${field}`} className="invoice-field-error" role="alert">{fieldError.message}</p> : null;
-  const locked = !!data.issuedAt;
+  const issued = !!data.issuedAt;
+  const locked = issued && !editable;
   const historical = data.historical === 'yes';
   const automaticDueDate = data.dueDateMode === '30days';
   const language = invoiceLanguage(data.language); const t = invoiceText[language];
@@ -47,7 +50,7 @@ export default function InvoiceEditor({ data, contacts, onChange, onSelectClient
   );
   return <>
     <div className="invoice-document" lang={language}>
-    <header className="invoice-document-head"><div><p>{locked ? (historical ? t.importSaved : t.saved) : historical ? t.importPrompt : t.editPrompt}</p></div><label className="invoice-field invoice-number"><span>{t.number}</span><input {...errorProps('invoiceNumber')} disabled={locked} maxLength={40} value={data.invoiceNumber !== undefined ? data.invoiceNumber : suggestedNumber || ''} placeholder={suggestedNumber || 'Ex. INV013'} onChange={e=>onChange('invoiceNumber',e.target.value)}/>{fieldMessage('invoiceNumber')}{!locked&&<small>{historical ? t.importNumberHelp : t.numberHelp}</small>}</label></header>
+    <header className="invoice-document-head"><div><p>{locked ? (historical ? t.importSaved : t.saved) : issued ? t.unsentPrompt : historical ? t.importPrompt : t.editPrompt}</p></div><label className="invoice-field invoice-number"><span>{t.number}</span><input {...errorProps('invoiceNumber')} disabled={issued} maxLength={40} value={data.invoiceNumber !== undefined ? data.invoiceNumber : suggestedNumber || ''} placeholder={suggestedNumber || 'Ex. INV013'} onChange={e=>onChange('invoiceNumber',e.target.value)}/>{fieldMessage('invoiceNumber')}{!issued&&<small>{historical ? t.importNumberHelp : t.numberHelp}</small>}</label></header>
     {historical && !locked && <><InvoiceOriginalUpload name={data.sourceName} onFile={onOriginal} language={language} fieldError={fieldError?.field === 'sourcePdf' ? fieldError.message : undefined}/><label className="invoice-conflict-option"><input type="checkbox" checked={data.numberConflict === 'yes'} onChange={e=>onChange('numberConflict',e.target.checked ? 'yes' : '')}/><span>Ce PDF porte un numéro déjà utilisé : conserver le numéro d’origine et signaler le conflit.</span></label></>}
     {locked && data.numberConflict === 'yes' && <p className="invoice-warning" role="status">Numéro en doublon sur les documents d’origine. Vérifie les deux factures concernées ; leurs PDF sont conservés.</p>}
     <fieldset className="invoice-editable-content" disabled={locked}>
@@ -74,7 +77,7 @@ export default function InvoiceEditor({ data, contacts, onChange, onSelectClient
     <div className="invoice-dates">
       {input('issueDate', t.issueDate, '', { type: 'date', required: true })}
       {input('serviceDate', t.serviceDate, '', { type: 'date', required: !historical })}
-      {historical || locked ? input('dueDate', t.dueDate, '', { type: 'date', required: !historical }) : (
+      {historical || issued ? input('dueDate', t.dueDate, '', { type: 'date', required: !historical }) : (
         <fieldset className="invoice-due-choice" {...(automaticDueDate ? errorProps('dueDate') : {})} tabIndex={automaticDueDate ? -1 : undefined}>
           <legend>{t.dueHeading}</legend>
           <div className="invoice-due-options">
@@ -107,7 +110,13 @@ export default function InvoiceEditor({ data, contacts, onChange, onSelectClient
     <details className="invoice-details"><summary>{t.internalNotes}</summary><label className="invoice-field"><span>{t.notes}</span><textarea disabled={locked} rows={2} value={data.notes || ''} onChange={event => onChange('notes', event.target.value)} /></label></details>
     <p className="invoice-footnote">{historical ? t.originalDownload : t.exemption}</p>
   </div>
-  {(historical || locked) && <section className="invoice-tracking-panel" aria-label={t.tracking}><h4>{t.tracking}</h4><div className="invoice-tracking">{data.paymentUnconfirmed === 'yes' && <p>{t.paymentConfirm}</p>}<label className="invoice-field"><span>{t.payment}</span><select value={data.paymentUnconfirmed === 'yes' ? 'À confirmer' : paymentStatus(data.status)} onChange={event => {if(event.target.value !== 'À confirmer') onChange('status', event.target.value);}}>{data.paymentUnconfirmed === 'yes' && <option value="À confirmer">{t.unconfirmed}</option>}<option value="Non payé">{t.unpaid}</option><option value="Payé">{t.paid}</option></select></label>{data.paymentUnconfirmed !== 'yes' && paymentStatus(data.status) === 'Payé' && <label className="invoice-field"><span>{t.paidAt}</span><input type="date" {...errorProps('paidAt')} max={parisDate()} value={data.paidAt || ''} onChange={event => onChange('paidAt', event.target.value)} />{fieldMessage('paidAt')}</label>}<label className="invoice-declaration"><input type="checkbox" checked={data.declared === 'yes'} onChange={event=>onChange('declared',event.target.checked ? 'yes' : '')}/><span>{t.declared}</span></label></div>
-    <p className="invoice-tracking-help">{t.declarationHelp}</p>
+  {(historical || issued) && <section className="invoice-tracking-panel" aria-label={editable ? t.sending : t.tracking}><h4>{editable ? t.sending : t.tracking}</h4><div className="invoice-tracking">{data.paymentUnconfirmed === 'yes' && <p>{t.paymentConfirm}</p>}<label className="invoice-field"><span>{t.payment}</span><select value={editable && data.unsent === 'yes' ? 'unsent' : data.paymentUnconfirmed === 'yes' ? 'À confirmer' : paymentStatus(data.status)} onChange={event => {
+      const value = event.target.value;
+      if (value === 'À confirmer') return;
+      if (value === 'unsent') { onChange('unsent', 'yes'); onChange('status', 'Non payé'); return; }
+      if (editable) onChange('unsent', '');
+      onChange('status', value);
+    }}>{editable && <option value="unsent">{t.unsent}</option>}{data.paymentUnconfirmed === 'yes' && <option value="À confirmer">{t.unconfirmed}</option>}<option value="Non payé">{editable ? t.sentUnpaid : t.unpaid}</option><option value="Payé">{t.paid}</option></select></label>{data.paymentUnconfirmed !== 'yes' && paymentStatus(data.status) === 'Payé' && <label className="invoice-field"><span>{t.paidAt}</span><input type="date" {...errorProps('paidAt')} max={parisDate()} value={data.paidAt || ''} onChange={event => onChange('paidAt', event.target.value)} />{fieldMessage('paidAt')}</label>}<label className="invoice-declaration"><input type="checkbox" checked={data.declared === 'yes'} onChange={event=>onChange('declared',event.target.checked ? 'yes' : '')}/><span>{t.declared}</span></label></div>
+    <p className="invoice-tracking-help">{editable && <>{t.sentHelp} </>}{t.declarationHelp}</p>
   </section>}</>;
 }

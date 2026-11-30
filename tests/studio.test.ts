@@ -54,3 +54,10 @@ test('only the configured email is accepted and changing credentials invalidates
     assert.equal(validSession(oldSession), false);
   } finally { process.env.STUDIO_PASSWORD = 'only-a-fictitious-test-password'; }
 });
+
+test('invoice send state only accepts an empty value or yes, and a valid send date', () => {
+  assert.equal(clean('invoice', { name: 'Facture', unsent: 'yes' })?.unsent, 'yes');
+  assert.equal(clean('invoice', { name: 'Facture' })?.unsent, '');
+  assert.equal(clean('invoice', { name: 'Facture', unsent: 'no' }), null);
+  assert.equal(clean('invoice', { name: 'Facture', sentAt: '30/11/2026' }), null);
+});

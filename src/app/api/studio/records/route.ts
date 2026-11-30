@@ -43,6 +43,29 @@ export async function POST(request: Request) {
       const previousResult = body.id ? await client.query("SELECT data FROM studio_records WHERE id = $1 AND kind = 'invoice' FOR UPDATE", [id]) : null;
       if (body.id && !previousResult?.rowCount) { await client.query('ROLLBACK'); return NextResponse.json({ error: 'Élément introuvable.' }, { status: 404 }); }
       const previous = previousResult?.rows[0]?.data;
+      if (previous?.issuedAt && body.update === 'edit') {
+        // An invoice that has not been sent yet stays editable; its number and creation stamp are kept.
+        if (previous.unsent !== 'yes' || previous.historical === 'yes') { await client.query('ROLLBACK'); return NextResponse.json({ error: 'Cette facture a été envoyée : elle ne peut plus être modifiée. Fais une facture rectificative.' }, { status: 409 }); }
+        const problem = invoiceIssueProblem(data);
+        if (problem) { await client.query('ROLLBACK'); return NextResponse.json({ field: problem.field, error: problem.message }, { status: 400 }); }
+        const others = await client.query("SELECT data->>'issueDate' AS date, data->>'issuedAt' AS issued FROM studio_records WHERE kind = 'invoice' AND id <> $1 AND COALESCE(data->>'issuedAt', '') <> '' AND COALESCE(data->>'historical', '') <> 'yes'", [id]);
+        const before = others.rows.filter(r => r.date && r.issued < previous.issuedAt).map(r => r.date).sort().at(-1);
+        const after = others.rows.filter(r => r.date && r.issued > previous.issuedAt).map(r => r.date).sort()[0];
+        if ((before && data.issueDate < before) || (after && data.issueDate > after)) { await client.query('ROLLBACK'); return NextResponse.json({ field: 'issueDate', error: 'La date doit respecter la chronologie des factures déjà enregistrées.' }, { status: 400 }); }
+        const today = parisDate();
+        const status = ['Payé', 'Non payé'].includes(data.status) ? data.status : 'Non payé';
+        const stillUnsent = data.unsent === 'yes' && status !== 'Payé';
+        if (data.paidAt > today) { await client.query('ROLLBACK'); return NextResponse.json({ field: 'paidAt', error: 'La date d’encaissement ne peut pas être dans le futur.' }, { status: 400 }); }
+        const updated = {
+          ...data, invoiceNumber: previous.invoiceNumber, numberConflict: previous.numberConflict || '', issuedAt: previous.issuedAt,
+          historical: '', sourcePdf: '', sourceName: '', sourceSha256: '', paymentUnconfirmed: '', status,
+          paidAt: status === 'Payé' ? nextPaidAt(status, data.paidAt, previous.paidAt || '', today) : '',
+          unsent: stillUnsent ? 'yes' : '', sentAt: stillUnsent ? '' : today,
+        };
+        await client.query("UPDATE studio_records SET data = $1, updated_at = now() WHERE id = $2", [updated, id]);
+        await client.query('COMMIT');
+        return NextResponse.json({ id, record: { id, kind, data: updated, updated_at: new Date().toISOString() } });
+      }
       if (previous?.issuedAt) {
         const declared = Object.hasOwn(body.data, 'declared') ? data.declared : previous.declared || '';
         const status = ['Payé', 'Non payé'].includes(data.status) ? data.status : previous.status;
@@ -54,7 +77,8 @@ export async function POST(request: Request) {
         const paidAt = paymentChanged ? nextPaidAt(status, requestedPaidAt, previous.paidAt || '', today) : previous.paidAt || '';
         let updated;
         if (paymentOnly) {
-          updated = { ...previous, status, paymentUnconfirmed: '', paidAt };
+          // Choosing a payment state on an unsent invoice means it has now been sent.
+          updated = { ...previous, status, paymentUnconfirmed: '', paidAt, unsent: '', sentAt: previous.unsent === 'yes' ? today : previous.sentAt || '' };
         } else if (body.update === 'declaration') {
           updated = { ...previous, declared };
         } else {
@@ -108,6 +132,9 @@ export async function POST(request: Request) {
         data.sourcePdf = ''; data.sourceName = ''; data.sourceSha256 = '';
       }
       data.issuedAt = new Date().toISOString();
+      // New invoices start unsent and editable; imported originals were already sent.
+      data.unsent = data.historical === 'yes' ? '' : 'yes';
+      data.sentAt = '';
       const chosen = invoiceNumberParts(number)!; const currentLast = invoiceNumberParts(last);
       const sameSeries = currentLast && chosen.prefix.replace(/[^A-Za-z0-9]/g,'').toUpperCase() === currentLast.prefix.replace(/[^A-Za-z0-9]/g,'').toUpperCase();
       if ((sameSeries && chosen.number > currentLast!.number) || (!sameSeries && data.historical !== 'yes')) last = number;

@@ -15,13 +15,15 @@ export function invoicePaid(data: Record<string, string>): boolean {
   return data.paymentUnconfirmed !== 'yes' && ['Payé', 'Encaissé'].includes(data.status);
 }
 
-export type CollectionState = 'fictive' | 'paid' | 'unconfirmed' | 'late' | 'due';
+export type CollectionState = 'fictive' | 'unsent' | 'paid' | 'unconfirmed' | 'late' | 'due';
 
 /** State of an issued invoice on a given Paris calendar day, or null for a draft. */
 export function collectionState(data: Record<string, string>, today: string): CollectionState | null {
   if (!data.issuedAt) return null;
   if (data.declared !== 'yes') return 'fictive';
   if (invoicePaid(data)) return 'paid';
+  // Not sent yet: nothing can be claimed, so it is neither due nor late.
+  if (data.unsent === 'yes') return 'unsent';
   if (data.paymentUnconfirmed === 'yes') return 'unconfirmed';
   return isoDate.test(data.dueDate || '') && data.dueDate < today ? 'late' : 'due';
 }
@@ -33,12 +35,13 @@ export function daysLate(dueDate: string, today: string): number {
 }
 
 export function collectionSummary(records: CollectionRecord[], today: string) {
-  const summary = { toCollect: 0, toCollectCount: 0, late: 0, lateCount: 0, unconfirmedCount: 0 };
+  const summary = { toCollect: 0, toCollectCount: 0, late: 0, lateCount: 0, unconfirmedCount: 0, unsent: 0, unsentCount: 0 };
   for (const { kind, data } of records) {
     if (kind !== 'invoice') continue;
     const state = collectionState(data, today);
     const cents = invoiceCents(data.amount);
     if (state === 'unconfirmed') summary.unconfirmedCount += 1;
+    if (state === 'unsent' && cents !== null) { summary.unsent += cents; summary.unsentCount += 1; }
     if ((state !== 'due' && state !== 'late') || cents === null) continue;
     summary.toCollect += cents; summary.toCollectCount += 1;
     if (state === 'late') { summary.late += cents; summary.lateCount += 1; }
