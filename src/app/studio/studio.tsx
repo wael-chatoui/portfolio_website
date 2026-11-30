@@ -8,7 +8,7 @@ import InvoiceEditor from './invoice-editor';
 import BillingProfileForm from './billing-profile';
 import SiteTraffic from './site-traffic';
 import { invoiceLanguage } from '@/lib/studio-invoice-i18n';
-import { dueDateIn30Days, invoiceIssueProblem, parisDate, type InvoiceFieldError } from '@/lib/studio-invoice-policy';
+import { deletableInvoiceId, dueDateIn30Days, invoiceIssueProblem, parisDate, type InvoiceFieldError } from '@/lib/studio-invoice-policy';
 import { collectionState, collectionSummary, daysLate, declarableRevenue, potentialRevenue, revenuePeriods, type CollectionState, type RevenuePeriod } from '@/lib/studio-collection';
 import { editableInvoice, newInvoice, nextInvoiceNumber, paymentStatus, type BillingProfile } from '@/lib/studio-profile';
 import { displayCents, formatCents, linesForDraft, linesTotal, parseLines, type InvoiceLine } from '@/lib/studio-invoice-lines';
@@ -324,7 +324,9 @@ export default function Studio({ initiallyAuthenticated }: { initiallyAuthentica
   }
 
   async function remove(item: RecordItem) {
-    if (!window.confirm(`Supprimer « ${item.data.name} » ?`)) return; setBusy(true); setError('');
+    if (!window.confirm(item.data.issuedAt
+      ? `Supprimer la facture ${item.data.invoiceNumber} ? Fais-le seulement si tu ne l’as jamais envoyée. Le numéro ${item.data.invoiceNumber} sera réutilisé pour la prochaine facture. Cette suppression est définitive.`
+      : `Supprimer « ${item.data.name} » ?`)) return; setBusy(true); setError('');
     try { const response = await fetch('/api/studio/records', { method: 'DELETE', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: item.id }) }); const data = await response.json(); if (!response.ok) throw new Error(data.error); await load(); }
     catch (e) { setError(e instanceof Error ? e.message : 'Suppression impossible.'); } finally { setBusy(false); }
   }
@@ -398,6 +400,7 @@ export default function Studio({ initiallyAuthenticated }: { initiallyAuthentica
   const revenue = revenueTotals(records); const expenses = records.filter(r => r.kind === 'expense' && r.data.status === 'Payé');
   const today = parisDate();
   const collection = collectionSummary(records, today);
+  const deletableInvoice = deletableInvoiceId(records.filter(r => r.kind === 'invoice'));
   const periodRevenue = declarableRevenue(records, revenuePeriod, today);
   const periodPotential = potentialRevenue(records, revenuePeriod, today);
   const matched = useMemo(() => {
@@ -432,7 +435,7 @@ export default function Studio({ initiallyAuthenticated }: { initiallyAuthentica
           <option value="Non payé">{item.data.unsent === 'yes' ? 'Envoyée, non payée' : 'Non payé'}</option><option value="Payé">Payé</option>
         </select>
       : <span className="studio-tag">{item.kind === 'invoice' ? paymentStatus(item.data.status) : item.data.status || 'À préciser'}</span>}
-    {item.kind === 'invoice' && collectionState(item.data, today) === 'late' && <span className="studio-tag studio-tag-late">En retard · {plural(daysLate(item.data.dueDate, today), 'jour')}</span>}{item.kind === 'invoice' && item.data.numberConflict === 'yes' && <span className="studio-tag">Numéro en doublon</span>}{!item.data.issuedAt && <button className="studio-delete" onClick={() => void remove(item)} disabled={busy} aria-label={`Supprimer ${item.data.name}`}>Supprimer</button>}</div>) : <div className="studio-empty">{query ? 'Aucun résultat pour cette recherche.' : section === 'invoice' && invoiceFilter !== 'all' ? 'Aucune facture dans ce filtre.' : `${section === 'invoice' || section === 'expense' ? 'Aucune' : 'Aucun'} ${forms[section].singular} pour le moment.`}</div>}</div>{section === 'invoice' && visible.length < matched.length && <div className="studio-load-more"><button type="button" aria-controls="studio-record-list" onClick={()=>setInvoiceLimit(n=>n+5)}>Voir plus</button></div>}</>}
+    {item.kind === 'invoice' && collectionState(item.data, today) === 'late' && <span className="studio-tag studio-tag-late">En retard · {plural(daysLate(item.data.dueDate, today), 'jour')}</span>}{item.kind === 'invoice' && item.data.numberConflict === 'yes' && <span className="studio-tag">Numéro en doublon</span>}{(!item.data.issuedAt || item.id === deletableInvoice) && <button className="studio-delete" onClick={() => void remove(item)} disabled={busy} aria-label={`Supprimer ${item.kind === 'invoice' && item.data.invoiceNumber ? `la facture ${item.data.invoiceNumber}` : item.data.name}`}>Supprimer</button>}</div>) : <div className="studio-empty">{query ? 'Aucun résultat pour cette recherche.' : section === 'invoice' && invoiceFilter !== 'all' ? 'Aucune facture dans ce filtre.' : `${section === 'invoice' || section === 'expense' ? 'Aucune' : 'Aucun'} ${forms[section].singular} pour le moment.`}</div>}</div>{section === 'invoice' && visible.length < matched.length && <div className="studio-load-more"><button type="button" aria-controls="studio-record-list" onClick={()=>setInvoiceLimit(n=>n+5)}>Voir plus</button></div>}</>}
     </div></main>
     {editing && <div className="studio-modal-backdrop" onClick={event => {
       if (event.target === event.currentTarget) closeEditor();

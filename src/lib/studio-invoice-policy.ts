@@ -75,3 +75,42 @@ export function invoiceIssueProblem(data: Record<string, string>): InvoiceFieldE
 export function invoiceIssueError(data: Record<string, string>): string | null {
   return invoiceIssueProblem(data)?.message ?? null;
 }
+
+type IssuedInvoice = { id: string; data: Record<string, string> };
+
+/**
+ * The only created invoice that may be deleted: the latest one, carrying the highest number of its series,
+ * never marked as sent, unpaid and not an imported original. Deleting it leaves no gap in the numbering.
+ */
+export function deletableInvoiceId(invoices: IssuedInvoice[]): string | null {
+  const issued = invoices.filter(item => item.data.issuedAt);
+  const created = issued.filter(item => item.data.historical !== 'yes');
+  const last = created.reduce<IssuedInvoice | null>((latest, item) => !latest || item.data.issuedAt > latest.data.issuedAt ? item : latest, null);
+  if (!last) return null;
+  const data = last.data;
+  if (data.sentAt || data.paymentUnconfirmed === 'yes' || ['Payé', 'Encaissé'].includes(data.status)) return null;
+  const parts = invoiceNumberParts(data.invoiceNumber || '');
+  if (!parts || data.numberConflict === 'yes') return null;
+  const series = parts.prefix.toUpperCase().replace(/[^A-Z0-9]/g, '');
+  const higher = issued.some(item => {
+    if (item.id === last.id) return false;
+    const other = invoiceNumberParts(item.data.invoiceNumber || '');
+    return !!other && other.prefix.toUpperCase().replace(/[^A-Z0-9]/g, '') === series && other.number >= parts.number;
+  });
+  return higher ? null : last.id;
+}
+
+/** Numbering profile after deleting the invoice that carried `number`, so that the next invoice reuses it. */
+export function rewoundSequence(profile: Record<string, string>, number: string): Record<string, string> {
+  const parts = invoiceNumberParts(number);
+  if (!parts) return profile;
+  const previousNumber = parts.number - 1;
+  const updated = { ...profile };
+  if (!profile.invoiceLastNumber || invoiceNumberKey(profile.invoiceLastNumber) === invoiceNumberKey(number)) {
+    updated.invoiceLastNumber = previousNumber > 0 ? parts.prefix + String(previousNumber).padStart(parts.digits.length, '0') : '';
+  }
+  if (parts.prefix.replace(/[^A-Za-z0-9]/g, '').toUpperCase() === 'INV' && Number(profile.invoiceSequence || 0) >= parts.number) {
+    updated.invoiceSequence = String(previousNumber);
+  }
+  return updated;
+}

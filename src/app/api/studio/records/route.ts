@@ -2,7 +2,7 @@ import { cookies } from 'next/headers';
 import { NextResponse } from 'next/server';
 import { createHash, randomUUID } from 'node:crypto';
 import { billingProfileId } from '@/lib/studio-profile';
-import { invoiceIssueProblem, invoiceNumberKey, invoiceNumberParts, followingInvoiceNumber, parisDate } from '@/lib/studio-invoice-policy';
+import { invoiceIssueProblem, invoiceNumberKey, invoiceNumberParts, followingInvoiceNumber, parisDate, deletableInvoiceId, rewoundSequence } from '@/lib/studio-invoice-policy';
 import { nextPaidAt } from '@/lib/studio-collection';
 import { clean, cookieName, db, kinds, sameOrigin, validSession, type Kind } from '@/lib/studio';
 
@@ -153,7 +153,22 @@ export async function DELETE(request: Request) {
   if (!sameOrigin(request)) return NextResponse.json({ error: 'Requête refusée.' }, { status: 403 });
   if (!await allowed()) return unauthorized();
   try { const { id } = await request.json(); if (typeof id !== 'string' || !/^[0-9a-f-]{36}$/i.test(id)) return NextResponse.json({ error: 'Identifiant invalide.' }, { status: 400 });
-    const deleted = await db().query("DELETE FROM studio_records WHERE id = $1 AND id <> $2 AND COALESCE(data->>'issuedAt', '') = ''", [id, billingProfileId]); if (!deleted.rowCount) return NextResponse.json({ error: 'Une facture créée est conservée. Elle ne peut pas être supprimée.' }, { status: 409 });
-    return NextResponse.json({ ok: true });
+    const client = await db().connect();
+    try {
+      await client.query('BEGIN');
+      const profileResult = await client.query("SELECT data FROM studio_records WHERE id = $1 AND kind = 'contact' FOR UPDATE", [billingProfileId]);
+      const target = await client.query("SELECT kind, data - 'sourcePdf' AS data FROM studio_records WHERE id = $1 AND id <> $2 FOR UPDATE", [id, billingProfileId]);
+      const record = target.rows[0];
+      if (!record) { await client.query('ROLLBACK'); return NextResponse.json({ error: 'Élément introuvable.' }, { status: 404 }); }
+      if (record.kind === 'invoice' && record.data.issuedAt) {
+        const invoices = await client.query("SELECT id, data - 'sourcePdf' AS data FROM studio_records WHERE kind = 'invoice'");
+        if (deletableInvoiceId(invoices.rows) !== id) { await client.query('ROLLBACK'); return NextResponse.json({ error: 'Seule la dernière facture, jamais envoyée ni payée, peut être supprimée. Les autres sont conservées pour la numérotation.' }, { status: 409 }); }
+        const profile = profileResult.rows[0]?.data;
+        if (profile) await client.query("UPDATE studio_records SET data = $1, updated_at = now() WHERE id = $2", [rewoundSequence(profile, record.data.invoiceNumber), billingProfileId]);
+      }
+      await client.query('DELETE FROM studio_records WHERE id = $1', [id]);
+      await client.query('COMMIT');
+      return NextResponse.json({ ok: true });
+    } catch (error) { await client.query('ROLLBACK'); throw error; } finally { client.release(); }
   } catch { return NextResponse.json({ error: 'Suppression impossible.' }, { status: 503 }); }
 }

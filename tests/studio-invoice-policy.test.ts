@@ -34,3 +34,24 @@ test('a 30-day due date crosses month, year and leap day boundaries', () => {
   assert.equal(dueDateIn30Days('2026-02-30'), '');
   assert.equal(dueDateIn30Days(''), '');
 });
+
+test('only the latest created invoice, never sent nor paid and carrying the highest number, can be deleted', async () => {
+  const { deletableInvoiceId } = await import('../src/lib/studio-invoice-policy');
+  const inv = (id: string, number: string, issuedAt: string, extra: Record<string, string> = {}) => ({ id, data: { invoiceNumber: number, issuedAt, status: 'Non payé', ...extra } });
+  const older = inv('a', 'INV014', '2026-11-01T10:00:00Z', { sentAt: '2026-11-01' });
+  assert.equal(deletableInvoiceId([older, inv('b', 'INV015', '2026-11-20T10:00:00Z')]), 'b');
+  assert.equal(deletableInvoiceId([older, inv('b', 'INV015', '2026-11-20T10:00:00Z', { unsent: 'yes' })]), 'b');
+  assert.equal(deletableInvoiceId([older, inv('b', 'INV015', '2026-11-20T10:00:00Z', { sentAt: '2026-11-21' })]), null);
+  assert.equal(deletableInvoiceId([older, inv('b', 'INV015', '2026-11-20T10:00:00Z', { status: 'Payé' })]), null);
+  assert.equal(deletableInvoiceId([older, inv('b', 'INV015', '2026-11-20T10:00:00Z'), inv('h', 'INV016', '2026-11-25T10:00:00Z', { historical: 'yes' })]), null);
+  assert.equal(deletableInvoiceId([inv('h', 'INV016', '2026-11-25T10:00:00Z', { historical: 'yes' })]), null);
+  assert.equal(deletableInvoiceId([]), null);
+});
+
+test('deleting the last invoice rewinds the numbering so the next invoice reuses its number', async () => {
+  const { rewoundSequence } = await import('../src/lib/studio-invoice-policy');
+  assert.deepEqual(rewoundSequence({ name: 'X', invoiceSequence: '15', invoiceLastNumber: 'INV015' }, 'INV015'), { name: 'X', invoiceSequence: '14', invoiceLastNumber: 'INV014' });
+  assert.deepEqual(rewoundSequence({ invoiceSequence: '15', invoiceLastNumber: '' }, 'INV015'), { invoiceSequence: '14', invoiceLastNumber: 'INV014' });
+  assert.deepEqual(rewoundSequence({ invoiceSequence: '15', invoiceLastNumber: 'F-2026-007' }, 'INV015'), { invoiceSequence: '14', invoiceLastNumber: 'F-2026-007' });
+  assert.deepEqual(rewoundSequence({ invoiceSequence: '0', invoiceLastNumber: 'F-009' }, 'F-009'), { invoiceSequence: '0', invoiceLastNumber: 'F-008' });
+});
