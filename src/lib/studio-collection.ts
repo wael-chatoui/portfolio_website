@@ -1,0 +1,124 @@
+// Cash collection and URSSAF revenue for the Studio.
+// « Déclaré » (declared === 'yes') marks a real invoice that will be declared to the URSSAF.
+// Unchecked invoices are not real: they are never chased for payment nor counted as revenue to declare.
+
+type CollectionRecord = { kind: string; data: Record<string, string> };
+
+const isoDate = /^\d{4}-\d{2}-\d{2}$/;
+
+export function invoiceCents(value?: string): number | null {
+  const amount = (value || '').match(/^(\d{1,9})(?:[.,](\d{1,2}))?$/);
+  return amount ? Number(amount[1]) * 100 + Number((amount[2] || '').padEnd(2, '0')) : null;
+}
+
+export function invoicePaid(data: Record<string, string>): boolean {
+  return data.paymentUnconfirmed !== 'yes' && ['Payé', 'Encaissé'].includes(data.status);
+}
+
+export type CollectionState = 'fictive' | 'paid' | 'unconfirmed' | 'late' | 'due';
+
+/** State of an issued invoice on a given Paris calendar day, or null for a draft. */
+export function collectionState(data: Record<string, string>, today: string): CollectionState | null {
+  if (!data.issuedAt) return null;
+  if (data.declared !== 'yes') return 'fictive';
+  if (invoicePaid(data)) return 'paid';
+  if (data.paymentUnconfirmed === 'yes') return 'unconfirmed';
+  return isoDate.test(data.dueDate || '') && data.dueDate < today ? 'late' : 'due';
+}
+
+/** Whole days between an ISO due date and today (positive when late). */
+export function daysLate(dueDate: string, today: string): number {
+  if (!isoDate.test(dueDate) || !isoDate.test(today)) return 0;
+  return Math.round((Date.parse(today + 'T00:00:00Z') - Date.parse(dueDate + 'T00:00:00Z')) / 86400000);
+}
+
+export function collectionSummary(records: CollectionRecord[], today: string) {
+  const summary = { toCollect: 0, toCollectCount: 0, late: 0, lateCount: 0, unconfirmedCount: 0 };
+  for (const { kind, data } of records) {
+    if (kind !== 'invoice') continue;
+    const state = collectionState(data, today);
+    const cents = invoiceCents(data.amount);
+    if (state === 'unconfirmed') summary.unconfirmedCount += 1;
+    if ((state !== 'due' && state !== 'late') || cents === null) continue;
+    summary.toCollect += cents; summary.toCollectCount += 1;
+    if (state === 'late') { summary.late += cents; summary.lateCount += 1; }
+  }
+  return summary;
+}
+
+export const revenuePeriods = [
+  { key: 'month', label: 'Ce mois-ci' },
+  { key: 'previousMonth', label: 'Mois dernier' },
+  { key: 'quarter', label: 'Ce trimestre' },
+  { key: 'previousQuarter', label: 'Trimestre dernier' },
+  { key: 'year', label: 'Cette année' },
+  { key: 'previousYear', label: 'Année dernière' },
+] as const;
+export type RevenuePeriod = typeof revenuePeriods[number]['key'];
+
+const pad = (n: number) => String(n).padStart(2, '0');
+const lastDay = (year: number, month: number) => new Date(Date.UTC(year, month, 0)).getUTCDate();
+
+/** Inclusive ISO bounds of a calendar period containing (or preceding) today. */
+export function periodBounds(period: RevenuePeriod, today: string): { from: string; to: string } {
+  const year = Number(today.slice(0, 4)); const month = Number(today.slice(5, 7));
+  const span = (y: number, firstMonth: number, months: number) => {
+    const endMonth = firstMonth + months - 1;
+    return { from: `${y}-${pad(firstMonth)}-01`, to: `${y}-${pad(endMonth)}-${pad(lastDay(y, endMonth))}` };
+  };
+  const quarterStart = Math.floor((month - 1) / 3) * 3 + 1;
+  switch (period) {
+    case 'month': return span(year, month, 1);
+    case 'previousMonth': return month === 1 ? span(year - 1, 12, 1) : span(year, month - 1, 1);
+    case 'quarter': return span(year, quarterStart, 3);
+    case 'previousQuarter': return quarterStart === 1 ? span(year - 1, 10, 3) : span(year, quarterStart - 3, 3);
+    case 'year': return span(year, 1, 12);
+    case 'previousYear': return span(year - 1, 1, 12);
+  }
+}
+
+/**
+ * Revenue to declare: real invoices paid within the period, dated by the payment day.
+ * Paid invoices recorded before payment dates existed fall back to their invoice date and are counted apart.
+ */
+export function declarableRevenue(records: CollectionRecord[], period: RevenuePeriod, today: string) {
+  const { from, to } = periodBounds(period, today);
+  const result = { total: 0, count: 0, withoutPaymentDate: 0, from, to };
+  for (const { kind, data } of records) {
+    if (kind !== 'invoice' || !data.issuedAt || data.declared !== 'yes' || !invoicePaid(data)) continue;
+    const day = isoDate.test(data.paidAt || '') ? data.paidAt : data.issueDate || data.date || '';
+    const cents = invoiceCents(data.amount);
+    if (!isoDate.test(day) || day < from || day > to || cents === null) continue;
+    result.total += cents; result.count += 1;
+    if (!isoDate.test(data.paidAt || '')) result.withoutPaymentDate += 1;
+  }
+  return result;
+}
+
+/**
+ * Payment date to store when the payment status changes.
+ * Paid keeps a valid requested date (not in the future), else the previous date, else today; unpaid clears it.
+ */
+export function nextPaidAt(status: string, requested: string, previous: string, today: string): string {
+  if (status !== 'Payé') return '';
+  if (isoDate.test(requested) && requested <= today) return requested;
+  return isoDate.test(previous) ? previous : today;
+}
+
+/**
+ * What the period would bring in if every issued invoice were paid, real or not.
+ * Invoices are dated by their invoice date; drafts are excluded.
+ */
+export function potentialRevenue(records: CollectionRecord[], period: RevenuePeriod, today: string) {
+  const { from, to } = periodBounds(period, today);
+  const result = { total: 0, count: 0, undeclared: 0, undeclaredCount: 0 };
+  for (const { kind, data } of records) {
+    if (kind !== 'invoice' || !data.issuedAt) continue;
+    const day = data.issueDate || data.date || '';
+    const cents = invoiceCents(data.amount);
+    if (!isoDate.test(day) || day < from || day > to || cents === null) continue;
+    result.total += cents; result.count += 1;
+    if (data.declared !== 'yes') { result.undeclared += cents; result.undeclaredCount += 1; }
+  }
+  return result;
+}

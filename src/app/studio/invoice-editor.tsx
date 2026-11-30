@@ -4,6 +4,7 @@ import { useId } from 'react';
 import { invoiceDate, invoiceLanguage, invoiceText, invoiceTermsText } from '@/lib/studio-invoice-i18n';
 import InvoiceOriginalUpload from './invoice-original-upload';
 import { paymentStatus } from '@/lib/studio-profile';
+import { parisDate } from '@/lib/studio-invoice-policy';
 import { displayCents, emptyLine, invoiceBillingMode, lineTotal, linesForDraft, linesTotal, type InvoiceLine } from '@/lib/studio-invoice-lines';
 
 type Contact = { id: string; data: Record<string, string> };
@@ -106,7 +107,7 @@ export default function InvoiceEditor({ data, contacts, onChange, onSelectClient
     <details className="invoice-details"><summary>{t.internalNotes}</summary><label className="invoice-field"><span>{t.notes}</span><textarea disabled={locked} rows={2} value={data.notes || ''} onChange={event => onChange('notes', event.target.value)} /></label></details>
     <p className="invoice-footnote">{historical ? t.originalDownload : t.exemption}</p>
   </div>
-  {(historical || locked) && <section className="invoice-tracking-panel" aria-label={t.tracking}><h4>{t.tracking}</h4><div className="invoice-tracking">{data.paymentUnconfirmed === 'yes' && <p>{t.paymentConfirm}</p>}<label className="invoice-field"><span>{t.payment}</span><select value={data.paymentUnconfirmed === 'yes' ? 'À confirmer' : paymentStatus(data.status)} onChange={event => {if(event.target.value !== 'À confirmer') onChange('status', event.target.value);}}>{data.paymentUnconfirmed === 'yes' && <option value="À confirmer">{t.unconfirmed}</option>}<option value="Non payé">{t.unpaid}</option><option value="Payé">{t.paid}</option></select></label><label className="invoice-declaration"><input type="checkbox" checked={data.declared === 'yes'} onChange={event=>onChange('declared',event.target.checked ? 'yes' : '')}/><span>{t.declared}</span></label></div>
+  {(historical || locked) && <section className="invoice-tracking-panel" aria-label={t.tracking}><h4>{t.tracking}</h4><div className="invoice-tracking">{data.paymentUnconfirmed === 'yes' && <p>{t.paymentConfirm}</p>}<label className="invoice-field"><span>{t.payment}</span><select value={data.paymentUnconfirmed === 'yes' ? 'À confirmer' : paymentStatus(data.status)} onChange={event => {if(event.target.value !== 'À confirmer') onChange('status', event.target.value);}}>{data.paymentUnconfirmed === 'yes' && <option value="À confirmer">{t.unconfirmed}</option>}<option value="Non payé">{t.unpaid}</option><option value="Payé">{t.paid}</option></select></label>{data.paymentUnconfirmed !== 'yes' && paymentStatus(data.status) === 'Payé' && <label className="invoice-field"><span>{t.paidAt}</span><input type="date" {...errorProps('paidAt')} max={parisDate()} value={data.paidAt || ''} onChange={event => onChange('paidAt', event.target.value)} />{fieldMessage('paidAt')}</label>}<label className="invoice-declaration"><input type="checkbox" checked={data.declared === 'yes'} onChange={event=>onChange('declared',event.target.checked ? 'yes' : '')}/><span>{t.declared}</span></label></div>
     <p className="invoice-tracking-help">{t.declarationHelp}</p>
   </section>}</>;
 }

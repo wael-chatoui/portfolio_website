@@ -2,7 +2,8 @@ import { cookies } from 'next/headers';
 import { NextResponse } from 'next/server';
 import { createHash, randomUUID } from 'node:crypto';
 import { billingProfileId } from '@/lib/studio-profile';
-import { invoiceIssueProblem, invoiceNumberKey, invoiceNumberParts, followingInvoiceNumber } from '@/lib/studio-invoice-policy';
+import { invoiceIssueProblem, invoiceNumberKey, invoiceNumberParts, followingInvoiceNumber, parisDate } from '@/lib/studio-invoice-policy';
+import { nextPaidAt } from '@/lib/studio-collection';
 import { clean, cookieName, db, kinds, sameOrigin, validSession, type Kind } from '@/lib/studio';
 
 export const dynamic = 'force-dynamic';
@@ -46,16 +47,21 @@ export async function POST(request: Request) {
         const declared = Object.hasOwn(body.data, 'declared') ? data.declared : previous.declared || '';
         const status = ['Payé', 'Non payé'].includes(data.status) ? data.status : previous.status;
         const language = previous.historical === 'yes' ? previous.language || 'fr' : data.language || previous.language || 'fr';
+        const today = parisDate();
+        const requestedPaidAt = Object.hasOwn(body.data, 'paidAt') ? data.paidAt : '';
+        if (requestedPaidAt > today) { await client.query('ROLLBACK'); return NextResponse.json({ field: 'paidAt', error: 'La date d’encaissement ne peut pas être dans le futur.' }, { status: 400 }); }
+        const paymentChanged = status !== previous.status || previous.paymentUnconfirmed === 'yes' || !!requestedPaidAt;
+        const paidAt = paymentChanged ? nextPaidAt(status, requestedPaidAt, previous.paidAt || '', today) : previous.paidAt || '';
         let updated;
         if (paymentOnly) {
-          updated = { ...previous, status, paymentUnconfirmed: '' };
+          updated = { ...previous, status, paymentUnconfirmed: '', paidAt };
         } else if (body.update === 'declaration') {
           updated = { ...previous, declared };
         } else {
           const paymentUnconfirmed = Object.hasOwn(body.data, 'paymentUnconfirmed')
             ? data.paymentUnconfirmed === 'yes' ? 'yes' : ''
             : previous.paymentUnconfirmed || '';
-          updated = { ...previous, declared, language, status, paymentUnconfirmed };
+          updated = { ...previous, declared, language, status, paymentUnconfirmed, paidAt: paymentUnconfirmed === 'yes' ? previous.paidAt || '' : paidAt };
         }
         await client.query("UPDATE studio_records SET data = $1, updated_at = now() WHERE id = $2", [updated, id]);
         await client.query('COMMIT'); return NextResponse.json({ id });
