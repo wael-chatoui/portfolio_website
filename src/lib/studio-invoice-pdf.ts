@@ -1,5 +1,6 @@
 import { jsPDF } from 'jspdf';
 import { displayCents, invoiceBillingMode, lineTotal, linesForDraft, linesTotal } from './studio-invoice-lines';
+import { invoicePdfFilename } from './studio-invoice-policy';
 
 import { invoiceLanguage, invoiceText, invoiceDate, invoiceQuantity, invoiceTermsText } from './studio-invoice-i18n';
 
@@ -89,6 +90,6 @@ export async function downloadInvoicePdf(data: Record<string, string>): Promise<
   if (!response.ok) throw new Error('Police indisponible');
   const bytes = createInvoicePdf(data, new Uint8Array(await response.arrayBuffer()));
   const url = URL.createObjectURL(new Blob([bytes], { type: 'application/pdf' }));
-  const link = document.createElement('a'); link.href = url; link.download = `${invoiceLanguage(data.language) === 'en' ? 'invoice' : 'facture'}-${(data.invoiceNumber || 'sans-numero').replace(/[^A-Za-z0-9._-]/g, '-')}.pdf`;
+  const link = document.createElement('a'); link.href = url; link.download = invoicePdfFilename(data.invoiceNumber);
   document.body.appendChild(link); link.click(); link.remove(); window.setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
