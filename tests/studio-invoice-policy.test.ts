@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { dueDateIn30Days, followingInvoiceNumber, invoiceIssueError, invoiceNumberKey, invoiceTerms } from '../src/lib/studio-invoice-policy';
+import { dueDateIn30Days, followingInvoiceNumber, invoiceIssueError, invoiceNumberKey, invoicePdfFilename, invoiceTerms } from '../src/lib/studio-invoice-policy';
 
 const invoice = { ...invoiceTerms, name:'Prestation exemple', seller:'Entreprise Exemple EI',sellerAddress:'1 rue Exemple',sellerSiret:'12345678900012',client:'Société Exemple',clientAddress:'2 rue Exemple',iban:'FR0000000000000000000000000',issueDate:'2020-02-28',serviceDate:'2020-02-28',dueDate:'2020-03-28',amount:'420',items:JSON.stringify([{name:'Mission',description:'',quantity:'2',unitPrice:'210'}]) };
 
@@ -11,6 +11,14 @@ test('number variants cannot reuse an issued number and the next number keeps it
   assert.equal(followingInvoiceNumber('INV-0012'),'INV-0013');
   assert.equal(followingInvoiceNumber('2026/099'),'2026/100');
   assert.equal(followingInvoiceNumber('INV99999999'),null);
+});
+
+test('downloaded invoices use the number alone with a three-digit minimum for INV', () => {
+  assert.equal(invoicePdfFilename('INV012'), 'INV012.pdf');
+  assert.equal(invoicePdfFilename('INV-0012'), 'INV012.pdf');
+  assert.equal(invoicePdfFilename('inv/7'), 'INV007.pdf');
+  assert.equal(invoicePdfFilename('INV-1234'), 'INV1234.pdf');
+  assert.equal(invoicePdfFilename('F-2026/007'), 'F-2026-007.pdf');
 });
 
 test('a service invoice needs identified parties, dates and payment conditions before creation', () => {

@@ -8,7 +8,7 @@ import InvoiceEditor from './invoice-editor';
 import BillingProfileForm from './billing-profile';
 import SiteTraffic from './site-traffic';
 import { invoiceLanguage } from '@/lib/studio-invoice-i18n';
-import { deletableInvoiceId, dueDateIn30Days, invoiceIssueProblem, parisDate, type InvoiceFieldError } from '@/lib/studio-invoice-policy';
+import { deletableInvoiceId, dueDateIn30Days, invoiceIssueProblem, invoicePdfFilename, parisDate, type InvoiceFieldError } from '@/lib/studio-invoice-policy';
 import { collectionState, collectionSummary, daysLate, declarableRevenue, potentialRevenue, revenuePeriods, type CollectionState, type RevenuePeriod } from '@/lib/studio-collection';
 import { editableInvoice, newInvoice, nextInvoiceNumber, paymentStatus, type BillingProfile } from '@/lib/studio-profile';
 import { displayCents, formatCents, linesForDraft, linesTotal, parseLines, type InvoiceLine } from '@/lib/studio-invoice-lines';
@@ -301,7 +301,7 @@ export default function Studio({ initiallyAuthenticated }: { initiallyAuthentica
         const url = URL.createObjectURL(await response.blob());
         const link = document.createElement('a');
         link.href = url;
-        link.download = data.sourceName || 'facture-originale.pdf';
+        link.download = invoicePdfFilename(data.invoiceNumber);
         document.body.appendChild(link);
         link.click();
         link.remove();

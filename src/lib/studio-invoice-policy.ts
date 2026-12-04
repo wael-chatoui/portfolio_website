@@ -15,6 +15,14 @@ export function invoiceNumberKey(value: string): string {
   const p = invoiceNumberParts(value);
   return p ? `${p.prefix.toUpperCase().replace(/[^A-Z0-9]/g, '')}:${p.number}` : value.toUpperCase();
 }
+export function invoicePdfFilename(value?: string): string {
+  const number = value?.trim() || 'sans-numero';
+  const parts = invoiceNumberParts(number);
+  if (parts && /^INV[._/-]*$/i.test(parts.prefix)) {
+    return `INV${String(parts.number).padStart(3, '0')}.pdf`;
+  }
+  return `${number.replace(/[^A-Za-z0-9._-]/g, '-')}.pdf`;
+}
 export function followingInvoiceNumber(value: string): string | null {
   const p = invoiceNumberParts(value);
   if (!p || p.number >= 99999999) return null;
