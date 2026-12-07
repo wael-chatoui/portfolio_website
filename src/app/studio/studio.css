@@ -329,6 +329,14 @@
 .studio-send-history ul { padding-inline-start:18px; }
 .studio-send-controls label { display:flex; flex-wrap:wrap; align-items:center; gap:6px; }
 .studio-send-controls input { min-height:40px; padding:4px 8px; background:var(--s-bg); color:var(--s-text); border:1px solid var(--s-line); border-radius:6px; color-scheme:dark; }
+.studio-revision-history > ul { padding-inline-start:0; }
+.studio-revision-history li { list-style:none; border-top:1px solid var(--s-line); }
+.studio-revision-history li summary { color:var(--s-text); }
+.studio-revision-history li summary span { display:block; margin-inline-start:14px; color:var(--s-muted); font-weight:400; }
+.studio-revision-history dl > div { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:4px 16px; padding:8px 0; border-top:1px solid var(--s-line); }
+.studio-revision-history dt { grid-column:1/-1; color:var(--s-text); font-weight:600; }
+.studio-revision-history dd { margin:0; overflow-wrap:anywhere; }
+.studio-revision-history dd strong,.studio-revision-history dd span { display:block; white-space:pre-wrap; }
 .invoice-document-head .invoice-correction-reference { color:#243022; margin:0 0 6px; }
 @media(max-width:650px) { .studio-send-controls input { font-size:16px; } }
 

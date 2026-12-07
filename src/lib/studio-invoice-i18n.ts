@@ -3,7 +3,7 @@ import { invoiceTerms } from './studio-invoice-policy';
 export type InvoiceLanguage = 'fr' | 'en';
 export const invoiceLanguage = (value?: string): InvoiceLanguage => value === 'en' ? 'en' : 'fr';
 const fr = {
-  invoice:'Facture', rectifyingInvoice:'Facture rectificative', replacesInvoice:'Annule et remplace la facture n°', dated:'du', number:'Numéro de facture', numberPrefix:'N°', from:'De', to:'À',
+  invoice:'Facture', replacesInvoice:'Annule et remplace la facture n°', dated:'du', number:'Numéro de facture', numberPrefix:'N°', from:'De', to:'À',
   service:'Prestation', services:'Prestations', name:'Nom de la prestation', description:'Description',
   quantity:'Quantité', quantityShort:'Qté', unitPrice:'Prix unitaire en €', price:'Prix', total:'Total',
   billingMode:'Mode de facturation', servicesMode:'Prestations', dailyMode:'TJM', mission:'Mission', missionName:'Nom de la mission',
@@ -30,7 +30,7 @@ const fr = {
   numberHelp:'Proposé automatiquement, modifiable avant création.',
 };
 const en: Record<keyof typeof fr, string> = {
-  invoice:'Invoice', rectifyingInvoice:'Corrected invoice', replacesInvoice:'Cancels and replaces invoice no.', dated:'dated', number:'Invoice number', numberPrefix:'No.', from:'From', to:'Bill to',
+  invoice:'Invoice', replacesInvoice:'Cancels and replaces invoice no.', dated:'dated', number:'Invoice number', numberPrefix:'No.', from:'From', to:'Bill to',
   service:'Service', services:'Services', name:'Service name', description:'Description',
   quantity:'Quantity', quantityShort:'Qty', unitPrice:'Unit price in €', price:'Price', total:'Total',
   billingMode:'Billing mode', servicesMode:'Services', dailyMode:'Daily rate', mission:'Assignment', missionName:'Assignment name',
