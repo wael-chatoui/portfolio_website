@@ -315,6 +315,22 @@
 .studio-modal-actions:has(.studio-discard-message) { flex-wrap:wrap; }
 .studio-discard-message { flex:1 0 100%; color:var(--s-text); font-size:13px; }
 .studio-modal-invoice:has(.studio-discard-message) { scroll-padding-block-end:140px; }
+.studio-correction-notice,.studio-send-history { margin:0 0 12px; padding:10px 12px; border:1px solid var(--s-line); border-radius:8px; background:var(--s-surface); font-size:13px; }
+.studio-correction-notice,.studio-send-controls { display:flex; flex-wrap:wrap; align-items:center; gap:8px 14px; }
+.studio-correction-notice p { margin:0; flex:1 1 270px; }
+.studio-correction-notice label { display:flex; align-items:start; gap:8px; }
+.studio-correction-notice input { margin-top:3px; accent-color:var(--s-accent); }
+.studio-secondary { min-height:40px; padding:6px 12px; border:1px solid var(--s-line); border-radius:6px; color:var(--s-accent); font-size:13px; }
+.studio-secondary:hover:not(:disabled) { background:var(--s-bg); }
+.studio-secondary:disabled { opacity:.55; }
+.studio-open-original { margin-bottom:8px; }
+.studio-send-history summary { cursor:pointer; padding-block:6px; font-weight:600; }
+.studio-send-history p,.studio-send-history ul { margin:6px 0; color:var(--s-muted); }
+.studio-send-history ul { padding-inline-start:18px; }
+.studio-send-controls label { display:flex; flex-wrap:wrap; align-items:center; gap:6px; }
+.studio-send-controls input { min-height:40px; padding:4px 8px; background:var(--s-bg); color:var(--s-text); border:1px solid var(--s-line); border-radius:6px; color-scheme:dark; }
+.invoice-document-head .invoice-correction-reference { color:#243022; margin:0 0 6px; }
+@media(max-width:650px) { .studio-send-controls input { font-size:16px; } }
 
 /* Cash collection and URSSAF revenue */
 .studio-stats > button { font:inherit; color:inherit; text-align:left; background:none; border:0; border-right:1px solid var(--s-line); cursor:pointer; }

@@ -61,3 +61,11 @@ test('invoice send state only accepts an empty value or yes, and a valid send da
   assert.equal(clean('invoice', { name: 'Facture', unsent: 'no' }), null);
   assert.equal(clean('invoice', { name: 'Facture', sentAt: '30/11/2026' }), null);
 });
+
+test('backup cleaning retains the four replacement references and validates send history', () => {
+  const refs = { replacesInvoiceId: '00000000-0000-0000-0000-000000000001', replacesInvoiceNumber: 'INV001', replacesInvoiceDate: '2020-02-01', replacesInvoiceDueDate: '' };
+  const result = clean('invoice', { name: 'Rectificative', ...refs, sendHistory: '["2020-03-03","2020-03-01","2020-03-03"]' })!;
+  for (const [field, value] of Object.entries(refs)) assert.equal(result[field], value);
+  assert.equal(result.sendHistory, '["2020-03-01","2020-03-03"]');
+  for (const sendHistory of ['invalid', '{}', '[1]', '["2020-02-30"]']) assert.equal(clean('invoice', { name: 'Test', sendHistory }), null);
+});

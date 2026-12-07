@@ -5,12 +5,13 @@ import Link from 'next/link';
 import { copyClientToInvoice } from '@/lib/studio-billing';
 import { revenueTotals } from '@/lib/studio-revenue';
 import InvoiceEditor from './invoice-editor';
+import InvoiceSendHistory from './invoice-send-history';
 import BillingProfileForm from './billing-profile';
 import SiteTraffic from './site-traffic';
 import { invoiceLanguage } from '@/lib/studio-invoice-i18n';
-import { deletableInvoiceId, dueDateIn30Days, invoiceIssueProblem, invoicePdfFilename, parisDate, type InvoiceFieldError } from '@/lib/studio-invoice-policy';
+import { deletableInvoiceId, dueDateIn30Days, invoiceIssueProblem, invoicePdfFilename, invoiceRectificationProblem, parisDate, type InvoiceFieldError } from '@/lib/studio-invoice-policy';
 import { collectionState, collectionSummary, daysLate, declarableRevenue, potentialRevenue, revenuePeriods, type CollectionState, type RevenuePeriod } from '@/lib/studio-collection';
-import { editableInvoice, newInvoice, nextInvoiceNumber, paymentStatus, type BillingProfile } from '@/lib/studio-profile';
+import { editableInvoice, newInvoice, newRectifyingInvoice, nextInvoiceNumber, paymentStatus, type BillingProfile } from '@/lib/studio-profile';
 import { displayCents, formatCents, linesForDraft, linesTotal, parseLines, type InvoiceLine } from '@/lib/studio-invoice-lines';
 import { AlarmClock, ArrowDownLeft, ArrowUpRight, Hourglass, BriefcaseBusiness, FolderKanban, LayoutDashboard, LogOut, Plus, ShieldCheck, ReceiptText, Search, Users, Wallet, X } from 'lucide-react';
 
@@ -59,6 +60,7 @@ export default function Studio({ initiallyAuthenticated }: { initiallyAuthentica
   const [query, setQuery] = useState('');
   const [editing, setEditing] = useState<Editor | null>(null);
   const [confirmClose, setConfirmClose] = useState(false);
+  const [confirmUnpaid, setConfirmUnpaid] = useState(false);
   const [formError, setFormError] = useState<InvoiceFieldError | null>(null);
   const [createdInvoice, setCreatedInvoice] = useState<RecordItem | null>(null);
   const [pdfBusy, setPdfBusy] = useState(false);
@@ -70,18 +72,32 @@ export default function Studio({ initiallyAuthenticated }: { initiallyAuthentica
   const dialogOpen = !!editing;
   // A created invoice stays editable until it is marked as sent.
   const editableInvoiceOpen = editing?.kind === 'invoice' && !!editing.data.issuedAt && editing.initialData.unsent === 'yes';
+  const startingCorrection = editing?.kind === 'invoice' && !editing.data.issuedAt && !!editing.data.replacesInvoiceId;
   const dirty = !!editing && Object.keys(editing.data).some(key =>
     (editing.data[key] || '') !== (editing.initialData[key] || ''));
 
   function openEditor(editor: EditorInput) {
-    trigger.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    if (!editing) trigger.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     setConfirmClose(false);
+    setConfirmUnpaid(false);
     setFormError(null);
     setEditing({ ...editor, initialData: editor.data });
+    if (editing) requestAnimationFrame(() => {
+      const dialog = dialogRef.current;
+      if (!dialog) return;
+      dialog.scrollTop = 0;
+      const start = dialog.querySelector<HTMLElement>('[data-invoice-start]') || dialog.querySelector<HTMLElement>('.studio-modal-close');
+      start?.focus({ preventScroll: true });
+    });
+  }
+
+  function viewInvoice(item: RecordItem) {
+    openEditor({ kind: 'invoice', id: item.id, data: editableInvoice(item.data, profile) });
   }
 
   const discardEditor = useCallback(() => {
     setConfirmClose(false);
+    setConfirmUnpaid(false);
     setFormError(null);
     setEditing(null);
   }, []);
@@ -197,6 +213,11 @@ export default function Studio({ initiallyAuthenticated }: { initiallyAuthentica
     const historical = editing.data.historical === 'yes';
     setFormError(null);
 
+    if (startingCorrection && !confirmUnpaid) {
+      setFormError({ field: '', message: 'Confirme que tu n’as reçu aucun règlement pour la facture d’origine.' });
+      return;
+    }
+
     if (issuing || editingUnsent) {
       if (historical && !editing.data.sourcePdf) {
         setFormError({ field: 'sourcePdf', message: 'Choisis un PDF valide à importer.' });
@@ -232,11 +253,11 @@ export default function Studio({ initiallyAuthenticated }: { initiallyAuthentica
       const response = await fetch('/api/studio/records', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ id: editing.id, kind: editing.kind, data, issue: isInvoice, ...(editingUnsent ? { update: 'edit' } : {}) }),
+        body: JSON.stringify({ id: editing.id, kind: editing.kind, data, issue: isInvoice, ...(editingUnsent ? { update: 'edit' } : {}), ...(startingCorrection ? { confirmUnpaid } : {}) }),
       });
       const result = await response.json();
       if (!response.ok) {
-        setFormError({ field: result.field || '', message: result.error || 'Enregistrement impossible.' });
+        setFormError({ field: ['replacesInvoiceId', 'confirmUnpaid'].includes(result.field) ? '' : result.field || '', message: result.error || 'Enregistrement impossible.' });
         return;
       }
       setEditing(null);
@@ -282,6 +303,32 @@ export default function Studio({ initiallyAuthenticated }: { initiallyAuthentica
     } catch (e) {
       setError(e instanceof Error ? e.message : 'Suivi non enregistré. Réessaie.');
     } finally {
+      setBusy(false);
+    }
+  }
+
+  async function recordInvoiceSend(sentOn: string) {
+    if (!editing?.id || editing.kind !== 'invoice' || dirty || saving.current || busy) return false;
+    setFormError(null);
+    saving.current = true;
+    setBusy(true);
+    try {
+      const response = await fetch('/api/studio/records', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id: editing.id, kind: 'invoice', update: 'send', sentOn, data: { name: editing.data.name } }),
+      });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.error);
+      const record: RecordItem = result.record;
+      setRecords(current => current.map(item => item.id === record.id ? record : item));
+      setEditing(current => current?.id === record.id ? { ...current, data: record.data, initialData: record.data } : current);
+      if (createdInvoice?.id === record.id) setCreatedInvoice(record);
+      return true;
+    } catch (e) {
+      setFormError({ field: '', message: e instanceof Error ? e.message : 'Envoi non enregistré. Réessaie.' });
+      return false;
+    } finally {
+      saving.current = false;
       setBusy(false);
     }
   }
@@ -403,14 +450,22 @@ export default function Studio({ initiallyAuthenticated }: { initiallyAuthentica
   const deletableInvoice = deletableInvoiceId(records.filter(r => r.kind === 'invoice'));
   const periodRevenue = declarableRevenue(records, revenuePeriod, today);
   const periodPotential = potentialRevenue(records, revenuePeriod, today);
+  const replacements = useMemo(() => new Map(records.filter(item => item.kind === 'invoice' && item.data.issuedAt && item.data.replacesInvoiceId)
+    .map(item => [item.data.replacesInvoiceId, item])), [records]);
+  const successor = editing?.id ? replacements.get(editing.id) : undefined;
+  const predecessor = editing?.data.issuedAt && editing.data.replacesInvoiceId
+    ? records.find(item => item.id === editing.data.replacesInvoiceId) : undefined;
+  const correctionProblem = editing?.kind === 'invoice' && editing.data.issuedAt && editing.initialData.unsent !== 'yes'
+    ? invoiceRectificationProblem(editing.initialData) : null;
+  const settledInvoice = editing?.kind === 'invoice' && (paymentStatus(editing.initialData.status) === 'Payé' || !!editing.initialData.paidAt);
   const matched = useMemo(() => {
     const states = section === 'invoice' ? invoiceFilters.find(filter => filter.key === invoiceFilter)?.states : undefined;
     const filtered = records.filter(r => r.kind === section
-      && (!states || states.includes(collectionState(r.data, parisDate()) as CollectionState))
+      && (!states || (!replacements.has(r.id) && states.includes(collectionState(r.data, parisDate()) as CollectionState)))
       && Object.values(r.data).some(v => v.toLocaleLowerCase('fr').includes(query.toLocaleLowerCase('fr'))));
     if (section === 'invoice') filtered.sort((a,b) => (b.data.issueDate || b.data.date || '').localeCompare(a.data.issueDate || a.data.date || '') || b.updated_at.localeCompare(a.updated_at));
     return filtered;
-  }, [records, section, query, invoiceFilter]);
+  }, [records, section, query, invoiceFilter, replacements]);
   const visible = section === 'invoice' ? matched.slice(0, invoiceLimit) : matched;
   function navigate(next: Section, filter: InvoiceFilter = 'all') { setCreatedInvoice(null); setSection(next); setQuery(''); setInvoiceLimit(5); setInvoiceFilter(filter); setError(''); setBackupNotice(''); }
   if (!auth) return <main id="main-content" className="studio-login"><div className="studio-login-card"><div className="studio-mark">w<span>.</span></div><p className="studio-eyebrow">ESPACE PRIVÉ</p><h1>Bienvenue dans ton studio.</h1><p>Retrouve tes projets et ton activité au même endroit.</p><form onSubmit={login}><label htmlFor="studio-email">Adresse e-mail</label><input id="studio-email" type="email" autoComplete="username" required value={email} onChange={e => setEmail(e.target.value)} /><label htmlFor="studio-password">Mot de passe</label><input id="studio-password" type="password" autoComplete="current-password" required value={password} onChange={e => setPassword(e.target.value)} /><button className="studio-primary" disabled={busy}>{busy ? 'Connexion…' : 'Accéder au studio'}</button>{error && <p className="studio-error" role="alert">{error}</p>}</form><Link href="/">← Retour au portfolio</Link></div></main>;
@@ -419,14 +474,16 @@ export default function Studio({ initiallyAuthenticated }: { initiallyAuthentica
     <main id="main-content" className="studio-main" inert={dialogOpen}><header className="studio-topbar"><span>ESPACE PERSONNEL <span className="studio-slash">/</span> <strong>{current.label}</strong></span><div className="studio-topbar-actions"><Link href="/">Voir le portfolio <ArrowUpRight size={15}/></Link><button onClick={logout} className="studio-mobile-logout" aria-label="Se déconnecter"><LogOut size={17}/></button></div></header><div className="studio-content"><div className="studio-heading"><div><p className="studio-eyebrow">TON ESPACE DE TRAVAIL</p><h1>{section === 'overview' ? 'Bonjour Wael,' : current.label}</h1><p>{section === 'overview' ? 'Une vue claire sur tes projets et ton activité.' : section === 'backup' ? 'Garde une copie de tes données et récupère les éléments manquants.' : forms[section].intro}</p></div>{section !== 'overview' && section !== 'backup' && <button className="studio-primary" disabled={loading || busy} onClick={() => openEditor({ kind: section, data: section === 'invoice' ? newInvoice(profile) : {} })}><Plus size={17}/> Ajouter {section === 'invoice' ? 'une facture' : section === 'expense' ? 'une dépense' : `un ${forms[section].singular}`}</button>}</div>
     {section === 'invoice' && !loading && <button className="studio-import-invoice" disabled={busy} onClick={()=>openEditor({kind:'invoice',data:{...newInvoice(profile),historical:'yes',issueDate:'',dueDate:'',dueDateMode:'custom',invoiceNumber:'',paymentUnconfirmed:'yes'}})}>Importer une facture existante</button>}
     {section === 'invoice' && createdInvoice && <div ref={createdRef} tabIndex={-1} className="studio-created-invoice">
-      <p role="status"><strong>{createdInvoice.data.invoiceNumber}</strong> {createdInvoice.data.historical === 'yes' ? 'importée' : 'créée, non envoyée. Tu peux encore la modifier.'}</p>
+      <p role="status"><strong>{createdInvoice.data.invoiceNumber}</strong> {createdInvoice.data.historical === 'yes' ? 'importée' : createdInvoice.data.unsent === 'yes' ? 'créée, à transmettre au client.' : 'marquée comme envoyée.'}</p>
       <button type="button" disabled={pdfBusy} onClick={() => void exportInvoice(createdInvoice.id, records.find(item => item.id === createdInvoice.id)?.data || createdInvoice.data)}>
         {pdfBusy ? 'Préparation du PDF…' : 'Télécharger le PDF'}
       </button>
       <button type="button" aria-label="Fermer la confirmation" onClick={() => setCreatedInvoice(null)}><X size={17}/></button>
     </div>}
     {error && !editing && <div className="studio-notice error" role="alert">{error} <button onClick={() => void load()}>Réessayer</button></div>}
-    {loading ? <div className="studio-empty">Chargement de ton espace…</div> : error && records.length === 0 ? <div className="studio-empty">Les données ne sont pas disponibles.</div> : section === 'overview' ? <><div className="studio-stats"><div><span>Projets recensés</span><strong>{projects.length}</strong><small><FolderKanban size={14}/> Ton inventaire</small></div><div><span>Contacts</span><strong>{contacts.length}</strong><small><Users size={14}/> Relations suivies</small></div><button type="button" onClick={() => navigate('invoice', 'due')}><span>À encaisser</span><strong>{money(collection.toCollect)}</strong><small><Hourglass size={14}/> {collection.toCollectCount ? plural(collection.toCollectCount, 'facture envoyée') : 'Rien en attente'}{collection.unsentCount > 0 && ` · ${collection.unsentCount} non envoyée${collection.unsentCount > 1 ? 's' : ''}`}</small></button><button type="button" className={collection.lateCount ? 'studio-stat-alert' : ''} onClick={() => navigate('invoice', 'late')}><span>En retard</span><strong>{money(collection.late)}</strong><small><AlarmClock size={14}/> {collection.lateCount ? `${plural(collection.lateCount, 'facture')} à relancer` : 'Aucun retard'}</small></button><div><span>Dépenses payées</span><strong>{money(sum(expenses))}</strong><small><ArrowUpRight size={14}/> Saisies manuelles</small></div></div><section className="studio-panel studio-revenue" aria-labelledby="studio-revenue-title"><div className="studio-panel-head"><div><p className="studio-eyebrow">URSSAF</p><h2 id="studio-revenue-title">Chiffre d’affaires à déclarer</h2></div><label><span className="sr-only">Période du chiffre d’affaires</span><select value={revenuePeriod} onChange={event => setRevenuePeriod(event.target.value as RevenuePeriod)}>{revenuePeriods.map(period => <option key={period.key} value={period.key}>{period.label}</option>)}</select></label></div><div className="studio-revenue-body"><strong>{money(periodRevenue.total)}</strong><p>{periodRevenue.count ? `${plural(periodRevenue.count, 'facture')} encaissée${periodRevenue.count > 1 ? 's' : ''}` : 'Aucun encaissement'} du {shortDate(periodRevenue.from)} au {shortDate(periodRevenue.to)}, sur les factures cochées « Déclaré ».</p>{periodRevenue.withoutPaymentDate > 0 && <p className="studio-revenue-warning">{plural(periodRevenue.withoutPaymentDate, 'facture')} sans date d’encaissement : la date de facture est utilisée. Renseigne la date dans la fiche pour un montant exact.</p>}{collection.unconfirmedCount > 0 && <p className="studio-revenue-warning">{plural(collection.unconfirmedCount, 'facture importée')} avec un paiement à confirmer, non comptée{collection.unconfirmedCount > 1 ? 's' : ''}.</p>}<div className="studio-revenue-potential"><span>Si toutes les factures de la période étaient payées</span><strong>{money(periodPotential.total)}</strong><small>{periodPotential.count ? `${plural(periodPotential.count, 'facture')} émise${periodPotential.count > 1 ? 's' : ''} sur la période, déclarées ou non` : 'Aucune facture émise sur la période'}{periodPotential.undeclaredCount > 0 && `, dont ${money(periodPotential.undeclared)} sur ${plural(periodPotential.undeclaredCount, 'facture')} non déclarée${periodPotential.undeclaredCount > 1 ? 's' : ''}`}. Datées par la date de facture.</small></div><p className="studio-revenue-total"><ArrowDownLeft size={14}/> Encaissé au total sur les factures déclarées : {money(revenue.declared)}</p></div></section><SiteTraffic/><div className="studio-overview-grid"><section className="studio-panel"><div className="studio-panel-head"><div><p className="studio-eyebrow">À GARDER EN VUE</p><h2>Tes projets</h2></div><button onClick={() => navigate('project')}>Tout voir →</button></div>{projects.length ? <div className="studio-project-list">{projects.slice(0, 6).map(p => <button className="studio-project-row" key={p.id} onClick={() => openEditor({ kind: 'project', id: p.id, data: p.data })}><span className="studio-project-icon"><BriefcaseBusiness size={17}/></span><span><strong>{p.data.name}</strong><small>{p.data.next || p.data.category || 'Prochaine action à préciser'}</small></span><span className="studio-tag">{p.data.priority || 'À définir'}</span></button>)}</div> : <div className="studio-empty">Ajoute ton premier projet pour commencer.</div>}</section><section className="studio-panel studio-side-panel"><p className="studio-eyebrow">TON ACTIVITÉ</p><h2>La suite, simplement.</h2><p>Choisis les projets qui comptent, note tes prochaines actions et garde le fil de tes échanges.</p><button onClick={() => navigate('project')}>Organiser mes projets →</button><div className="studio-divider"/><h3>Suivi financier</h3><p>Les montants affichés proviennent de tes saisies. Le suivi des paiements est manuel.</p><button onClick={() => navigate('invoice')}>Voir la facturation →</button></section></div></> : section === 'backup' ? <div className="studio-panel studio-backup"><p className="studio-eyebrow">TES DONNÉES</p><h2>Une copie à conserver chez toi</h2><p>Télécharge régulièrement une copie de tes projets, contacts, factures et dépenses. Le fichier contient des informations privées : conserve-le dans un espace protégé.</p><button className="studio-primary" disabled={busy} onClick={() => void exportBackup()}>Télécharger la sauvegarde</button><div className="studio-divider"/><h2>Importer une sauvegarde</h2><p>Les éléments absents seront ajoutés. Les éléments déjà présents ne seront ni modifiés ni remplacés.</p><label className="studio-file-label">Choisir un fichier JSON<input type="file" accept="application/json,.json" disabled={busy} onChange={e => { const file = e.target.files?.[0]; e.target.value = ''; void importBackup(file); }}/></label>{backupNotice && <p className="studio-backup-notice" role="status">{backupNotice}</p>}</div> : <><div className="studio-section-bar"><div>{section === 'invoice' ? <><strong>{visible.length}</strong> sur <strong>{matched.length}</strong> factures</> : <><strong>{visible.length}</strong> {visible.length === 1 ? 'élément' : 'éléments'}</>}</div><label className="studio-search"><Search size={17}/><span className="sr-only">Rechercher</span><input value={query} onChange={e => {setQuery(e.target.value); setInvoiceLimit(5);}} placeholder="Rechercher…" /></label></div>{section === 'invoice' && <div className="studio-invoice-filters" role="group" aria-label="Filtrer les factures">{invoiceFilters.map(filter => <button key={filter.key} type="button" aria-pressed={invoiceFilter === filter.key} onClick={() => { setInvoiceFilter(filter.key); setInvoiceLimit(5); }}>{filter.label}{filter.key === 'unsent' && collection.unsentCount > 0 && <span>{collection.unsentCount}</span>}{filter.key === 'due' && collection.toCollectCount > 0 && <span>{collection.toCollectCount}</span>}{filter.key === 'late' && collection.lateCount > 0 && <span>{collection.lateCount}</span>}</button>)}</div>}{section === 'invoice' && <><div className="studio-notice">Une facture créée garde son numéro. Tant qu’elle n’est pas envoyée, tu peux la modifier ; une fois envoyée, une correction nécessite une facture rectificative.</div><BillingProfileForm key={profile?.invoiceSequence || 'unset'} profile={profile} onSaved={load}/></>}<div className="studio-panel studio-list" id="studio-record-list">{visible.length ? visible.map(item => <div className="studio-list-row" key={item.id}><button className="studio-list-main" onClick={() => openEditor({ kind: item.kind, id: item.id, data: item.kind === 'invoice' ? editableInvoice(item.data, profile) : item.data })}><span className="studio-project-icon">{item.kind === 'contact' ? <Users size={17}/> : item.kind === 'project' ? <FolderKanban size={17}/> : <ReceiptText size={17}/>}</span><span>{item.kind === 'invoice' ? <><strong className="studio-invoice-title"><span>{item.data.invoiceNumber || 'Numéro à définir'}</span>{' '}<span>{item.data.client || 'Client à préciser'}</span></strong><small>{item.data.name}{item.data.issueDate && <> · <time dateTime={item.data.issueDate}>{shortDate(item.data.issueDate)}</time></>}{item.data.issuedAt && item.data.declared === 'yes' && (collectionState(item.data, today) === 'paid' ? item.data.paidAt && <> · payée le <time dateTime={item.data.paidAt}>{shortDate(item.data.paidAt)}</time></> : item.data.dueDate && <> · échéance <time dateTime={item.data.dueDate}>{shortDate(item.data.dueDate)}</time></>)}</small></> : <><strong>{item.data.name}</strong><small>{item.data.next || item.data.client || item.data.company || item.data.category || 'Aucun détail'}</small></>}</span></button><span className="studio-row-amount">{item.data.amount ? money(cents(item.data.amount)) : ''}</span>{item.kind === 'invoice' && item.data.issuedAt && <label className="studio-declaration"><input type="checkbox" checked={item.data.declared === 'yes'} disabled={busy} aria-label={`Déclaré : ${item.data.invoiceNumber || item.data.name}, ${item.data.client || 'client à préciser'}`} onChange={event => void updateInvoiceTracking(item, 'declaration', event.target.checked ? 'yes' : '')}/><span>Déclaré</span></label>}{item.kind === 'invoice' && item.data.issuedAt
+    {loading ? <div className="studio-empty">Chargement de ton espace…</div> : error && records.length === 0 ? <div className="studio-empty">Les données ne sont pas disponibles.</div> : section === 'overview' ? <><div className="studio-stats"><div><span>Projets recensés</span><strong>{projects.length}</strong><small><FolderKanban size={14}/> Ton inventaire</small></div><div><span>Contacts</span><strong>{contacts.length}</strong><small><Users size={14}/> Relations suivies</small></div><button type="button" onClick={() => navigate('invoice', 'due')}><span>À encaisser</span><strong>{money(collection.toCollect)}</strong><small><Hourglass size={14}/> {collection.toCollectCount ? plural(collection.toCollectCount, 'facture envoyée') : 'Rien en attente'}{collection.unsentCount > 0 && ` · ${collection.unsentCount} non envoyée${collection.unsentCount > 1 ? 's' : ''}`}</small></button><button type="button" className={collection.lateCount ? 'studio-stat-alert' : ''} onClick={() => navigate('invoice', 'late')}><span>En retard</span><strong>{money(collection.late)}</strong><small><AlarmClock size={14}/> {collection.lateCount ? `${plural(collection.lateCount, 'facture')} à relancer` : 'Aucun retard'}</small></button><div><span>Dépenses payées</span><strong>{money(sum(expenses))}</strong><small><ArrowUpRight size={14}/> Saisies manuelles</small></div></div><section className="studio-panel studio-revenue" aria-labelledby="studio-revenue-title"><div className="studio-panel-head"><div><p className="studio-eyebrow">URSSAF</p><h2 id="studio-revenue-title">Chiffre d’affaires à déclarer</h2></div><label><span className="sr-only">Période du chiffre d’affaires</span><select value={revenuePeriod} onChange={event => setRevenuePeriod(event.target.value as RevenuePeriod)}>{revenuePeriods.map(period => <option key={period.key} value={period.key}>{period.label}</option>)}</select></label></div><div className="studio-revenue-body"><strong>{money(periodRevenue.total)}</strong><p>{periodRevenue.count ? `${plural(periodRevenue.count, 'facture')} encaissée${periodRevenue.count > 1 ? 's' : ''}` : 'Aucun encaissement'} du {shortDate(periodRevenue.from)} au {shortDate(periodRevenue.to)}, sur les factures cochées « Déclaré ».</p>{periodRevenue.withoutPaymentDate > 0 && <p className="studio-revenue-warning">{plural(periodRevenue.withoutPaymentDate, 'facture')} sans date d’encaissement : la date de facture est utilisée. Renseigne la date dans la fiche pour un montant exact.</p>}{collection.unconfirmedCount > 0 && <p className="studio-revenue-warning">{plural(collection.unconfirmedCount, 'facture importée')} avec un paiement à confirmer, non comptée{collection.unconfirmedCount > 1 ? 's' : ''}.</p>}<div className="studio-revenue-potential"><span>Si toutes les factures de la période étaient payées</span><strong>{money(periodPotential.total)}</strong><small>{periodPotential.count ? `${plural(periodPotential.count, 'facture')} émise${periodPotential.count > 1 ? 's' : ''} sur la période, déclarées ou non` : 'Aucune facture émise sur la période'}{periodPotential.undeclaredCount > 0 && `, dont ${money(periodPotential.undeclared)} sur ${plural(periodPotential.undeclaredCount, 'facture')} non déclarée${periodPotential.undeclaredCount > 1 ? 's' : ''}`}. Datées par la date de facture.</small></div><p className="studio-revenue-total"><ArrowDownLeft size={14}/> Encaissé au total sur les factures déclarées : {money(revenue.declared)}</p></div></section><SiteTraffic/><div className="studio-overview-grid"><section className="studio-panel"><div className="studio-panel-head"><div><p className="studio-eyebrow">À GARDER EN VUE</p><h2>Tes projets</h2></div><button onClick={() => navigate('project')}>Tout voir →</button></div>{projects.length ? <div className="studio-project-list">{projects.slice(0, 6).map(p => <button className="studio-project-row" key={p.id} onClick={() => openEditor({ kind: 'project', id: p.id, data: p.data })}><span className="studio-project-icon"><BriefcaseBusiness size={17}/></span><span><strong>{p.data.name}</strong><small>{p.data.next || p.data.category || 'Prochaine action à préciser'}</small></span><span className="studio-tag">{p.data.priority || 'À définir'}</span></button>)}</div> : <div className="studio-empty">Ajoute ton premier projet pour commencer.</div>}</section><section className="studio-panel studio-side-panel"><p className="studio-eyebrow">TON ACTIVITÉ</p><h2>La suite, simplement.</h2><p>Choisis les projets qui comptent, note tes prochaines actions et garde le fil de tes échanges.</p><button onClick={() => navigate('project')}>Organiser mes projets →</button><div className="studio-divider"/><h3>Suivi financier</h3><p>Les montants affichés proviennent de tes saisies. Le suivi des paiements est manuel.</p><button onClick={() => navigate('invoice')}>Voir la facturation →</button></section></div></> : section === 'backup' ? <div className="studio-panel studio-backup"><p className="studio-eyebrow">TES DONNÉES</p><h2>Une copie à conserver chez toi</h2><p>Télécharge régulièrement une copie de tes projets, contacts, factures et dépenses. Le fichier contient des informations privées : conserve-le dans un espace protégé.</p><button className="studio-primary" disabled={busy} onClick={() => void exportBackup()}>Télécharger la sauvegarde</button><div className="studio-divider"/><h2>Importer une sauvegarde</h2><p>Les éléments absents seront ajoutés. Les éléments déjà présents ne seront ni modifiés ni remplacés.</p><label className="studio-file-label">Choisir un fichier JSON<input type="file" accept="application/json,.json" disabled={busy} onChange={e => { const file = e.target.files?.[0]; e.target.value = ''; void importBackup(file); }}/></label>{backupNotice && <p className="studio-backup-notice" role="status">{backupNotice}</p>}</div> : <><div className="studio-section-bar"><div>{section === 'invoice' ? <><strong>{visible.length}</strong> sur <strong>{matched.length}</strong> factures</> : <><strong>{visible.length}</strong> {visible.length === 1 ? 'élément' : 'éléments'}</>}</div><label className="studio-search"><Search size={17}/><span className="sr-only">Rechercher</span><input value={query} onChange={e => {setQuery(e.target.value); setInvoiceLimit(5);}} placeholder="Rechercher…" /></label></div>{section === 'invoice' && <div className="studio-invoice-filters" role="group" aria-label="Filtrer les factures">{invoiceFilters.map(filter => <button key={filter.key} type="button" aria-pressed={invoiceFilter === filter.key} onClick={() => { setInvoiceFilter(filter.key); setInvoiceLimit(5); }}>{filter.label}{filter.key === 'unsent' && collection.unsentCount > 0 && <span>{collection.unsentCount}</span>}{filter.key === 'due' && collection.toCollectCount > 0 && <span>{collection.toCollectCount}</span>}{filter.key === 'late' && collection.lateCount > 0 && <span>{collection.lateCount}</span>}</button>)}</div>}{section === 'invoice' && <><div className="studio-notice">Pour corriger une facture déjà envoyée et impayée, ouvre-la et choisis « Créer une rectificative ».</div><BillingProfileForm key={profile?.invoiceSequence || 'unset'} profile={profile} onSaved={load}/></>}<div className="studio-panel studio-list" id="studio-record-list">{visible.length ? visible.map(item => <div className="studio-list-row" key={item.id}><button className="studio-list-main" onClick={() => item.kind === 'invoice' ? viewInvoice(item) : openEditor({ kind: item.kind, id: item.id, data: item.data })}><span className="studio-project-icon">{item.kind === 'contact' ? <Users size={17}/> : item.kind === 'project' ? <FolderKanban size={17}/> : <ReceiptText size={17}/>}</span><span>{item.kind === 'invoice' ? <><strong className="studio-invoice-title"><span>{item.data.invoiceNumber || 'Numéro à définir'}</span>{' '}<span>{item.data.client || 'Client à préciser'}</span></strong><small>{item.data.name}{item.data.replacesInvoiceNumber && ` · Rectifie ${item.data.replacesInvoiceNumber}`}{item.data.issueDate && <> · <time dateTime={item.data.issueDate}>{shortDate(item.data.issueDate)}</time></>}{item.data.issuedAt && !replacements.has(item.id) && item.data.declared === 'yes' && (collectionState(item.data, today) === 'paid' ? item.data.paidAt && <> · payée le <time dateTime={item.data.paidAt}>{shortDate(item.data.paidAt)}</time></> : item.data.dueDate && <> · échéance <time dateTime={item.data.dueDate}>{shortDate(item.data.dueDate)}</time></>)}</small></> : <><strong>{item.data.name}</strong><small>{item.data.next || item.data.client || item.data.company || item.data.category || 'Aucun détail'}</small></>}</span></button><span className="studio-row-amount">{item.data.amount ? money(cents(item.data.amount)) : ''}</span>{item.kind === 'invoice' && item.data.issuedAt && !replacements.has(item.id) && <label className="studio-declaration"><input type="checkbox" checked={item.data.declared === 'yes'} disabled={busy} aria-label={`Déclaré : ${item.data.invoiceNumber || item.data.name}, ${item.data.client || 'client à préciser'}`} onChange={event => void updateInvoiceTracking(item, 'declaration', event.target.checked ? 'yes' : '')}/><span>Déclaré</span></label>}{replacements.has(item.id)
+      ? <span className="studio-tag">Remplacée par {replacements.get(item.id)?.data.invoiceNumber}</span>
+      : item.kind === 'invoice' && item.data.issuedAt
       ? <select className="studio-payment-status" aria-label={`Paiement : ${item.data.invoiceNumber || item.data.name}`}
           value={item.data.unsent === 'yes' ? 'unsent' : item.data.paymentUnconfirmed === 'yes' ? 'unknown' : paymentStatus(item.data.status)}
           disabled={busy} onChange={event => void updateInvoiceTracking(item, 'payment', event.target.value)}>
@@ -435,7 +492,7 @@ export default function Studio({ initiallyAuthenticated }: { initiallyAuthentica
           <option value="Non payé">{item.data.unsent === 'yes' ? 'Envoyée, non payée' : 'Non payé'}</option><option value="Payé">Payé</option>
         </select>
       : <span className="studio-tag">{item.kind === 'invoice' ? paymentStatus(item.data.status) : item.data.status || 'À préciser'}</span>}
-    {item.kind === 'invoice' && collectionState(item.data, today) === 'late' && <span className="studio-tag studio-tag-late">En retard · {plural(daysLate(item.data.dueDate, today), 'jour')}</span>}{item.kind === 'invoice' && item.data.numberConflict === 'yes' && <span className="studio-tag">Numéro en doublon</span>}{(!item.data.issuedAt || item.id === deletableInvoice) && <button className="studio-delete" onClick={() => void remove(item)} disabled={busy} aria-label={`Supprimer ${item.kind === 'invoice' && item.data.invoiceNumber ? `la facture ${item.data.invoiceNumber}` : item.data.name}`}>Supprimer</button>}</div>) : <div className="studio-empty">{query ? 'Aucun résultat pour cette recherche.' : section === 'invoice' && invoiceFilter !== 'all' ? 'Aucune facture dans ce filtre.' : `${section === 'invoice' || section === 'expense' ? 'Aucune' : 'Aucun'} ${forms[section].singular} pour le moment.`}</div>}</div>{section === 'invoice' && visible.length < matched.length && <div className="studio-load-more"><button type="button" aria-controls="studio-record-list" onClick={()=>setInvoiceLimit(n=>n+5)}>Voir plus</button></div>}</>}
+    {item.kind === 'invoice' && !replacements.has(item.id) && collectionState(item.data, today) === 'late' && <span className="studio-tag studio-tag-late">En retard · {plural(daysLate(item.data.dueDate, today), 'jour')}</span>}{item.kind === 'invoice' && item.data.numberConflict === 'yes' && <span className="studio-tag">Numéro en doublon</span>}{(!item.data.issuedAt || item.id === deletableInvoice) && !replacements.has(item.id) && <button className="studio-delete" onClick={() => void remove(item)} disabled={busy} aria-label={`Supprimer ${item.kind === 'invoice' && item.data.invoiceNumber ? `la facture ${item.data.invoiceNumber}` : item.data.name}`}>Supprimer</button>}</div>) : <div className="studio-empty">{query ? 'Aucun résultat pour cette recherche.' : section === 'invoice' && invoiceFilter !== 'all' ? 'Aucune facture dans ce filtre.' : `${section === 'invoice' || section === 'expense' ? 'Aucune' : 'Aucun'} ${forms[section].singular} pour le moment.`}</div>}</div>{section === 'invoice' && visible.length < matched.length && <div className="studio-load-more"><button type="button" aria-controls="studio-record-list" onClick={()=>setInvoiceLimit(n=>n+5)}>Voir plus</button></div>}</>}
     </div></main>
     {editing && <div className="studio-modal-backdrop" onClick={event => {
       if (event.target === event.currentTarget) closeEditor();
@@ -444,13 +501,39 @@ export default function Studio({ initiallyAuthenticated }: { initiallyAuthentica
         role="dialog" aria-modal="true" aria-labelledby="studio-modal-title">
         <div className="studio-modal-head">
           <h2 id="studio-modal-title">{editing.kind === 'invoice'
-            ? editing.data.invoiceNumber && editing.data.issuedAt ? `Facture ${editing.data.invoiceNumber}`
-              : editing.data.historical === 'yes' ? 'Importer une facture' : 'Nouvelle facture'
+            ? editing.data.invoiceNumber && editing.data.issuedAt ? `${editing.data.replacesInvoiceId ? 'Rectificative' : 'Facture'} ${editing.data.invoiceNumber}`
+              : editing.data.historical === 'yes' ? 'Importer une facture' : startingCorrection ? 'Nouvelle facture rectificative' : 'Nouvelle facture'
             : forms[editing.kind].singular}</h2>
           <button type="button" className="studio-modal-close" aria-label="Fermer" onClick={closeEditor}><X size={20}/></button>
         </div>
         <form onSubmit={save}>
           <fieldset className="studio-modal-fields" disabled={busy || confirmClose}>
+            {editing.kind === 'invoice' && editing.data.issuedAt && <>
+              {successor ? <div className="studio-correction-notice">
+                <p>Facture remplacée par <strong>{successor.data.invoiceNumber}</strong>{successor.data.unsent === 'yes' ? ', à transmettre au client' : ''}.</p>
+                <button type="button" className="studio-secondary" disabled={dirty} onClick={() => viewInvoice(successor)}>Ouvrir la rectificative</button>
+              </div> : editing.initialData.unsent !== 'yes' && <div className="studio-correction-notice">
+                {correctionProblem ? <p>{settledInvoice ? 'La facture a été réglée. Pour la corriger, il faut établir un avoir.' : correctionProblem}</p> : <>
+                  <p>Une erreur sur cette facture ? Le Studio conserve l’original et crée une rectificative avec un nouveau numéro.</p>
+                  <button type="button" className="studio-secondary" disabled={dirty} onClick={() => openEditor({
+                    kind: 'invoice', data: newRectifyingInvoice(editing.id!, editing.initialData, profile),
+                  })}>Créer une rectificative</button>
+                </>}
+              </div>}
+              {predecessor && <button type="button" className="studio-secondary studio-open-original" disabled={dirty} onClick={() => viewInvoice(predecessor)}>
+                Ouvrir la facture d’origine {predecessor.data.invoiceNumber}
+              </button>}
+              <InvoiceSendHistory key={editing.id} data={editing.initialData}
+                latestDate={successor ? successor.data.issueDate : today} disabled={dirty} onSend={recordInvoiceSend} />
+            </>}
+            {startingCorrection && <div className="studio-correction-notice">
+              <label>
+                <input type="checkbox" required checked={confirmUnpaid} onChange={event => {
+                  setConfirmUnpaid(event.target.checked);
+                  setFormError(null);
+                }} /> J’ai vérifié qu’aucun règlement n’a été reçu pour {editing.data.replacesInvoiceNumber}.
+              </label>
+            </div>}
             {editing.kind === 'invoice'
               ? <InvoiceEditor data={editing.data} fieldError={formError || undefined}
                   onOriginal={data => {
@@ -458,7 +541,7 @@ export default function Studio({ initiallyAuthenticated }: { initiallyAuthentica
                     setEditing(current => current ? { ...current, data: { ...current.data, ...data } } : current);
                   }}
                   suggestedNumber={nextInvoiceNumber(profile?.invoiceLastNumber || profile?.invoiceSequence)}
-                  editable={editableInvoiceOpen} contacts={contacts} onChange={updateField} onSelectClient={selectInvoiceClient} onLinesChange={updateInvoiceLines} />
+                  editable={editableInvoiceOpen} replaced={!!successor} contacts={contacts} onChange={updateField} onSelectClient={selectInvoiceClient} onLinesChange={updateInvoiceLines} />
               : <div className="studio-form-grid">{forms[editing.kind].fields.map(field => <label key={field.key} className={field.type === 'textarea' ? 'wide' : ''}>
                   {field.label}{field.key === 'name' && ' *'}
                   {field.options
@@ -482,12 +565,12 @@ export default function Studio({ initiallyAuthenticated }: { initiallyAuthentica
             </div>}
             {editing.kind === 'invoice' && editing.id && editing.data.issuedAt && <button type="button" disabled={pdfBusy}
               onClick={() => void exportInvoice(editing.id!, editing.data, true)}>{pdfBusy ? 'Préparation du PDF…' : 'Exporter en PDF'}</button>}
-            <button type="button" disabled={busy} onClick={closeEditor}>Annuler</button>
-            <button type="submit" className="studio-primary" disabled={busy}>
+            <button type="button" disabled={busy} onClick={closeEditor}>{successor ? 'Fermer' : 'Annuler'}</button>
+            {!successor && <button type="submit" className="studio-primary" disabled={busy}>
               {busy ? 'Enregistrement…' : editing.kind === 'invoice' && !editing.data.issuedAt
-                ? editing.data.historical === 'yes' ? 'Importer la facture' : 'Créer la facture'
+                ? editing.data.historical === 'yes' ? 'Importer la facture' : startingCorrection ? 'Créer la rectificative' : 'Créer la facture'
                 : 'Enregistrer'}
-            </button>
+            </button>}
             </>}
           </div>
         </form>
