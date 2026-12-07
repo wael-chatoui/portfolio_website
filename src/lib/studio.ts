@@ -1,4 +1,5 @@
 import { Pool } from 'pg';
+import { validInvoiceDate } from './studio-invoice-policy';
 import { formatCents, linesTotal, parseLines } from './studio-invoice-lines';
 import { createHmac, randomBytes, timingSafeEqual } from 'node:crypto';
 
@@ -34,7 +35,7 @@ export type Kind = typeof kinds[number];
 export const fields: Record<Kind, string[]> = {
   project: ['name', 'category', 'status', 'priority', 'next', 'url', 'notes'],
   contact: ['name', 'company', 'email', 'phone', 'status', 'next', 'notes', 'legalName', 'registeredAddress', 'billingAddress', 'billingEmail', 'billingWarning', 'siren', 'siret', 'vatNumber', 'role', 'iban', 'invoiceSequence', 'invoiceLastNumber'],
-  invoice: ['name', 'language', 'billingMode', 'declared', 'issueDate', 'issuedAt', 'historical', 'numberConflict', 'sourceName', 'sourceSha256', 'sourcePdf', 'paymentUnconfirmed', 'taxRegime', 'discountTerms', 'latePenalty', 'recoveryTerms', 'purchaseOrder', 'invoiceNumber', 'items', 'clientId', 'client', 'clientAddress', 'clientAddressSource', 'clientEmail', 'clientWarning', 'clientSiren', 'clientSiret', 'clientVatNumber', 'seller', 'sellerAddress', 'siren', 'sellerSiret', 'iban', 'serviceDate', 'dueDate', 'amountBeforeTax', 'vat', 'amount', 'date', 'status', 'paidAt', 'unsent', 'sentAt', 'paymentTerms', 'notes'],
+  invoice: ['name', 'language', 'billingMode', 'declared', 'issueDate', 'issuedAt', 'historical', 'numberConflict', 'sourceName', 'sourceSha256', 'sourcePdf', 'paymentUnconfirmed', 'taxRegime', 'discountTerms', 'latePenalty', 'recoveryTerms', 'purchaseOrder', 'invoiceNumber', 'items', 'clientId', 'client', 'clientAddress', 'clientAddressSource', 'clientEmail', 'clientWarning', 'clientSiren', 'clientSiret', 'clientVatNumber', 'seller', 'sellerAddress', 'siren', 'sellerSiret', 'iban', 'serviceDate', 'dueDate', 'amountBeforeTax', 'vat', 'amount', 'date', 'status', 'paidAt', 'unsent', 'sentAt', 'sendHistory', 'replacesInvoiceId', 'replacesInvoiceNumber', 'replacesInvoiceDate', 'replacesInvoiceDueDate', 'paymentTerms', 'notes'],
   expense: ['name', 'category', 'amount', 'date', 'status', 'notes'],
 };
 export function clean(kind: Kind, value: unknown): Record<string, string> | null {
@@ -42,13 +43,20 @@ export function clean(kind: Kind, value: unknown): Record<string, string> | null
   const input = value as Record<string, unknown>; const result: Record<string, string> = {};
   for (const field of fields[kind]) {
     const v = input[field] ?? '';
-    if (typeof v !== 'string' || v.length > (field === 'sourcePdf' ? 2800000 : field === 'items' ? 30000 : field === 'notes' ? 4000 : 300)) return null;
+    if (typeof v !== 'string' || v.length > (field === 'sourcePdf' ? 2800000 : ['items', 'sendHistory'].includes(field) ? 30000 : field === 'notes' ? 4000 : 300)) return null;
     result[field] = v.trim();
   }
   if (!result.name) return null;
   if (kind === 'invoice' && result.language && !['fr','en'].includes(result.language)) return null;
   if (kind === 'invoice' && result.billingMode && !['services','daily'].includes(result.billingMode)) return null;
   if (kind === 'invoice' && (!['', 'yes'].includes(result.declared) || !['', 'yes'].includes(result.unsent))) return null;
+  if (kind === 'invoice' && result.replacesInvoiceId) result.replacesInvoiceId = result.replacesInvoiceId.toLowerCase();
+  if (kind === 'invoice' && result.sendHistory) {
+    let history: unknown;
+    try { history = JSON.parse(result.sendHistory); } catch { return null; }
+    if (!Array.isArray(history) || history.length > 2000 || history.some(day => typeof day !== 'string' || !validInvoiceDate(day))) return null;
+    result.sendHistory = JSON.stringify([...new Set(history)].sort());
+  }
   if (kind === 'invoice' && result.items) {
     const lines = parseLines(result.items); const total = lines && linesTotal(lines);
     if (!lines || total === null || !result.amount || formatCents(total) !== formatCents(Math.round(Number(result.amount.replace(',', '.')) * 100))) return null;

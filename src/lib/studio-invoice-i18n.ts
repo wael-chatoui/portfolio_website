@@ -3,7 +3,7 @@ import { invoiceTerms } from './studio-invoice-policy';
 export type InvoiceLanguage = 'fr' | 'en';
 export const invoiceLanguage = (value?: string): InvoiceLanguage => value === 'en' ? 'en' : 'fr';
 const fr = {
-  invoice:'Facture', number:'Numéro de facture', numberPrefix:'N°', from:'De', to:'À',
+  invoice:'Facture', rectifyingInvoice:'Facture rectificative', replacesInvoice:'Annule et remplace la facture n°', dated:'du', number:'Numéro de facture', numberPrefix:'N°', from:'De', to:'À',
   service:'Prestation', services:'Prestations', name:'Nom de la prestation', description:'Description',
   quantity:'Quantité', quantityShort:'Qté', unitPrice:'Prix unitaire en €', price:'Prix', total:'Total',
   billingMode:'Mode de facturation', servicesMode:'Prestations', dailyMode:'TJM', mission:'Mission', missionName:'Nom de la mission',
@@ -30,7 +30,7 @@ const fr = {
   numberHelp:'Proposé automatiquement, modifiable avant création.',
 };
 const en: Record<keyof typeof fr, string> = {
-  invoice:'Invoice', number:'Invoice number', numberPrefix:'No.', from:'From', to:'Bill to',
+  invoice:'Invoice', rectifyingInvoice:'Corrected invoice', replacesInvoice:'Cancels and replaces invoice no.', dated:'dated', number:'Invoice number', numberPrefix:'No.', from:'From', to:'Bill to',
   service:'Service', services:'Services', name:'Service name', description:'Description',
   quantity:'Quantity', quantityShort:'Qty', unitPrice:'Unit price in €', price:'Price', total:'Total',
   billingMode:'Billing mode', servicesMode:'Services', dailyMode:'Daily rate', mission:'Assignment', missionName:'Assignment name',
@@ -77,6 +77,11 @@ export function invoiceDate(value: string | undefined, language: InvoiceLanguage
   const timestamp = Date.parse(value+'T12:00:00Z');
   if (!Number.isFinite(timestamp) || new Date(timestamp).toISOString().slice(0,10) !== value) return invoiceText[language].missing;
   return language === 'fr' ? value.split('-').reverse().join('/') : new Intl.DateTimeFormat('en-GB',{day:'2-digit',month:'short',year:'numeric',timeZone:'UTC'}).format(new Date(value+'T12:00:00Z'));
+}
+export function invoiceReplacementText(data: Record<string, string>, language: InvoiceLanguage): string {
+  if (!data.replacesInvoiceNumber || !data.replacesInvoiceDate) return '';
+  const t = invoiceText[language];
+  return `${t.replacesInvoice} ${data.replacesInvoiceNumber} ${t.dated} ${invoiceDate(data.replacesInvoiceDate, language)}.`;
 }
 export function invoiceQuantity(value: string, language: InvoiceLanguage): string {
   return new Intl.NumberFormat(language === 'en' ? 'en-GB' : 'fr-FR',{maximumFractionDigits:2}).format(Number(value.replace(',','.')));

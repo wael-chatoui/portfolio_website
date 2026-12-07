@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { newInvoice, paymentStatus } from '../src/lib/studio-profile';
+import { newInvoice, newRectifyingInvoice, paymentStatus } from '../src/lib/studio-profile';
+import { invoiceReplacementText } from '../src/lib/studio-invoice-i18n';
 import { clean } from '../src/lib/studio';
 
 test('new drafts take a private snapshot of billing details', () => {
@@ -20,6 +21,23 @@ test('old statuses remain understandable in the simplified paid state', () => {
   assert.equal(paymentStatus('Payé'), 'Payé');
   assert.equal(paymentStatus('À facturer'), 'Non payé');
   assert.equal(paymentStatus(), 'Non payé');
+});
+
+test('a rectifying draft keeps the original reference and starts with its own invoice details', () => {
+  const original = {
+    name: 'Mission exemple', invoiceNumber: 'INV-0012', issueDate: '2026-10-18', dueDate: '2026-11-18',
+    serviceDate: '2026-10-10', billingMode: 'services', language: 'en', client: 'Client fictif',
+    amount: '420', declared: 'yes', sentAt: '2026-10-19', historical: 'yes', sourcePdf: 'base64', notes: 'Privé',
+  };
+  const corrected = newRectifyingInvoice('original', original, { name: 'Entreprise Exemple', siret: '12345678900012' });
+  assert.equal(corrected.replacesInvoiceId, 'original');
+  assert.equal(corrected.dueDate, original.dueDate);
+  assert.equal(corrected.amount, '420.00');
+  assert.equal(corrected.seller, 'Entreprise Exemple EI');
+  assert.equal(corrected.status, 'Non payé');
+  for (const key of ['invoiceNumber', 'sentAt', 'sourcePdf', 'notes', 'historical']) assert.equal(corrected[key], undefined);
+  assert.equal(invoiceReplacementText(corrected, 'fr'), 'Annule et remplace la facture n° INV-0012 du 18/10/2026.');
+  assert.match(invoiceReplacementText(corrected, 'en'), /^Cancels and replaces invoice no\. INV-0012 dated /);
 });
 
 test('invoice numbering advances from the latest saved number', async () => {

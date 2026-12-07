@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { dueDateIn30Days, followingInvoiceNumber, invoiceIssueError, invoiceNumberKey, invoicePdfFilename, invoiceTerms } from '../src/lib/studio-invoice-policy';
+import { dueDateIn30Days, followingInvoiceNumber, invoiceIssueError, invoiceNumberKey, invoicePdfFilename, invoiceTerms, supersededInvoiceIds, invoiceRectificationProblem, invoiceReplacementProblem, invoiceReplacementLinksProblem, invoiceSendDates, invoiceSendUpdate } from '../src/lib/studio-invoice-policy';
 
 const invoice = { ...invoiceTerms, name:'Prestation exemple', seller:'Entreprise Exemple EI',sellerAddress:'1 rue Exemple',sellerSiret:'12345678900012',client:'Société Exemple',clientAddress:'2 rue Exemple',iban:'FR0000000000000000000000000',issueDate:'2020-02-28',serviceDate:'2020-02-28',dueDate:'2020-03-28',amount:'420',items:JSON.stringify([{name:'Mission',description:'',quantity:'2',unitPrice:'210'}]) };
 
@@ -62,4 +62,62 @@ test('deleting the last invoice rewinds the numbering so the next invoice reuses
   assert.deepEqual(rewoundSequence({ invoiceSequence: '15', invoiceLastNumber: '' }, 'INV015'), { invoiceSequence: '14', invoiceLastNumber: 'INV014' });
   assert.deepEqual(rewoundSequence({ invoiceSequence: '15', invoiceLastNumber: 'F-2026-007' }, 'INV015'), { invoiceSequence: '14', invoiceLastNumber: 'F-2026-007' });
   assert.deepEqual(rewoundSequence({ invoiceSequence: '0', invoiceLastNumber: 'F-009' }, 'F-009'), { invoiceSequence: '0', invoiceLastNumber: 'F-008' });
+});
+
+const original = { ...invoice, issuedAt: '2020-03-01T10:00:00Z', invoiceNumber: 'INV001', status: 'Non payé', dueDate: '2020-03-28' };
+const rectified = { ...invoice, issuedAt: '2020-04-01T10:00:00Z', issueDate: '2020-04-01', invoiceNumber: 'INV002', status: 'Non payé', replacesInvoiceId: 'original', replacesInvoiceNumber: 'INV001', replacesInvoiceDate: '2020-02-28', replacesInvoiceDueDate: '2020-03-28' };
+
+test('only an issued, sent and explicitly unpaid original can be rectified', () => {
+  assert.equal(invoiceRectificationProblem(original), null);
+  for (const extra of [{ issuedAt: '' }, { unsent: 'yes' }, { status: 'Payé' }, { status: 'Encaissé' }, { status: '' }, { paidAt: '2020-03-01' }, { paymentUnconfirmed: 'yes' }, { vat: '20' }, { invoiceNumber: '?' }, { issueDate: '2020-02-30' }] as Record<string, string>[]) {
+    assert.ok(invoiceRectificationProblem({ ...original, ...extra }), JSON.stringify(extra));
+  }
+  assert.ok(invoiceReplacementProblem(original, { ...rectified, issueDate: '2020-01-01' }));
+});
+
+test('only the exact original deadline can precede the rectificative issue date', () => {
+  assert.equal(invoiceIssueError(rectified), null);
+  assert.ok(invoiceIssueError({ ...rectified, dueDate: '2020-03-27' }));
+  assert.ok(invoiceIssueError({ ...rectified, replacesInvoiceDueDate: '' }));
+  assert.ok(invoiceIssueError({ ...rectified, replacesInvoiceId: '' }));
+  assert.ok(invoiceIssueError({ ...rectified, replacesInvoiceDate: '2020-04-02' }));
+});
+
+test('replacement links are derived and disappear automatically when the child is removed', () => {
+  const rows = [{ id: 'original', kind: 'invoice', data: original }, { id: 'child', kind: 'invoice', data: rectified }];
+  assert.deepEqual([...supersededInvoiceIds(rows)], ['original']);
+  assert.deepEqual([...supersededInvoiceIds(rows.slice(0, 1))], []);
+  assert.deepEqual([...supersededInvoiceIds([{ ...rows[1], data: { ...rectified, issuedAt: '' } }, rows[0]])], []);
+  assert.equal(invoiceReplacementLinksProblem(rows), null);
+  for (const extra of [{ replacesInvoiceId: 'missing' }, { replacesInvoiceNumber: 'INV009' }, { replacesInvoiceDate: '2020-02-29' }, { replacesInvoiceDueDate: '' }, { invoiceNumber: 'INV001' }, { historical: 'yes' }] as Record<string, string>[]) {
+    assert.ok(invoiceReplacementLinksProblem([rows[0], { ...rows[1], data: { ...rectified, ...extra } }]), JSON.stringify(extra));
+  }
+  assert.ok(invoiceReplacementLinksProblem([...rows, { ...rows[1], id: 'another' }]));
+  assert.ok(invoiceReplacementLinksProblem([{ ...rows[0], data: { ...original, paidAt: '2020-03-01' } }, rows[1]]));
+  assert.equal(invoiceReplacementLinksProblem([{ ...rows[0], data: { ...original, dueDate: '2020-02-30' } }, { ...rows[1], data: { ...rectified, replacesInvoiceDueDate: '', dueDate: '2020-04-30' } }]), null);
+});
+
+test('send history merges unique real dates without changing the historical sentAt stamp', () => {
+  const data = { ...original, sentAt: '2020-03-03', sendHistory: '["2020-03-05","2020-03-01","2020-03-05","2020-02-30"]' };
+  assert.deepEqual(invoiceSendDates(data), ['2020-03-01', '2020-03-03', '2020-03-05']);
+  const updated = invoiceSendUpdate(data, '2020-03-02', '2020-04-01').data!;
+  assert.equal(updated.sentAt, '2020-03-03');
+  assert.equal(updated.status, original.status);
+  assert.equal(updated.amount, original.amount);
+  assert.deepEqual(invoiceSendUpdate(updated, '2020-03-02', '2020-04-01').data, updated);
+  const first = invoiceSendUpdate({ ...original, unsent: 'yes', paymentUnconfirmed: 'yes', paidAt: '2020-03-01' }, '2020-03-02', '2020-04-01').data!;
+  assert.equal(first.unsent, '');
+  assert.equal(first.sentAt, '2020-03-02');
+  assert.equal(first.paymentUnconfirmed, 'yes');
+  assert.equal(first.paidAt, '2020-03-01');
+  const legacy = invoiceSendUpdate(original, '2020-03-02', '2020-04-01').data!;
+  assert.equal(legacy.sentAt, '');
+  assert.deepEqual(invoiceSendDates(legacy), ['2020-03-02']);
+});
+
+test('send dates reject impossible, pre-invoice, future and post-replacement dates', () => {
+  for (const day of ['2020-02-30', '2020-02-27', '2020-04-02', '03/03/2020', '', null]) assert.ok(invoiceSendUpdate(original, day, '2020-04-01').error);
+  assert.ok(invoiceSendUpdate({ ...original, issuedAt: '' }, '2020-03-01', '2020-04-01').error);
+  assert.ok(invoiceSendUpdate(original, '2020-03-03', '2020-04-01', '2020-03-02').error);
+  assert.ok(invoiceSendUpdate(original, '2020-03-02', '2020-04-01', '2020-03-02').data);
 });

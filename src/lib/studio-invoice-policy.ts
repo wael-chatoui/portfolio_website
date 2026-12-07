@@ -39,6 +39,90 @@ export function dueDateIn30Days(issueDate: string): string {
 
 export type InvoiceFieldError = { field: string; message: string };
 
+export function validInvoiceDate(value?: string): value is string {
+  if (!value || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+  const timestamp = Date.parse(value + 'T12:00:00Z');
+  return Number.isFinite(timestamp) && new Date(timestamp).toISOString().slice(0, 10) === value;
+}
+
+type InvoiceRecord = { id?: string; kind: string; data: Record<string, string> };
+
+/** Derive the replacement state from the children, leaving every original untouched. */
+export function supersededInvoiceIds(records: InvoiceRecord[]): Set<string> {
+  const issuedIds = new Set(records.filter(r => r.kind === 'invoice' && r.data.issuedAt && r.id).map(r => r.id!));
+  return new Set(records.filter(r => r.kind === 'invoice' && r.data.issuedAt && r.data.replacesInvoiceId && issuedIds.has(r.data.replacesInvoiceId)).map(r => r.data.replacesInvoiceId));
+}
+
+export function invoiceRectificationProblem(original: Record<string, string>): string | null {
+  if (!original.issuedAt || original.unsent === 'yes') return 'La facture originale doit être créée et déjà envoyée.';
+  // Paid markers win over a contradictory unpaid label, including an unknown payment.
+  if (original.status !== 'Non payé' || original.paidAt || original.paymentUnconfirmed === 'yes') return 'La facture originale doit être confirmée non payée. Une facture payée ou au paiement inconnu ne peut pas être remplacée.';
+  if (!invoiceNumberParts(original.invoiceNumber || '') || !validInvoiceDate(original.issueDate)) return 'Le numéro et la date de la facture originale doivent être valides.';
+  if (Number((original.vat || '0').replace(',', '.')) !== 0 || (original.taxRegime && original.taxRegime !== 'franchise')) return 'La rectificative proposée concerne seulement les factures en franchise de TVA.';
+  return null;
+}
+
+export function invoiceReplacementProblem(original: Record<string, string>, replacement: Record<string, string>): string | null {
+  const problem = invoiceRectificationProblem(original);
+  if (problem) return problem;
+  if (!validInvoiceDate(replacement.issueDate) || replacement.issueDate < original.issueDate) return 'La date de la rectificative ne peut pas précéder celle de la facture originale.';
+  return null;
+}
+
+/** Historical send dates are separate from the once-recorded sentAt stamp. */
+export function invoiceSendDates(data: Record<string, string>): string[] {
+  let history: unknown = [];
+  try { history = JSON.parse(data.sendHistory || '[]'); } catch { /* Older records can omit history. */ }
+  return [...new Set([data.sentAt, ...(Array.isArray(history) ? history : [])].filter((day): day is string => typeof day === 'string' && validInvoiceDate(day)))].sort();
+}
+
+export function invoiceSendUpdate(data: Record<string, string>, sentOn: unknown, today: string, lastAllowedDay?: string): { data?: Record<string, string>; error?: string } {
+  if (!data.issuedAt) return { error: 'Crée d’abord cette facture.' };
+  if (typeof sentOn !== 'string' || !validInvoiceDate(sentOn) || !validInvoiceDate(data.issueDate) || sentOn < data.issueDate || sentOn > today) return { error: 'La date d’envoi doit être une date réelle entre la date de facture et aujourd’hui.' };
+  if (lastAllowedDay && sentOn > lastAllowedDay) return { error: 'L’envoi de l’original ne peut pas être postérieur à sa facture rectificative.' };
+  const dates = [...new Set([...invoiceSendDates(data), sentOn])].sort();
+  if (dates.length > 2000) return { error: 'La capacité de l’historique d’envoi est atteinte.' };
+  const sendHistory = JSON.stringify(dates);
+  return { data: { ...data, unsent: '', sentAt: data.sentAt || (data.unsent === 'yes' ? sentOn : ''), sendHistory } };
+}
+
+/** Validate restored links against the records that will actually survive the additive restore. */
+export function invoiceReplacementLinksProblem(records: InvoiceRecord[]): string | null {
+  const byId = new Map(records.filter(r => r.id).map(r => [r.id!, r]));
+  const parents = new Set<string>();
+  for (const record of records) {
+    if (record.kind !== 'invoice') continue;
+    const data = record.data;
+    if (!data.replacesInvoiceId) {
+      if (data.replacesInvoiceNumber || data.replacesInvoiceDate || data.replacesInvoiceDueDate) return 'Référence de facture rectificative incomplète.';
+      continue;
+    }
+    const parent = byId.get(data.replacesInvoiceId);
+    if (!parent || parent.kind !== 'invoice' || parent.id === record.id || parents.has(parent.id!) || !data.issuedAt || data.historical === 'yes') return 'Lien de facture rectificative invalide ou déjà utilisé.';
+    const original = parent.data;
+    const problem = invoiceReplacementProblem(original, data);
+    if (problem) return problem;
+    const issueProblem = invoiceIssueProblem(data);
+    if (issueProblem) return issueProblem.message;
+    if (data.replacesInvoiceNumber !== original.invoiceNumber || data.replacesInvoiceDate !== original.issueDate || data.replacesInvoiceDueDate !== (validInvoiceDate(original.dueDate) ? original.dueDate : '')) return 'La référence de la rectificative ne correspond pas à la facture originale.';
+    if (!invoiceNumberParts(data.invoiceNumber || '') || invoiceNumberKey(data.invoiceNumber || '') === invoiceNumberKey(original.invoiceNumber)) return 'La rectificative doit porter un nouveau numéro.';
+    const childNumber = invoiceNumberParts(data.invoiceNumber)!;
+    const parentNumber = invoiceNumberParts(original.invoiceNumber)!;
+    if (childNumber.prefix.toUpperCase().replace(/[^A-Z0-9]/g, '') === parentNumber.prefix.toUpperCase().replace(/[^A-Z0-9]/g, '') && childNumber.number <= parentNumber.number) return 'Le numéro de la rectificative doit suivre celui de la facture originale.';
+    if (invoiceSendDates(original).some(day => day > data.issueDate)) return 'L’historique d’envoi de l’original dépasse la date de la rectificative.';
+    // Follow every ancestor to reject cycles, even when the dates are equal.
+    const visited = new Set<string>([record.id!]);
+    let ancestor: InvoiceRecord | undefined = parent;
+    while (ancestor) {
+      if (visited.has(ancestor.id!)) return 'Cycle de factures rectificatives interdit.';
+      visited.add(ancestor.id!);
+      ancestor = byId.get(ancestor.data.replacesInvoiceId);
+    }
+    parents.add(parent.id!);
+  }
+  return null;
+}
+
 export function invoiceIssueProblem(data: Record<string, string>): InvoiceFieldError | null {
   if (!data.seller || !data.sellerAddress || !/\bEI\b|entrepreneur individuel/i.test(data.seller)) {
     return { field: 'seller', message: 'Complète le nom avec la mention EI et l’adresse dans « Mes coordonnées de facturation ».' };
@@ -64,7 +148,7 @@ export function invoiceIssueProblem(data: Record<string, string>): InvoiceFieldE
       return { field, message };
     }
   }
-  if (data.dueDate < data.issueDate) return { field: 'dueDate', message: 'L’échéance ne peut pas précéder la date de facture.' };
+  if (data.dueDate < data.issueDate && !(data.replacesInvoiceId && validInvoiceDate(data.replacesInvoiceDate) && data.replacesInvoiceDate <= data.issueDate && validInvoiceDate(data.replacesInvoiceDueDate) && data.dueDate === data.replacesInvoiceDueDate)) return { field: 'dueDate', message: 'L’échéance ne peut pas précéder la date de facture.' };
   if (data.issueDate > parisDate()) return { field: 'issueDate', message: 'La date d’émission ne peut pas être dans le futur.' };
   if (data.taxRegime !== 'franchise' || Number((data.vat || '0').replace(',', '.')) !== 0) {
     return { field: 'conditions', message: 'Ce modèle concerne les prestations en franchise de TVA.' };
@@ -96,7 +180,8 @@ export function deletableInvoiceId(invoices: IssuedInvoice[]): string | null {
   const last = created.reduce<IssuedInvoice | null>((latest, item) => !latest || item.data.issuedAt > latest.data.issuedAt ? item : latest, null);
   if (!last) return null;
   const data = last.data;
-  if (data.sentAt || data.paymentUnconfirmed === 'yes' || ['Payé', 'Encaissé'].includes(data.status)) return null;
+  if (data.sentAt || invoiceSendDates(data).length || data.paidAt || data.paymentUnconfirmed === 'yes' || ['Payé', 'Encaissé'].includes(data.status)) return null;
+  if (issued.some(item => item.data.replacesInvoiceId === last.id)) return null;
   const parts = invoiceNumberParts(data.invoiceNumber || '');
   if (!parts || data.numberConflict === 'yes') return null;
   const series = parts.prefix.toUpperCase().replace(/[^A-Z0-9]/g, '');
