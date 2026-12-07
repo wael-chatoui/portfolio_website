@@ -9,7 +9,6 @@ export function createInvoicePdf(data: Record<string, string>, font: Uint8Array)
   const lines = linesForDraft(data);
   const language = invoiceLanguage(data.language); const t = invoiceText[language];
   const replaces = invoiceReplacementText(data, language);
-  const heading = replaces ? t.rectifyingInvoice : t.invoice;
   const terms = invoiceTermsText(data, language);
   const daily = invoiceBillingMode(data.billingMode) === 'daily';
   const supplied = (value?: string) => value || t.missing;
@@ -20,7 +19,7 @@ export function createInvoicePdf(data: Record<string, string>, font: Uint8Array)
   doc.addFileToVFS('NotoSans.ttf', btoa(binary));
   doc.addFont('NotoSans.ttf', 'NotoSans', 'normal');
   doc.setFont('NotoSans');
-  doc.setProperties({ title: `${heading} ${data.invoiceNumber || ''}`.trim() });
+  doc.setProperties({ title: `${t.invoice} ${data.invoiceNumber || ''}`.trim() });
   const width = doc.internal.pageSize.getWidth(); const height = doc.internal.pageSize.getHeight();
   const left = 46; const right = width - left; const contentWidth = right - left;
   const ink = '#243022'; const muted = '#65745f'; const lineColor = '#cbd2c7';
@@ -34,7 +33,7 @@ export function createInvoicePdf(data: Record<string, string>, font: Uint8Array)
     doc.text(parts, x, yy, { lineHeightFactor: 1.35 });
     return yy + parts.length * size * 1.35;
   };
-  doc.setTextColor(ink); doc.setFontSize(22); doc.text(heading, left, y + 28);
+  doc.setTextColor(ink); doc.setFontSize(22); doc.text(t.invoice, left, y + 28);
   doc.setFontSize(10); doc.setTextColor(muted); doc.text(formatDate(data.issueDate), right, y + 5, { align: 'right' });
   if (data.invoiceNumber) { doc.setFontSize(11); doc.setTextColor(ink); doc.text(`${t.numberPrefix} ${data.invoiceNumber}`, right, y + 27, { align: 'right' }); }
   y += 50; rule(y); y += 26;
@@ -82,7 +81,7 @@ export function createInvoicePdf(data: Record<string, string>, font: Uint8Array)
   const pages = doc.getNumberOfPages();
   for (let page = 1; page <= pages; page++) {
     doc.setPage(page); doc.setFontSize(8); doc.setTextColor(muted);
-    doc.text(`${heading} ${data.invoiceNumber || ''}`, left, height - 34);
+    doc.text(`${t.invoice} ${data.invoiceNumber || ''}`, left, height - 34);
     doc.text(`${page} / ${pages}`, right, height - 34, { align: 'right' });
   }
   return doc.output('arraybuffer');

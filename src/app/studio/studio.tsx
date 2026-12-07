@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { copyClientToInvoice } from '@/lib/studio-billing';
 import { revenueTotals } from '@/lib/studio-revenue';
 import InvoiceEditor from './invoice-editor';
+import InvoiceRevisionHistory from './invoice-revision-history';
 import InvoiceSendHistory from './invoice-send-history';
 import BillingProfileForm from './billing-profile';
 import SiteTraffic from './site-traffic';
@@ -17,6 +18,28 @@ import { AlarmClock, ArrowDownLeft, ArrowUpRight, Hourglass, BriefcaseBusiness, 
 
 type Kind = 'project' | 'contact' | 'invoice' | 'expense';
 type RecordItem = { id: string; kind: Kind; data: Record<string, string>; updated_at: string };
+
+function invoiceRevisionPairs(id: string, records: RecordItem[], replacements: Map<string, RecordItem>) {
+  const pairs: { original: RecordItem['data']; corrected: RecordItem['data'] }[] = [];
+  const visited = new Set([id]);
+  let latest = id;
+  for (let next = replacements.get(latest); next && !visited.has(next.id); next = replacements.get(latest)) {
+    latest = next.id;
+    visited.add(latest);
+  }
+  visited.clear();
+  let corrected = records.find(item => item.id === latest);
+  while (corrected?.data.replacesInvoiceId && !visited.has(corrected.id)) {
+    const originalId = corrected.data.replacesInvoiceId;
+    const original = records.find(item => item.id === originalId);
+    if (!original) break;
+    pairs.push({ original: original.data, corrected: corrected.data });
+    visited.add(corrected.id);
+    corrected = original;
+  }
+  return pairs;
+}
+
 type EditorInput = { kind: Kind; id?: string; data: Record<string, string> };
 type Editor = EditorInput & { initialData: Record<string, string>; customDueDate?: string };
 type Section = 'overview' | 'backup' | Kind;
@@ -525,6 +548,7 @@ export default function Studio({ initiallyAuthenticated }: { initiallyAuthentica
               </button>}
               <InvoiceSendHistory key={editing.id} data={editing.initialData}
                 latestDate={successor ? successor.data.issueDate : today} disabled={dirty} onSend={recordInvoiceSend} />
+              {editing.id && (successor || predecessor) && <InvoiceRevisionHistory revisions={invoiceRevisionPairs(editing.id, records, replacements)} />}
             </>}
             {startingCorrection && <div className="studio-correction-notice">
               <label>
