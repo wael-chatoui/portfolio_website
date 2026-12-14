@@ -20,7 +20,7 @@ export default async function Livre() {
   const faces = [
     <div className="mp-capt" key="e">
       <figure>
-        <Image src={`/parcours/projects/motapli/bilan-${lang}.jpg`} width={lang === 'en' ? 530 : 524} height={lang === 'en' ? 695 : 690} alt={t('livre.capture')} sizes="(max-width: 899px) 60vw, 340px" loading="lazy" decoding="async" />
+        <Image src={`/parcours/projects/motapli/bilan-${lang}.jpg`} width={lang === 'en' ? 530 : 1026} height={lang === 'en' ? 695 : 1238} alt={t('livre.capture')} sizes="(max-width: 899px) 90vw, 360px" loading="eager" />
         <figcaption className="etiquette">{t('livre.legende')}</figcaption>
       </figure>
     </div>,
@@ -61,7 +61,6 @@ export default async function Livre() {
           </li>
         ))}
       </ul>
-      <p className="mp-tarifs-note">{t('livre.tarifs.note')}</p>
     </div>,
   ];
   return (

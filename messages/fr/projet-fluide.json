@@ -7,8 +7,8 @@
   "ouverture": {
     "kicker": "Un de mes produits",
     "titre": "Fluide.",
-    "lede": "Un carnet de musculation pour vos séances libres et vos programmes. Chaque série reste lisible, même quand votre entraînement change. Il s’utilise sur téléphone comme sur ordinateur, et le site est en français.",
-    "enLigne": "En ligne, en français",
+    "lede": "Un carnet de musculation pour vos séances libres et vos programmes. Chaque série reste lisible, même quand votre entraînement change. Il s’utilise sur téléphone comme sur ordinateur.",
+    "enLigne": "En ligne",
     "illustration": "Séries fictives de la démonstration",
     "defiler": "Faites défiler"
   },
@@ -45,14 +45,14 @@
       },
       {
         "t": "Une séance ajoutée",
-        "d": "Une séance de plus entre dans la semaine. Les séries réellement faites se retrouvent, séance par séance."
+        "d": "Une séance de plus entre dans la semaine, libre ou tirée d’un programme manuel. Les séries réellement faites restent à retrouver."
       },
       {
         "t": "Une semaine décalée",
-        "d": "Quand la semaine se décale, le carnet garde ce qui a été fait. Seul le calendrier bouge."
+        "d": "Là encore, le site annonce qu’on retrouve les séries réellement faites, avec leurs charges et vos notes."
       }
     ],
-    "illustration": "Illustration : une semaine inventée, avec des séances libres et leurs exercices",
+    "illustration": "Illustration : une semaine inventée",
     "jours": [
       "Lun.",
       "Mar.",
@@ -86,12 +86,12 @@
       {
         "k": "01 · Saisir",
         "t": "Une série, deux chiffres",
-        "d": "Vous notez les répétitions et la charge. Le volume se recalcule dès qu’un chiffre change : ici, 10 répétitions deviennent 12 et le total passe de 380 à 420 kg. Le total de la séance se met à jour tout seul. Les données de la démonstration sont fictives et rien n’y est enregistré."
+        "d": "Vous notez les répétitions et la charge. Le volume se recalcule dès qu’un chiffre change : ici, 10 répétitions deviennent 12 et le total passe de 380 à 420 kg. Les données de la démonstration sont fictives et rien n’y est enregistré."
       },
       {
         "k": "02 · Lire",
         "t": "Par exercice ou par muscle",
-        "d": "Chaque exercice appartient à un groupe musculaire, que vous pouvez modifier. Le même total se lit de l’une ou l’autre façon, avec le volume de chaque exercice ou de chaque groupe. Pectoraux et dorsaux, par exemple, donnent chacun leur total. Un bouton remet la démonstration à zéro quand on veut repartir du début."
+        "d": "Chaque exercice appartient à un groupe musculaire, que vous pouvez modifier. Le même total se lit par exercice ou par muscle : ici, pectoraux et dorsaux. Un bouton remet la démonstration à zéro quand on veut repartir du début."
       },
       {
         "k": "03 · Suivre",
@@ -100,8 +100,8 @@
       },
       {
         "k": "04 · Comprendre",
-        "t": "Un total ne dit pas tout",
-        "d": "La séance 3 pèse moins lourd, mais la charge est montée à 22,5 kg. Le volume, c’est la somme des répétitions multipliées par les charges, et il ne dit pas tout. L’effort ressenti (RPE) reste facultatif. Les chiffres affichés viennent de la démonstration, pas d’une vraie séance."
+        "t": "Un total ne raconte pas toute la séance",
+        "d": "La séance 3 pèse moins lourd, mais la charge est montée à 22,5 kg et les répétitions sont revenues à 10. Le volume est la somme des répétitions multipliées par les charges externes. L’effort ressenti (RPE) reste facultatif. Les chiffres affichés viennent de la démonstration, pas d’une vraie séance."
       }
     ]
   },

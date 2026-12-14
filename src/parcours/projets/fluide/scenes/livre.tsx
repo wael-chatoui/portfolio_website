@@ -5,9 +5,9 @@ type Entree = { k: string; t: string; d: string };
 type Ligne = { n: string; p: string };
 
 const IMAGES = [
-  { src: '/parcours/projects/fluide/demo-progression.jpg', cle: 'demo', h: 1024 },
-  { src: '/parcours/projects/fluide/accueil-site.jpg', cle: 'accueil', h: 1346 },
-  { src: '/parcours/projects/fluide/offre-tarifs.jpg', cle: 'tarifs', h: 1057 },
+  { src: '/parcours/projects/fluide/demo-progression.jpg', cle: 'demo', h: 2280 },
+  { src: '/parcours/projects/fluide/accueil-site.jpg', cle: 'accueil', h: 2940 },
+  { src: '/parcours/projects/fluide/offre-tarifs.jpg', cle: 'tarifs', h: 2192 },
 ] as const;
 
 /**
@@ -59,7 +59,7 @@ export default async function Livre() {
           <i className="fl-ruban" />
           <div className="fl-tel-v">
             {IMAGES.map((im, i) => (
-              <Image key={im.cle} className="fl-tel-i" data-i={i} src={im.src} width={350} height={im.h} alt="" sizes="(max-width: 700px) 60vw, 320px" loading="lazy" decoding="async" />
+              <Image key={im.cle} className="fl-tel-i" data-i={i} src={im.src} width={640} height={im.h} alt="" sizes="(max-width: 700px) 70vw, 380px" loading="eager" />
             ))}
           </div>
           <p className="etiquette fl-legende">{t('livre.legende')}</p>
@@ -72,8 +72,9 @@ export default async function Livre() {
             <div className="fl-vig-c">
               <div className="fl-tel fl-tel-s">
                 <div className="fl-tel-v">
-                  <Image className="fl-tel-i" src={IMAGES[i].src} width={350} height={IMAGES[i].h} alt={t(`livre.captures.${IMAGES[i].cle}`)} sizes="(max-width: 700px) 60vw, 300px" loading="lazy" decoding="async" />
+                  <Image className="fl-tel-i" src={IMAGES[i].src} width={640} height={IMAGES[i].h} alt={t(`livre.captures.${IMAGES[i].cle}`)} sizes="(max-width: 700px) 70vw, 380px" loading="eager" />
                 </div>
+                <p className="etiquette fl-legende">{t('livre.legende')}</p>
               </div>
             </div>
             <div className="fl-vig-t">{texte(e, i)}</div>

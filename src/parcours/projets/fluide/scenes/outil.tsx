@@ -13,7 +13,7 @@ export default async function Outil() {
   const etats = [
     { vue: 'log', reps: 12, tab: 'exo' },
     { vue: 'log', reps: 12, tab: 'muscle' },
-    { vue: 'prog', sel: 1 },
+    { vue: 'prog', sel: 2 },
     { vue: 'prog', sel: 2 },
   ] as const;
   return (

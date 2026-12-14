@@ -7,8 +7,8 @@
   "ouverture": {
     "kicker": "One of my products",
     "titre": "Fluide.",
-    "lede": "A strength-training notebook for your free sessions and your programmes. Every set stays readable, even when your training changes. It works on a phone as on a computer, and the site is in French.",
-    "enLigne": "Online, in French only",
+    "lede": "A strength-training notebook for your free sessions and your programmes. Every set stays readable, even when your training changes. It works on a phone as on a computer.",
+    "enLigne": "Online",
     "illustration": "Made-up sets from the demo",
     "defiler": "Scroll"
   },
@@ -45,14 +45,14 @@
       },
       {
         "t": "A session added",
-        "d": "One more session joins the week. The sets you really did can still be found, session by session."
+        "d": "One more session joins the week, free or taken from a manual programme. The sets you really did are still there to find."
       },
       {
         "t": "A week shifted",
-        "d": "When the week shifts, the notebook keeps what was done. Only the calendar moves."
+        "d": "Here too, the site says you find the sets you really did, with their loads and your notes."
       }
     ],
-    "illustration": "Illustration: a made-up week, with free sessions and their exercises",
+    "illustration": "Illustration: a made-up week",
     "jours": [
       "Mon",
       "Tue",
@@ -86,12 +86,12 @@
       {
         "k": "01 · Log",
         "t": "One set, two numbers",
-        "d": "You enter the repetitions and the load. The volume recomputes as soon as a number changes: here, 10 repetitions become 12 and the total goes from 380 to 420 kg. The session total updates by itself. The demo data is made up and nothing in it is saved."
+        "d": "You enter the repetitions and the load. The volume recomputes as soon as a number changes: here, 10 repetitions become 12 and the total goes from 380 to 420 kg. The demo data is made up and nothing in it is saved."
       },
       {
         "k": "02 · Read",
         "t": "By exercise or by muscle",
-        "d": "Each exercise belongs to a muscle group, which you can change. The same total reads either way, with the volume of each exercise or of each group. Chest and back, for instance, each give their own total. A button resets the demo whenever you want to start over."
+        "d": "Each exercise belongs to a muscle group, which you can change. The same total reads by exercise or by muscle: here, chest and back. A button resets the demo whenever you want to start over."
       },
       {
         "k": "03 · Follow",
@@ -100,8 +100,8 @@
       },
       {
         "k": "04 · Understand",
-        "t": "A total does not say everything",
-        "d": "Session 3 weighs less, but the load went up to 22.5 kg. Volume is the sum of the repetitions multiplied by the loads, and it does not say everything. Perceived effort (RPE) is optional. The figures shown come from the demo, not from a real session."
+        "t": "One total does not tell the whole session",
+        "d": "Session 3 weighs less, but the load went up to 22.5 kg and the repetitions came back to 10. Volume is the sum of the repetitions multiplied by the external loads. Perceived effort (RPE) is optional. The figures shown come from the demo, not from a real session."
       }
     ]
   },

@@ -36,11 +36,14 @@ export function demarrer(P) {
   function etages(lot, p, fin) {
     var n = lot.etapes.length, u = p * n, i, vin, vout, v, t;
     for (i = 0; i < n; i++) {
-      vin = i === 0 ? 1 : sm(i, i + .14, u);
-      vout = i === n - 1 ? 1 : 1 - sm(i + .86, i + .96, u);
+      /* la sortie finit avant que l'entrée commence : jamais deux textes l'un sur l'autre */
+      vin = i === 0 ? 1 : sm(i - .04, i + .08, u);
+      vout = i === n - 1 ? 1 : 1 - sm(i + .9, i + .98, u);
       v = Math.min(vin, vout);
-      t = seg(i + .05, i + fin, u);
+      t = seg(i === 0 ? .05 : i - .02, i + fin, u);
+      var vt = Math.min(i === 0 ? 1 : sm(i - .03, i + .09, u), i === n - 1 ? 1 : 1 - sm(i + .87, i + .95, u));
       put(lot.etapes[i], '--v', f(v));
+      put(lot.etapes[i], '--vt', f(vt));
       put(lot.etapes[i], '--t', f(t));
       lot.etapes[i].style.pointerEvents = v > .5 ? 'auto' : 'none';
       lot.etapes[i].style.visibility = v < .01 ? 'hidden' : 'visible';
@@ -90,7 +93,7 @@ export function demarrer(P) {
   var off = P.on(frame);
   return function arreter() {
     if (off) off();
-    var props = ['--r', '--e', '--n', '--m', '--k', '--j', '--b', '--v', '--t', '--q', '--rot', '--hl', '--on', '--p'];
+    var props = ['--r', '--e', '--n', '--m', '--k', '--j', '--b', '--v', '--t', '--q', '--vt', '--rot', '--hl', '--on', '--p'];
     var els = [s1, s2];
     lots.forEach(function (l) { els = els.concat(l.etapes, l.chips, [l.plateau, l.regle]); });
     els.forEach(function (el) {

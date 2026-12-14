@@ -43,7 +43,7 @@
     ],
     "corrA": "voudrais",
     "phraseB": "Je veux un café.",
-    "noteB": "Same sentence, same mistake.",
+    "noteB": "Next class, the same slip.",
     "jours": "days between the two classes",
     "semaine": [
       "Mon",
@@ -78,7 +78,7 @@
       {
         "k": "Step 3 · The review",
         "t": "Reviews and publishes.",
-        "d": "The teacher can change any line. When they publish, the student gets an email, and nothing goes out before that."
+        "d": "The teacher can change a word, a rule or an exercise, or remove what does not fit. When they publish, the student gets an email, and nothing goes out before that."
       },
       {
         "k": "Step 4 · The student",
@@ -204,22 +204,22 @@
       {
         "k": "Mota",
         "t": "A conversation in French.",
-        "d": "Mota is Motapli’s conversation assistant. It suggests a topic from the student’s interests, talks in French at their level, corrects their sentences as you go and sends new words to their flashcards. From age 15."
+        "d": "Mota is Motapli’s conversation assistant. It talks in French at the student’s level, corrects their sentences as you go and sends new words to their flashcards. From age 15."
       },
       {
         "k": "For the teacher",
-        "t": "Nothing goes out without them.",
+        "t": "They decide what goes out.",
         "d": "They review the recap, change or remove an exercise, then publish. Private notes are never sent to the AI. A student whose teacher isn’t on Motapli can send them the teachers’ page."
       },
       {
         "k": "Getting in",
-        "t": "An account, or the demo.",
+        "t": "The demo, or an account.",
         "d": "A student creates an account alone or with their teacher’s link. The demo needs no account and has five exercises; answers are not saved there. The interface comes in four languages, the lessons stay in French."
       },
       {
         "k": "What it costs",
         "t": "Free to start.",
-        "d": "Prices as motapli.com shows them."
+        "d": "Three plans, as listed on the pricing page of motapli.com."
       }
     ],
     "eleve": {
@@ -256,7 +256,6 @@
       "bouton": "Play the 5 exercises"
     },
     "tarifs": {
-      "note": "Prices as motapli.com shows them.",
       "lignes": [
         {
           "nom": "Free",
@@ -280,12 +279,12 @@
     }
   },
   "suite": {
-    "kicker": "05 · What’s next",
+    "kicker": "05 · Try it",
     "titre": [
       "Open Motapli,",
       "no account."
     ],
-    "description": "The home page has five exercises on a made-up lesson, and nothing is saved there. A student account is free, and so is a teacher account, with an email address to confirm.",
+    "description": "Motapli is online. The home page has five exercises on a made-up lesson, no account needed, and nothing is saved there. A student account is free.",
     "reserver": "Book a call",
     "nouvelOnglet": " (new tab)",
     "voir": "Open Motapli",
@@ -296,5 +295,9 @@
       "label": "Next presentation",
       "nom": "Fluide"
     }
+  },
+  "barre": {
+    "livre": "What exists",
+    "suite": "Try it"
   }
 }

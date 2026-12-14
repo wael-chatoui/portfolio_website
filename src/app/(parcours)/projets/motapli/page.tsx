@@ -15,7 +15,7 @@ export const viewport = viewportProjet('#f4f5fa');
 export default async function Motapli() {
   const t = await getTranslations('projet-motapli');
   return (
-    <PageProjet slug="motapli" besoin={2} Effets={Effets} attendre="mp-feuille" retour={t('retour')}>
+    <PageProjet slug="motapli" besoin={2} Effets={Effets} attendre="mp-feuille" retour={t('retour')} scenes={{ livre: t('barre.livre'), suite: t('barre.suite') }}>
       {/* One long notebook page: lines and red margin run behind the five scenes. */}
       <div className="mp-cahier" id="mp-cahier">
         <Ouverture />
