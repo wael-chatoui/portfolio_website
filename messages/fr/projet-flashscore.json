@@ -1,1 +1,169 @@
-{}
+{
+  "meta": {
+    "titre": "Flashscore Scraper : les statistiques de matchs rangées dans Google Sheets | Wael Chatoui",
+    "description": "Flashscore Scraper : un outil qui relève chaque jour les matchs et leurs statistiques de volley, hockey et football, puis les range dans Google Sheets. Service arrêté en avril 2026, code public."
+  },
+  "ouverture": {
+    "titre": "Flashscore Scraper",
+    "mots": [
+      "FLASH",
+      "SCORE"
+    ],
+    "sous": "SCRAPER",
+    "kicker": "Projet open source · Automatisation",
+    "lede": "Un outil qui relève chaque jour les matchs et leurs statistiques sur Flashscore, puis les range dans Google Sheets.",
+    "statut": "Service arrêté en avril 2026",
+    "code": "Code public sur GitHub",
+    "illustration": "Illustration : équipes fictives",
+    "defiler": "Faites défiler"
+  },
+  "matchs": [
+    {
+      "heure": "17:30",
+      "a": "Aurore Nord",
+      "b": "Cap Salin",
+      "ca": "AUR",
+      "cb": "CAP"
+    },
+    {
+      "heure": "18:00",
+      "a": "Les Mouettes",
+      "b": "Rive Haute",
+      "ca": "MOU",
+      "cb": "RIV"
+    },
+    {
+      "heure": "18:45",
+      "a": "Étoile Basse",
+      "b": "Vallon VB",
+      "ca": "ETO",
+      "cb": "VAL"
+    },
+    {
+      "heure": "19:00",
+      "a": "Port Clair",
+      "b": "Mont Ardent",
+      "ca": "POR",
+      "cb": "MON"
+    },
+    {
+      "heure": "20:00",
+      "a": "Sablier VB",
+      "b": "Tour Vive",
+      "ca": "SAB",
+      "cb": "TOU"
+    },
+    {
+      "heure": "20:30",
+      "a": "Lande Rouge",
+      "b": "Écume Club",
+      "ca": "LAN",
+      "cb": "ECU"
+    }
+  ],
+  "besoin": {
+    "kicker": "02 · Le besoin",
+    "titre": "Chaque match demande sa propre page.",
+    "lede": "Pour chaque match du jour, il faut ouvrir sa page, compter les derniers résultats des deux équipes et recopier les chiffres dans un tableau.",
+    "illustration": "Illustration : équipes fictives",
+    "pageNom": "tête-à-tête",
+    "pageTitre": "Dernières rencontres"
+  },
+  "outil": {
+    "description": "Scène illustrée, équipes et chiffres fictifs : six matchs s’affichent sur un tableau de stade, des barres comptent les rencontres terminées en 3, 4 ou 5 sets, puis les six lignes glissent dans une feuille de calcul.",
+    "kicker": "03 · L’outil fonctionne",
+    "titre": "Du match à la feuille de calcul.",
+    "minute": "Minute",
+    "pas": [
+      {
+        "t": "Les matchs tombent",
+        "d": "L’outil ouvre la page du jour et note les équipes et l’horaire de chaque match."
+      },
+      {
+        "t": "Les statistiques sortent",
+        "d": "Il lit la page de chaque match. En volley, il compte les matchs finis en 3, 4 ou 5 sets."
+      },
+      {
+        "t": "La feuille se remplit",
+        "d": "Les lignes arrivent dans Google Sheets, sans doublon, triées par date."
+      }
+    ],
+    "tableau": {
+      "ligue": "Ligue fictive",
+      "direct": "Direct",
+      "heure": "Heure",
+      "match": "Match",
+      "equipeA": "Éq. A",
+      "equipeB": "Éq. B",
+      "duel": "Duel",
+      "sets": "Sets : 3 · 4 · 5",
+      "sport": "Volley"
+    },
+    "feuille": {
+      "barre": "Feuille · illustration",
+      "legende": "Feuille de calcul fictive : un match par ligne, avec l’heure, les équipes et les matchs finis en 3, 4 ou 5 sets.",
+      "heure": "Heure",
+      "match": "Match",
+      "equipeA": "Éq. A",
+      "equipeASr": "Équipe A",
+      "equipeB": "Éq. B",
+      "equipeBSr": "Équipe B",
+      "duel": "Duel",
+      "duelSr": "Face à face",
+      "sets": " sets",
+      "sport": "Volley",
+      "pied": "Sans doublon"
+    },
+    "illustration": "Illustration : équipes et chiffres fictifs"
+  },
+  "livre": {
+    "formule": "Livré : du match à la feuille",
+    "kicker": "04 · Ce qui a été livré",
+    "titre": "De la page du match à la ligne de la feuille.",
+    "statut": {
+      "titre": "Statut",
+      "gras": "Service arrêté en avril 2026.",
+      "texte": "L’outil tournait chaque jour sur un serveur loué, qui n’est plus disponible depuis le 18 avril 2026. Le code reste public."
+    },
+    "etapes": [
+      {
+        "t": "Ouvrir les pages",
+        "d": "Avec des pauses et plusieurs essais par page."
+      },
+      {
+        "t": "Matchs du jour",
+        "d": "Pays, ligue, équipes, horaires et classements."
+      },
+      {
+        "t": "Tête-à-tête",
+        "d": "Les résultats récents de chaque équipe et leurs confrontations directes."
+      },
+      {
+        "t": "Statistiques par sport",
+        "d": "Volley, hockey et football, chacun avec sa règle de calcul."
+      },
+      {
+        "t": "Google Sheets",
+        "d": "Lignes écrites au bon endroit, sans doublon, triées par date."
+      }
+    ]
+  },
+  "suite": {
+    "kicker": "05 · La suite",
+    "titre": [
+      "Des données",
+      "à collecter",
+      "chaque jour ?"
+    ],
+    "description": "Parlons-en : 30 minutes en visio, sans engagement. Choisissez un créneau.",
+    "reserver": "Réserver un appel",
+    "nouvelOnglet": " (nouvel onglet)",
+    "voir": "Voir le code sur GitHub",
+    "finMatch": "Fin du match",
+    "fin": "FIN",
+    "suivant": {
+      "label": "Projet suivant",
+      "nom": "Screen AI Copilot"
+    }
+  }
+}

@@ -1,1 +1,249 @@
-{}
+{
+  "meta": {
+    "titre": "Lead Generation CRM: an internal prospecting tool | Wael Chatoui",
+    "description": "Lead Generation CRM: my in-house tool for finding companies, scoring them and following up on opportunities."
+  },
+  "tableau": {
+    "titre": "Tracking board",
+    "illustration": "Illustration · fictional data",
+    "colonnes": [
+      "Score",
+      "Company",
+      "Status"
+    ],
+    "nouveau": "New",
+    "contacte": "Contacted",
+    "fiches": [
+      {
+        "nom": "Restaurant",
+        "details": "4.9 ★ · 2,310 reviews"
+      },
+      {
+        "nom": "Dental practice",
+        "details": "4.8 ★ · 1,540 reviews"
+      },
+      {
+        "nom": "Car repair shop",
+        "details": "4.9 ★ · 812 reviews"
+      },
+      {
+        "nom": "Gym",
+        "details": "4.7 ★ · 2,650 reviews"
+      }
+    ],
+    "points": "Points",
+    "scores": "Scored",
+    "prioritaires": "Priority"
+  },
+  "ouverture": {
+    "kicker": "Need 01 · Business tools and CRM",
+    "titre1": "Lead Generation",
+    "titre2": "CRM",
+    "lede": "My in-house prospecting tool: it finds companies, scores them and tracks the opportunities.",
+    "interne": "Internal tool · private code",
+    "illustration": "Illustration: fictional companies",
+    "schema": "Diagram: a map with a point, a score file, a tracking list.",
+    "plan": "From map to tracking",
+    "legendeLabel": "Control table legend",
+    "legende": [
+      "Map",
+      "Score out of 100",
+      "Tracking"
+    ],
+    "defiler": "Scroll down"
+  },
+  "besoin": {
+    "numero": "02",
+    "kicker": "02 · The need",
+    "titre": "Lists everywhere, no overview.",
+    "feuillesLabel": "Three lists of companies with different columns. Illustration, fictional data.",
+    "feuilles": [
+      {
+        "source": "Google Maps",
+        "colonnes": [
+          "Name",
+          "Rating",
+          "Reviews"
+        ],
+        "lignes": [
+          [
+            "Bakery",
+            "4.6",
+            "128"
+          ],
+          [
+            "Florist",
+            "4.2",
+            "96"
+          ]
+        ]
+      },
+      {
+        "source": "Public directory",
+        "colonnes": [
+          "Business",
+          "Website"
+        ],
+        "lignes": [
+          [
+            "Plumbing",
+            "no"
+          ],
+          [
+            "Caterer",
+            "yes"
+          ]
+        ]
+      },
+      {
+        "source": "Freelance platforms",
+        "colonnes": [
+          "Listing",
+          "Mode"
+        ],
+        "lignes": [
+          [
+            "Showcase site",
+            "remote"
+          ],
+          [
+            "Developer",
+            "on site"
+          ]
+        ]
+      }
+    ],
+    "legende": "Each source has its own columns."
+  },
+  "outil": {
+    "numero": "03",
+    "description": "Fictional illustration: from the map to the tracking board.",
+    "etiquette": "The tool at work",
+    "suiteSr": " : from map to tracking",
+    "legendes": [
+      {
+        "k": "Area explored",
+        "t": "The points light up.",
+        "d": "Each company becomes a point."
+      },
+      {
+        "k": "Step 1 · Score",
+        "t": "Each one gets a score.",
+        "d": "Out of 100, from rating and reviews."
+      },
+      {
+        "k": "Step 2 · Duplicates",
+        "t": "A duplicate is set aside.",
+        "d": "A company only goes in once."
+      },
+      {
+        "k": "Step 3 · Priority",
+        "t": "The top scorers move up.",
+        "d": "From 70 out of 100, a message is sent."
+      },
+      {
+        "k": "Step 4 · Records",
+        "t": "The companies become records.",
+        "d": "They join the tracking board."
+      },
+      {
+        "k": "Result",
+        "t": "Tracking begins.",
+        "d": "A record becomes Contacted."
+      }
+    ],
+    "tableauSr": {
+      "legende": "Tracking board",
+      "colonnes": [
+        "Score",
+        "Company",
+        "Status"
+      ],
+      "lignes": [
+        [
+          "72",
+          "Restaurant",
+          "New"
+        ],
+        [
+          "70",
+          "Dental practice",
+          "Contacted"
+        ],
+        [
+          "70",
+          "Car repair shop",
+          "New"
+        ],
+        [
+          "70",
+          "Gym",
+          "New"
+        ]
+      ]
+    },
+    "illustrationFlat": "Illustration: fictional companies and scores"
+  },
+  "livre": {
+    "kicker": "04 · Delivered",
+    "titre": "From finding to follow-up.",
+    "echelle": {
+      "debut": "Score 0 → 100",
+      "fin": "03 → 04"
+    },
+    "liste": [
+      "Company collection",
+      "Score from 0 to 100",
+      "Database without duplicates",
+      "Tracking board"
+    ],
+    "etapes": [
+      {
+        "nom": "Collection"
+      },
+      {
+        "nom": "Score"
+      },
+      {
+        "nom": "Storage"
+      },
+      {
+        "nom": "Tracking"
+      }
+    ],
+    "calcul": {
+      "titre": "Score of a Maps listing · fictional example",
+      "exemple": {
+        "note": {
+          "avant": "4.9 × 12 = ",
+          "valeur": "58.8"
+        },
+        "avis": {
+          "avant": "(2,311) × 4 = ",
+          "valeur": "13.5"
+        },
+        "resultat": "72"
+      }
+    },
+    "legende": "Reconstructed diagram, no screenshot"
+  },
+  "suite": {
+    "kicker": "05 · What’s next",
+    "titre": [
+      "A tracking tool",
+      "for your",
+      "business?"
+    ],
+    "description": "30 minutes by video, no commitment. Pick a slot.",
+    "reserver": "Book a call",
+    "nouvelOnglet": " (new tab)",
+    "anneau": "BUSINESS TOOLS · CRM · AUTOMATION ·",
+    "suivant": {
+      "label": "Next project",
+      "nom": "Attio Bridge"
+    }
+  },
+  "jeu": {
+    "vu": "SEEN"
+  }
+}

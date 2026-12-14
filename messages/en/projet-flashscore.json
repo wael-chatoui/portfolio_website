@@ -1,1 +1,169 @@
-{}
+{
+  "meta": {
+    "titre": "Flashscore Scraper: match statistics filed in Google Sheets | Wael Chatoui",
+    "description": "Flashscore Scraper: a tool that collects the day’s matches and their volleyball, ice hockey and football statistics every day, then files them in Google Sheets. Service stopped in April 2026, public code."
+  },
+  "ouverture": {
+    "titre": "Flashscore Scraper",
+    "mots": [
+      "FLASH",
+      "SCORE"
+    ],
+    "sous": "SCRAPER",
+    "kicker": "Open-source project · Automation",
+    "lede": "A tool that collects each day’s matches and their statistics from Flashscore, then files them in Google Sheets.",
+    "statut": "Service stopped in April 2026",
+    "code": "Public code on GitHub",
+    "illustration": "Illustration: fictional teams",
+    "defiler": "Scroll down"
+  },
+  "matchs": [
+    {
+      "heure": "17:30",
+      "a": "Aurore Nord",
+      "b": "Cap Salin",
+      "ca": "AUR",
+      "cb": "CAP"
+    },
+    {
+      "heure": "18:00",
+      "a": "Les Mouettes",
+      "b": "Rive Haute",
+      "ca": "MOU",
+      "cb": "RIV"
+    },
+    {
+      "heure": "18:45",
+      "a": "Étoile Basse",
+      "b": "Vallon VB",
+      "ca": "ETO",
+      "cb": "VAL"
+    },
+    {
+      "heure": "19:00",
+      "a": "Port Clair",
+      "b": "Mont Ardent",
+      "ca": "POR",
+      "cb": "MON"
+    },
+    {
+      "heure": "20:00",
+      "a": "Sablier VB",
+      "b": "Tour Vive",
+      "ca": "SAB",
+      "cb": "TOU"
+    },
+    {
+      "heure": "20:30",
+      "a": "Lande Rouge",
+      "b": "Écume Club",
+      "ca": "LAN",
+      "cb": "ECU"
+    }
+  ],
+  "besoin": {
+    "kicker": "02 · The need",
+    "titre": "Every match needs its own page.",
+    "lede": "For each match of the day, you open its page, count both teams’ latest results and copy the figures into a spreadsheet.",
+    "illustration": "Illustration: fictional teams",
+    "pageNom": "h2h",
+    "pageTitre": "Latest matches"
+  },
+  "outil": {
+    "description": "Illustrated scene, fictional teams and figures: six matches appear on a stadium scoreboard, bars count the matches that ended in 3, 4 or 5 sets, then the six rows slide into a spreadsheet.",
+    "kicker": "03 · The tool at work",
+    "titre": "From match to spreadsheet.",
+    "minute": "Minute",
+    "pas": [
+      {
+        "t": "The matches drop in",
+        "d": "The tool opens the day’s page and notes each match’s teams and time."
+      },
+      {
+        "t": "The statistics come out",
+        "d": "It reads each match’s page. For volleyball, it counts matches that ended in 3, 4 or 5 sets."
+      },
+      {
+        "t": "The sheet fills up",
+        "d": "Rows arrive in Google Sheets, with no duplicates, sorted by date."
+      }
+    ],
+    "tableau": {
+      "ligue": "Fictional league",
+      "direct": "Live",
+      "heure": "Time",
+      "match": "Match",
+      "equipeA": "Team A",
+      "equipeB": "Team B",
+      "duel": "H2H",
+      "sets": "Sets: 3 · 4 · 5",
+      "sport": "Volleyball"
+    },
+    "feuille": {
+      "barre": "Sheet · illustration",
+      "legende": "Fictional spreadsheet: one match per row, with the time, the teams and the matches that ended in 3, 4 or 5 sets.",
+      "heure": "Time",
+      "match": "Match",
+      "equipeA": "Team A",
+      "equipeASr": "Team A",
+      "equipeB": "Team B",
+      "equipeBSr": "Team B",
+      "duel": "H2H",
+      "duelSr": "Head-to-head",
+      "sets": " sets",
+      "sport": "Volleyball",
+      "pied": "No duplicates"
+    },
+    "illustration": "Illustration: fictional teams and figures"
+  },
+  "livre": {
+    "formule": "Delivered: from match to sheet",
+    "kicker": "04 · What was delivered",
+    "titre": "From the match page to the row in the sheet.",
+    "statut": {
+      "titre": "Status",
+      "gras": "Service stopped in April 2026.",
+      "texte": "The tool ran every day on a rented server, which has been unavailable since 18 April 2026. The code is still public."
+    },
+    "etapes": [
+      {
+        "t": "Opening the pages",
+        "d": "With pauses and several attempts per page."
+      },
+      {
+        "t": "The day’s matches",
+        "d": "Country, league, teams, times and standings."
+      },
+      {
+        "t": "Head-to-head",
+        "d": "Each team’s recent results and their past meetings."
+      },
+      {
+        "t": "Statistics by sport",
+        "d": "Volleyball, ice hockey and football, each with its own calculation rule."
+      },
+      {
+        "t": "Google Sheets",
+        "d": "Rows written in the right place, with no duplicates, sorted by date."
+      }
+    ]
+  },
+  "suite": {
+    "kicker": "05 · What’s next",
+    "titre": [
+      "Data to",
+      "collect",
+      "every day?"
+    ],
+    "description": "Let’s talk: 30 minutes by video, no commitment. Pick a slot.",
+    "reserver": "Book a call",
+    "nouvelOnglet": " (new tab)",
+    "voir": "View the code on GitHub",
+    "finMatch": "Full time",
+    "fin": "END",
+    "suivant": {
+      "label": "Next project",
+      "nom": "Screen AI Copilot"
+    }
+  }
+}

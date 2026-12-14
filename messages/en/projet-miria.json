@@ -1,1 +1,271 @@
-{}
+{
+  "meta": {
+    "titre": "Miria.ai: chat, voice and subscriptions for an AI experts platform | Wael Chatoui",
+    "description": "Miria.ai: my share of the work on an AI experts platform. Chat, voice, subscriptions and back office."
+  },
+  "ouverture": {
+    "kicker": "Item 3 · AI experts",
+    "titre": "Miria.ai",
+    "lede": "People write or speak to AI experts there, then subscribe.",
+    "enLigne": "miria.ai · live",
+    "moniteur": "The public site, live",
+    "defiler": "Scroll down"
+  },
+  "besoin": {
+    "numero": "02",
+    "kicker": "02 · The need",
+    "titre": "One product.",
+    "lede": "The experts’ knowledge, the conversations and the subscriptions in one place.",
+    "ilots": {
+      "connaissances": {
+        "titre": "Knowledge",
+        "items": [
+          {
+            "type": "Guide",
+            "texte": "Pricing an offer"
+          },
+          {
+            "type": "Episode",
+            "texte": "Subscription tiers"
+          },
+          {
+            "type": "Note",
+            "texte": "Test before lowering"
+          }
+        ]
+      },
+      "conversations": {
+        "titre": "Conversations",
+        "bulles": [
+          "A question about my offer.",
+          "Here is what I would do.",
+          "Can I call you?"
+        ]
+      },
+      "abonnements": {
+        "titre": "Subscriptions",
+        "lignes": [
+          {
+            "offre": "Monthly",
+            "statut": "Active"
+          },
+          {
+            "offre": "Yearly",
+            "statut": "Active"
+          },
+          {
+            "offre": "Monthly",
+            "statut": "Pending"
+          }
+        ]
+      },
+      "pont": "Together"
+    }
+  },
+  "outil": {
+    "description": "Fictional illustration: a subscriber writes to an expert, then speaks to her. She answers from her library and the back office shows the active subscription.",
+    "etiquette": "03 · The tool at work",
+    "illustration": "Fictional illustration",
+    "legendes": [
+      {
+        "k": "STEP 1",
+        "t": "A subscriber writes to the expert."
+      },
+      {
+        "k": "STEP 2",
+        "t": "The conversation moves to voice."
+      },
+      {
+        "k": "STEP 3",
+        "t": "The expert answers out loud."
+      },
+      {
+        "k": "STEP 4",
+        "t": "The answer draws on her knowledge."
+      },
+      {
+        "k": "STEP 5",
+        "t": "The subscription is created, paid and active."
+      }
+    ],
+    "vignettes": [
+      {
+        "label": "Written conversation: Léo asks how to price his subscription.",
+        "k": "Step 1"
+      },
+      {
+        "label": "Call: Léo asks his question by voice.",
+        "k": "Step 2"
+      },
+      {
+        "label": "Call: Inès answers out loud.",
+        "k": "Step 3"
+      },
+      {
+        "label": "Inès’s library: three documents are used for the answer.",
+        "k": "Step 4"
+      },
+      {
+        "label": "Back office: Léo’s subscription is active, with three events in his record.",
+        "k": "Step 5"
+      }
+    ],
+    "transcript": {
+      "titre": "Fictional conversation",
+      "lignes": [
+        "Léo, in writing then by voice: What should I charge for my subscription?",
+        "Inès, by voice: Start from the value to the client. Test two plans for a month."
+      ]
+    },
+    "plateau": {
+      "etiquettes": [
+        "App",
+        "Knowledge",
+        "Back office"
+      ],
+      "expert": {
+        "initiale": "I",
+        "nom": "Inès"
+      },
+      "onglets": {
+        "chat": "Chat",
+        "voix": "Voice"
+      },
+      "question": "What should I charge for my subscription?",
+      "saisie": "Write…",
+      "appel": {
+        "titre": "Call",
+        "duree": "00:07"
+      },
+      "questionVoix": {
+        "auteur": "Léo"
+      },
+      "reponse": {
+        "auteur": "Inès",
+        "texte": "Start from the value to the client. Test two plans for a month."
+      },
+      "puces": [
+        "Guide",
+        "Episode",
+        "Note"
+      ],
+      "connaissances": {
+        "titre": "Inès’s library",
+        "items": [
+          {
+            "type": "Sheet",
+            "nom": "First clients"
+          },
+          {
+            "type": "Guide",
+            "nom": "Pricing an offer"
+          },
+          {
+            "type": "Workshop",
+            "nom": "A clear offer"
+          },
+          {
+            "type": "Episode",
+            "nom": "Subscription tiers"
+          },
+          {
+            "type": "Guide",
+            "nom": "Prospecting"
+          },
+          {
+            "type": "Note",
+            "nom": "Test before lowering"
+          }
+        ]
+      },
+      "backoffice": {
+        "titre": "Subscriptions",
+        "colonnes": [
+          "Subscriber",
+          "Plan",
+          "Status"
+        ],
+        "lignes": [
+          {
+            "initiale": "L.",
+            "nom": "Léo",
+            "offre": "Monthly",
+            "statut": [
+              "Pending",
+              "Active"
+            ]
+          },
+          {
+            "initiale": "A.",
+            "nom": "A. M.",
+            "offre": "Yearly",
+            "statut": [
+              "Active"
+            ]
+          },
+          {
+            "initiale": "R.",
+            "nom": "R. B.",
+            "offre": "Monthly",
+            "statut": [
+              "Cancelled"
+            ]
+          }
+        ],
+        "fiche": {
+          "titre": "Léo’s record",
+          "evenements": [
+            "Subscription created",
+            "Payment confirmed",
+            "Access opened"
+          ]
+        }
+      }
+    },
+    "numero": "03"
+  },
+  "livre": {
+    "kicker": "04 · What was delivered",
+    "titre": "My share of the work.",
+    "note": "Miria was built by several people. Here is what I did.",
+    "fiches": [
+      {
+        "t": "Chat journeys"
+      },
+      {
+        "t": "Voice"
+      },
+      {
+        "t": "Subscriptions"
+      },
+      {
+        "t": "Back office and CRM workflows"
+      }
+    ],
+    "fine": "The public site now leads with industry.",
+    "domaine": "miria.ai",
+    "legende": "The public site",
+    "captures": {
+      "cerveau": "Screenshot of the public site miria.ai on desktop, in French: the section on agents connected to your know-how, with the second-brain diagram.",
+      "accueil": "Screenshot of the public site miria.ai on desktop, in French: the home page headline about AI agents for industry, and the button to book a demo.",
+      "mobile": "Screenshot of the public site miria.ai on mobile, in French: the home page headline and the button to book a demo."
+    }
+  },
+  "suite": {
+    "kicker": "05 · What’s next",
+    "titre": [
+      "Chat, voice,",
+      "subscriptions",
+      "for your product?"
+    ],
+    "description": "30 minutes by video, no commitment.",
+    "reserver": "Book a call",
+    "nouvelOnglet": " (new tab)",
+    "voir": "Visit miria.ai",
+    "fine": "Private source code.",
+    "suivant": {
+      "label": "Next project",
+      "nom": "Lead Generation CRM"
+    }
+  }
+}

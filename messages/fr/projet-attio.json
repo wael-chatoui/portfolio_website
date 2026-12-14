@@ -1,1 +1,244 @@
-{}
+{
+  "meta": {
+    "titre": "Attio Bridge : de la page entreprise à la fiche CRM | Wael Chatoui",
+    "description": "Attio Bridge : une extension Chrome qui envoie une entreprise consultée sur LinkedIn vers le CRM Attio, sans doublon. Outil interne, code privé."
+  },
+  "ouverture": {
+    "kicker": "Besoin 04 · Automatisation et workflows IA",
+    "lede": "Une extension Chrome envoie l’entreprise consultée sur LinkedIn vers sa fiche Attio.",
+    "enLigne": "Outil interne · code privé",
+    "illustration": "Illustration : entreprise fictive",
+    "titre": [
+      "Attio",
+      "Bridge"
+    ],
+    "portsLegende": "ENTRÉE · SORTIE",
+    "defiler": "Faites défiler",
+    "plaque": {
+      "alt": "Schéma : une page entreprise dans le navigateur, le pont, puis la fiche dans le CRM.",
+      "navigateur": "NAVIGATEUR",
+      "pont": "PONT",
+      "crm": "CRM",
+      "schema": "SCHÉMA"
+    }
+  },
+  "besoin": {
+    "kicker": "02 · Le besoin",
+    "titre": "Trouvée dans le navigateur, recopiée dans le CRM.",
+    "lede": "Recopier à la main, c’est risquer deux fois la même fiche.",
+    "numero": "02",
+    "ecranA": {
+      "url": "Entreprises consultées"
+    },
+    "ecranB": {
+      "url": "CRM · Entreprises"
+    },
+    "entetes": [
+      "Nom",
+      "Domaine"
+    ],
+    "doublon": "doublon",
+    "illustration": "Illustration · données fictives",
+    "entreprises": [
+      {
+        "sigle": "SK",
+        "nom": "Studio Kelvin",
+        "detail": "studio-kelvin.example"
+      },
+      {
+        "sigle": "AC",
+        "nom": "Atelier Cobalt",
+        "detail": "atelier-cobalt.example"
+      },
+      {
+        "sigle": "MA",
+        "nom": "Maison Ardoise",
+        "detail": "maison-ardoise.example"
+      },
+      {
+        "sigle": "AC",
+        "nom": "Atelier Cobalt",
+        "detail": "déjà vue"
+      }
+    ]
+  },
+  "outil": {
+    "description": "Un clic envoie l’entreprise au pont, qui écarte le doublon.",
+    "numero": "03",
+    "etiquette": "L’outil fonctionne",
+    "suiteSr": " : de la page à la fiche",
+    "illustrationLongue": "Illustration · données fictives",
+    "illustrationMobile": "Illustration · données fictives",
+    "illustrationCourte": "Illustration · données fictives",
+    "navigateur": {
+      "url": "linkedin.com/company/atelier-cobalt",
+      "sigle": "AC",
+      "nom": "Atelier Cobalt",
+      "sousTitre": "Menuiserie",
+      "site": "atelier-cobalt.example",
+      "statutA": "Not in Attio",
+      "statutC": "Synced with Attio",
+      "boutonA": "Add to Attio",
+      "boutonB": "Syncing...",
+      "texteA": "Sync this company.",
+      "texteC": "Already in Attio.",
+      "lien": "View in Attio →"
+    },
+    "pont": {
+      "titre": "PONT",
+      "sousTitre": "Contrôle",
+      "controles": [
+        {
+          "q": "Connue ?",
+          "r": "non"
+        },
+        {
+          "q": "Même domaine ?",
+          "r": "oui"
+        },
+        {
+          "q": "Fiche",
+          "r": "mise à jour"
+        }
+      ],
+      "bac": "Doublons",
+      "bacEtat": "1 écarté"
+    },
+    "crm": {
+      "url": "CRM · Entreprises",
+      "entetes": [
+        "Nom",
+        "Domaine"
+      ],
+      "maj": "mise à jour",
+      "fiche": "Fiche",
+      "champs": [
+        "Nom",
+        "Domaine"
+      ],
+      "unique": "Une seule fiche",
+      "lignes": [
+        {
+          "nom": "Studio Kelvin",
+          "domaine": "studio-kelvin.example"
+        },
+        {
+          "nom": "Atelier Cobalt",
+          "domaine": "atelier-cobalt.example"
+        },
+        {
+          "nom": "Maison Ardoise",
+          "domaine": "maison-ardoise.example"
+        },
+        {
+          "nom": "Brasserie Orme",
+          "domaine": "brasserie-orme.example"
+        },
+        {
+          "nom": "Électro Sillon",
+          "domaine": "electro-sillon.example"
+        },
+        {
+          "nom": "Librairie Sextant",
+          "domaine": "librairie-sextant.example"
+        }
+      ]
+    },
+    "jetons": {
+      "doublon": "même domaine : doublon"
+    },
+    "legendes": [
+      {
+        "k": "1 · NAVIGATEUR",
+        "t": "Une entreprise est consultée.",
+        "d": "Elle n’est pas encore dans Attio."
+      },
+      {
+        "k": "2 · EXTENSION",
+        "t": "Un clic suffit.",
+        "d": "Son nom et son site partent vers le pont."
+      },
+      {
+        "k": "3 · PONT",
+        "t": "Elle traverse le pont.",
+        "d": "Il cherche le même domaine dans Attio."
+      },
+      {
+        "k": "4 · DOUBLON",
+        "t": "Le doublon est écarté.",
+        "d": "La fiche existante est mise à jour."
+      },
+      {
+        "k": "5 · CRM",
+        "t": "La fiche est à jour.",
+        "d": "Attio renvoie son identifiant."
+      },
+      {
+        "k": "RÉSULTAT",
+        "t": "La fiche s’ouvre.",
+        "d": "Un lien direct, aussi aux visites suivantes."
+      }
+    ]
+  },
+  "livre": {
+    "coupe": {
+      "nom": "Nomenclature",
+      "reperes": "03 → 04"
+    },
+    "kicker": "04 · Livré",
+    "titre": "Ce qui a été livré.",
+    "liste": [
+      "Une extension Chrome : un panneau sur les pages entreprise de LinkedIn",
+      "Un pont qui vérifie la connexion et synchronise",
+      "La mémoire des entreprises déjà reliées",
+      "La gestion des doublons et le lien vers la fiche"
+    ],
+    "feuille": {
+      "titre": "Feuille de brassage",
+      "lignes": [
+        {
+          "code": "Connexion",
+          "sens": "pont",
+          "detail": "Vérifie la clé Attio."
+        },
+        {
+          "code": "État",
+          "sens": "pont",
+          "detail": "Connecté ?"
+        },
+        {
+          "code": "Vérification",
+          "sens": "pont",
+          "detail": "Déjà reliée ?"
+        },
+        {
+          "code": "Synchronisation",
+          "sens": "pont",
+          "detail": "Écrit la fiche."
+        },
+        {
+          "code": "Correspondance",
+          "sens": "Attio",
+          "detail": "Même domaine, une seule fiche."
+        }
+      ],
+      "legende": "Aucune donnée réelle."
+    }
+  },
+  "suite": {
+    "kicker": "05 · La suite",
+    "titre": [
+      "Un pont entre",
+      "deux de vos",
+      "outils ?"
+    ],
+    "description": "30 minutes, en visio.",
+    "reserver": "Réserver un appel",
+    "nouvelOnglet": " (nouvel onglet)",
+    "anneau": "30 MINUTES · EN VISIO · SANS ENGAGEMENT ·",
+    "suivant": {
+      "label": "Projet suivant",
+      "nom": "Niko' Life Rent"
+    }
+  }
+}

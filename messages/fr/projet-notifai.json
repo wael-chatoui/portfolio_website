@@ -1,83 +1,77 @@
 {
   "meta": {
     "titre": "Notifai : une assistante IA pour salons de beauté | Wael Chatoui",
-    "description": "Notifai : Nora répond aux clientes d’un salon de beauté sur Instagram et WhatsApp, et les fait réserver. Application web et mobile, messagerie IA, agendas synchronisés."
+    "description": "Notifai : Nora répond aux clientes d’un salon de beauté sur Instagram et WhatsApp et les fait réserver. Application web et mobile."
   },
   "ouverture": {
     "kicker": "Besoin 02 · SaaS et applications IA",
     "titre": "Notifai",
-    "lede": "Nora répond aux clientes d’un salon de beauté sur Instagram et WhatsApp, et les fait réserver.",
+    "lede": "Nora répond aux clientes d’un salon de beauté sur Instagram et WhatsApp et les fait réserver.",
     "enLigne": "notifai.fr · en ligne",
-    "illustration": "Illustration : le salon est fictif",
+    "illustration": "Illustration : salon fictif",
     "defiler": "Faites défiler"
   },
   "besoin": {
     "kicker": "02 · Le besoin",
     "titre": "Les messages n’attendent pas la fin de la prestation.",
-    "lede": "Les gérantes de salon perdent des réservations faute de pouvoir répondre aux messages pendant leurs prestations.",
-    "notifications": [
-      "Maëlle, Instagram : Bonjour, avez-vous de la place samedi ?",
-      "Louise, WhatsApp : Puis-je décaler mon rendez-vous ?",
-      "Yasmine, Instagram : Quel est le prix d’une pose de cils ?",
-      "Chloé, WhatsApp : Vous ouvrez à quelle heure jeudi ?"
-    ],
+    "lede": "Une gérante de salon ne peut pas répondre pendant qu’elle travaille, et des réservations se perdent.",
     "numero": "02"
   },
   "outil": {
     "etiquette": "L’outil fonctionne",
     "numero": "03",
     "suiteSr": " : du message au rendez-vous",
-    "description": "Scène illustrée, personnes et messages fictifs : dans un salon fermé la nuit, un téléphone reçoit un message Instagram d’une cliente, Nora y répond et propose deux créneaux, la cliente choisit 15 h 00, le rendez-vous se pose dans l’agenda, puis la pièce s’éclaire.",
+    "description": "Scène illustrée, personnes et messages fictifs : un message Instagram arrive après la fermeture du salon, Nora propose deux créneaux, la cliente choisit 15 h 00 et le rendez-vous apparaît dans l’agenda.",
     "cabine": "En cabine",
     "illustrationTel": "Illustration · cliente et messages fictifs",
     "illustrationPlat": "Illustration : cliente et messages fictifs",
     "legendes": [
       {
-        "k": "22 H 47 · SALON FERMÉ",
+        "k": "22 H 47 · SALON FERMÉ",
         "t": "Un message arrive.",
-        "d": "Une cliente écrit sur Instagram, après la fermeture."
+        "d": "Une cliente écrit sur Instagram."
       },
       {
-        "k": "ÉTAPE 1 · LA CLIENTE",
+        "k": "ÉTAPE 1",
         "t": "Elle demande une place.",
-        "d": "Samedi, pour une pose de vernis semi-permanent."
+        "d": "Samedi, pour un vernis semi-permanent."
       },
       {
-        "k": "ÉTAPE 2 · NORA",
+        "k": "ÉTAPE 2",
         "t": "Nora répond.",
-        "d": "Elle répond sur Instagram et propose deux créneaux."
+        "d": "Elle propose deux créneaux."
       },
       {
-        "k": "ÉTAPE 3 · LE CRÉNEAU",
+        "k": "ÉTAPE 3",
         "t": "Elle choisit 15 h 00.",
-        "d": "Un seul message suffit, sans appeler le salon."
+        "d": "Un message suffit, sans appeler le salon."
       },
       {
-        "k": "ÉTAPE 4 · L’AGENDA",
+        "k": "ÉTAPE 4",
         "t": "Le rendez-vous est posé.",
-        "d": "Il apparaît dans l’agenda du salon, synchronisé avec Planity, Fresha ou Treatwell."
+        "d": "Il apparaît dans l’agenda du salon."
       },
       {
         "k": "RÉSULTAT",
         "t": "Le salon était fermé.",
-        "d": "La cliente a son rendez-vous, sans avoir appelé le salon."
+        "d": "La cliente a son rendez-vous."
       }
     ],
     "vignettes": [
-      "Écran verrouillé : une notification Instagram arrive à 22 h 47.",
+      "Écran verrouillé : une notification Instagram arrive à 22 h 47.",
       "Conversation Instagram : Maëlle demande une place samedi.",
-      "Nora, assistante IA, propose 10 h 30 ou 15 h 00 samedi.",
-      "La cliente choisit le créneau de 15 h 00.",
-      "Agenda du salon : le rendez-vous de Maëlle est posé à 15 h 00.",
+      "Nora propose 10 h 30 ou 15 h 00 samedi.",
+      "La cliente choisit 15 h 00.",
+      "Agenda du salon : le rendez-vous de Maëlle est posé à 15 h 00.",
       "Le même agenda, pièce éclairée."
     ],
     "transcript": {
       "titre": "Conversation illustrée (fictive)",
       "lignes": [
-        "Maëlle D., sur Instagram : Bonjour, avez-vous de la place samedi pour une pose de vernis semi-permanent ?",
-        "Nora, assistante IA : Bonjour Maëlle, oui, il reste deux créneaux samedi : 10 h 30 ou 15 h 00. Lequel vous convient ?",
-        "Maëlle D. : 15 h 00",
-        "Nora, assistante IA : C’est noté pour samedi à 15 h 00. À samedi, Maëlle !"
+        "Maëlle D., sur Instagram : Bonjour, avez-vous de la place samedi pour un vernis semi-permanent ?",
+        "Nora : Bonjour Maëlle, il reste deux créneaux samedi. Lequel vous convient ?",
+        "Maëlle D. : 15 h 00",
+        "Nora : C’est noté pour samedi à 15 h 00. À samedi !"
       ]
     }
   },
@@ -86,69 +80,57 @@
     "jour": "Vendredi",
     "banniere": {
       "app": "Instagram",
-      "temps": "à l’instant",
-      "texte": "Maëlle D. vous a envoyé un message"
+      "texte": "Nouveau message de Maëlle D."
     },
     "notifs": [
       {
         "nom": "Maëlle",
-        "app": "Instagram",
-        "temps": "il y a 3 min",
-        "texte": "Bonjour, avez-vous de la place samedi ?"
+        "texte": "Une place samedi ?"
       },
       {
         "nom": "Louise",
-        "app": "WhatsApp",
-        "temps": "il y a 12 min",
-        "texte": "Puis-je décaler mon rendez-vous ?"
+        "texte": "Décaler mon rendez-vous ?"
       },
       {
         "nom": "Yasmine",
-        "app": "Instagram",
-        "temps": "il y a 25 min",
-        "texte": "Quel est le prix d’une pose de cils ?"
+        "texte": "Prix des cils ?"
       },
       {
         "nom": "Chloé",
-        "app": "WhatsApp",
-        "temps": "il y a 41 min",
-        "texte": "Vous ouvrez à quelle heure jeudi ?"
+        "texte": "Horaires jeudi ?"
       }
     ],
     "contact": {
       "nom": "Maëlle D.",
-      "app": "Instagram",
       "initiale": "M"
     },
     "messages": {
-      "c1": "Bonjour, avez-vous de la place samedi pour une pose de vernis semi-permanent ?",
-      "n1": "Bonjour Maëlle, oui, il reste deux créneaux samedi : 10 h 30 ou 15 h 00. Lequel vous convient ?",
-      "c2": "15 h 00",
-      "n2": "C’est noté pour samedi à 15 h 00. À samedi, Maëlle !"
+      "c1": "Bonjour, avez-vous de la place samedi pour un vernis semi-permanent ?",
+      "n1": "Bonjour Maëlle, il reste deux créneaux samedi. Lequel vous convient ?",
+      "c2": "15 h 00",
+      "n2": "C’est noté pour samedi à 15 h 00. À samedi !"
     },
-    "nora": "Nora, assistante IA",
+    "nora": "Nora",
     "creneaux": [
-      "10 h 30",
-      "15 h 00"
+      "10 h 30",
+      "15 h 00"
     ],
     "agenda": {
       "jour": "Samedi",
-      "titre": "Agenda du salon",
       "heures": [
         "10:00",
-        "11:00",
+        "",
         "12:00",
-        "13:00",
+        "",
         "14:00",
-        "15:00",
+        "",
         "16:00"
       ],
       "carte": {
         "nom": "Maëlle D.",
-        "soin": "Pose de vernis semi-permanent",
+        "soin": "Vernis semi-permanent",
         "ok": "posé"
-      },
-      "sync": "Synchronisé : Planity, Fresha, Treatwell"
+      }
     }
   },
   "livre": {
@@ -156,27 +138,18 @@
     "titre": "Ce qui a été livré.",
     "liste": [
       "Application web et mobile",
-      "Messagerie IA sur Instagram et WhatsApp",
-      "Synchronisation des agendas Planity, Fresha et Treatwell",
+      "Réponses sur Instagram et WhatsApp",
+      "Agendas synchronisés",
       "Administration des salons"
-    ],
-    "technologies": "Technologies",
-    "tags": [
-      "React",
-      "TypeScript",
-      "Node.js",
-      "PostgreSQL",
-      "AI / LLMs",
-      "Capacitor"
     ],
     "coupe": {
       "nom": "Coupe A-A",
       "reperes": "03 → 04"
     },
-    "legende": "Captures du site public notifai.fr",
+    "legende": "Le site public notifai.fr",
     "captures": {
-      "accueil": "Capture du site public notifai.fr sur ordinateur : le titre de l’accueil et le bouton Réserver un appel.",
-      "mobile": "Capture du site public notifai.fr sur mobile : la section Comment ça marche."
+      "accueil": "Le site public notifai.fr sur ordinateur : le titre de l’accueil et le bouton Réserver un appel.",
+      "mobile": "Le site public notifai.fr sur mobile : la section Comment ça marche."
     }
   },
   "suite": {
@@ -184,9 +157,9 @@
     "titre": [
       "Un outil",
       "comme celui-ci",
-      "pour votre métier ?"
+      "pour votre métier ?"
     ],
-    "description": "30 minutes, en visio, sans engagement. Choisissez un créneau sur Calendly.",
+    "description": "30 minutes en visio, sans engagement.",
     "reserver": "Réserver un appel",
     "nouvelOnglet": " (nouvel onglet)",
     "voir": "Voir notifai.fr",

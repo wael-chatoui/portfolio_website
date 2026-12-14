@@ -12,6 +12,10 @@ type Props = {
   Effets: ComponentType<{ besoins: string[] }>;
   /** id of an element that exists late in the page: the first paint waits for it (link rel=expect). */
   attendre: string;
+  /** Label of the back link of the bar when the project is not listed under "Réalisations" (e.g. "Produits"). */
+  retour?: string;
+  /** Optional labels of the scenes marker that replace the shared ones (e.g. own products: livre = "Ce qui existe"). */
+  scenes?: Partial<Record<'ouverture' | 'besoin' | 'outil' | 'livre' | 'suite', string>>;
   children: React.ReactNode;
 };
 
@@ -21,12 +25,12 @@ type Props = {
  * the page theme is carried by html[data-projet="<slug>"], set before first paint by the head script.
  * Write body-level CSS as `html[data-projet="<slug>"] body{...}`.
  */
-export default async function PageProjet({ slug, besoin, Effets, attendre, children }: Props) {
+export default async function PageProjet({ slug, besoin, Effets, attendre, retour, scenes, children }: Props) {
   const p = await getTranslations('parcours');
   const besoins = [1, 2, 3, 4].map((n) => p(`besoins.${n}`));
   return (
     <>
-      <BarreProjet slug={slug} besoin={besoin} />
+      <BarreProjet slug={slug} besoin={besoin} retour={retour} scenes={scenes} />
       <main id="contenu">{children}</main>
       <Effets besoins={besoins} />
       <FinDePage id={attendre} marqueur={false} />

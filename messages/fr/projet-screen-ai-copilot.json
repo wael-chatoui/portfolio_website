@@ -1,1 +1,170 @@
-{}
+{
+  "meta": {
+    "titre": "Screen AI Copilot : un assistant vocal qui lit l’écran | Wael Chatoui",
+    "description": "Screen AI Copilot : un assistant vocal. Vous posez une question à voix haute, il regarde votre écran et répond à voix haute. Prototype en pause, code public."
+  },
+  "ouverture": {
+    "kicker": "Projet open source",
+    "pre": "Screen AI",
+    "nom": "Copilot",
+    "lede": "Un assistant qui écoute votre question, regarde votre écran et vous répond à voix haute.",
+    "puces": [
+      "Prototype, en pause",
+      "Code public"
+    ],
+    "defiler": "Faites défiler"
+  },
+  "besoin": {
+    "kicker": "02 · Le besoin",
+    "titre": "Demander ce que l’on voit à l’écran.",
+    "lede": "Vous posez la question à voix haute, l’assistant lit l’écran à votre place.",
+    "questionsTitre": "Questions types",
+    "questions": [
+      "Which app is open?",
+      "Can you read this?",
+      "What error is this?",
+      "What’s on screen?"
+    ]
+  },
+  "outil": {
+    "etiquette": "L’outil fonctionne",
+    "numero": "03",
+    "suiteSr": " : de la question à la réponse parlée",
+    "description": "Illustration fictive : une personne demande à voix haute quelle erreur s’affiche. L’assistant capture l’écran, où le disque est plein, l’envoie à une IA, puis lit la réponse à voix haute.",
+    "illustrationBureau": "Illustration · question et écran fictifs",
+    "illustrationPlat": "Illustration : question et écran fictifs",
+    "legendes": [
+      {
+        "k": "Étape 1 · La voix",
+        "t": "Vous posez la question.",
+        "d": "Le micro l’écoute et la transcrit."
+      },
+      {
+        "k": "Étape 2 · L’écran",
+        "t": "L’écran est capturé.",
+        "d": "L’assistant prend une image de l’écran."
+      },
+      {
+        "k": "Étape 3 · L’analyse",
+        "t": "L’IA regarde.",
+        "d": "L’image et la question partent ensemble."
+      },
+      {
+        "k": "Étape 4 · La réponse",
+        "t": "La réponse est parlée.",
+        "d": "Le texte revient et une voix le lit."
+      },
+      {
+        "k": "Et ensuite",
+        "t": "La boucle repart.",
+        "d": "L’assistant écoute de nouveau, jusqu’à ce que vous disiez « exit »."
+      }
+    ],
+    "vignettes": [
+      {
+        "label": "Le terminal affiche la question transcrite, au-dessus d’une fenêtre d’erreur fictive."
+      },
+      {
+        "label": "Un balayage lumineux parcourt l’écran : la capture est en cours."
+      },
+      {
+        "label": "Le message envoyé à l’IA : une image et la question."
+      },
+      {
+        "label": "Le terminal affiche la réponse, lue à voix haute.",
+        "d": "Une voix lit la réponse. Puis la boucle repart."
+      }
+    ]
+  },
+  "ecran": {
+    "editeur": "Editor",
+    "heure": "23:12",
+    "fichier": "report.md",
+    "erreurTitre": "Error",
+    "erreurMessage": "Disk full.",
+    "ok": "OK",
+    "capture": "PNG",
+    "commande": "Terminal",
+    "terminal": [
+      "Ready.",
+      "Listening...",
+      "Processing...",
+      "You: What error?",
+      "Capturing...",
+      "Asking AI...",
+      "AI: The file",
+      "can’t be saved:",
+      "disk is full."
+    ],
+    "requete": {
+      "url": "To the AI",
+      "cleImage": "image",
+      "valeurImage": "[screenshot]",
+      "cleTexte": "text",
+      "valeurTexte": "What error?"
+    }
+  },
+  "livre": {
+    "kicker": "04 · Ce qui a été livré",
+    "titre": "Six fichiers, une boucle.",
+    "description": "Le dépôt est public et tient en 393 lignes, un fichier par tâche.",
+    "sortie": {
+      "label": "Sortie du programme au démarrage, avec une question fictive",
+      "lignes": [
+        "Screen AI Assistant",
+        "Microphone ready.",
+        "Ready! Speak your question.",
+        "Listening...",
+        "Processing...",
+        "You: What error?",
+        "Capturing...",
+        "Asking AI..."
+      ],
+      "tampon": {
+        "label": "Statut : prototype, en pause",
+        "a": "Prototype",
+        "b": "En pause"
+      },
+      "legende": "Question fictive"
+    },
+    "chaine": {
+      "label": "Le trajet d’une question",
+      "etapes": [
+        {
+          "t": "La voix",
+          "d": "Écoute le micro pendant 10 secondes."
+        },
+        {
+          "t": "L’écran",
+          "d": "Capture l’écran principal."
+        },
+        {
+          "t": "L’analyse",
+          "d": "Envoie l’image et la question à l’IA."
+        },
+        {
+          "t": "La réponse",
+          "d": "Lit le texte à voix haute. La clé d’accès reste hors du dépôt."
+        }
+      ]
+    }
+  },
+  "suite": {
+    "kicker": "05 · La suite",
+    "titre": [
+      "Une idée",
+      "à tester en",
+      "prototype ?"
+    ],
+    "description": "30 minutes, en visio, sans engagement.",
+    "reserver": "Réserver un appel",
+    "nouvelOnglet": " (nouvel onglet)",
+    "voir": "Voir le code",
+    "fine": "Code public. Prototype en pause.",
+    "anneau": "VOIX · ÉCRAN · RÉPONSE · VOIX · ÉCRAN · RÉPONSE ·",
+    "suivant": {
+      "label": "Projet suivant",
+      "nom": "Notifai"
+    }
+  }
+}

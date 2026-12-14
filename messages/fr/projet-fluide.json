@@ -1,1 +1,174 @@
-{}
+{
+  "meta": {
+    "titre": "Fluide, un carnet de musculation qui garde le fil",
+    "description": "Fluide est un de mes produits : un carnet de musculation en ligne où le volume se recalcule à chaque série modifiée, et où le fil tient quand la semaine change."
+  },
+  "retour": "Produits",
+  "ouverture": {
+    "kicker": "Un de mes produits",
+    "titre": "Fluide.",
+    "lede": "Un carnet de musculation pour vos séances libres et vos programmes. Chaque série reste lisible, même quand votre entraînement change. Il s’utilise sur téléphone comme sur ordinateur, et le site est en français.",
+    "enLigne": "En ligne, en français",
+    "illustration": "Séries fictives de la démonstration",
+    "defiler": "Faites défiler"
+  },
+  "maquette": {
+    "titre": "Une séance, à votre façon.",
+    "type": "Séance libre",
+    "donnees": "Données fictives",
+    "ex1": "Exercice 1",
+    "ex2": "Exercice 2",
+    "n1": "Développé couché",
+    "n2": "Rowing",
+    "reps": "Reps",
+    "charge": "Charge, kg",
+    "tabExo": "Par exercice",
+    "tabMuscle": "Par muscle",
+    "pect": "Pectoraux",
+    "dors": "Dorsaux",
+    "total": "Volume externe total",
+    "kg": "kg",
+    "seances": "3 séances fictives · 1 série par séance",
+    "lire": "Lire",
+    "seance": "Séance",
+    "repsCourt": "reps",
+    "plus": "Plus lourd. Un autre équilibre."
+  },
+  "besoin": {
+    "kicker": "Le besoin",
+    "titre": "Votre semaine change.",
+    "lede": "Un exercice remplacé, une séance ajoutée, une semaine décalée. Pour garder le fil, il faut retrouver les séries réellement faites, avec leur charge et leurs répétitions. Le site le dit en une phrase : une série aujourd’hui, un repère pour la suite.",
+    "changements": [
+      {
+        "t": "Un exercice remplacé",
+        "d": "Dans une séance, un exercice prend la place d’un autre. Les séries déjà enregistrées restent dans le carnet, avec leur charge et leurs répétitions."
+      },
+      {
+        "t": "Une séance ajoutée",
+        "d": "Une séance de plus entre dans la semaine. Les séries réellement faites se retrouvent, séance par séance."
+      },
+      {
+        "t": "Une semaine décalée",
+        "d": "Quand la semaine se décale, le carnet garde ce qui a été fait. Seul le calendrier bouge."
+      }
+    ],
+    "illustration": "Illustration : une semaine inventée, avec des séances libres et leurs exercices",
+    "jours": [
+      "Lun.",
+      "Mar.",
+      "Mer.",
+      "Jeu.",
+      "Ven.",
+      "Sam.",
+      "Dim."
+    ],
+    "tuiles": {
+      "pect": {
+        "nom": "Séance libre",
+        "avant": "Développé couché",
+        "apres": "Rowing"
+      },
+      "dos": {
+        "nom": "Séance libre",
+        "exos": "Développé couché, Rowing"
+      },
+      "bras": {
+        "nom": "Séance libre",
+        "exos": "Développé couché"
+      }
+    }
+  },
+  "outil": {
+    "etiquette": "L’outil au travail",
+    "description": "Quatre étapes dans la carte de démonstration : modifier une série, lire le volume par muscle, parcourir la progression, comprendre le total.",
+    "illustrationPlat": "Démonstration : séries fictives",
+    "legendes": [
+      {
+        "k": "01 · Saisir",
+        "t": "Une série, deux chiffres",
+        "d": "Vous notez les répétitions et la charge. Le volume se recalcule dès qu’un chiffre change : ici, 10 répétitions deviennent 12 et le total passe de 380 à 420 kg. Le total de la séance se met à jour tout seul. Les données de la démonstration sont fictives et rien n’y est enregistré."
+      },
+      {
+        "k": "02 · Lire",
+        "t": "Par exercice ou par muscle",
+        "d": "Chaque exercice appartient à un groupe musculaire, que vous pouvez modifier. Le même total se lit de l’une ou l’autre façon, avec le volume de chaque exercice ou de chaque groupe. Pectoraux et dorsaux, par exemple, donnent chacun leur total. Un bouton remet la démonstration à zéro quand on veut repartir du début."
+      },
+      {
+        "k": "03 · Suivre",
+        "t": "Séance après séance",
+        "d": "La frise garde les séries d’un même exercice, séance après séance. Le bouton Lire les passe en revue une à une : 200, 240, puis 225 kg. Les trois séances de la démonstration sont fictives, avec une seule série chacune."
+      },
+      {
+        "k": "04 · Comprendre",
+        "t": "Un total ne dit pas tout",
+        "d": "La séance 3 pèse moins lourd, mais la charge est montée à 22,5 kg. Le volume, c’est la somme des répétitions multipliées par les charges, et il ne dit pas tout. L’effort ressenti (RPE) reste facultatif. Les chiffres affichés viennent de la démonstration, pas d’une vraie séance."
+      }
+    ]
+  },
+  "livre": {
+    "kicker": "Ce qui existe aujourd’hui",
+    "titre": "Le carnet est en ligne.",
+    "entrees": [
+      {
+        "k": "Ce que vous faites",
+        "t": "Séances et volume",
+        "d": "Vous notez vos séries en séance libre ou en programme, sur téléphone et sur ordinateur. Le volume se lit par exercice et par muscle, et un exercice se suit d’une séance à l’autre. Le muscle principal de chaque exercice se modifie, et l’effort ressenti (RPE) est facultatif. Le site annonce aussi des notes, un historique, des programmes manuels, une sauvegarde et un export des données."
+      },
+      {
+        "k": "Comment on entre",
+        "t": "La démo, puis le compte",
+        "d": "La démonstration s’essaie sans compte, depuis la page d’accueil du site, et n’enregistre rien. Pour tenir un carnet, il faut un compte : une adresse email et un mot de passe. Le site est en français seulement et se lit aussi bien sur téléphone que sur ordinateur."
+      },
+      {
+        "k": "Ce que ça coûte",
+        "t": "Gratuit, sans carte",
+        "d": "Le carnet est gratuit et ne demande pas de carte bancaire. Deux rapports sont en pré-lancement, gratuits pour le moment."
+      }
+    ],
+    "prix": {
+      "titre": "Rapports prévus",
+      "lignes": [
+        {
+          "n": "Analyses avancées",
+          "p": "1,49 € / mois"
+        },
+        {
+          "n": "Progression",
+          "p": "1,49 € / mois"
+        },
+        {
+          "n": "Les deux",
+          "p": "2,98 € / mois"
+        }
+      ],
+      "note": "Prix provisoires, tels que le site les annonce."
+    },
+    "captures": {
+      "demo": "Capture de la démonstration de Fluide sur téléphone : la frise de progression du développé couché.",
+      "tarifs": "Capture de la page des tarifs de Fluide sur téléphone.",
+      "accueil": "Capture de la page d’accueil de Fluide sur téléphone : le titre et l’accès à la démonstration."
+    },
+    "legende": "Captures du site public, en français"
+  },
+  "suite": {
+    "kicker": "La suite",
+    "titre": [
+      "Les rapports",
+      "arrivent."
+    ],
+    "description": "Analyses avancées et Progression sont en pré-lancement : gratuits aujourd’hui, prévus à 1,49 € par mois chacun. Le carnet, lui, s’essaie déjà : la démonstration montre le calcul du volume et la frise de progression avec des séries fictives.",
+    "reserver": "Réserver un appel",
+    "nouvelOnglet": " (nouvel onglet)",
+    "voir": "Essayer Fluide",
+    "fine": "Démonstration sans compte. Elle reste sur la page et ne crée ni compte ni séance dans votre carnet.",
+    "anneau": "ESSAYER LA DÉMONSTRATION · SANS COMPTE ·",
+    "suivant": {
+      "label": "Présentation suivante",
+      "nom": "Motapli"
+    }
+  },
+  "marqueur": {
+    "outil": "L’outil au travail",
+    "livre": "Ce qui existe"
+  }
+}

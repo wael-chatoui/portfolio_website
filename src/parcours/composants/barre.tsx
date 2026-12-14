@@ -65,7 +65,7 @@ const SCENES = ['ouverture', 'besoin', 'outil', 'livre', 'suite'] as const;
  * `besoin` (1-4) colours the marker (data-besoin). `slug` lets the back link return to the project row on the home.
  * Links keep data-vers="gauche": the slide transition (public/parcours/transition.js) reads it.
  */
-export async function BarreProjet({ slug, besoin }: { slug: string; besoin: 1 | 2 | 3 | 4 }) {
+export async function BarreProjet({ slug, besoin, retour, scenes }: { slug: string; besoin: 1 | 2 | 3 | 4; retour?: string; scenes?: Partial<Record<(typeof SCENES)[number], string>> }) {
   const t = await getTranslations('parcours');
   const langue = await selecteurLangue();
   return (
@@ -75,7 +75,7 @@ export async function BarreProjet({ slug, besoin }: { slug: string; besoin: 1 | 
           <svg viewBox="0 0 18 18" aria-hidden="true" focusable="false">
             <path d="M16 9H3m5-5L3 9l5 5" fill="none" stroke="currentColor" strokeWidth="1.6" />
           </svg>
-          <span>{t('retour')}</span>
+          <span>{retour ?? t('retour')}</span>
         </a>
         <a className="marque pj-marque" href="/" data-vers="gauche" aria-label={t('marqueAccueil')} data-court={t('marqueCourt')}>
           <span className="marque-nom">{t('marque')}</span>
@@ -83,9 +83,9 @@ export async function BarreProjet({ slug, besoin }: { slug: string; besoin: 1 | 
         <nav className="repere" id="repere" aria-label={t('scenes.repere')}>
           {SCENES.map((s) => (
             <a key={s} href={`#${s}`} data-besoin={besoin}>
-              <span className="rp-n">{t(`scenes.${s}`)}</span>
+              <span className="rp-n">{scenes?.[s] ?? t(`scenes.${s}`)}</span>
               <i className="rp-led" aria-hidden="true" />
-              <span className="rp-t" aria-hidden="true">{t(`scenes.${s}`)}</span>
+              <span className="rp-t" aria-hidden="true">{scenes?.[s] ?? t(`scenes.${s}`)}</span>
             </a>
           ))}
         </nav>

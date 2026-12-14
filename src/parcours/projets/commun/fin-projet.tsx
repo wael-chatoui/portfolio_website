@@ -18,6 +18,8 @@ type Props = {
   fine?: string;
   /** Class of the small mention when it differs from <prefix>-fine. */
   fineClasse?: string;
+  /** When true (and `voir` is set), the product link is the main button and the booking link becomes the secondary one. */
+  produitEnPremier?: boolean;
   suivant: { slug: string; nom: string; label: string };
   /** Decoration placed before the content (sun, wall...). */
   decor?: ReactNode;
@@ -36,7 +38,7 @@ const FLECHE_EXTERNE = (
  * The next link is a plain <a> with data-vers="droite" data-projet="<slug>": the slide transition reads both.
  */
 export default function FinProjet({
-  prefixe: p, kicker, titre, description, reserver, nouvelOnglet, bouton = 'btn', voir, fine, fineClasse, suivant, decor, children,
+  prefixe: p, kicker, titre, description, reserver, nouvelOnglet, bouton = 'btn', voir, fine, fineClasse, produitEnPremier, suivant, decor, children,
 }: Props) {
   return (
     <section id="suite" className={`pj-fin ${p}-s5`} data-scene data-theme="papier" aria-labelledby={`${p}-h5`}>
@@ -53,25 +55,43 @@ export default function FinProjet({
         </h2>
         <p className={`${p}-d5`}>{description}</p>
         <div className={`${p}-btns`}>
-          <a className={`${bouton} ${p}-reserver`} href={calendlyUrl} target="_blank" rel="noopener noreferrer">
-            <svg className={`${p}-cal`} viewBox="0 0 20 20" aria-hidden="true">
-              <rect x="2.5" y="4" width="15" height="13" rx="2.5" fill="none" stroke="currentColor" strokeWidth="1.6" />
-              <path d="M2.5 8.2h15M6.5 2.5v3M13.5 2.5v3" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
-            </svg>
-            {reserver}
-            <span className="sr-only">{nouvelOnglet}</span>
-          </a>
-          {voir ? (
-            <div className={`${p}-voir-w`}>
-              <a className={`btn btn-ligne ${p}-voir`} href={voir.url} target="_blank" rel="noopener noreferrer">
-                {voir.label} {FLECHE_EXTERNE}
+          {produitEnPremier && voir ? (
+            <>
+              <div className={`${p}-voir-w`}>
+                <a className={`${bouton} ${p}-voir ${p}-principal`} href={voir.url} target="_blank" rel="noopener noreferrer">
+                  {voir.label} {FLECHE_EXTERNE}
+                  <span className="sr-only">{nouvelOnglet}</span>
+                </a>
+                {fine ? <p className={`${fineClasse ?? `${p}-fine`} etiquette`}>{fine}</p> : null}
+              </div>
+              <a className={`btn btn-ligne ${p}-reserver`} href={calendlyUrl} target="_blank" rel="noopener noreferrer">
+                {reserver}
                 <span className="sr-only">{nouvelOnglet}</span>
               </a>
-              {fine ? <p className={`${fineClasse ?? `${p}-fine`} etiquette`}>{fine}</p> : null}
-            </div>
-          ) : fine ? (
-            <p className={`${fineClasse ?? `${p}-fine`} etiquette`}>{fine}</p>
-          ) : null}
+            </>
+          ) : (
+            <>
+            <a className={`${bouton} ${p}-reserver`} href={calendlyUrl} target="_blank" rel="noopener noreferrer">
+              <svg className={`${p}-cal`} viewBox="0 0 20 20" aria-hidden="true">
+                <rect x="2.5" y="4" width="15" height="13" rx="2.5" fill="none" stroke="currentColor" strokeWidth="1.6" />
+                <path d="M2.5 8.2h15M6.5 2.5v3M13.5 2.5v3" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+              </svg>
+              {reserver}
+              <span className="sr-only">{nouvelOnglet}</span>
+            </a>
+            {voir ? (
+              <div className={`${p}-voir-w`}>
+                <a className={`btn btn-ligne ${p}-voir`} href={voir.url} target="_blank" rel="noopener noreferrer">
+                  {voir.label} {FLECHE_EXTERNE}
+                  <span className="sr-only">{nouvelOnglet}</span>
+                </a>
+                {fine ? <p className={`${fineClasse ?? `${p}-fine`} etiquette`}>{fine}</p> : null}
+              </div>
+            ) : fine ? (
+              <p className={`${fineClasse ?? `${p}-fine`} etiquette`}>{fine}</p>
+            ) : null}
+            </>
+          )}
         </div>
         {children}
       </div>

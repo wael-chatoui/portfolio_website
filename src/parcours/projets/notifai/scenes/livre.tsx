@@ -5,7 +5,6 @@ import { getTranslations } from 'next-intl/server';
 export default async function Livre() {
   const t = await getTranslations('projet-notifai');
   const liste = t.raw('livre.liste') as string[];
-  const tags = t.raw('livre.tags') as string[];
   return (
     <section id="livre" className="nf-s4 m-grain" data-scene data-theme="papier" aria-labelledby="nf-h4">
       <div className="nf-coupe" id="nf-coupe" aria-hidden="true">
@@ -21,7 +20,6 @@ export default async function Livre() {
               <li key={l}><span className="nf-n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span><span className="nf-lt">{l}</span></li>
             ))}
           </ol>
-          <ul className="nf-tags" aria-label={t('livre.technologies')}>{tags.map((g) => <li key={g}>{g}</li>)}</ul>
         </div>
         <figure className="nf-ecrans" id="nf-ecrans">
           <div className="nf-bur" id="nf-bur">

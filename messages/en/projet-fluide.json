@@ -1,1 +1,174 @@
-{}
+{
+  "meta": {
+    "titre": "Fluide, a strength-training notebook that keeps the thread",
+    "description": "Fluide is one of my own products: an online strength-training notebook where the volume recomputes with every set you change, and where the thread holds when your week changes."
+  },
+  "retour": "Products",
+  "ouverture": {
+    "kicker": "One of my products",
+    "titre": "Fluide.",
+    "lede": "A strength-training notebook for your free sessions and your programmes. Every set stays readable, even when your training changes. It works on a phone as on a computer, and the site is in French.",
+    "enLigne": "Online, in French only",
+    "illustration": "Made-up sets from the demo",
+    "defiler": "Scroll"
+  },
+  "maquette": {
+    "titre": "A session, your way.",
+    "type": "Free session",
+    "donnees": "Made-up data",
+    "ex1": "Exercise 1",
+    "ex2": "Exercise 2",
+    "n1": "Bench press",
+    "n2": "Row",
+    "reps": "Reps",
+    "charge": "Load, kg",
+    "tabExo": "By exercise",
+    "tabMuscle": "By muscle",
+    "pect": "Chest",
+    "dors": "Back",
+    "total": "Total external volume",
+    "kg": "kg",
+    "seances": "3 made-up sessions · 1 set per session",
+    "lire": "Play",
+    "seance": "Session",
+    "repsCourt": "reps",
+    "plus": "Heavier. A different balance."
+  },
+  "besoin": {
+    "kicker": "The need",
+    "titre": "Your week changes.",
+    "lede": "An exercise swapped, a session added, a week shifted. To keep the thread, you need to find the sets you really did, with their load and their repetitions. The site puts it in one sentence: a set today, a reference point for what comes next.",
+    "changements": [
+      {
+        "t": "An exercise swapped",
+        "d": "Inside a session, one exercise takes the place of another. The sets already logged stay in the notebook, with their load and their repetitions."
+      },
+      {
+        "t": "A session added",
+        "d": "One more session joins the week. The sets you really did can still be found, session by session."
+      },
+      {
+        "t": "A week shifted",
+        "d": "When the week shifts, the notebook keeps what was done. Only the calendar moves."
+      }
+    ],
+    "illustration": "Illustration: a made-up week, with free sessions and their exercises",
+    "jours": [
+      "Mon",
+      "Tue",
+      "Wed",
+      "Thu",
+      "Fri",
+      "Sat",
+      "Sun"
+    ],
+    "tuiles": {
+      "pect": {
+        "nom": "Free session",
+        "avant": "Bench press",
+        "apres": "Row"
+      },
+      "dos": {
+        "nom": "Free session",
+        "exos": "Bench press, Row"
+      },
+      "bras": {
+        "nom": "Free session",
+        "exos": "Bench press"
+      }
+    }
+  },
+  "outil": {
+    "etiquette": "The tool at work",
+    "description": "Four steps in the demo card: editing a set, reading the volume by muscle, going through the progression, understanding the total.",
+    "illustrationPlat": "Demo: made-up sets",
+    "legendes": [
+      {
+        "k": "01 · Log",
+        "t": "One set, two numbers",
+        "d": "You enter the repetitions and the load. The volume recomputes as soon as a number changes: here, 10 repetitions become 12 and the total goes from 380 to 420 kg. The session total updates by itself. The demo data is made up and nothing in it is saved."
+      },
+      {
+        "k": "02 · Read",
+        "t": "By exercise or by muscle",
+        "d": "Each exercise belongs to a muscle group, which you can change. The same total reads either way, with the volume of each exercise or of each group. Chest and back, for instance, each give their own total. A button resets the demo whenever you want to start over."
+      },
+      {
+        "k": "03 · Follow",
+        "t": "Session after session",
+        "d": "The timeline keeps the sets of one exercise, session after session. The Play button steps through them one by one: 200, 240, then 225 kg. The three sessions in the demo are made up, with a single set each."
+      },
+      {
+        "k": "04 · Understand",
+        "t": "A total does not say everything",
+        "d": "Session 3 weighs less, but the load went up to 22.5 kg. Volume is the sum of the repetitions multiplied by the loads, and it does not say everything. Perceived effort (RPE) is optional. The figures shown come from the demo, not from a real session."
+      }
+    ]
+  },
+  "livre": {
+    "kicker": "What exists today",
+    "titre": "The notebook is online.",
+    "entrees": [
+      {
+        "k": "What you can do",
+        "t": "Sessions and volume",
+        "d": "You log your sets in a free session or a programme, on phone and computer. The volume reads by exercise and by muscle, and you follow an exercise from one session to the next. The main muscle of each exercise can be changed, and perceived effort (RPE) is optional. The site also announces notes, a history, manual programmes, a backup and a data export."
+      },
+      {
+        "k": "How you get in",
+        "t": "The demo, then the account",
+        "d": "The demo works without an account, from the home page of the site, and saves nothing. To keep a notebook, you need an account: an email address and a password. The site is in French only and reads just as well on a phone as on a computer."
+      },
+      {
+        "k": "What it costs",
+        "t": "Free, no card",
+        "d": "The notebook is free and asks for no bank card. Two reports are in pre-launch, free for now."
+      }
+    ],
+    "prix": {
+      "titre": "Planned reports",
+      "lignes": [
+        {
+          "n": "Advanced analyses",
+          "p": "€1.49 / month"
+        },
+        {
+          "n": "Progression",
+          "p": "€1.49 / month"
+        },
+        {
+          "n": "Both",
+          "p": "€2.98 / month"
+        }
+      ],
+      "note": "Provisional prices, as the site states them."
+    },
+    "captures": {
+      "demo": "Screenshot of the Fluide demo on a phone: the bench press progression timeline.",
+      "tarifs": "Screenshot of the Fluide pricing page on a phone.",
+      "accueil": "Screenshot of the Fluide home page on a phone: the headline and the way into the demo."
+    },
+    "legende": "Captures from the public site, which is in French"
+  },
+  "suite": {
+    "kicker": "What comes next",
+    "titre": [
+      "The reports",
+      "are coming."
+    ],
+    "description": "Advanced analyses and Progression are in pre-launch: free today, planned at €1.49 a month each. The notebook itself can already be tried: the demo shows the volume calculation and the progression timeline with made-up sets.",
+    "reserver": "Book a call",
+    "nouvelOnglet": " (new tab)",
+    "voir": "Try Fluide",
+    "fine": "Demo without an account. It stays on the page and creates no account and no session in your notebook.",
+    "anneau": "TRY THE DEMO · NO ACCOUNT NEEDED · FREE ·",
+    "suivant": {
+      "label": "Next presentation",
+      "nom": "Motapli"
+    }
+  },
+  "marqueur": {
+    "outil": "The tool at work",
+    "livre": "What exists"
+  }
+}

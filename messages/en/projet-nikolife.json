@@ -1,1 +1,142 @@
-{}
+{
+  "meta": {
+    "titre": "Niko’ Life Rent: a vehicle rental website | Wael Chatoui",
+    "description": "Niko’ Life Rent: vehicle rental website. The fleet, the prices and direct contact through WhatsApp."
+  },
+  "ouverture": {
+    "kicker": "Live site · vehicle rental",
+    "titre": [
+      "Niko’ Life",
+      "Rent"
+    ],
+    "lede": "The fleet, the prices and a line to the owner, on a single site.",
+    "enLigne": "nikolife-rent.com",
+    "illustration": "Illustration: the garage and cars are drawn",
+    "defiler": "Scroll down",
+    "capture": "Screenshot of the nikolife-rent.com home page, in French: the premium vehicle rental headline and the button to see the fleet."
+  },
+  "besoin": {
+    "kicker": "02 · The need",
+    "titre": [
+      "See the fleet.",
+      "Read the price.",
+      "Message the owner."
+    ]
+  },
+  "outil": {
+    "etiquette": "03 · The tool",
+    "illustration": "Illustration · drawn cars",
+    "illustrationSuite": " · prices taken from the site",
+    "legendes": [
+      {
+        "k": "1 · THE FLEET",
+        "t": "13 vehicles pass under the light."
+      },
+      {
+        "k": "2 · THE CHOICE",
+        "t": "Each vehicle has its own page."
+      },
+      {
+        "k": "3 · THE PRICE",
+        "t": "The price shows, 250 km included a day."
+      },
+      {
+        "k": "4 · THE CONTACT",
+        "t": "WhatsApp opens with the message written."
+      },
+      {
+        "k": "RESULT",
+        "t": "The garage opens."
+      }
+    ],
+    "vignettes": [
+      "Three drawn cars pass under a ceiling light: grey Peugeot 208, yellow Peugeot 208, white Renault Clio 5.",
+      "The green Peugeot 308, automatic, is chosen.",
+      "The green Peugeot 308’s page: day 80 euros, weekend 250 euros, week 500 euros, deposit 800 euros.",
+      "The message prepared for the green Peugeot 308, with the Book on WhatsApp button.",
+      "The garage door opens onto daylight and the green car drives out."
+    ],
+    "fiche": {
+      "boite": "Automatic",
+      "marque": "Peugeot",
+      "modele": "308",
+      "detail": "Green",
+      "prix": [
+        {
+          "nom": "Day",
+          "montant": "€80"
+        },
+        {
+          "nom": "Weekend",
+          "montant": "€250"
+        },
+        {
+          "nom": "Week",
+          "montant": "€500"
+        }
+      ],
+      "caution": {
+        "nom": "Deposit",
+        "montant": "€800"
+      }
+    },
+    "bulle": {
+      "de": "Message prepared",
+      "message": "Hello, I would like to book the Peugeot 308 Green automatic",
+      "bouton": "Book on WhatsApp"
+    },
+    "transcript": {
+      "titre": "Illustrated scene: from the fleet to direct contact",
+      "lignes": [
+        "At night, in a garage, drawn cars pass under a ceiling light: grey Peugeot 208, yellow Peugeot 208, white Renault Clio 5, blue Clio 5 Alpine, black Peugeot 308.",
+        "The green Peugeot 308, automatic, stops under the light and turns on its headlights.",
+        "Its page appears: day 80 euros, weekend 250 euros, week 500 euros, deposit 800 euros, 250 kilometres included per day.",
+        "The message “Hello, I would like to book the Peugeot 308 Green automatic” is ready to send through WhatsApp, the only booking channel.",
+        "The garage door opens onto daylight and the car drives out."
+      ]
+    },
+    "flotte": [
+      "Peugeot 208 · Grey · Manual",
+      "Peugeot 208 · Yellow · Automatic",
+      "Renault Clio 5 RS Line · White · Automatic",
+      "Renault Clio 5 Alpine E-Tech · Blue · Automatic",
+      "Peugeot 308 · Black · Automatic",
+      "Peugeot 308 · Green · Automatic",
+      "Peugeot 408 GT · Grey · Automatic"
+    ],
+    "illustrationPlat": "Illustration: drawn cars, prices taken from the site"
+  },
+  "livre": {
+    "kicker": "04 · Delivered",
+    "titre": "What was delivered.",
+    "liste": [
+      "Fleet catalogue with a filter by make",
+      "A page for each vehicle, with photos",
+      "Price list and deposit"
+    ],
+    "coupe": {
+      "nom": "Morning car park"
+    },
+    "captures": {
+      "bureau": "Screenshot of the public site nikolife-rent.com on desktop, in French: the fleet section, with the filter by make and the first vehicles.",
+      "mobile": "Screenshot of the public site nikolife-rent.com on mobile, in French: the pricing section, with day, weekend, week and deposit for each vehicle."
+    }
+  },
+  "suite": {
+    "kicker": "05 · What’s next",
+    "titre": [
+      "A site that leads",
+      "to direct contact,",
+      "for your business?"
+    ],
+    "description": "30 minutes by video, no commitment.",
+    "reserver": "Book a call",
+    "nouvelOnglet": " (new tab)",
+    "voir": "Visit nikolife-rent.com",
+    "anneau": "30 MINUTES · VIDEO CALL · NO COMMITMENT ·",
+    "suivant": {
+      "label": "Next project",
+      "nom": "Flashscore Scraper"
+    }
+  }
+}

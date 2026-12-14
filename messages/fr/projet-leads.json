@@ -1,1 +1,249 @@
-{}
+{
+  "meta": {
+    "titre": "Lead Generation CRM : un outil interne d’acquisition | Wael Chatoui",
+    "description": "Lead Generation CRM : mon outil interne pour trouver des entreprises, les noter et suivre les opportunités."
+  },
+  "tableau": {
+    "titre": "Tableau de suivi",
+    "illustration": "Illustration · données fictives",
+    "colonnes": [
+      "Score",
+      "Entreprise",
+      "Statut"
+    ],
+    "nouveau": "Nouveau",
+    "contacte": "Contacté",
+    "fiches": [
+      {
+        "nom": "Restaurant",
+        "details": "4,9 ★ · 2 310 avis"
+      },
+      {
+        "nom": "Cabinet dentaire",
+        "details": "4,8 ★ · 1 540 avis"
+      },
+      {
+        "nom": "Garage auto",
+        "details": "4,9 ★ · 812 avis"
+      },
+      {
+        "nom": "Salle de sport",
+        "details": "4,7 ★ · 2 650 avis"
+      }
+    ],
+    "points": "Points",
+    "scores": "Scorés",
+    "prioritaires": "Prioritaires"
+  },
+  "ouverture": {
+    "kicker": "Besoin 01 · Outils métier et CRM",
+    "titre1": "Lead Generation",
+    "titre2": "CRM",
+    "lede": "Mon outil interne d’acquisition : il cherche des entreprises, les note et suit les opportunités.",
+    "interne": "Outil interne · code privé",
+    "illustration": "Illustration : entreprises fictives",
+    "schema": "Schéma : une carte avec un point, un dossier de score, une liste de suivi.",
+    "plan": "De la carte au suivi",
+    "legendeLabel": "Légende de la table de contrôle",
+    "legende": [
+      "Carte",
+      "Score sur 100",
+      "Suivi"
+    ],
+    "defiler": "Faites défiler"
+  },
+  "besoin": {
+    "numero": "02",
+    "kicker": "02 · Le besoin",
+    "titre": "Des listes partout, aucune vue d’ensemble.",
+    "feuillesLabel": "Trois listes d’entreprises aux colonnes différentes. Illustration, données fictives.",
+    "feuilles": [
+      {
+        "source": "Google Maps",
+        "colonnes": [
+          "Nom",
+          "Note",
+          "Avis"
+        ],
+        "lignes": [
+          [
+            "Boulangerie",
+            "4,6",
+            "128"
+          ],
+          [
+            "Fleuriste",
+            "4,2",
+            "96"
+          ]
+        ]
+      },
+      {
+        "source": "Annuaire public",
+        "colonnes": [
+          "Activité",
+          "Site"
+        ],
+        "lignes": [
+          [
+            "Plomberie",
+            "non"
+          ],
+          [
+            "Traiteur",
+            "oui"
+          ]
+        ]
+      },
+      {
+        "source": "Plateformes de missions",
+        "colonnes": [
+          "Annonce",
+          "Mode"
+        ],
+        "lignes": [
+          [
+            "Site vitrine",
+            "à distance"
+          ],
+          [
+            "Développeur",
+            "sur site"
+          ]
+        ]
+      }
+    ],
+    "legende": "Chaque source a ses propres colonnes."
+  },
+  "outil": {
+    "numero": "03",
+    "description": "Illustration fictive : de la carte au tableau de suivi.",
+    "etiquette": "L’outil fonctionne",
+    "suiteSr": " : de la carte au suivi",
+    "legendes": [
+      {
+        "k": "Zone explorée",
+        "t": "Les points s’allument.",
+        "d": "Chaque entreprise devient un point."
+      },
+      {
+        "k": "Étape 1 · Score",
+        "t": "Chacun reçoit un score.",
+        "d": "Sur 100, d’après la note et les avis."
+      },
+      {
+        "k": "Étape 2 · Doublons",
+        "t": "Un doublon est écarté.",
+        "d": "Une entreprise n’entre qu’une fois."
+      },
+      {
+        "k": "Étape 3 · Priorité",
+        "t": "Les mieux notées passent devant.",
+        "d": "À partir de 70 sur 100, un message est envoyé."
+      },
+      {
+        "k": "Étape 4 · Fiches",
+        "t": "Les entreprises deviennent des fiches.",
+        "d": "Elles rejoignent le tableau de suivi."
+      },
+      {
+        "k": "Résultat",
+        "t": "Le suivi commence.",
+        "d": "Une fiche passe à Contacté."
+      }
+    ],
+    "tableauSr": {
+      "legende": "Tableau de suivi",
+      "colonnes": [
+        "Score",
+        "Entreprise",
+        "Statut"
+      ],
+      "lignes": [
+        [
+          "72",
+          "Restaurant",
+          "Nouveau"
+        ],
+        [
+          "70",
+          "Cabinet dentaire",
+          "Contacté"
+        ],
+        [
+          "70",
+          "Garage auto",
+          "Nouveau"
+        ],
+        [
+          "70",
+          "Salle de sport",
+          "Nouveau"
+        ]
+      ]
+    },
+    "illustrationFlat": "Illustration : entreprises et scores fictifs"
+  },
+  "livre": {
+    "kicker": "04 · Livraison",
+    "titre": "Du repérage au suivi.",
+    "echelle": {
+      "debut": "Score 0 → 100",
+      "fin": "03 → 04"
+    },
+    "liste": [
+      "Collecte des entreprises",
+      "Score de 0 à 100",
+      "Base sans doublons",
+      "Tableau de suivi"
+    ],
+    "etapes": [
+      {
+        "nom": "Collecte"
+      },
+      {
+        "nom": "Score"
+      },
+      {
+        "nom": "Stockage"
+      },
+      {
+        "nom": "Suivi"
+      }
+    ],
+    "calcul": {
+      "titre": "Score d’une fiche Maps · exemple fictif",
+      "exemple": {
+        "note": {
+          "avant": "4,9 × 12 = ",
+          "valeur": "58,8"
+        },
+        "avis": {
+          "avant": "(2 311) × 4 = ",
+          "valeur": "13,5"
+        },
+        "resultat": "72"
+      }
+    },
+    "legende": "Schéma reconstitué, sans capture"
+  },
+  "suite": {
+    "kicker": "05 · La suite",
+    "titre": [
+      "Un outil de suivi",
+      "pour votre",
+      "activité ?"
+    ],
+    "description": "30 minutes en visio, sans engagement. Choisissez un créneau.",
+    "reserver": "Réserver un appel",
+    "nouvelOnglet": " (nouvel onglet)",
+    "anneau": "OUTILS MÉTIER · CRM · AUTOMATISATION ·",
+    "suivant": {
+      "label": "Projet suivant",
+      "nom": "Attio Bridge"
+    }
+  },
+  "jeu": {
+    "vu": "DÉJÀ VU"
+  }
+}

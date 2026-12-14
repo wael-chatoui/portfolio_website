@@ -1,33 +1,27 @@
 {
   "meta": {
     "titre": "Notifai: an AI assistant for beauty salons | Wael Chatoui",
-    "description": "Notifai: Nora answers a beauty salon’s clients on Instagram and WhatsApp, and gets them booked. Web and mobile app, AI messaging, synced calendars."
+    "description": "Notifai: Nora answers a beauty salon’s clients on Instagram and WhatsApp and gets them booked. Web and mobile app."
   },
   "ouverture": {
     "kicker": "Need 02 · SaaS and AI applications",
     "titre": "Notifai",
-    "lede": "Nora answers a beauty salon’s clients on Instagram and WhatsApp, and gets them booked.",
+    "lede": "Nora answers a beauty salon’s clients on Instagram and WhatsApp and gets them booked.",
     "enLigne": "notifai.fr · live",
-    "illustration": "Illustration: the salon is fictional",
+    "illustration": "Illustration: fictional salon",
     "defiler": "Scroll down"
   },
   "besoin": {
     "kicker": "02 · The need",
     "titre": "Messages don’t wait for the treatment to end.",
-    "lede": "Salon owners lose bookings because they can’t answer messages while they are with a client.",
-    "notifications": [
-      "Maëlle, Instagram: Hi, do you have any openings on Saturday?",
-      "Louise, WhatsApp: Can I move my appointment?",
-      "Yasmine, Instagram: How much is a set of lash extensions?",
-      "Chloé, WhatsApp: What time do you open on Thursday?"
-    ],
+    "lede": "A salon owner can’t answer while she is working, and bookings get lost.",
     "numero": "02"
   },
   "outil": {
     "etiquette": "The tool at work",
     "numero": "03",
     "suiteSr": " : from message to appointment",
-    "description": "Illustrated scene, fictional people and messages: in a salon closed for the night, a phone receives an Instagram message from a client, Nora replies and offers two slots, the client picks 15:00, the appointment lands in the calendar, then the room lights up.",
+    "description": "Illustrated scene, fictional people and messages: an Instagram message arrives after the salon has closed, Nora offers two slots, the client picks 15:00 and the appointment appears in the calendar.",
     "cabine": "With a client",
     "illustrationTel": "Illustration · fictional client and messages",
     "illustrationPlat": "Illustration: fictional client and messages",
@@ -35,39 +29,39 @@
       {
         "k": "22:47 · SALON CLOSED",
         "t": "A message comes in.",
-        "d": "A client writes on Instagram, after closing time."
+        "d": "A client writes on Instagram."
       },
       {
-        "k": "STEP 1 · THE CLIENT",
+        "k": "STEP 1",
         "t": "She asks for a slot.",
         "d": "Saturday, for a gel polish manicure."
       },
       {
-        "k": "STEP 2 · NORA",
+        "k": "STEP 2",
         "t": "Nora replies.",
-        "d": "She answers on Instagram and offers two slots."
+        "d": "She offers two slots."
       },
       {
-        "k": "STEP 3 · THE SLOT",
+        "k": "STEP 3",
         "t": "She picks 15:00.",
-        "d": "One message is enough, without calling the salon."
+        "d": "One message, no call to the salon."
       },
       {
-        "k": "STEP 4 · THE CALENDAR",
+        "k": "STEP 4",
         "t": "The appointment is booked.",
-        "d": "It shows up in the salon’s calendar, synced with Planity, Fresha or Treatwell."
+        "d": "It shows up in the salon’s calendar."
       },
       {
         "k": "RESULT",
         "t": "The salon was closed.",
-        "d": "The client has her appointment, without having called the salon."
+        "d": "The client has her appointment."
       }
     ],
     "vignettes": [
       "Lock screen: an Instagram notification arrives at 22:47.",
       "Instagram conversation: Maëlle asks for a slot on Saturday.",
-      "Nora, AI assistant, offers 10:30 or 15:00 on Saturday.",
-      "The client picks the 15:00 slot.",
+      "Nora offers 10:30 or 15:00 on Saturday.",
+      "The client picks 15:00.",
       "Salon calendar: Maëlle’s appointment is booked for 15:00.",
       "The same calendar, with the room lit."
     ],
@@ -75,9 +69,9 @@
       "titre": "Illustrated conversation (fictional)",
       "lignes": [
         "Maëlle D., on Instagram: Hi, do you have any openings on Saturday for a gel polish manicure?",
-        "Nora, AI assistant: Hi Maëlle, yes, there are two slots left on Saturday: 10:30 or 15:00. Which one suits you?",
+        "Nora: Hi Maëlle, there are two slots left on Saturday. Which one suits you?",
         "Maëlle D.: 15:00",
-        "Nora, AI assistant: You’re booked for Saturday at 15:00. See you then, Maëlle!"
+        "Nora: You’re booked for Saturday at 15:00. See you then!"
       ]
     }
   },
@@ -86,69 +80,57 @@
     "jour": "Friday",
     "banniere": {
       "app": "Instagram",
-      "temps": "just now",
-      "texte": "Maëlle D. sent you a message"
+      "texte": "New message from Maëlle D."
     },
     "notifs": [
       {
         "nom": "Maëlle",
-        "app": "Instagram",
-        "temps": "3 min ago",
-        "texte": "Hi, do you have any openings on Saturday?"
+        "texte": "Openings Saturday?"
       },
       {
         "nom": "Louise",
-        "app": "WhatsApp",
-        "temps": "12 min ago",
-        "texte": "Can I move my appointment?"
+        "texte": "Move my appointment?"
       },
       {
         "nom": "Yasmine",
-        "app": "Instagram",
-        "temps": "25 min ago",
-        "texte": "How much is a set of lash extensions?"
+        "texte": "Lash prices?"
       },
       {
         "nom": "Chloé",
-        "app": "WhatsApp",
-        "temps": "41 min ago",
-        "texte": "What time do you open on Thursday?"
+        "texte": "Thursday hours?"
       }
     ],
     "contact": {
       "nom": "Maëlle D.",
-      "app": "Instagram",
       "initiale": "M"
     },
     "messages": {
       "c1": "Hi, do you have any openings on Saturday for a gel polish manicure?",
-      "n1": "Hi Maëlle, yes, there are two slots left on Saturday: 10:30 or 15:00. Which one suits you?",
+      "n1": "Hi Maëlle, there are two slots left on Saturday. Which one suits you?",
       "c2": "15:00",
-      "n2": "You’re booked for Saturday at 15:00. See you then, Maëlle!"
+      "n2": "You’re booked for Saturday at 15:00. See you then!"
     },
-    "nora": "Nora, AI assistant",
+    "nora": "Nora",
     "creneaux": [
       "10:30",
       "15:00"
     ],
     "agenda": {
       "jour": "Saturday",
-      "titre": "Salon calendar",
       "heures": [
         "10:00",
-        "11:00",
+        "",
         "12:00",
-        "13:00",
+        "",
         "14:00",
-        "15:00",
+        "",
         "16:00"
       ],
       "carte": {
         "nom": "Maëlle D.",
         "soin": "Gel polish manicure",
         "ok": "booked"
-      },
-      "sync": "Synced: Planity, Fresha, Treatwell"
+      }
     }
   },
   "livre": {
@@ -156,27 +138,18 @@
     "titre": "What was delivered.",
     "liste": [
       "Web and mobile app",
-      "AI messaging on Instagram and WhatsApp",
-      "Calendar sync with Planity, Fresha and Treatwell",
+      "Replies on Instagram and WhatsApp",
+      "Synced calendars",
       "Salon administration"
-    ],
-    "technologies": "Stack",
-    "tags": [
-      "React",
-      "TypeScript",
-      "Node.js",
-      "PostgreSQL",
-      "AI / LLMs",
-      "Capacitor"
     ],
     "coupe": {
       "nom": "Section A-A",
       "reperes": "03 → 04"
     },
-    "legende": "Screenshots of the public site notifai.fr",
+    "legende": "The public site notifai.fr",
     "captures": {
-      "accueil": "Screenshot of the public site notifai.fr on desktop, in French: the home page headline and the button to book a call.",
-      "mobile": "Screenshot of the public site notifai.fr on mobile, in French: the “How it works” section."
+      "accueil": "The public site notifai.fr on desktop, in French: the home page headline and the button to book a call.",
+      "mobile": "The public site notifai.fr on mobile, in French: the “How it works” section."
     }
   },
   "suite": {
@@ -186,7 +159,7 @@
       "like this one",
       "for your trade?"
     ],
-    "description": "30 minutes, by video, no commitment. Pick a slot on Calendly.",
+    "description": "30 minutes by video, no commitment.",
     "reserver": "Book a call",
     "nouvelOnglet": " (new tab)",
     "voir": "Visit notifai.fr",

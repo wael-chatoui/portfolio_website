@@ -48,7 +48,7 @@ type Props = {
 export default async function Telephone({ lk, ch, ag, bd, nd, messages, live }: Props) {
   const t = await getTranslations('projet-notifai');
   const tr = (k: string) => t(`telephone.${k}`);
-  const notifs = t.raw('telephone.notifs') as { nom: string; app: string; temps: string; texte: string }[];
+  const notifs = t.raw('telephone.notifs') as { nom: string; texte: string }[];
   const heures = t.raw('telephone.agenda.heures') as string[];
   const creneaux = t.raw('telephone.creneaux') as string[];
   const msg = (k: 'c1' | 'n1' | 'c2' | 'n2', cls: string, n: number) => {
@@ -75,7 +75,7 @@ export default async function Telephone({ lk, ch, ag, bd, nd, messages, live }: 
           <div className="l-ban" style={v({ '--bd': bd })}>
             <Ig />
             <div className="nt-c">
-              <p className="nt-h"><strong>{tr('banniere.app')}</strong><time>{tr('banniere.temps')}</time></p>
+              <p className="nt-h"><strong>{tr('banniere.app')}</strong></p>
               <p className="nt-t">{tr('banniere.texte')}</p>
             </div>
           </div>
@@ -84,7 +84,7 @@ export default async function Telephone({ lk, ch, ag, bd, nd, messages, live }: 
               <li key={n.nom} className="nt" style={v({ '--nd': nd })}>
                 {i % 2 === 1 ? <Wa /> : <Ig />}
                 <div className="nt-c">
-                  <p className="nt-h"><strong>{n.nom}</strong> · {n.app}<time>{n.temps}</time></p>
+                  <p className="nt-h"><strong>{n.nom}</strong></p>
                   <p className="nt-t">{n.texte}</p>
                 </div>
               </li>
@@ -95,7 +95,7 @@ export default async function Telephone({ lk, ch, ag, bd, nd, messages, live }: 
           <div className="c-tete">
             <i className="c-ret" />
             <span className="c-av">{tr('contact.initiale')}</span>
-            <span className="c-nom"><strong>{tr('contact.nom')}</strong><small>{tr('contact.app')}</small></span>
+            <span className="c-nom"><strong>{tr('contact.nom')}</strong></span>
           </div>
           <div className="c-fil">
             {msg('c1', 'ms-c', 1)}
@@ -110,8 +110,8 @@ export default async function Telephone({ lk, ch, ag, bd, nd, messages, live }: 
           </div>
         </div>
         <div className="v v-ag">
-          <div className="a-tete"><p className="a-j">{tr('agenda.jour')}</p><p className="a-s">{tr('agenda.titre')}</p></div>
-          <ol className="a-heures">{heures.map((h) => <li key={h}><b>{h}</b></li>)}</ol>
+          <div className="a-tete"><p className="a-j">{tr('agenda.jour')}</p></div>
+          <ol className="a-heures">{heures.map((h, i) => <li key={i}><b>{h}</b></li>)}</ol>
           <div className="a-carte" style={v({ '--cd': ag })}>
             <p className="a-c-h">{tr('agenda.carte.nom')}</p>
             <p className="a-c-t">{tr('agenda.carte.soin')}</p>
@@ -120,7 +120,6 @@ export default async function Telephone({ lk, ch, ag, bd, nd, messages, live }: 
               {tr('agenda.carte.ok')}
             </span>
           </div>
-          <p className="a-sync">{tr('agenda.sync')}</p>
         </div>
       </div>
       <i className="nf-tel-btn" aria-hidden="true" />

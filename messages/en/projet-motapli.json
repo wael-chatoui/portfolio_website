@@ -1,1 +1,300 @@
-{}
+{
+  "meta": {
+    "titre": "Motapli: keeping the corrections from a French lesson | Wael Chatoui",
+    "description": "Motapli keeps the corrections from a French lesson and has the student practise between lessons. The teacher pastes the lesson, reviews the recap and exercises, then publishes. My own product."
+  },
+  "retour": "Products",
+  "ouverture": {
+    "kicker": "My product · SaaS and AI apps",
+    "titre": "Motapli",
+    "lede": "Motapli keeps the corrections from a French lesson and has the student practise between lessons, five minutes a day.",
+    "auteur": "I teach French and I use it after my own lessons.",
+    "enLigne": "motapli.com · online, sign-ups open",
+    "illustration": "Fictional lesson",
+    "defiler": "Scroll",
+    "feuille": {
+      "avant": "During the class, you said:",
+      "phrase": [
+        "Je",
+        "veux",
+        "un café."
+      ],
+      "correction": "voudrais",
+      "note": "to order politely, say “je voudrais”.",
+      "marge": "conditionnel",
+      "etiquette": "Lesson · At a restaurant in Paris",
+      "sr": "Je veux un café, corrected by hand to “Je voudrais un café”."
+    }
+  },
+  "besoin": {
+    "kicker": "01 · The need",
+    "titre": "A correction spoken aloud stays in the lesson.",
+    "lede": [
+      "In a French class the teacher corrects out loud. Once the lesson is over, the student has what they remembered or wrote down, and nothing makes them go back to it before the next one.",
+      "For the teacher, a recap and exercises built from the lesson are extra work, done after the class."
+    ],
+    "feuilleA": "Monday’s class",
+    "feuilleB": "Next class",
+    "avantA": "Corrected in class",
+    "phraseA": [
+      "Je ",
+      "veux",
+      " un café."
+    ],
+    "corrA": "voudrais",
+    "phraseB": "Je veux un café.",
+    "noteB": "Same sentence, same mistake.",
+    "jours": "days between the two classes",
+    "semaine": [
+      "Mon",
+      "Tue",
+      "Wed",
+      "Thu",
+      "Fri",
+      "Sat",
+      "Sun",
+      "Mon"
+    ],
+    "illustration": "Illustration: made-up example",
+    "sr": "Illustration: Monday’s correction fades through the week and the same mistake comes back in the next class."
+  },
+  "outil": {
+    "kicker": "The tool at work",
+    "numero": "03",
+    "suiteSr": ": from the lesson to the daily session",
+    "description": "Four illustrated steps with a made-up lesson: the teacher pastes the lesson, the AI prepares a draft, the teacher reviews and publishes, then the student practises for five minutes.",
+    "illustration": "Illustration: made-up lesson and student",
+    "etapes": [
+      {
+        "k": "Step 1 · The teacher",
+        "t": "Pastes the lesson.",
+        "d": "A transcript, notes or a PDF: whatever they have on hand once the class is over, with nothing to retype."
+      },
+      {
+        "k": "Step 2 · The AI",
+        "t": "Prepares a draft.",
+        "d": "A recap with the summary, the vocabulary and the corrections, and exercises built from what the student said. The student sees nothing until it is published."
+      },
+      {
+        "k": "Step 3 · The review",
+        "t": "Reviews and publishes.",
+        "d": "The teacher can change any line. When they publish, the student gets an email, and nothing goes out before that."
+      },
+      {
+        "k": "Step 4 · The student",
+        "t": "Practises for five minutes.",
+        "d": "The daily session goes back over the mistakes from their lessons, and every answer is corrected. Five minutes are enough, on a phone or a computer."
+      }
+    ],
+    "colle": {
+      "titre": "What the teacher pastes",
+      "onglets": [
+        "Transcript",
+        "Notes",
+        "PDF"
+      ],
+      "lignes": [
+        [
+          "You.",
+          "Bonjour ! Vous avez réservé ?"
+        ],
+        [
+          "Student.",
+          "Oui, une table pour deux. ",
+          "Je veux un café.",
+          " Et le plat du jour, c’est quoi ?"
+        ],
+        [
+          "You.",
+          "Un bœuf bourguignon. Et pour l’addition, comment vous demandez ?"
+        ],
+        [
+          "Student.",
+          "Vous pourriez m’apporter l’addition ?"
+        ]
+      ],
+      "prive": "Private notes are never sent to the AI."
+    },
+    "brouillon": {
+      "titre": "Au restaurant à Paris",
+      "etat": "Draft",
+      "sous": "Ordering politely, with the conditional.",
+      "corrige": "Corrected in class",
+      "avant": "Je veux un café.",
+      "apres": "Je voudrais un café.",
+      "pourquoi": "“Je voudrais” is the polite way to order. “Je veux” sounds like a demand.",
+      "mots": "Words to keep",
+      "liste": [
+        [
+          "l’addition",
+          "the bill"
+        ],
+        [
+          "le plat du jour",
+          "the daily special"
+        ],
+        [
+          "réserver",
+          "to book"
+        ]
+      ],
+      "exercices": "Exercises prepared",
+      "types": [
+        "Multiple choice",
+        "Fill the gap",
+        "Matching"
+      ]
+    },
+    "relit": {
+      "titre": "Before sending",
+      "points": [
+        "Summary",
+        "Vocabulary",
+        "Corrections",
+        "Exercises"
+      ],
+      "aRelire": "to review",
+      "relu": "reviewed",
+      "publier": "Publish",
+      "publie": "Published",
+      "mail": "Email sent to the student"
+    },
+    "joue": {
+      "titre": "Your turn",
+      "sur": "of 5",
+      "consigne": "Choose the right form of “vouloir”",
+      "avant": "Je",
+      "apres": "un café.",
+      "choix": [
+        "veux",
+        "voudrais",
+        "voulez"
+      ],
+      "bonne": "Correct",
+      "explication": "To order politely, say “je voudrais”.",
+      "serie": "days in a row",
+      "seance": "Daily session · 5 minutes"
+    },
+    "puces": [
+      "Paste",
+      "Draft",
+      "Review",
+      "Practise"
+    ]
+  },
+  "livre": {
+    "kicker": "04 · What exists today",
+    "titre": "Motapli is live.",
+    "illustration": "Illustration: made-up examples",
+    "legende": "The recap as the student sees it, on the demo’s made-up lesson.",
+    "capture": "Screenshot of Motapli: the recap of a made-up lesson, “Au restaurant à Paris”, with the corrected sentence and the words to keep.",
+    "puces": [
+      "Student",
+      "Mota",
+      "Teacher",
+      "Sign-up",
+      "Prices"
+    ],
+    "etapes": [
+      {
+        "k": "For the student",
+        "t": "Five minutes a day.",
+        "d": "The daily session picks up the mistakes to review and the latest recaps. The student also gets flashcards, challenges and a streak of days that shows how they are doing."
+      },
+      {
+        "k": "Mota",
+        "t": "A conversation in French.",
+        "d": "Mota is Motapli’s conversation assistant. It suggests a topic from the student’s interests, talks in French at their level, corrects their sentences as you go and sends new words to their flashcards. From age 15."
+      },
+      {
+        "k": "For the teacher",
+        "t": "Nothing goes out without them.",
+        "d": "They review the recap, change or remove an exercise, then publish. Private notes are never sent to the AI. A student whose teacher isn’t on Motapli can send them the teachers’ page."
+      },
+      {
+        "k": "Getting in",
+        "t": "An account, or the demo.",
+        "d": "A student creates an account alone or with their teacher’s link. The demo needs no account and has five exercises; answers are not saved there. The interface comes in four languages, the lessons stay in French."
+      },
+      {
+        "k": "What it costs",
+        "t": "Free to start.",
+        "d": "Prices as motapli.com shows them."
+      }
+    ],
+    "eleve": {
+      "onglet": "Lessons"
+    },
+    "mota": {
+      "nom": "Mota",
+      "dit": "Je veux un café.",
+      "repond": "To order politely, say “je voudrais un café”.",
+      "mot": "l’addition · the bill",
+      "carte": "Added to your flashcards",
+      "limite": "Free: 10 messages a day"
+    },
+    "prof": {
+      "titre": "Teacher space",
+      "prive": "Private notes",
+      "priveSous": "Never sent to the AI.",
+      "lecon": "Au restaurant à Paris",
+      "brouillon": "Draft",
+      "publie": "Published",
+      "action": "Edit an exercise",
+      "retirer": "Withdraw the lesson"
+    },
+    "entrer": {
+      "titre": "Demo · no account",
+      "sous": "Five exercises on a made-up lesson.",
+      "note": "Answers are not saved.",
+      "langues": [
+        "Français",
+        "English",
+        "Deutsch",
+        "Español"
+      ],
+      "bouton": "Play the 5 exercises"
+    },
+    "tarifs": {
+      "note": "Prices as motapli.com shows them.",
+      "lignes": [
+        {
+          "nom": "Free",
+          "prix": "€0",
+          "unite": "",
+          "d": "Student account. Mota: 10 messages a day and one Mota lesson a week. Unlimited exercises, flashcards and challenges."
+        },
+        {
+          "nom": "Motapli Student",
+          "prix": "€5.99",
+          "unite": "per month",
+          "d": "7-day trial, card required. Mota: 50 messages a day and a Mota lesson whenever you want."
+        },
+        {
+          "nom": "Teacher",
+          "prix": "€0",
+          "unite": "",
+          "d": "Motapli keeps 15% only on private lessons paid for in Motapli."
+        }
+      ]
+    }
+  },
+  "suite": {
+    "kicker": "05 · What’s next",
+    "titre": [
+      "Open Motapli,",
+      "no account."
+    ],
+    "description": "The home page has five exercises on a made-up lesson, and nothing is saved there. A student account is free, and so is a teacher account, with an email address to confirm.",
+    "reserver": "Book a call",
+    "nouvelOnglet": " (new tab)",
+    "voir": "Open Motapli",
+    "fine": "Student sign-up is free.",
+    "anneau": "FIVE MINUTES A DAY · YOUR SENTENCES, YOUR MISTAKES ·",
+    "fond": "Je voudrais un café.",
+    "suivant": {
+      "label": "Next presentation",
+      "nom": "Fluide"
+    }
+  }
+}
