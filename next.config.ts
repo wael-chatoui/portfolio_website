@@ -4,6 +4,10 @@ import createNextIntlPlugin from 'next-intl/plugin';
 const withNextIntl = createNextIntlPlugin();
 
 const nextConfig: NextConfig = {
+  experimental: { globalNotFound: true },
+  async redirects() {
+    return [{ source: '/produits', destination: '/#produits', permanent: true }];
+  },
   images: {
     remotePatterns: [
       {

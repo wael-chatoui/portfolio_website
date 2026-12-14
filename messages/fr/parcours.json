@@ -1,0 +1,42 @@
+{
+  "skip": "Aller au contenu",
+  "marque": "Wael Chatoui",
+  "marqueCourt": "Wael",
+  "marqueHaut": "Wael Chatoui, haut de page",
+  "marqueAccueil": "Wael Chatoui, retour à l’accueil",
+  "besoins": {
+    "1": "Outils métier et CRM",
+    "2": "SaaS et applications IA",
+    "3": "Sites et plateformes multilingues",
+    "4": "Automatisation et workflows IA"
+  },
+  "repereBesoins": "Les quatre besoins",
+  "liensSections": "Sections",
+  "liens": {
+    "realisations": "Réalisations",
+    "deroule": "Déroulé",
+    "contact": "Contact"
+  },
+  "cta": "Réserver",
+  "ctaSuite": "un appel",
+  "nouvelOnglet": "(nouvel onglet)",
+  "retour": "Réalisations",
+  "scenes": {
+    "repere": "Les cinq scènes de la présentation",
+    "ouverture": "Ouverture",
+    "besoin": "Le besoin",
+    "outil": "L’outil fonctionne",
+    "livre": "Ce qui a été livré",
+    "suite": "La suite"
+  },
+  "langue": {
+    "groupe": "Langue",
+    "fr": "Français",
+    "en": "English"
+  },
+  "introuvable": {
+    "titre": "Page introuvable",
+    "texte": "La page demandée n’existe pas ou a changé d’adresse.",
+    "retour": "Retour à l’accueil"
+  }
+}

@@ -20,7 +20,8 @@ export function privateAnalyticsPath(path: string): boolean {
 }
 
 export function publicAnalyticsPath(path: string): boolean {
-  return ['/', '/produits', '/rippletide', '/prestations/outils-metier-crm'].includes(path.replace(/\/$/, '') || '/');
+  const normalized = path.replace(/\/$/, '') || '/';
+  return ['/', '/produits','/prestations/outils-metier-crm'].includes(normalized) || /^\/projets\/[a-z0-9-]+$/.test(normalized);
 }
 
 export function filterAnalyticsEvent<T extends { url: string }>(event: T, excluded: boolean): T | null {

@@ -1,0 +1,17 @@
+/* Sélecteur de langue FR / EN dans la barre fixe (.barre). Même langage que .barre-liens :
+   mono, petites capitales espacées, soulignement qui se trace au survol. Suit le thème de la barre (--b-fg). */
+.barre-langue{display:inline-flex;align-items:center;flex:none}
+.barre-langue-i{display:inline-flex;align-items:center}
+.barre-langue-sep{font:500 11px/1 var(--mono);letter-spacing:.12em;opacity:.4}
+.barre-langue-b{position:relative;display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:32px;padding:0 6px;
+  background:none;border:0;border-radius:0;cursor:pointer;font:500 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:inherit;opacity:.55;transition:opacity .25s}
+.barre-langue-b::after{content:"";position:absolute;left:6px;right:6px;bottom:11px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.barre-langue-b:hover,.barre-langue-b:focus-visible{opacity:1}
+.barre-langue-b:hover::after{transform:scaleX(1)}
+.barre-langue-b[aria-pressed="true"]{opacity:1;cursor:default}
+.barre-langue-b[aria-pressed="true"]::after{transform:scaleX(1)}
+.barre-langue[data-attente] .barre-langue-b{cursor:progress;opacity:.4}
+@media (max-width:599px){
+  .barre-langue-b{min-width:28px;padding:0 4px}
+  .barre-langue-b::after{left:4px;right:4px}
+}

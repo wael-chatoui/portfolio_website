@@ -1,0 +1,273 @@
+{
+  "meta": {
+    "titre": "Wael Chatoui, développeur freelance : outils métier, CRM, SaaS et IA",
+    "description": "Wael Chatoui, développeur freelance : outils métier, CRM, SaaS et automatisation IA. Chaque besoin a son outil : faites défiler pour voir la réalisation qui y répond."
+  },
+  "ouverture": {
+    "label": "Ouverture et quatre besoins",
+    "titre": [
+      "Chaque",
+      "besoin a",
+      "son outil."
+    ],
+    "lede": "Développeur freelance : outils métier, CRM, SaaS et automatisation IA.",
+    "ecran": {
+      "veille": "Écran de la pièce. En veille, il fait défiler les sites en production.",
+      "site": "Écran allumé : capture du site {projet}.",
+      "outil": "Écran allumé : schéma de principe de {projet}, outil interne, en trois étapes : ce qui arrive, ce que fait l’outil, ce que vous obtenez."
+    },
+    "enLigne": "en ligne",
+    "veille": "En veille · 4 sites en production",
+    "cue": "Faites défiler",
+    "annonce": "Besoin {n} : {besoin}. Réalisation : {projet}.",
+    "plafonnier": {
+      "titre": [
+        "Huit réalisations,",
+        "en pleine lumière."
+      ],
+      "planche": "Planche 02 · Nomenclature",
+      "compte": "8 réalisations · 4 besoins",
+      "echelle": "Échelle 1:1 · captures réelles"
+    }
+  },
+  "besoins": {
+    "commun": {
+      "etiquette": "Besoin {n}",
+      "nom": "Nom",
+      "etat": "État",
+      "besoin": "Besoin",
+      "techno": "Technologies",
+      "voir": "Voir la présentation",
+      "reserver": "Réserver un appel",
+      "flux": "Schéma en trois étapes : {projet}"
+    },
+    "01": {
+      "titre": "Outils métier et CRM",
+      "description": "Centraliser contacts, dossiers et opérations dans une interface adaptée à votre équipe.",
+      "pitch": "Mon outil interne d’acquisition : scrapers Python, scoring de prospects et suivi des opportunités en Next.js.",
+      "etat": "Outil interne, code source privé",
+      "flux": [
+        {
+          "cap": "Ce qui arrive",
+          "titre": "Une nouvelle demande",
+          "detail": "Scrapers Google Maps, ESN et PME"
+        },
+        {
+          "cap": "Ce que fait l’outil",
+          "titre": "Un dossier partagé",
+          "detail": "Scoring Gemini, stockage Supabase"
+        },
+        {
+          "cap": "Ce que vous obtenez",
+          "titre": "Une prochaine action claire",
+          "detail": "Tableau de suivi des opportunités"
+        }
+      ],
+      "voirSr": " de Lead Generation CRM"
+    },
+    "02": {
+      "titre": "SaaS et applications IA",
+      "description": "Construire un produit complet : parcours, abonnements, application mobile, assistant IA branché sur vos outils.",
+      "pitch": "Assistante IA pour salons de beauté : Nora répond aux clientes sur Instagram et WhatsApp et les fait réserver.",
+      "etat": "En production",
+      "voirSr": " de Notifai",
+      "capture": "Capture d’écran du site Notifai"
+    },
+    "03": {
+      "titre": "Sites et plateformes multilingues",
+      "description": "Un site rapide en plusieurs langues, avec réservation, contenus éditables et dashboard d’exploitation.",
+      "pitch": "Site d’un centre de séjours sportifs 100 % féminins en Colombie, en français, anglais et espagnol.",
+      "etat": "En production",
+      "voirSr": " de Phoenix Oasis",
+      "capture": "Capture d’écran du site Phoenix Oasis"
+    },
+    "04": {
+      "titre": "Automatisation et workflows IA",
+      "description": "Connecter vos outils, automatiser la collecte, la qualification et la synchronisation CRM.",
+      "pitch": "Extension Chrome et backend Go pour relier la recherche d’entreprises LinkedIn au CRM Attio.",
+      "etat": "Outil interne, code source privé",
+      "flux": [
+        {
+          "cap": "Ce qui arrive",
+          "titre": "Une source identifiée",
+          "detail": "Entreprise consultée sur LinkedIn"
+        },
+        {
+          "cap": "Ce que fait l’outil",
+          "titre": "Une transformation contrôlée",
+          "detail": "Extension Chrome, API Go et PostgreSQL, gestion des doublons"
+        },
+        {
+          "cap": "Ce que vous obtenez",
+          "titre": "Une mise à jour dans votre outil",
+          "detail": "Fiche Attio avec lien direct"
+        }
+      ],
+      "voirSr": " d’Attio Bridge"
+    }
+  },
+  "realisations": {
+    "label": "Nomenclature des réalisations",
+    "coupe": "Coupe A–A",
+    "planche": "Nomenclature de la planche",
+    "intro": "Une sélection de réalisations, avec le besoin de départ. Cliquez sur une ligne pour entrer dans sa présentation, qui arrive par la droite : le besoin, l’outil en marche, ce qui a été livré.",
+    "reperes": "repères sur la planche",
+    "legende": {
+      "aria": "Les quatre besoins et la réalisation liée à chacun",
+      "rep": "Rep. {n} · {projet}"
+    },
+    "colonnes": [
+      "Rep.",
+      "Désignation",
+      "Nature",
+      "Matière",
+      "Aperçu",
+      ""
+    ],
+    "entrer": "Entrer",
+    "ouvre": "Ouvre la présentation du projet, qui arrive par la droite.",
+    "besoinSr": " : {titre}",
+    "cartouche": {
+      "planche": "Planche 1 / 1",
+      "reperes": "{count} repères",
+      "echelle": "Échelle 1:1"
+    },
+    "projets": {
+      "notifai": {
+        "nom": "Notifai",
+        "description": "Assistante IA pour salons de beauté : Nora répond aux clientes sur Instagram et WhatsApp et les fait réserver.",
+        "nature": [
+          "Site en ligne",
+          "SaaS et IA"
+        ],
+        "matiere": "React, TypeScript, Node.js, PostgreSQL, AI / LLMs, Capacitor"
+      },
+      "phoenix": {
+        "nom": "Phoenix Oasis",
+        "description": "Site d’un centre de séjours sportifs 100 % féminins en Colombie, en français, anglais et espagnol.",
+        "nature": [
+          "Site en ligne",
+          "Site multilingue"
+        ],
+        "matiere": "Next.js, TypeScript, Prisma, next-intl, AI / LLMs"
+      },
+      "miria": {
+        "nom": "Miria.ai",
+        "description": "Mon travail sur la plateforme d’experts IA : chat, voix, abonnements et backoffice.",
+        "nature": [
+          "Site en ligne",
+          "CRM, SaaS et IA"
+        ],
+        "matiere": "Next.js, TypeScript, Supabase, AI / LLMs, Stripe"
+      },
+      "leads": {
+        "nom": "Lead Generation CRM",
+        "description": "Mon outil interne d’acquisition : scrapers Python, scoring de prospects et suivi des opportunités en Next.js.",
+        "nature": [
+          "Outil interne",
+          "CRM, automatisation"
+        ],
+        "matiere": "Python, Supabase, Next.js, Gemini AI"
+      },
+      "attio": {
+        "nom": "Attio Bridge",
+        "description": "Extension Chrome et backend Go pour relier la recherche d’entreprises LinkedIn au CRM Attio.",
+        "nature": [
+          "Outil interne",
+          "CRM, automatisation"
+        ],
+        "matiere": "Chrome Extension, Go, PostgreSQL, CRM"
+      },
+      "nikolife": {
+        "nom": "Niko’ Life Rent",
+        "description": "Site de location de véhicules : catalogue de la flotte, tarification et contact client direct.",
+        "nature": [
+          "Site en ligne",
+          "Site web"
+        ],
+        "matiere": "Next.js, TypeScript, TailwindCSS"
+      },
+      "flashscore": {
+        "nom": "Flashscore Scraper",
+        "description": "Outil Python qui relevait chaque jour les matchs et leurs statistiques pour les ranger dans Google Sheets. Service arrêté en avril 2026, code public.",
+        "nature": [
+          "Projet open source",
+          "Service arrêté"
+        ],
+        "matiere": "Python, Scraping, Data Pipeline"
+      }
+    }
+  },
+  "deroule": {
+    "fin": {
+      "gauche": "Fin de la nomenclature",
+      "droite": "Suite : le déroulé"
+    },
+    "kick": "[ Déroulé ]",
+    "titre": [
+      "Du besoin métier",
+      "à l’outil livré."
+    ],
+    "sous": "Appel → périmètre chiffré → mise en production",
+    "etape": "Étape {n} / 3",
+    "etapes": [
+      {
+        "titre": "Un appel de 30 minutes.",
+        "texte": "On parle du résultat attendu et de l’échéance."
+      },
+      {
+        "titre": "Un périmètre chiffré.",
+        "texte": "Au forfait, avec les livrables définis avant de démarrer."
+      },
+      {
+        "titre": "La réalisation et la mise en production.",
+        "texte": ""
+      }
+    ]
+  },
+  "engagements": {
+    "kick": "[ Engagements ]",
+    "titre": "Ce que je vous garantis",
+    "cote": "Sans surprise",
+    "faits": [
+      {
+        "etiquette": "Premier appel",
+        "texte": "Un appel de 30 minutes, sans engagement."
+      },
+      {
+        "etiquette": "Forfait",
+        "texte": "Un prix fixé avant de démarrer."
+      },
+      {
+        "etiquette": "Interlocuteur",
+        "texte": "Un seul interlocuteur."
+      },
+      {
+        "etiquette": "Code et accès",
+        "texte": "Votre code et vos accès restent à vous."
+      }
+    ]
+  },
+  "contact": {
+    "titre": [
+      "Parler",
+      "du projet."
+    ],
+    "portrait": "Portrait de Wael Chatoui",
+    "role": "Développeur freelance",
+    "tag": "[ Contact ]",
+    "texte": "30 minutes en visio, sans engagement. Je vous envoie ensuite un périmètre chiffré, au forfait : le prix est fixé avant de démarrer. À la livraison, le code et les accès sont à vous.",
+    "reserver": "Réserver un appel",
+    "ecrire": "Écrire un e-mail",
+    "bas": [
+      "Un seul interlocuteur",
+      "30 minutes en visio, sans engagement"
+    ],
+    "liens": {
+      "instagram": "Instagram",
+      "github": "GitHub",
+      "linkedin": "LinkedIn"
+    },
+    "copyright": "© 2026 Wael Chatoui"
+  }
+}

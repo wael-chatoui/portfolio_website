@@ -6,6 +6,7 @@ import { syne, dmSans } from "@/app/font";
 import MotionProvider from '@/components/motion-provider';
 import { siteUrl, isProduction } from '@/lib/site';
 import SiteAnalytics from '@/components/site-analytics';
+import { namespaces } from '@/i18n/request';
 import "./globals.css";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -27,7 +28,8 @@ export default async function RootLayout({
   children: React.ReactNode;
 }>) {
   const locale = await getLocale();
-  const messages = await getMessages();
+  // The parcours namespaces belong to the other root layout: do not ship them to the old pages.
+  const messages = Object.fromEntries(Object.entries(await getMessages()).filter(([key]) => !(namespaces as readonly string[]).includes(key)));
   const t = await getTranslations('nav');
 
   return (

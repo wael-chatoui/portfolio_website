@@ -1,0 +1,273 @@
+{
+  "meta": {
+    "titre": "Wael Chatoui, freelance developer: business tools, CRM, SaaS and AI",
+    "description": "Wael Chatoui, freelance developer: business tools, CRM, SaaS and AI automation. Every need has its tool: scroll to see the project that answers it."
+  },
+  "ouverture": {
+    "label": "Opening and four needs",
+    "titre": [
+      "Every",
+      "need has",
+      "its tool."
+    ],
+    "lede": "Freelance developer: business tools, CRM, SaaS and AI automation.",
+    "ecran": {
+      "veille": "Screen in the room. On standby, it cycles through live sites.",
+      "site": "Screen on: screenshot of the {projet} website.",
+      "outil": "Screen on: schematic of {projet}, an internal tool, in three steps: what comes in, what the tool does, what you get."
+    },
+    "enLigne": "live",
+    "veille": "Standby · 4 live sites",
+    "cue": "Scroll",
+    "annonce": "Need {n}: {besoin}. Project: {projet}.",
+    "plafonnier": {
+      "titre": [
+        "Eight projects,",
+        "in full light."
+      ],
+      "planche": "Sheet 02 · Parts list",
+      "compte": "8 projects · 4 needs",
+      "echelle": "Scale 1:1 · real screenshots"
+    }
+  },
+  "besoins": {
+    "commun": {
+      "etiquette": "Need {n}",
+      "nom": "Name",
+      "etat": "Status",
+      "besoin": "Need",
+      "techno": "Stack",
+      "voir": "View the presentation",
+      "reserver": "Book a call",
+      "flux": "Three-step schematic: {projet}"
+    },
+    "01": {
+      "titre": "Business tools and CRM",
+      "description": "Bring contacts, cases and operations together in an interface built for your team.",
+      "pitch": "My in-house prospecting tool: Python scrapers, lead scoring and opportunity tracking in Next.js.",
+      "etat": "Internal tool, private source code",
+      "flux": [
+        {
+          "cap": "What comes in",
+          "titre": "A new lead",
+          "detail": "Google Maps, IT services and SME scrapers"
+        },
+        {
+          "cap": "What the tool does",
+          "titre": "A shared record",
+          "detail": "Gemini scoring, Supabase storage"
+        },
+        {
+          "cap": "What you get",
+          "titre": "A clear next step",
+          "detail": "Opportunity tracking board"
+        }
+      ],
+      "voirSr": " of Lead Generation CRM"
+    },
+    "02": {
+      "titre": "SaaS and AI applications",
+      "description": "Build a complete product: user journeys, subscriptions, mobile app, an AI assistant connected to your tools.",
+      "pitch": "AI assistant for beauty salons: Nora answers clients on Instagram and WhatsApp and gets them booked.",
+      "etat": "Live",
+      "voirSr": " of Notifai",
+      "capture": "Screenshot of the website Notifai"
+    },
+    "03": {
+      "titre": "Multilingual websites and platforms",
+      "description": "A fast website in several languages, with booking, editable content and an operations dashboard.",
+      "pitch": "Website for a women-only sports retreat centre in Colombia, in French, English and Spanish.",
+      "etat": "Live",
+      "voirSr": " of Phoenix Oasis",
+      "capture": "Screenshot of the website Phoenix Oasis"
+    },
+    "04": {
+      "titre": "Automation and AI workflows",
+      "description": "Connect your tools and automate data collection, lead qualification and CRM sync.",
+      "pitch": "Chrome extension and Go backend linking LinkedIn company research to the Attio CRM.",
+      "etat": "Internal tool, private source code",
+      "flux": [
+        {
+          "cap": "What comes in",
+          "titre": "An identified source",
+          "detail": "Company viewed on LinkedIn"
+        },
+        {
+          "cap": "What the tool does",
+          "titre": "A controlled transformation",
+          "detail": "Chrome extension, Go and PostgreSQL API, duplicate handling"
+        },
+        {
+          "cap": "What you get",
+          "titre": "An update in your tool",
+          "detail": "Attio record with a direct link"
+        }
+      ],
+      "voirSr": " of Attio Bridge"
+    }
+  },
+  "realisations": {
+    "label": "Parts list of projects",
+    "coupe": "Section A–A",
+    "planche": "Parts list for this sheet",
+    "intro": "A selection of projects, each with the need it started from. Click a row to enter its presentation, which slides in from the right: the need, the tool at work, what was delivered.",
+    "reperes": "items on the sheet",
+    "legende": {
+      "aria": "The four needs and the project linked to each",
+      "rep": "Item {n} · {projet}"
+    },
+    "colonnes": [
+      "Item",
+      "Name",
+      "Type",
+      "Stack",
+      "Preview",
+      ""
+    ],
+    "entrer": "Enter",
+    "ouvre": "Opens the project presentation, which slides in from the right.",
+    "besoinSr": " : {titre}",
+    "cartouche": {
+      "planche": "Sheet 1 / 1",
+      "reperes": "{count} items",
+      "echelle": "Scale 1:1"
+    },
+    "projets": {
+      "notifai": {
+        "nom": "Notifai",
+        "description": "AI assistant for beauty salons: Nora answers clients on Instagram and WhatsApp and gets them booked.",
+        "nature": [
+          "Live site",
+          "SaaS and AI"
+        ],
+        "matiere": "React, TypeScript, Node.js, PostgreSQL, AI / LLMs, Capacitor"
+      },
+      "phoenix": {
+        "nom": "Phoenix Oasis",
+        "description": "Website for a women-only sports retreat centre in Colombia, in French, English and Spanish.",
+        "nature": [
+          "Live site",
+          "Multilingual site"
+        ],
+        "matiere": "Next.js, TypeScript, Prisma, next-intl, AI / LLMs"
+      },
+      "miria": {
+        "nom": "Miria.ai",
+        "description": "My work on the AI experts platform: chat, voice, subscriptions and back office.",
+        "nature": [
+          "Live site",
+          "CRM, SaaS and AI"
+        ],
+        "matiere": "Next.js, TypeScript, Supabase, AI / LLMs, Stripe"
+      },
+      "leads": {
+        "nom": "Lead Generation CRM",
+        "description": "My in-house prospecting tool: Python scrapers, lead scoring and opportunity tracking in Next.js.",
+        "nature": [
+          "Internal tool",
+          "CRM, automation"
+        ],
+        "matiere": "Python, Supabase, Next.js, Gemini AI"
+      },
+      "attio": {
+        "nom": "Attio Bridge",
+        "description": "Chrome extension and Go backend linking LinkedIn company research to the Attio CRM.",
+        "nature": [
+          "Internal tool",
+          "CRM, automation"
+        ],
+        "matiere": "Chrome Extension, Go, PostgreSQL, CRM"
+      },
+      "nikolife": {
+        "nom": "Niko’ Life Rent",
+        "description": "Vehicle rental website: fleet catalogue, pricing and direct customer contact.",
+        "nature": [
+          "Live site",
+          "Website"
+        ],
+        "matiere": "Next.js, TypeScript, TailwindCSS"
+      },
+      "flashscore": {
+        "nom": "Flashscore Scraper",
+        "description": "Python tool that collected each day’s matches and their statistics and filed them in Google Sheets. Service stopped in April 2026, public code.",
+        "nature": [
+          "Open-source project",
+          "Service stopped"
+        ],
+        "matiere": "Python, Scraping, Data Pipeline"
+      }
+    }
+  },
+  "deroule": {
+    "fin": {
+      "gauche": "End of parts list",
+      "droite": "Next: the process"
+    },
+    "kick": "[ Process ]",
+    "titre": [
+      "From business need",
+      "to delivered tool."
+    ],
+    "sous": "Call → fixed-price scope → go-live",
+    "etape": "Step {n} / 3",
+    "etapes": [
+      {
+        "titre": "A 30-minute call.",
+        "texte": "We talk about the result you expect and the deadline."
+      },
+      {
+        "titre": "A fixed-price scope.",
+        "texte": "A fixed price, with deliverables agreed before we start."
+      },
+      {
+        "titre": "Build and go-live.",
+        "texte": ""
+      }
+    ]
+  },
+  "engagements": {
+    "kick": "[ Commitments ]",
+    "titre": "What I guarantee",
+    "cote": "No surprises",
+    "faits": [
+      {
+        "etiquette": "First call",
+        "texte": "A 30-minute call, no commitment."
+      },
+      {
+        "etiquette": "Fixed price",
+        "texte": "A price set before we start."
+      },
+      {
+        "etiquette": "One contact",
+        "texte": "A single point of contact."
+      },
+      {
+        "etiquette": "Code and access",
+        "texte": "Your code and your access stay yours."
+      }
+    ]
+  },
+  "contact": {
+    "titre": [
+      "Let’s",
+      "talk."
+    ],
+    "portrait": "Portrait of Wael Chatoui",
+    "role": "Freelance developer",
+    "tag": "[ Contact ]",
+    "texte": "A 30-minute video call, no commitment. I then send you a fixed-price scope: the price is set before we start. On delivery, the code and the access are yours.",
+    "reserver": "Book a call",
+    "ecrire": "Send an email",
+    "bas": [
+      "A single point of contact",
+      "30-minute video call, no commitment"
+    ],
+    "liens": {
+      "instagram": "Instagram",
+      "github": "GitHub",
+      "linkedin": "LinkedIn"
+    },
+    "copyright": "© 2026 Wael Chatoui"
+  }
+}
