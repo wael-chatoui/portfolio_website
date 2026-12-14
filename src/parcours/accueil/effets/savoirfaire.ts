@@ -67,15 +67,15 @@ export function demarrerSavoirFaire(P: any): () => void {
     }
 
     /* épinglé : p va de 0 (le haut de la section touche le haut de l'écran, point de repos du lien de la barre) à 1.
-       La pièce s'allume pendant que la section monte. Chaque savoir-faire garde un long palier net, le passage au suivant est court. */
+       La pièce s'allume pendant que la section monte. Chaque savoir-faire garde un long palier net (environ 270 px de défilement), le passage au suivant est court. */
     var extra = sec.offsetHeight - vh;
     var p = clamp(-r.top / extra);
     var e = sm((vh - r.top) / (vh * .7));
-    var u = clamp((p - .03) / .70) * 4;
+    var u = clamp((p - .02) / .78) * 4;
     var k = Math.floor(Math.min(u, 3.9999)), f = u - k;
-    var ue = u >= 4 ? 4 : k + sm((f - .36) / .28);
-    var fi = sm((p - .8) / .06);          /* la ligne de conclusion : les cinq outils se rangent ensemble */
-    var fl = sm((p - .88) / .12);            /* la lumière du plafonnier inonde la pièce : papier */
+    var ue = u >= 4 ? 4 : k + sm((f - .42) / .16);
+    var fi = sm((p - .82) / .05);          /* la ligne de conclusion : les cinq outils se rangent ensemble */
+    var fl = sm((p - .89) / .11);            /* la lumière du plafonnier inonde la pièce : papier */
     var ia = Math.round(ue);
     put(piece, '--e', e.toFixed(3));
     outils.forEach(function (o, i) {

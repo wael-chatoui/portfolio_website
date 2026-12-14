@@ -60,7 +60,7 @@ export function demarrerOuverture(P: any, T: any): () => void {
   var TUNG = [255, 179, 107];
 
   /* chronologie, en hauteurs d'écran, depuis le haut de la piste */
-  var T_B0 = .2, N_B = 4, L_B = .62, L_R = .2, L_P = .1;   /* ouverture ; nombre de besoins ; longueur d'un besoin ; rideau ; plafonnier */
+  var T_B0 = .2, N_B = 4, L_B = .62, L_R = .2, L_P = .03;   /* ouverture ; nombre de besoins ; longueur d'un besoin ; rideau ; plafonnier */
   var TOTAL = T_B0 + N_B * L_B + L_R + L_P;               /* distance défilée ; la piste mesure TOTAL + 1 écran */
 
   if (!pinned) { flatMode(); return stop; }

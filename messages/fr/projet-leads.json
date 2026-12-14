@@ -192,10 +192,10 @@
       "fin": "03 → 04"
     },
     "liste": [
-      "Collecte des entreprises",
-      "Score de 0 à 100",
-      "Base sans doublons",
-      "Tableau de suivi"
+      "Trois sources réunies",
+      "Fiches notées de 0 à 100",
+      "Aucun doublon",
+      "Contacts suivis"
     ],
     "etapes": [
       {
@@ -219,7 +219,7 @@
           "valeur": "58,8"
         },
         "avis": {
-          "avant": "(2 311) × 4 = ",
+          "avant": "2 311 avis, atténués × 4 = ",
           "valeur": "13,5"
         },
         "resultat": "72"
@@ -232,7 +232,7 @@
     "titre": [
       "Un outil de suivi",
       "pour votre",
-      "activité ?"
+      "activité ?"
     ],
     "description": "30 minutes en visio, sans engagement. Choisissez un créneau.",
     "reserver": "Réserver un appel",

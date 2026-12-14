@@ -63,7 +63,7 @@
     ]
   },
   "outil": {
-    "description": "Un clic envoie l’entreprise au pont, qui écarte le doublon.",
+    "description": "Un clic envoie l’entreprise vers le CRM, sans doublon.",
     "numero": "03",
     "etiquette": "L’outil fonctionne",
     "suiteSr": " : de la page à la fiche",
@@ -80,7 +80,7 @@
       "statutC": "Synced with Attio",
       "boutonA": "Add to Attio",
       "boutonB": "Syncing...",
-      "texteA": "Sync this company.",
+      "texteA": "Sync to CRM.",
       "texteC": "Already in Attio.",
       "lien": "View in Attio →"
     },
@@ -150,7 +150,7 @@
     "legendes": [
       {
         "k": "1 · NAVIGATEUR",
-        "t": "Une entreprise est consultée.",
+        "t": "Vous consultez une entreprise.",
         "d": "Elle n’est pas encore dans Attio."
       },
       {
@@ -160,7 +160,7 @@
       },
       {
         "k": "3 · PONT",
-        "t": "Elle traverse le pont.",
+        "t": "Elle passe au contrôle.",
         "d": "Il cherche le même domaine dans Attio."
       },
       {
@@ -182,7 +182,7 @@
   },
   "livre": {
     "coupe": {
-      "nom": "Nomenclature",
+      "nom": "Contenu",
       "reperes": "03 → 04"
     },
     "kicker": "04 · Livré",
@@ -194,7 +194,7 @@
       "La gestion des doublons et le lien vers la fiche"
     ],
     "feuille": {
-      "titre": "Feuille de brassage",
+      "titre": "Ce que vérifie le pont",
       "lignes": [
         {
           "code": "Connexion",

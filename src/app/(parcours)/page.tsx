@@ -10,7 +10,8 @@ import Produits from '@/parcours/accueil/produits';
 import Deroule, { FinDePapier } from '@/parcours/accueil/deroule';
 import Engagements from '@/parcours/accueil/engagements';
 import Contact from '@/parcours/accueil/contact';
-import { BESOINS, SITES } from '@/parcours/accueil/donnees';
+import { BESOINS, CONTACT, SITES } from '@/parcours/accueil/donnees';
+import { siteUrl } from '@/lib/site';
 
 export async function generateMetadata() {
   const t = await getTranslations('accueil');
@@ -29,8 +30,19 @@ export default async function Accueil() {
     reals: BESOINS.map((b) => t(`realisations.projets.${b.slug}.nom` as never)),
     sites: SITES,
   };
+  // Structured data (rendered on the server): the person, in the page language; knowsAbout lists the four needs in plain words.
+  const personne = {
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    name: 'Wael Chatoui',
+    url: siteUrl,
+    jobTitle: t('donnees.metier'),
+    knowsAbout: BESOINS.map((b) => t(`besoins.${b.cle}.titre` as never)),
+    sameAs: [CONTACT.github, CONTACT.linkedin, CONTACT.instagram],
+  };
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personne).replace(/</g, '\\u003c') }} />
       <Barre avecLangue={false} />
       <main id="contenu">
         <Ouverture />

@@ -46,7 +46,7 @@
       },
       {
         "k": "Étape 3 · L’analyse",
-        "t": "L’IA regarde.",
+        "t": "L’IA lit l’image.",
         "d": "L’image et la question partent ensemble."
       },
       {
@@ -56,7 +56,7 @@
       },
       {
         "k": "Et ensuite",
-        "t": "La boucle repart.",
+        "t": "Elle recommence.",
         "d": "L’assistant écoute de nouveau, jusqu’à ce que vous disiez « exit »."
       }
     ],
@@ -83,7 +83,7 @@
     "erreurTitre": "Error",
     "erreurMessage": "Disk full.",
     "ok": "OK",
-    "capture": "PNG",
+    "capture": "Capture",
     "commande": "Terminal",
     "terminal": [
       "Ready.",
@@ -98,16 +98,16 @@
     ],
     "requete": {
       "url": "To the AI",
-      "cleImage": "image",
+      "cleImage": "screen",
       "valeurImage": "[screenshot]",
-      "cleTexte": "text",
+      "cleTexte": "question",
       "valeurTexte": "What error?"
     }
   },
   "livre": {
     "kicker": "04 · Ce qui a été livré",
-    "titre": "Six fichiers, une boucle.",
-    "description": "Le dépôt est public et tient en 393 lignes, un fichier par tâche.",
+    "titre": "Un dépôt de six fichiers.",
+    "description": "Public, 393 lignes, un fichier par tâche.",
     "sortie": {
       "label": "Sortie du programme au démarrage, avec une question fictive",
       "lignes": [
@@ -160,7 +160,6 @@
     "reserver": "Réserver un appel",
     "nouvelOnglet": " (nouvel onglet)",
     "voir": "Voir le code",
-    "fine": "Code public. Prototype en pause.",
     "anneau": "VOIX · ÉCRAN · RÉPONSE · VOIX · ÉCRAN · RÉPONSE ·",
     "suivant": {
       "label": "Projet suivant",

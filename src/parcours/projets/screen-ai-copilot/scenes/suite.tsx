@@ -13,7 +13,6 @@ export default async function Suite() {
       reserver={t('suite.reserver')}
       nouvelOnglet={t('suite.nouvelOnglet')}
       voir={{ url: 'https://github.com/wael-chatoui/AI-CALL-Blackbox', label: t('suite.voir') }}
-      fine={t('suite.fine')}
       suivant={{ slug: 'notifai', nom: t('suite.suivant.nom'), label: t('suite.suivant.label') }}
     >
       <Anneau

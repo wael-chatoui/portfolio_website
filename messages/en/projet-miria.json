@@ -4,7 +4,7 @@
     "description": "Miria.ai: my share of the work on an AI experts platform. Chat, voice, subscriptions and back office."
   },
   "ouverture": {
-    "kicker": "Item 3 · AI experts",
+    "kicker": "Need 03 · AI experts",
     "titre": "Miria.ai",
     "lede": "People write or speak to AI experts there, then subscribe.",
     "enLigne": "miria.ai · live",
@@ -14,8 +14,8 @@
   "besoin": {
     "numero": "02",
     "kicker": "02 · The need",
-    "titre": "One product.",
-    "lede": "The experts’ knowledge, the conversations and the subscriptions in one place.",
+    "titre": "All in one place.",
+    "lede": "The experts’ knowledge, the conversations and the subscriptions.",
     "ilots": {
       "connaissances": {
         "titre": "Knowledge",
@@ -64,7 +64,7 @@
   },
   "outil": {
     "description": "Fictional illustration: a subscriber writes to an expert, then speaks to her. She answers from her library and the back office shows the active subscription.",
-    "etiquette": "03 · The tool at work",
+    "etiquette": "03 · The tool in action",
     "illustration": "Fictional illustration",
     "legendes": [
       {
@@ -114,7 +114,7 @@
       "titre": "Fictional conversation",
       "lignes": [
         "Léo, in writing then by voice: What should I charge for my subscription?",
-        "Inès, by voice: Start from the value to the client. Test two plans for a month."
+        "Inès, by voice: Start from what the service is worth to the client. Test two plans for a month."
       ]
     },
     "plateau": {
@@ -142,7 +142,7 @@
       },
       "reponse": {
         "auteur": "Inès",
-        "texte": "Start from the value to the client. Test two plans for a month."
+        "texte": "Start from what the service is worth to the client. Test two plans for a month."
       },
       "puces": [
         "Guide",
@@ -242,7 +242,7 @@
         "t": "Back office and CRM workflows"
       }
     ],
-    "fine": "The public site now leads with industry.",
+    "fine": "The public site now targets industrial companies.",
     "domaine": "miria.ai",
     "legende": "The public site",
     "captures": {

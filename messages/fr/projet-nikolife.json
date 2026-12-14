@@ -38,7 +38,7 @@
       },
       {
         "k": "3 · LE TARIF",
-        "t": "Le tarif s’affiche, 250 km inclus par jour."
+        "t": "Le tarif apparaît : 250 km inclus par jour."
       },
       {
         "k": "4 · LE CONTACT",
@@ -46,7 +46,7 @@
       },
       {
         "k": "RÉSULTAT",
-        "t": "Le garage ouvre."
+        "t": "Le garage s’ouvre."
       }
     ],
     "vignettes": [
@@ -125,9 +125,9 @@
   "suite": {
     "kicker": "05 · La suite",
     "titre": [
-      "Un site qui mène",
-      "du catalogue au contact,",
-      "pour votre activité ?"
+      "Un site pour",
+      "présenter votre offre",
+      "et être contacté ?"
     ],
     "description": "30 minutes en visio, sans engagement.",
     "reserver": "Réserver un appel",

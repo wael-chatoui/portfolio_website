@@ -50,7 +50,7 @@ export default async function Livre() {
             <p className="etiquette lg-calc-t">{t('livre.calcul.titre')}</p>
             <p className="lg-calc-n">
               <span>{t('livre.calcul.exemple.note.avant')}<b>{t('livre.calcul.exemple.note.valeur')}</b></span><i>+</i>
-              <span>log<sub>10</sub>{t('livre.calcul.exemple.avis.avant')}<b>{t('livre.calcul.exemple.avis.valeur')}</b></span><i>→</i>
+              <span>{t('livre.calcul.exemple.avis.avant')}<b>{t('livre.calcul.exemple.avis.valeur')}</b></span><i>→</i>
               <b className="lg-calc-r">{t('livre.calcul.exemple.resultat')}</b>
             </p>
           </div>

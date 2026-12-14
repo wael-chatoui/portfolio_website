@@ -11,7 +11,7 @@
     ],
     "lede": "The fleet, the prices and a line to the owner, on a single site.",
     "enLigne": "nikolife-rent.com",
-    "illustration": "Illustration: the garage and cars are drawn",
+    "illustration": "Illustration: drawn garage and cars",
     "defiler": "Scroll down",
     "capture": "Screenshot of the nikolife-rent.com home page, in French: the premium vehicle rental headline and the button to see the fleet."
   },
@@ -26,7 +26,7 @@
   "outil": {
     "etiquette": "03 · The tool",
     "illustration": "Illustration · drawn cars",
-    "illustrationSuite": " · prices taken from the site",
+    "illustrationSuite": " · prices from the site",
     "legendes": [
       {
         "k": "1 · THE FLEET",
@@ -38,11 +38,11 @@
       },
       {
         "k": "3 · THE PRICE",
-        "t": "The price shows, 250 km included a day."
+        "t": "The price appears, 250 km included per day."
       },
       {
         "k": "4 · THE CONTACT",
-        "t": "WhatsApp opens with the message written."
+        "t": "WhatsApp opens with the message ready."
       },
       {
         "k": "RESULT",
@@ -104,7 +104,7 @@
       "Peugeot 308 · Green · Automatic",
       "Peugeot 408 GT · Grey · Automatic"
     ],
-    "illustrationPlat": "Illustration: drawn cars, prices taken from the site"
+    "illustrationPlat": "Illustration: drawn cars, prices from the site"
   },
   "livre": {
     "kicker": "04 · Delivered",
@@ -125,9 +125,9 @@
   "suite": {
     "kicker": "05 · What’s next",
     "titre": [
-      "A site that leads",
-      "to direct contact,",
-      "for your business?"
+      "A site to",
+      "show your offer",
+      "and get contacted?"
     ],
     "description": "30 minutes by video, no commitment.",
     "reserver": "Book a call",

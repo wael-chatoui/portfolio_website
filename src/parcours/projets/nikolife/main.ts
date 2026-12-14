@@ -2,8 +2,8 @@
 /* NIKO’ LIFE RENT : le garage (décor dessiné une fois, éclairé par un shader), la flotte, les scènes 1 à 5
    --------------------------------------------------------------------------
    Dépend de window.PARCOURS (socle), window.PROJET (projet) et window.TRANSITION.prete (facultatif, public/parcours/transition.js).
-   Port Next.js : demarrer(P, flotte) est lancé après l'hydratation par useDemarrage ; il renvoie une fonction d'arrêt
-   (React StrictMode lance l'effet deux fois en dev). Les noms de véhicules viennent des messages (paramètre flotte).
+   Port : demarrer(P, flotte) est lancé après l'hydratation par useDemarrage ; il renvoie une fonction d'arrêt
+   (l'effet peut être lancé deux fois en dev). Les noms de véhicules viennent des messages (paramètre flotte).
    MONDE   Scènes 1 à 3 dans un seul garage. Y = défilement du monde en hauteurs d'écran.
            Scène 1 : phares allumés une fois à l'arrivée (1,3 s), puis la voiture sort à droite.
            Scène 2 : une voiture entre par la gauche ; le bord de son faisceau allume les trois verbes (--rv).

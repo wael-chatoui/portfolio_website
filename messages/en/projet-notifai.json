@@ -1,10 +1,10 @@
 {
   "meta": {
-    "titre": "Notifai: an AI assistant for beauty salons | Wael Chatoui",
+    "titre": "Notifai: an assistant for beauty salons | Wael Chatoui",
     "description": "Notifai: Nora answers a beauty salon’s clients on Instagram and WhatsApp and gets them booked. Web and mobile app."
   },
   "ouverture": {
-    "kicker": "Need 02 · SaaS and AI applications",
+    "kicker": "Need 02 · A complete product",
     "titre": "Notifai",
     "lede": "Nora answers a beauty salon’s clients on Instagram and WhatsApp and gets them booked.",
     "enLigne": "notifai.fr · live",
@@ -53,8 +53,8 @@
       },
       {
         "k": "RESULT",
-        "t": "The salon was closed.",
-        "d": "The client has her appointment."
+        "t": "The client has her appointment.",
+        "d": "The salon never had to pick up."
       }
     ],
     "vignettes": [
@@ -134,7 +134,7 @@
     }
   },
   "livre": {
-    "kicker": "04 · What was delivered",
+    "kicker": "04 · The project",
     "titre": "What was delivered.",
     "liste": [
       "Web and mobile app",
@@ -159,7 +159,7 @@
       "like this one",
       "for your trade?"
     ],
-    "description": "30 minutes by video, no commitment.",
+    "description": "Tell me what you need.",
     "reserver": "Book a call",
     "nouvelOnglet": " (new tab)",
     "voir": "Visit notifai.fr",

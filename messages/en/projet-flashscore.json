@@ -66,21 +66,21 @@
     "titre": "Every match needs its own page.",
     "lede": "For each match of the day, you open its page, count both teams’ latest results and copy the figures into a spreadsheet.",
     "illustration": "Illustration: fictional teams",
-    "pageNom": "h2h",
+    "pageNom": "head-to-head",
     "pageTitre": "Latest matches"
   },
   "outil": {
     "description": "Illustrated scene, fictional teams and figures: six matches appear on a stadium scoreboard, bars count the matches that ended in 3, 4 or 5 sets, then the six rows slide into a spreadsheet.",
-    "kicker": "03 · The tool at work",
+    "kicker": "03 · The tool",
     "titre": "From match to spreadsheet.",
     "minute": "Minute",
     "pas": [
       {
-        "t": "The matches drop in",
+        "t": "Matches come in",
         "d": "The tool opens the day’s page and notes each match’s teams and time."
       },
       {
-        "t": "The statistics come out",
+        "t": "Stats are pulled",
         "d": "It reads each match’s page. For volleyball, it counts matches that ended in 3, 4 or 5 sets."
       },
       {
@@ -95,7 +95,7 @@
       "match": "Match",
       "equipeA": "Team A",
       "equipeB": "Team B",
-      "duel": "H2H",
+      "duel": "Duel",
       "sets": "Sets: 3 · 4 · 5",
       "sport": "Volleyball"
     },
@@ -108,7 +108,7 @@
       "equipeASr": "Team A",
       "equipeB": "Team B",
       "equipeBSr": "Team B",
-      "duel": "H2H",
+      "duel": "Duel",
       "duelSr": "Head-to-head",
       "sets": " sets",
       "sport": "Volleyball",
@@ -117,18 +117,18 @@
     "illustration": "Illustration: fictional teams and figures"
   },
   "livre": {
-    "formule": "Delivered: from match to sheet",
+    "formule": "Delivered",
     "kicker": "04 · What was delivered",
-    "titre": "From the match page to the row in the sheet.",
+    "titre": "From match page to sheet row.",
     "statut": {
       "titre": "Status",
-      "gras": "Service stopped in April 2026.",
-      "texte": "The tool ran every day on a rented server, which has been unavailable since 18 April 2026. The code is still public."
+      "gras": "Service stopped on 18 April 2026.",
+      "texte": "The tool ran every day on a rented server. The code is still public."
     },
     "etapes": [
       {
         "t": "Opening the pages",
-        "d": "With pauses and several attempts per page."
+        "d": "It retries when a page does not respond."
       },
       {
         "t": "The day’s matches",

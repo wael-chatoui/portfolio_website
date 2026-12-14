@@ -37,7 +37,7 @@
       {
         "k": "Step 1 · The voice",
         "t": "You ask the question.",
-        "d": "The microphone picks it up and writes it down."
+        "d": "The microphone records and transcribes it."
       },
       {
         "k": "Step 2 · The screen",
@@ -46,8 +46,8 @@
       },
       {
         "k": "Step 3 · The analysis",
-        "t": "The AI looks.",
-        "d": "The picture and the question go together."
+        "t": "The AI reads the image.",
+        "d": "Both are sent together."
       },
       {
         "k": "Step 4 · The answer",
@@ -56,7 +56,7 @@
       },
       {
         "k": "And then",
-        "t": "The loop starts again.",
+        "t": "It starts over.",
         "d": "The assistant listens again, until you say “exit”."
       }
     ],
@@ -83,7 +83,7 @@
     "erreurTitre": "Error",
     "erreurMessage": "Disk full.",
     "ok": "OK",
-    "capture": "PNG",
+    "capture": "Capture",
     "commande": "Terminal",
     "terminal": [
       "Ready.",
@@ -98,16 +98,16 @@
     ],
     "requete": {
       "url": "To the AI",
-      "cleImage": "image",
+      "cleImage": "screen",
       "valeurImage": "[screenshot]",
-      "cleTexte": "text",
+      "cleTexte": "question",
       "valeurTexte": "What error?"
     }
   },
   "livre": {
     "kicker": "04 · What was delivered",
-    "titre": "Six files, one loop.",
-    "description": "Public repository, 393 lines, one file per task.",
+    "titre": "A repository of six files.",
+    "description": "Public, 393 lines, one file per task.",
     "sortie": {
       "label": "Program output at startup, with a fictional question",
       "lignes": [
@@ -160,7 +160,6 @@
     "reserver": "Book a call",
     "nouvelOnglet": " (new tab)",
     "voir": "View the code",
-    "fine": "Public code. Prototype on hold.",
     "anneau": "VOICE · SCREEN · ANSWER · VOICE · SCREEN · ANSWER ·",
     "suivant": {
       "label": "Next project",

@@ -209,7 +209,7 @@ html.pj-pin .fl-tel:not(.fl-tel-s) .fl-bt{display:block}
 .fl-legende4{display:none}
 html.pj-pin .fl-legende4{display:block;position:absolute;z-index:3;left:var(--pad);bottom:calc(max(14px,env(safe-area-inset-bottom)) + 58px);margin:0;max-width:min(420px,38vw);color:var(--fl-s);font-size:10.5px}
 @media (max-width:699px){
-  html.pj-pin .fl-tel:not(.fl-tel-s){--th:auto;width:auto;aspect-ratio:350/540;left:50%;top:calc(var(--barre-h) + 16px);height:calc(100svh - var(--barre-h) - 372px);min-height:230px;border-radius:30px;padding:8px;transform:translate(-50%,0)}
+  html.pj-pin .fl-tel:not(.fl-tel-s){--th:auto;width:auto;aspect-ratio:350/540;left:50%;top:calc(var(--barre-h) + 16px);height:min(calc(100svh - var(--barre-h) - 300px),calc((100vw - 60px)*540/350));min-height:230px;-webkit-mask-image:linear-gradient(#000 68%,transparent 91%);mask-image:linear-gradient(#000 68%,transparent 91%);border-radius:30px;padding:8px;transform:translate(-50%,0)}
   html.pj-pin .fl-tel:not(.fl-tel-s) .fl-tel-v{border-radius:24px}
   html.pj-pin .fl-legende4{display:none}
   .fl-casier{width:120px}

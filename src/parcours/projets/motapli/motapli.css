@@ -122,6 +122,10 @@ html:not(.pj-pin) .mp-s2 .pj-calque{padding-bottom:clamp(60px,9vw,100px)}
   height:min(calc(100svh - var(--barre-h) - 92px),540px);
   box-shadow:0 1px 1px rgba(30,40,70,.3),0 10px 16px -4px rgba(30,40,70,.3),0 36px 60px -16px rgba(30,40,70,.5)}
 html:not(.pj-pin) .mp-plan{height:auto}
+html:not(.pj-pin) .mp-plan-jours{flex:none}
+html:not(.pj-pin) .mp-jr{flex:none;min-height:46px;padding-top:6px;padding-bottom:6px}
+html:not(.pj-pin) .mp-jr-a,html:not(.pj-pin) .mp-jr-b{padding-top:14px;padding-bottom:14px}
+html:not(.pj-pin) .mp-ill2{margin-top:8px}
 .mp-plan-tete{position:relative;display:flex;align-items:center;gap:16px;padding:20px 22px 10px;border-radius:4px 4px 0 0;background:linear-gradient(180deg,#c92a36,#a81f2a);color:#fff}
 .mp-plan-tete::before{content:"";position:absolute;left:14px;right:14px;top:5px;height:12px;background:radial-gradient(circle at 7px 6px,#1b1d2a 0 3px,rgba(0,0,0,0) 3.6px) 0 0/22px 12px repeat-x}
 .mp-n{--c:255,255,255;counter-reset:j var(--n);margin:0;font-size:clamp(46px,9.4vh,76px);--fill:var(--j);line-height:.82;-webkit-text-stroke-width:2px}
@@ -276,6 +280,7 @@ html.pj-pin .mp-f-tel3 .mp-carte{font-size:clamp(10.5px,1.85svh,13px)}
 .mp-etat-b{opacity:var(--p);color:var(--mp-vert-o);transform:translateX(calc((1 - var(--p))*10px))}
 .mp-coche-s{width:15px;height:15px;flex:none}
 .mp-pub{position:relative;display:flex;align-items:center;gap:18px;margin-top:18px;--pr:clamp(0,calc((var(--t) - .62)*12),1)}
+html:not(.pj-pin) .mp-pub{flex-wrap:wrap;gap:12px 18px}
 .mp-bouton-pub{display:inline-flex;align-items:center;justify-content:center;min-width:140px;min-height:46px;padding:0 22px;background:var(--mp-rose);border-radius:12px;font:700 15px/1 var(--sans);
   transform:translate(calc(var(--pr)*4px),calc(var(--pr)*4px));box-shadow:calc(4px - var(--pr)*4px) calc(4px - var(--pr)*4px) 0 var(--mp-rose-o)}
 .mp-tampon-ok{color:var(--mp-vert-o);border-color:var(--mp-vert-o);font-size:12px;padding:6px 12px;transform:rotate(-5deg) scale(calc(1.6 - .6*var(--s)));opacity:var(--s);--s:clamp(0,calc((var(--t) - .74)*10),1)}
@@ -324,6 +329,8 @@ html.pj-pin .mp-f-tel3 .mp-carte{font-size:clamp(10.5px,1.85svh,13px)}
 .mp-prof-l{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-top:2px solid var(--mp-encre);border-bottom:1px dashed rgba(20,21,31,.25)}
 .mp-prof-t{font:800 1.12em/1.2 var(--sans)}
 .mp-etats{position:relative;display:grid;justify-items:end}
+html:not(.pj-pin) .mp-prof-l{flex-wrap:wrap}
+html:not(.pj-pin) .mp-etats{margin-right:6px}
 .mp-etats>.mp-tampon{grid-area:1/1;transform:rotate(-5deg);opacity:1}
 .mp-etats .mp-et-b{opacity:calc(1 - var(--sw));color:var(--mp-gris);border-color:var(--mp-gris);--sw:clamp(0,calc((var(--t) - .45)*10),1)}
 .mp-etats .mp-et-p{opacity:var(--sw);--sw:clamp(0,calc((var(--t) - .45)*10),1);transform:rotate(-5deg) scale(calc(1.5 - .5*var(--sw)))}
@@ -523,6 +530,8 @@ html:not(.pj-pin) .mp-f-ard{padding:clamp(14px,1.7vw,24px) clamp(16px,1.9vw,26px
   .mp-fen3{width:70vw}
   .mp-carnet,.mp-stylo3{display:none}.mp-mug{right:12px}
   html.pj-pin .mp-f-pc{padding:10px 14px 8px}
+  .mp-chips{gap:3px;padding:6px 6px 0}
+  .mp-chip{padding:5px 7px;font-size:8.5px;letter-spacing:.03em;white-space:nowrap}
   html.pj-pin .mp-f-tel3{width:min(66vw,250px);left:calc((100vw - min(66vw,250px))/2)}
   /* scène 4 : le téléphone sous le texte */
   .mp-s4{--stl:10px;--py:max(calc(var(--barre-h) + 244px),44svh);--h:calc(100svh - var(--py) - 40px);--w:min(calc(var(--h)*.5),64vw);--dxp:28px;--sw:min(62vw,250px);--sg:calc(var(--h) - 4px)}

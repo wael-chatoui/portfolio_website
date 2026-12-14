@@ -4,7 +4,7 @@
     "description": "Miria.ai : ma part du travail sur une plateforme d’experts IA. Chat, voix, abonnements et backoffice."
   },
   "ouverture": {
-    "kicker": "Rep. 3 · Experts IA",
+    "kicker": "Besoin 03 · Experts IA",
     "titre": "Miria.ai",
     "lede": "On y écrit ou on y parle à des experts IA, puis on s’abonne.",
     "enLigne": "miria.ai · en ligne",
@@ -14,8 +14,8 @@
   "besoin": {
     "numero": "02",
     "kicker": "02 · Le besoin",
-    "titre": "Un seul produit.",
-    "lede": "Le savoir des experts, les conversations et les abonnements au même endroit.",
+    "titre": "Tout au même endroit.",
+    "lede": "Le savoir des experts, les conversations et les abonnements.",
     "ilots": {
       "connaissances": {
         "titre": "Les connaissances",
@@ -242,7 +242,7 @@
         "t": "Backoffice et workflows CRM"
       }
     ],
-    "fine": "Le site public met aujourd’hui l’industrie en avant.",
+    "fine": "Le site public s’adresse aujourd’hui aux entreprises industrielles.",
     "domaine": "miria.ai",
     "legende": "Le site public",
     "captures": {

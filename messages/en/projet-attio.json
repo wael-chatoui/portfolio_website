@@ -63,7 +63,7 @@
     ]
   },
   "outil": {
-    "description": "A click sends the company to the bridge, which sets the duplicate aside.",
+    "description": "One click sends the company to the CRM, without a duplicate.",
     "numero": "03",
     "etiquette": "The tool at work",
     "suiteSr": " : from page to record",
@@ -150,7 +150,7 @@
     "legendes": [
       {
         "k": "1 · BROWSER",
-        "t": "A company is viewed.",
+        "t": "You open a company.",
         "d": "It is not in Attio yet."
       },
       {
@@ -160,7 +160,7 @@
       },
       {
         "k": "3 · BRIDGE",
-        "t": "It crosses the bridge.",
+        "t": "It goes through the check.",
         "d": "It searches Attio by domain."
       },
       {
@@ -182,7 +182,7 @@
   },
   "livre": {
     "coupe": {
-      "nom": "Parts list",
+      "nom": "Contents",
       "reperes": "03 → 04"
     },
     "kicker": "04 · Delivered",
@@ -194,7 +194,7 @@
       "Duplicate handling and a record link"
     ],
     "feuille": {
-      "titre": "Wiring sheet",
+      "titre": "What the bridge checks",
       "lignes": [
         {
           "code": "Sign-in",

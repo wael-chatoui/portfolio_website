@@ -58,7 +58,7 @@ export default async function Livre() {
           </ol>
           <figure className="ph-duo" id="ph-duo">
             <div className="ph-duo-bur">
-              <Image src="/parcours/projects/phoenix/reservation-dates.jpg" width={584} height={365} alt={t('livre.duo-bur_alt')} loading="lazy" decoding="async" sizes="(max-width: 700px) 100vw, 584px" />
+              <Image src="/parcours/projects/phoenix/reservation-dates.jpg" width={584} height={365} alt={t('livre.duo-bur_alt')} loading="eager" decoding="async" sizes="(max-width: 700px) 100vw, 584px" />
             </div>
             <div className="ph-duo-mob">
               <Image src="/parcours/projects/phoenix/accueil-mobile.jpg" width={780} height={1688} alt={t('livre.duo-mob_alt')} loading="lazy" decoding="async" sizes="(max-width: 700px) 40vw, 200px" />

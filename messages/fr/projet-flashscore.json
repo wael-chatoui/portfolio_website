@@ -63,7 +63,7 @@
   ],
   "besoin": {
     "kicker": "02 · Le besoin",
-    "titre": "Chaque match demande sa propre page.",
+    "titre": "Chaque match a sa page.",
     "lede": "Pour chaque match du jour, il faut ouvrir sa page, compter les derniers résultats des deux équipes et recopier les chiffres dans un tableau.",
     "illustration": "Illustration : équipes fictives",
     "pageNom": "tête-à-tête",
@@ -117,18 +117,18 @@
     "illustration": "Illustration : équipes et chiffres fictifs"
   },
   "livre": {
-    "formule": "Livré : du match à la feuille",
+    "formule": "Livré",
     "kicker": "04 · Ce qui a été livré",
     "titre": "De la page du match à la ligne de la feuille.",
     "statut": {
       "titre": "Statut",
-      "gras": "Service arrêté en avril 2026.",
-      "texte": "L’outil tournait chaque jour sur un serveur loué, qui n’est plus disponible depuis le 18 avril 2026. Le code reste public."
+      "gras": "Service arrêté le 18 avril 2026.",
+      "texte": "L’outil tournait chaque jour sur un serveur loué. Le code reste public."
     },
     "etapes": [
       {
         "t": "Ouvrir les pages",
-        "d": "Avec des pauses et plusieurs essais par page."
+        "d": "Il réessaie quand une page ne répond pas."
       },
       {
         "t": "Matchs du jour",

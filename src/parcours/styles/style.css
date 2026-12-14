@@ -235,10 +235,12 @@ ol,ul{padding:0;list-style:none}
 
 /* ---------- à plat : plafonnier ---------- */
 .sc-plaf{position:relative;color:var(--ink)}
-.sc-plaf-dark{background:var(--paper);padding:clamp(70px,10vw,150px) var(--pad)}
-.sc-plaf-t{margin:0;color:var(--ink)}
+.sc-plaf-dark{background:var(--room);color:#f4f4f0;padding:clamp(70px,10vw,150px) var(--pad) clamp(28px,5vw,60px)}
+.sc-plaf-t{margin:0;color:inherit}
 .sc-plaf-t span{display:block}
 .sc-plaf-light,.sc-tube{display:none}
+/* À plat (?flat, mouvement réduit) : le titre « Cinq savoir-faire » est celui de la section, pas besoin de le doubler par l'annonce du plafonnier. */
+html:not(.sc-pin) .sc-plaf{display:none}
 .sc-plaf-leg{display:block;margin-top:clamp(22px,4vh,44px);color:inherit;opacity:.78}
 .sc-pl-line{display:flex;align-items:center;gap:12px;margin-bottom:12px}
 .sc-pl-line i{font-style:normal;font-weight:700}
@@ -606,7 +608,7 @@ html.sc-intro.sc-nogl .sc-scr-img{animation:sc-in-scr 1.1s linear .6s both}
 .fn-wrap{padding-inline:var(--pad);max-width:1600px;margin-inline:auto}
 
 /* ---------- fin de papier ---------- */
-.fn-papier{height:clamp(84px,13vh,130px);display:flex;align-items:flex-end;border-top:1px solid rgba(11,12,14,.2);position:relative;z-index:2}
+.fn-papier{height:clamp(56px,9vh,90px);display:flex;align-items:flex-end;border-top:1px solid rgba(11,12,14,.2);position:relative;z-index:2}
 .fn-papier-in{width:100%;display:flex;align-items:center;gap:18px;padding:0 var(--pad) 16px;color:var(--mute-p)}
 .fn-papier-cote{flex:1;height:9px;border-left:1px solid currentColor;border-right:1px solid currentColor;background:linear-gradient(currentColor,currentColor) 0 50%/100% 1px no-repeat;opacity:.55}
 
@@ -838,7 +840,7 @@ html:not(.js) .fn-step .texte{color:#d0d4d8}
 .sf-t5 .cle{transform:translateX(calc(var(--l)*20px)) rotate(calc(var(--l)*-10deg));transform-origin:20px 80px}
 
 @media (min-width:761px){
-  html.sc-pin .sf{height:calc(100vh*2.9);height:calc(100svh*2.9);padding:0;--plaque-h:clamp(104px,19vh,130px);--tool:clamp(84px,23vh,150px)}
+  html.sc-pin .sf{height:calc(100vh*3.25);height:calc(100svh*3.25);margin-top:-30vh;margin-top:-30svh;z-index:2;padding:0;--plaque-h:clamp(104px,19vh,130px);--tool:clamp(84px,23vh,150px)}
   html.sc-pin .sf-piece{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;padding:calc(var(--barre-h) + clamp(12px,2.4vh,26px)) var(--pad) 0;
     background:radial-gradient(ellipse 52% 46% at var(--lx,50%) 62%,rgba(255,179,107,calc(.14*var(--e,0))),transparent 70%),radial-gradient(120% 90% at 50% 0,rgba(255,179,107,.05),transparent 60%),var(--room)}
   html.sc-pin .sf-l{display:inline}

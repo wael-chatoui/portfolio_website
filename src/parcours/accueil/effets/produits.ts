@@ -43,8 +43,26 @@ export function demarrerProduits(P: any): () => void {
     later(caler, 60);
     if (!reduced) later(caler, 700);
   }
-  addEventListener('hashchange', fromHash);
-  stops.push(function () { removeEventListener('hashchange', fromHash); });
+  /* #produits (barre, ou /produits qui redirige) : on arrive sur la scène posée, les deux lignes lisibles, pas au tout début de la piste */
+  function versProduits() {
+    if (!(root.classList.contains('sc-pin') && mq.matches)) return false;
+    var sr = sec.getBoundingClientRect(), extra = sec.offsetHeight - innerHeight, pre = .5 * innerHeight;
+    window.scrollTo({ top: Math.max(0, sr.top + window.pageYOffset + .97 * (extra + pre) - pre), behavior: reduced ? 'auto' : 'smooth' });
+    return true;
+  }
+  function onClic(e) {
+    if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var a = e.target.closest && e.target.closest('a[href="#produits"]');
+    if (!a || !versProduits()) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    try { history.pushState(null, '', '#produits'); } catch (x) {}
+  }
+  document.addEventListener('click', onClic, true);
+  stops.push(function () { document.removeEventListener('click', onClic, true); });
+  function surHash() { if (location.hash === '#produits') later(versProduits, 60); else fromHash(); }
+  addEventListener('hashchange', surHash);
+  stops.push(function () { removeEventListener('hashchange', surHash); });
+  if (location.hash === '#produits' && !(window.TRANSITION && window.TRANSITION.restaure)) { later(versProduits, 60); later(versProduits, 700); }
   if (/^#project-(motapli|fluide)$/.test(location.hash) && !(window.TRANSITION && window.TRANSITION.restaure)) fromHash();
 
   if (reduced) {
@@ -76,7 +94,7 @@ export function demarrerProduits(P: any): () => void {
       /* p : 0 à 1 sur la piste, avec une avance d'un demi-écran avant l'épinglage */
       var extra = sec.offsetHeight - vh, pre = .5 * vh;
       var p = clamp((-sr.top + pre) / (extra + pre));
-      e = sm((vh * .92 - sr.top) / (vh * .6));   /* le volet s'ouvre dès que la planche entre */
+      e = sm((vh * 1.1 - sr.top) / (vh * .55));   /* le volet s'ouvre dès que la planche entre : pas d'écran de papier vide avant */
       pp = p;
       h = sm2(.04, .14, p);
       rr = [sm2(.1, .34, p), sm2(.48, .72, p)];

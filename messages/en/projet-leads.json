@@ -192,10 +192,10 @@
       "fin": "03 → 04"
     },
     "liste": [
-      "Company collection",
-      "Score from 0 to 100",
-      "Database without duplicates",
-      "Tracking board"
+      "Three sources combined",
+      "Listings scored 0 to 100",
+      "No duplicates",
+      "Contacts tracked"
     ],
     "etapes": [
       {
@@ -219,7 +219,7 @@
           "valeur": "58.8"
         },
         "avis": {
-          "avant": "(2,311) × 4 = ",
+          "avant": "2,311 reviews, damped × 4 = ",
           "valeur": "13.5"
         },
         "resultat": "72"

@@ -37,7 +37,7 @@ export default async function Livre() {
     ],
     [tel('mp-ec-mota', 'm', (
       <div className="mp-carte mp-mota">
-        <p className="mp-mota-nom"><span className="mp-mota-av" aria-hidden="true">M</span>{t('livre.mota.nom')}</p>
+        <p className="mp-mota-nom"><span className="mp-mota-av" aria-hidden="true">{t('livre.mota.nom').charAt(0)}</span>{t('livre.mota.nom')}</p>
         <p className="mp-bulle mp-bulle-e">{t('livre.mota.dit')}</p>
         <p className="mp-bulle mp-bulle-m">{t('livre.mota.repond')}</p>
         <p className="mp-mota-carte"><Coche className="mp-coche-s" /><b>{t('livre.mota.mot')}</b><span>{t('livre.mota.carte')}</span></p>
