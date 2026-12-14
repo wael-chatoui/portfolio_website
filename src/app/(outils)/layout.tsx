@@ -3,7 +3,6 @@ import { Suspense } from 'react';
 import { NextIntlClientProvider } from 'next-intl';
 import { getLocale, getMessages, getTranslations } from 'next-intl/server';
 import { syne, dmSans } from "@/app/font";
-import MotionProvider from '@/components/motion-provider';
 import { siteUrl, isProduction } from '@/lib/site';
 import SiteAnalytics from '@/components/site-analytics';
 import { namespaces } from '@/i18n/request';
@@ -39,10 +38,8 @@ export default async function RootLayout({
       >
         <noscript><style>{'[style*="opacity:0"] { opacity: 1 !important; transform: none !important; }'}</style></noscript>
         <NextIntlClientProvider messages={messages}>
-          <MotionProvider>
             <a href="#main-content" className="skip-link">{t('skip')}</a>
             {children}
-          </MotionProvider>
         </NextIntlClientProvider>
         <Suspense fallback={null}><SiteAnalytics enabled={isProduction}/></Suspense>
       </body>

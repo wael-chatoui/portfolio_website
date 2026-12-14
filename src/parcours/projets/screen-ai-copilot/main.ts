@@ -160,7 +160,7 @@ export function demarrer(P) {
       put(lg, '--ly', (ent < 1 ? (1 - ent) * 14 : -sor * 12).toFixed(1) + 'px');
     });
     put(regle, '--p', p3.toFixed(4));
-    if (last.W !== W || last.H !== H) last.W = W, last.H = H;
+    if (last.W !== W || last.H !== H) { last.W = W; last.H = H; }
   }
 
   /* scène 4 : la chaîne se trace, le tampon se pose */

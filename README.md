@@ -6,13 +6,26 @@ Site actif : [wael-chatoui.vercel.app](https://wael-chatoui.vercel.app). La bran
 
 ## Parcours publics
 
-- `/` : prestations, réalisations, produits et demande de projet.
-- `/produits` : PhraseLane, Fluide et La rédaction, avec liens de campagne sans données personnelles.
-- `/api/contact` : traitement des demandes via Resend.
+- `/` : accueil « parcours » (quatre besoins, savoir-faire, réalisations, produits, déroulé, contact par Calendly, e-mail et téléphone).
+- `/projets/<slug>` : une présentation par réalisation (notifai, phoenix, miria, leads, attio, nikolife, flashscore, screen-ai-copilot) et par produit (motapli, fluide).
+- `/prestations/outils-metier-crm` : page de prestation, dans l’ancien style.
+- `/produits` : redirection permanente vers `/#produits`.
+- `/studio` : facturation, privée.
 - `/robots.txt`, `/sitemap.xml`, `/opengraph-image` : découverte et partage.
-- `/rippletide` : ancienne page de candidature, exclue de l’indexation.
 
-Les descriptions des réalisations existent en français et en anglais. Les projets au code privé sont décrits sans exposer leur dépôt. Le choix de langue est conservé dans un cookie limité à `fr` et `en`.
+Le site public vit dans `src/app/(parcours)/` et `src/parcours/` ; les anciennes pages et le studio dans `src/app/(outils)/`, avec leur propre layout racine. Les textes du site public sont dans `messages/<langue>/<espace>.json`, un fichier par page ; `messages/<langue>.json` ne sert plus qu’aux anciennes pages. Le choix de langue est conservé dans un cookie limité à `fr` et `en`. Le prototype statique d’origine reste dans `refonte/parcours/`, hors dépôt.
+
+## Noms à ne jamais citer
+
+Décision de Wael du 14 décembre 2026. Aucun texte, donnée, traduction ou métadonnée du site ne doit contenir :
+
+- « La rédaction » : produit retiré.
+- « PhraseLane » : ancien nom. Le produit s’appelle Motapli (motapli.com).
+- « Rippletide » : jamais client ni référence.
+- « Glint » : projet à ne pas reprendre.
+- « AI Call / Blackbox » comme nom de projet : il s’appelle Screen AI Copilot. Son bouton GitHub mène au dépôt `AI-CALL-Blackbox`, qui contient le code.
+
+Les produits présentés sont Motapli et Fluide. Les noms de technologies n’apparaissent que dans la section savoir-faire de l’accueil.
 
 ## Développer et vérifier
 
@@ -28,15 +41,13 @@ pnpm build
 pnpm start -- --port 3195
 ```
 
-Le fichier `.env.example` contient uniquement les noms et valeurs publiques. `RESEND_API_KEY` reste côté serveur. `CONTACT_FROM_EMAIL` peut désigner un expéditeur vérifié. La destination est fixée côté serveur au propriétaire du portfolio.
-
-Le formulaire vérifie les types, longueurs et l’adresse email, ignore un champ antirobot et ne confirme l’envoi qu’après acceptation explicite par Resend. Un refus ou une indisponibilité renvoie une erreur, avec un lien email direct dans l’interface. L’acceptation par le fournisseur ne prouve pas la livraison en boîte de réception. Les tests simulent le fournisseur et n’envoient aucun email.
+Le fichier `.env.example` contient uniquement les noms et valeurs publiques. Le site n’a plus de formulaire de contact ni d’envoi d’e-mail : le contact passe par Calendly, un lien e-mail et un numéro de téléphone.
 
 ## Indexation et domaine
 
 `NEXT_PUBLIC_SITE_URL` définit l’origine canonique. Sa valeur par défaut est le domaine Vercel réellement configuré. Le domaine historique `.ovh` n’est pas déclaré comme canonique tant que son hébergement et son DNS ne sont pas rétablis.
 
-Seul `VERCEL_ENV=production` autorise l’indexation. Les previews restent en `noindex`. Le site est bilingue à URL identique par cookie; il ne prétend pas disposer de routes anglaises séparées. Les données structurées décrivent uniquement le profil visible, sans avis ni chiffres inventés.
+Seul `VERCEL_ENV=production` autorise l’indexation. Les previews restent en `noindex`. Le site est bilingue à URL identique par cookie; il ne prétend pas disposer de routes anglaises séparées.
 
 Les liens des produits comportent `utm_source=portfolio`, `utm_medium=referral`, `utm_campaign=produits` et un identifiant de produit. Ces paramètres permettent une attribution dans les outils qui les exploitent; aucun système de mesure ou traceur additionnel n’est installé par le portfolio.
 
