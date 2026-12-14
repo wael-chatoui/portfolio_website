@@ -164,6 +164,8 @@ export function demarrer(P) {
       put(carte, '--pg', f(sm(.52, .6, p3)));
       put(carte, '--g', f(sm(.58, .7, p3)));
       put(carte, '--lp', f(sm(.69, .71, p3) * (1 - sm(.73, .76, p3))));
+      /* téléphone : le dernier intertitre monte sur le bas de la carte, la légende « Plus lourd. Un autre équilibre. » part avant lui */
+      put(carte, '--cap', f(narrow ? 1 - sm(.75, .79, p3) : 1));
       var sel = p3 < .7 ? 2 : p3 < .745 ? 0 : p3 < .79 ? 1 : 2;
       if (carte.dataset.sel !== String(sel)) carte.dataset.sel = String(sel);
     }

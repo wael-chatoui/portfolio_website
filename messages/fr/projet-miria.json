@@ -1,10 +1,10 @@
 {
   "meta": {
-    "titre": "Miria.ai : chat, voix et abonnements pour une plateforme d’experts IA | Wael Chatoui",
-    "description": "Miria.ai : ma part du travail sur une plateforme d’experts IA. Chat, voix, abonnements et backoffice."
+    "titre": "Miria.ai : chat, voix et abonnements pour une plateforme d’experts IA | Wael Chatoui",
+    "description": "Miria.ai : ma part du travail sur une plateforme d’experts IA. Chat, voix, abonnements et backoffice."
   },
   "ouverture": {
-    "kicker": "Besoin 03 · Experts IA",
+    "kicker": "Rep. 3 · Plateforme d’experts IA",
     "titre": "Miria.ai",
     "lede": "On y écrit ou on y parle à des experts IA, puis on s’abonne.",
     "enLigne": "miria.ai · en ligne",
@@ -39,7 +39,7 @@
         "bulles": [
           "Une question sur mon offre.",
           "Voici ce que je ferais.",
-          "Je peux vous appeler ?"
+          "Je peux vous appeler ?"
         ]
       },
       "abonnements": {
@@ -63,7 +63,7 @@
     }
   },
   "outil": {
-    "description": "Illustration fictive : un abonné écrit à une experte puis lui parle, elle répond d’après sa bibliothèque, le backoffice montre l’abonnement actif.",
+    "description": "Illustration fictive : un abonné écrit à une experte puis lui parle, elle répond d’après sa bibliothèque, le backoffice montre l’abonnement actif.",
     "etiquette": "03 · L’outil fonctionne",
     "illustration": "Illustration fictive",
     "legendes": [
@@ -90,31 +90,31 @@
     ],
     "vignettes": [
       {
-        "label": "Conversation écrite : Léo demande comment fixer son prix.",
+        "label": "Conversation écrite : Léo demande comment fixer son prix.",
         "k": "Étape 1"
       },
       {
-        "label": "Appel : Léo pose sa question à la voix.",
+        "label": "Appel : Léo pose sa question à la voix.",
         "k": "Étape 2"
       },
       {
-        "label": "Appel : Inès répond à voix haute.",
+        "label": "Appel : Inès répond à voix haute.",
         "k": "Étape 3"
       },
       {
-        "label": "Bibliothèque d’Inès : trois documents servent à la réponse.",
+        "label": "Bibliothèque d’Inès : trois documents servent à la réponse.",
         "k": "Étape 4"
       },
       {
-        "label": "Backoffice : l’abonnement de Léo est actif, avec trois événements dans sa fiche.",
+        "label": "Backoffice : l’abonnement de Léo est actif, avec trois événements dans sa fiche.",
         "k": "Étape 5"
       }
     ],
     "transcript": {
       "titre": "Conversation fictive",
       "lignes": [
-        "Léo, par écrit puis à la voix : Quel prix pour mon abonnement ?",
-        "Inès, à la voix : Partez de la valeur client. Testez deux formules pendant un mois."
+        "Léo, par écrit puis à la voix : Quel prix pour mon abonnement ?",
+        "Inès, à la voix : Partez de la valeur client. Testez deux formules pendant un mois."
       ]
     },
     "plateau": {
@@ -131,7 +131,7 @@
         "chat": "Chat",
         "voix": "Voix"
       },
-      "question": "Quel prix pour mon abonnement ?",
+      "question": "Quel prix pour mon abonnement ?",
       "saisie": "Écrire…",
       "appel": {
         "titre": "Appel",
@@ -246,9 +246,9 @@
     "domaine": "miria.ai",
     "legende": "Le site public",
     "captures": {
-      "cerveau": "Capture du site public miria.ai sur ordinateur : la section sur les agents branchés sur votre savoir-faire, avec le schéma du second cerveau.",
-      "accueil": "Capture du site public miria.ai sur ordinateur : le titre de l’accueil, sur des agents IA pour l’industrie, et le bouton Réserver une démo.",
-      "mobile": "Capture du site public miria.ai sur mobile : le titre de l’accueil et le bouton Réserver une démo."
+      "cerveau": "Capture du site public miria.ai sur ordinateur : la section sur les agents branchés sur votre savoir-faire, avec le schéma du second cerveau.",
+      "accueil": "Capture du site public miria.ai sur ordinateur : le titre de l’accueil, sur des agents IA pour l’industrie, et le bouton Réserver une démo.",
+      "mobile": "Capture du site public miria.ai sur mobile : le titre de l’accueil et le bouton Réserver une démo."
     }
   },
   "suite": {

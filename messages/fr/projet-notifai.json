@@ -1,14 +1,14 @@
 {
   "meta": {
-    "titre": "Notifai : une assistante pour salons de beauté | Wael Chatoui",
-    "description": "Notifai : Nora répond aux clientes d’un salon de beauté sur Instagram et WhatsApp et les fait réserver. Application web et mobile."
+    "titre": "Notifai : une assistante pour salons de beauté | Wael Chatoui",
+    "description": "Notifai : Nora répond aux clientes d’un salon de beauté sur Instagram et WhatsApp et les fait réserver. Application web et mobile."
   },
   "ouverture": {
-    "kicker": "Besoin 02 · Un produit complet",
+    "kicker": "Besoin 02 · SaaS et applications IA",
     "titre": "Notifai",
     "lede": "Nora répond aux clientes d’un salon de beauté sur Instagram et WhatsApp et les fait réserver.",
     "enLigne": "notifai.fr · en ligne",
-    "illustration": "Illustration : salon fictif",
+    "illustration": "Illustration : salon fictif",
     "defiler": "Faites défiler"
   },
   "besoin": {
@@ -21,10 +21,10 @@
     "etiquette": "L’outil fonctionne",
     "numero": "03",
     "suiteSr": " : du message au rendez-vous",
-    "description": "Scène illustrée, personnes et messages fictifs : un message Instagram arrive après la fermeture du salon, Nora propose deux créneaux, la cliente choisit 15 h 00 et le rendez-vous apparaît dans l’agenda.",
+    "description": "Scène illustrée, personnes et messages fictifs : un message Instagram arrive après la fermeture du salon, Nora propose deux créneaux, la cliente choisit 15 h 00 et le rendez-vous apparaît dans l’agenda.",
     "cabine": "En cabine",
     "illustrationTel": "Illustration · cliente et messages fictifs",
-    "illustrationPlat": "Illustration : cliente et messages fictifs",
+    "illustrationPlat": "Illustration : cliente et messages fictifs",
     "legendes": [
       {
         "k": "22 H 47 · SALON FERMÉ",
@@ -58,20 +58,20 @@
       }
     ],
     "vignettes": [
-      "Écran verrouillé : une notification Instagram arrive à 22 h 47.",
-      "Conversation Instagram : Maëlle demande une place samedi.",
+      "Écran verrouillé : une notification Instagram arrive à 22 h 47.",
+      "Conversation Instagram : Maëlle demande une place samedi.",
       "Nora propose 10 h 30 ou 15 h 00 samedi.",
       "La cliente choisit 15 h 00.",
-      "Agenda du salon : le rendez-vous de Maëlle est posé à 15 h 00.",
+      "Agenda du salon : le rendez-vous de Maëlle est posé à 15 h 00.",
       "Le même agenda, pièce éclairée."
     ],
     "transcript": {
       "titre": "Conversation illustrée (fictive)",
       "lignes": [
-        "Maëlle D., sur Instagram : Bonjour, avez-vous de la place samedi pour un vernis semi-permanent ?",
-        "Nora : Bonjour Maëlle, il reste deux créneaux samedi. Lequel vous convient ?",
-        "Maëlle D. : 15 h 00",
-        "Nora : C’est noté pour samedi à 15 h 00. À samedi !"
+        "Maëlle D., sur Instagram : Bonjour, avez-vous de la place samedi pour un vernis semi-permanent ?",
+        "Nora : Bonjour Maëlle, il reste deux créneaux samedi. Lequel vous convient ?",
+        "Maëlle D. : 15 h 00",
+        "Nora : C’est noté pour samedi à 15 h 00. À samedi !"
       ]
     }
   },
@@ -85,19 +85,19 @@
     "notifs": [
       {
         "nom": "Maëlle",
-        "texte": "Une place samedi ?"
+        "texte": "Une place samedi ?"
       },
       {
         "nom": "Louise",
-        "texte": "Décaler mon rendez-vous ?"
+        "texte": "Décaler mon rendez-vous ?"
       },
       {
         "nom": "Yasmine",
-        "texte": "Prix des cils ?"
+        "texte": "Prix des cils ?"
       },
       {
         "nom": "Chloé",
-        "texte": "Horaires jeudi ?"
+        "texte": "Horaires jeudi ?"
       }
     ],
     "contact": {
@@ -105,10 +105,10 @@
       "initiale": "M"
     },
     "messages": {
-      "c1": "Bonjour, avez-vous de la place samedi pour un vernis semi-permanent ?",
-      "n1": "Bonjour Maëlle, il reste deux créneaux samedi. Lequel vous convient ?",
+      "c1": "Bonjour, avez-vous de la place samedi pour un vernis semi-permanent ?",
+      "n1": "Bonjour Maëlle, il reste deux créneaux samedi. Lequel vous convient ?",
       "c2": "15 h 00",
-      "n2": "C’est noté pour samedi à 15 h 00. À samedi !"
+      "n2": "C’est noté pour samedi à 15 h 00. À samedi !"
     },
     "nora": "Nora",
     "creneaux": [
@@ -148,8 +148,8 @@
     },
     "legende": "Le site public notifai.fr",
     "captures": {
-      "accueil": "Le site public notifai.fr sur ordinateur : le titre de l’accueil et le bouton Réserver un appel.",
-      "mobile": "Le site public notifai.fr sur mobile : la section Comment ça marche."
+      "accueil": "Le site public notifai.fr sur ordinateur : le titre de l’accueil et le bouton Réserver un appel.",
+      "mobile": "Le site public notifai.fr sur mobile : la section Comment ça marche."
     }
   },
   "suite": {
@@ -157,7 +157,7 @@
     "titre": [
       "Un outil",
       "comme celui-ci",
-      "pour votre métier ?"
+      "pour votre métier ?"
     ],
     "description": "Racontez-moi votre besoin.",
     "reserver": "Réserver un appel",

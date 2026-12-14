@@ -37,8 +37,6 @@ async function Ligne({ slug, index }: { slug: string; index: number }) {
                   width={p.vignette.largeur}
                   height={p.vignette.hauteur}
                   sizes="176px"
-                  loading="eager"
-                  fetchPriority="low"
                   alt=""
                 />
               </span>

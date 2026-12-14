@@ -6,8 +6,8 @@ export const slugsProjets = [
   'leads',
   'attio',
   'nikolife',
-  'screen-ai-copilot',
   'flashscore',
+  'screen-ai-copilot',
   'motapli',
   'fluide',
 ] as const;

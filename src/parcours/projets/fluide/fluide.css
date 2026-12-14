@@ -108,7 +108,7 @@ html.pj-pin .fl-s1-plat,html.pj-pin .fl-s2-plat,html.pj-pin .fl-story{display:no
 .fl-carte[data-sel="0"] li[data-i="0"] i,.fl-carte[data-sel="1"] li[data-i="1"] i,.fl-carte[data-sel="2"] li[data-i="2"] i{box-shadow:inset 0 0 0 1.5px var(--fl-p);color:var(--fl-p)}
 .fl-res{padding:18px 20px 0}
 .fl-res-t{margin:0;font-weight:600;color:var(--fl-tx);opacity:0;transition:opacity .3s}
-.fl-carte[data-sel="2"] .fl-res-t{opacity:1}
+.fl-carte[data-sel="2"] .fl-res-t{opacity:var(--cap,1)}
 .fl-res-f{position:relative;margin:8px 0 0;height:30px}
 .fl-res-s{position:absolute;left:0;top:0;white-space:nowrap;display:none;font-size:20px;font-weight:600;color:var(--fl-s)}
 .fl-res-s b{font-size:24px;color:var(--fl-tx);font-weight:700;letter-spacing:-.01em}

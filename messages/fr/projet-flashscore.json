@@ -1,7 +1,7 @@
 {
   "meta": {
-    "titre": "Flashscore Scraper : les statistiques de matchs rangées dans Google Sheets | Wael Chatoui",
-    "description": "Flashscore Scraper : un outil qui relève chaque jour les matchs et leurs statistiques de volley, hockey et football, puis les range dans Google Sheets. Service arrêté en avril 2026, code public."
+    "titre": "Flashscore Scraper : les statistiques de matchs rangées dans Google Sheets | Wael Chatoui",
+    "description": "Flashscore Scraper : un outil qui relève chaque jour les matchs et leurs statistiques de volley, hockey et football, puis les range dans Google Sheets. Service arrêté en avril 2026, code public."
   },
   "ouverture": {
     "titre": "Flashscore Scraper",
@@ -14,7 +14,7 @@
     "lede": "Un outil qui relève chaque jour les matchs et leurs statistiques sur Flashscore, puis les range dans Google Sheets.",
     "statut": "Service arrêté en avril 2026",
     "code": "Code public sur GitHub",
-    "illustration": "Illustration : équipes fictives",
+    "illustration": "Illustration : équipes fictives",
     "defiler": "Faites défiler"
   },
   "matchs": [
@@ -65,12 +65,12 @@
     "kicker": "02 · Le besoin",
     "titre": "Chaque match a sa page.",
     "lede": "Pour chaque match du jour, il faut ouvrir sa page, compter les derniers résultats des deux équipes et recopier les chiffres dans un tableau.",
-    "illustration": "Illustration : équipes fictives",
+    "illustration": "Illustration : équipes fictives",
     "pageNom": "tête-à-tête",
     "pageTitre": "Dernières rencontres"
   },
   "outil": {
-    "description": "Scène illustrée, équipes et chiffres fictifs : six matchs s’affichent sur un tableau de stade, des barres comptent les rencontres terminées en 3, 4 ou 5 sets, puis les six lignes glissent dans une feuille de calcul.",
+    "description": "Scène illustrée, équipes et chiffres fictifs : six matchs s’affichent sur un tableau de stade, des barres comptent les rencontres terminées en 3, 4 ou 5 sets, puis les six lignes glissent dans une feuille de calcul.",
     "kicker": "03 · L’outil fonctionne",
     "titre": "Du match à la feuille de calcul.",
     "minute": "Minute",
@@ -96,12 +96,12 @@
       "equipeA": "Éq. A",
       "equipeB": "Éq. B",
       "duel": "Duel",
-      "sets": "Sets : 3 · 4 · 5",
+      "sets": "Sets : 3 · 4 · 5",
       "sport": "Volley"
     },
     "feuille": {
       "barre": "Feuille · illustration",
-      "legende": "Feuille de calcul fictive : un match par ligne, avec l’heure, les équipes et les matchs finis en 3, 4 ou 5 sets.",
+      "legende": "Feuille de calcul fictive : un match par ligne, avec l’heure, les équipes et les matchs finis en 3, 4 ou 5 sets.",
       "heure": "Heure",
       "match": "Match",
       "equipeA": "Éq. A",
@@ -114,7 +114,7 @@
       "sport": "Volley",
       "pied": "Sans doublon"
     },
-    "illustration": "Illustration : équipes et chiffres fictifs"
+    "illustration": "Illustration : équipes et chiffres fictifs"
   },
   "livre": {
     "formule": "Livré",
@@ -155,7 +155,7 @@
       "à collecter",
       "chaque jour ?"
     ],
-    "description": "Parlons-en : 30 minutes en visio, sans engagement. Choisissez un créneau.",
+    "description": "Parlons-en : 30 minutes en visio, sans engagement. Choisissez un créneau.",
     "reserver": "Réserver un appel",
     "nouvelOnglet": " (nouvel onglet)",
     "voir": "Voir le code sur GitHub",

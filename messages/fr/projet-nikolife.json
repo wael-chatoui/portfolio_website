@@ -1,7 +1,7 @@
 {
   "meta": {
-    "titre": "Niko’ Life Rent : un site de location de véhicules | Wael Chatoui",
-    "description": "Niko’ Life Rent : site de location de véhicules. La flotte, les tarifs et un contact direct par WhatsApp."
+    "titre": "Niko’ Life Rent : un site de location de véhicules | Wael Chatoui",
+    "description": "Niko’ Life Rent : site de location de véhicules. La flotte, les tarifs et un contact direct par WhatsApp."
   },
   "ouverture": {
     "kicker": "Site en ligne · location de véhicules",
@@ -11,9 +11,9 @@
     ],
     "lede": "La flotte, les tarifs et le contact avec le loueur, sur un seul site.",
     "enLigne": "nikolife-rent.com",
-    "illustration": "Illustration : garage et voitures dessinés",
+    "illustration": "Illustration : garage et voitures dessinés",
     "defiler": "Faites défiler",
-    "capture": "Capture de la page d’accueil du site nikolife-rent.com : titre « Location de véhicules premium » et bouton Voir la flotte."
+    "capture": "Capture de la page d’accueil du site nikolife-rent.com : titre « Location de véhicules premium » et bouton Voir la flotte."
   },
   "besoin": {
     "kicker": "02 · Le besoin",
@@ -50,9 +50,9 @@
       }
     ],
     "vignettes": [
-      "Trois voitures dessinées passent sous un plafonnier : Peugeot 208 grise, Peugeot 208 jaune, Renault Clio 5 blanche.",
+      "Trois voitures dessinées passent sous un plafonnier : Peugeot 208 grise, Peugeot 208 jaune, Renault Clio 5 blanche.",
       "La Peugeot 308 verte, boîte automatique, est choisie.",
-      "La fiche de la Peugeot 308 verte : journée 80 euros, week-end 250 euros, semaine 500 euros, caution 800 euros.",
+      "La fiche de la Peugeot 308 verte : journée 80 euros, week-end 250 euros, semaine 500 euros, caution 800 euros.",
       "Le message préparé pour la Peugeot 308 verte, avec le bouton Réserver sur WhatsApp.",
       "La porte du garage s’ouvre sur le jour, la voiture verte sort."
     ],
@@ -86,12 +86,12 @@
       "bouton": "Réserver sur WhatsApp"
     },
     "transcript": {
-      "titre": "Scène illustrée : de la flotte au contact direct",
+      "titre": "Scène illustrée : de la flotte au contact direct",
       "lignes": [
-        "La nuit, dans un garage, des voitures dessinées passent sous un plafonnier : Peugeot 208 grise, Peugeot 208 jaune, Renault Clio 5 blanche, Clio 5 Alpine bleue, Peugeot 308 noire.",
+        "La nuit, dans un garage, des voitures dessinées passent sous un plafonnier : Peugeot 208 grise, Peugeot 208 jaune, Renault Clio 5 blanche, Clio 5 Alpine bleue, Peugeot 308 noire.",
         "La Peugeot 308 verte, boîte automatique, s’arrête sous la lumière et allume ses phares.",
-        "Sa fiche apparaît : journée 80 euros, week-end 250 euros, semaine 500 euros, caution 800 euros, 250 kilomètres inclus par jour.",
-        "Le message « Bonjour, je souhaite réserver la Peugeot 308 Vert boîte automatique » est prêt à partir par WhatsApp, seul canal de réservation.",
+        "Sa fiche apparaît : journée 80 euros, week-end 250 euros, semaine 500 euros, caution 800 euros, 250 kilomètres inclus par jour.",
+        "Le message « Bonjour, je souhaite réserver la Peugeot 308 Vert boîte automatique » est prêt à partir par WhatsApp, seul canal de réservation.",
         "La porte du garage s’ouvre sur le jour et la voiture sort."
       ]
     },
@@ -104,7 +104,7 @@
       "Peugeot 308 · Vert · Automatique",
       "Peugeot 408 GT · Gris · Automatique"
     ],
-    "illustrationPlat": "Illustration : voitures dessinées, tarifs relevés sur le site"
+    "illustrationPlat": "Illustration : voitures dessinées, tarifs relevés sur le site"
   },
   "livre": {
     "kicker": "04 · Livré",
@@ -118,8 +118,8 @@
       "nom": "Parking du matin"
     },
     "captures": {
-      "bureau": "Capture du site public nikolife-rent.com sur ordinateur : la section Notre flotte, avec le filtre par marque et les premières fiches de véhicules.",
-      "mobile": "Capture du site public nikolife-rent.com sur mobile : la section Tarifs, avec journée, week-end, semaine et caution par véhicule."
+      "bureau": "Capture du site public nikolife-rent.com sur ordinateur : la section Notre flotte, avec le filtre par marque et les premières fiches de véhicules.",
+      "mobile": "Capture du site public nikolife-rent.com sur mobile : la section Tarifs, avec journée, week-end, semaine et caution par véhicule."
     }
   },
   "suite": {

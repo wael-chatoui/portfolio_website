@@ -36,11 +36,7 @@
   "besoins": {
     "commun": {
       "etiquette": "Need {n}",
-      "nom": "Name",
-      "etat": "Status",
-      "besoin": "Need",
       "voir": "View the presentation",
-      "reserver": "Book a call",
       "flux": "Three-step schematic: {projet}"
     },
     "01": {
@@ -239,7 +235,6 @@
     "copyright": "© 2026 Wael Chatoui"
   },
   "savoirFaire": {
-    "label": "Skills: how I work",
     "kicker": "Skills",
     "kickerSuite": " · how I work",
     "outils": "The five skills, with the tools of each",
@@ -286,7 +281,6 @@
     }
   },
   "produits": {
-    "label": "My two products",
     "kicker": "Products",
     "titre": "Out of the workshop.",
     "sous": "Two products of my own, with no client behind them.",

@@ -2,6 +2,7 @@ import type { ComponentType } from 'react';
 import { getTranslations } from 'next-intl/server';
 import { BarreProjet } from '@/parcours/composants/barre';
 import FinDePage from '@/parcours/composants/fin-de-page';
+import './entree.css';
 
 type Props = {
   /** Slug of the project: /projets/<slug>. Feeds the back link (/#project-<slug>) of the bar. */

@@ -22,8 +22,8 @@ test('private routes and encoded variants never produce analytics events', () =>
 });
 
 test('only public visits without exclusion pass and their query strings and fragments are removed', () => {
-  const event = { type:'pageview', url:'https://example.com/produits?email=private@example.test#private-fragment' };
+  const event = { type:'pageview', url:'https://example.com/projets/notifai?email=private@example.test#private-fragment' };
   assert.equal(filterAnalyticsEvent(event, true), null);
-  assert.deepEqual(filterAnalyticsEvent(event, false), { type:'pageview', url:'https://example.com/produits' });
+  assert.deepEqual(filterAnalyticsEvent(event, false), { type:'pageview', url:'https://example.com/projets/notifai' });
   assert.equal(event.url.includes('?email='), true, 'the input event is not mutated');
 });

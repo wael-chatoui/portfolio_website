@@ -36,11 +36,7 @@
   "besoins": {
     "commun": {
       "etiquette": "Besoin {n}",
-      "nom": "Nom",
-      "etat": "État",
-      "besoin": "Besoin",
       "voir": "Voir la présentation",
-      "reserver": "Réserver un appel",
       "flux": "Schéma en trois étapes : {projet}"
     },
     "01": {
@@ -239,7 +235,6 @@
     "copyright": "© 2026 Wael Chatoui"
   },
   "savoirFaire": {
-    "label": "Savoir-faire : comment je travaille",
     "kicker": "Savoir-faire",
     "kickerSuite": " · comment je travaille",
     "outils": "Les cinq savoir-faire, avec les outils de chacun",
@@ -286,7 +281,6 @@
     }
   },
   "produits": {
-    "label": "Mes deux produits",
     "kicker": "Produits",
     "titre": "Sortis de l’établi.",
     "sous": "Deux produits à moi, sans client derrière.",

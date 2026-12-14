@@ -1,7 +1,7 @@
 {
   "meta": {
-    "titre": "Lead Generation CRM : un outil interne d’acquisition | Wael Chatoui",
-    "description": "Lead Generation CRM : mon outil interne pour trouver des entreprises, les noter et suivre les opportunités."
+    "titre": "Lead Generation CRM : un outil interne d’acquisition | Wael Chatoui",
+    "description": "Lead Generation CRM : mon outil interne pour trouver des entreprises, les noter et suivre les opportunités."
   },
   "tableau": {
     "titre": "Tableau de suivi",
@@ -16,11 +16,11 @@
     "fiches": [
       {
         "nom": "Restaurant",
-        "details": "4,9 ★ · 2 310 avis"
+        "details": "4,9 ★ · 2 310 avis"
       },
       {
         "nom": "Cabinet dentaire",
-        "details": "4,8 ★ · 1 540 avis"
+        "details": "4,8 ★ · 1 540 avis"
       },
       {
         "nom": "Garage auto",
@@ -28,7 +28,7 @@
       },
       {
         "nom": "Salle de sport",
-        "details": "4,7 ★ · 2 650 avis"
+        "details": "4,7 ★ · 2 650 avis"
       }
     ],
     "points": "Points",
@@ -39,10 +39,10 @@
     "kicker": "Besoin 01 · Outils métier et CRM",
     "titre1": "Lead Generation",
     "titre2": "CRM",
-    "lede": "Mon outil interne d’acquisition : il cherche des entreprises, les note et suit les opportunités.",
+    "lede": "Mon outil interne d’acquisition : il cherche des entreprises, les note et suit les opportunités.",
     "interne": "Outil interne · code privé",
-    "illustration": "Illustration : entreprises fictives",
-    "schema": "Schéma : une carte avec un point, un dossier de score, une liste de suivi.",
+    "illustration": "Illustration : entreprises fictives",
+    "schema": "Schéma : une carte avec un point, un dossier de score, une liste de suivi.",
     "plan": "De la carte au suivi",
     "legendeLabel": "Légende de la table de contrôle",
     "legende": [
@@ -117,7 +117,7 @@
   },
   "outil": {
     "numero": "03",
-    "description": "Illustration fictive : de la carte au tableau de suivi.",
+    "description": "Illustration fictive : de la carte au tableau de suivi.",
     "etiquette": "L’outil fonctionne",
     "suiteSr": " : de la carte au suivi",
     "legendes": [
@@ -182,7 +182,7 @@
         ]
       ]
     },
-    "illustrationFlat": "Illustration : entreprises et scores fictifs"
+    "illustrationFlat": "Illustration : entreprises et scores fictifs"
   },
   "livre": {
     "kicker": "04 · Livraison",
@@ -219,7 +219,7 @@
           "valeur": "58,8"
         },
         "avis": {
-          "avant": "2 311 avis, atténués × 4 = ",
+          "avant": "2 311 avis, atténués × 4 = ",
           "valeur": "13,5"
         },
         "resultat": "72"

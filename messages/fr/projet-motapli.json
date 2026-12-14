@@ -185,9 +185,9 @@
   "livre": {
     "kicker": "04 · Ce qui existe aujourd’hui",
     "titre": "Motapli est en ligne.",
-    "illustration": "Illustration : exemples fictifs",
+    "illustration": "Illustration : exemples fictifs",
     "legende": "Le bilan vu par l’élève, sur la leçon fictive de la démo.",
-    "capture": "Capture de Motapli : le bilan d’une leçon fictive, « Au restaurant à Paris », avec la phrase corrigée et les mots à garder.",
+    "capture": "Capture de Motapli : le bilan d’une leçon fictive, « Au restaurant à Paris », avec la phrase corrigée et les mots à garder.",
     "puces": [
       "Élève",
       "Mota",
@@ -214,7 +214,7 @@
       {
         "k": "Pour entrer",
         "t": "La démo, ou un compte.",
-        "d": "Un élève crée son compte seul ou avec le lien de son professeur. La démo, sans compte, propose cinq exercices ; les réponses n’y sont pas enregistrées. L’interface existe en quatre langues, les cours restent en français."
+        "d": "Un élève crée son compte seul ou avec le lien de son professeur. La démo, sans compte, propose cinq exercices ; les réponses n’y sont pas enregistrées. L’interface existe en quatre langues, les cours restent en français."
       },
       {
         "k": "Combien ça coûte",
@@ -231,7 +231,7 @@
       "repond": "Pour commander poliment, on dit « je voudrais un café ».",
       "mot": "l’addition · the bill",
       "carte": "Ajouté à tes flashcards",
-      "limite": "Gratuit : 10 messages par jour"
+      "limite": "Gratuit : 10 messages par jour"
     },
     "prof": {
       "titre": "Espace professeur",
@@ -244,38 +244,28 @@
       "retirer": "Retirer la leçon"
     },
     "entrer": {
-      "titre": "Démo · sans compte",
-      "sous": "Cinq exercices sur une leçon fictive.",
-      "note": "Réponses non enregistrées.",
-      "langues": [
-        "Français",
-        "English",
-        "Deutsch",
-        "Español"
-      ],
-      "bouton": "Jouer les 5 exercices",
-      "capture": "Capture de la page d’accueil de Motapli : l’exercice « À toi de jouer », 1 sur 5, à compléter avec « sommes », « êtes » ou « sont ».",
+      "capture": "Capture de la page d’accueil de Motapli : l’exercice « À toi de jouer », 1 sur 5, à compléter avec « sommes », « êtes » ou « sont ».",
       "legende": "L’exercice de la démo, tel qu’il s’affiche sur motapli.com."
     },
     "tarifs": {
       "lignes": [
         {
           "nom": "Gratuit",
-          "prix": "0 €",
+          "prix": "0 €",
           "unite": "",
-          "d": "Compte élève. Mota : 10 messages par jour et une leçon Mota par semaine. Exercices, flashcards et défis sans limite."
+          "d": "Compte élève. Mota : 10 messages par jour et une leçon Mota par semaine. Exercices, flashcards et défis sans limite."
         },
         {
           "nom": "Motapli Élève",
-          "prix": "5,99 €",
+          "prix": "5,99 €",
           "unite": "par mois",
-          "d": "7 jours d’essai, carte requise. Mota : 50 messages par jour et une leçon Mota quand on veut."
+          "d": "7 jours d’essai, carte requise. Mota : 50 messages par jour et une leçon Mota quand on veut."
         },
         {
           "nom": "Professeur",
-          "prix": "0 €",
+          "prix": "0 €",
           "unite": "",
-          "d": "Motapli garde 15 % uniquement sur les cours particuliers payés dans Motapli."
+          "d": "Motapli garde 15 % uniquement sur les cours particuliers payés dans Motapli."
         }
       ]
     }

@@ -1,13 +1,13 @@
 {
   "meta": {
-    "titre": "Attio Bridge : de la page entreprise à la fiche CRM | Wael Chatoui",
-    "description": "Attio Bridge : une extension Chrome qui envoie une entreprise consultée sur LinkedIn vers le CRM Attio, sans doublon. Outil interne, code privé."
+    "titre": "Attio Bridge : de la page entreprise à la fiche CRM | Wael Chatoui",
+    "description": "Attio Bridge : une extension Chrome qui envoie une entreprise consultée sur LinkedIn vers le CRM Attio, sans doublon. Outil interne, code privé."
   },
   "ouverture": {
     "kicker": "Besoin 04 · Automatisation et workflows IA",
     "lede": "Une extension Chrome envoie l’entreprise consultée sur LinkedIn vers sa fiche Attio.",
     "enLigne": "Outil interne · code privé",
-    "illustration": "Illustration : entreprise fictive",
+    "illustration": "Illustration : entreprise fictive",
     "titre": [
       "Attio",
       "Bridge"
@@ -15,7 +15,7 @@
     "portsLegende": "ENTRÉE · SORTIE",
     "defiler": "Faites défiler",
     "plaque": {
-      "alt": "Schéma : une page entreprise dans le navigateur, le pont, puis la fiche dans le CRM.",
+      "alt": "Schéma : une page entreprise dans le navigateur, le pont, puis la fiche dans le CRM.",
       "navigateur": "NAVIGATEUR",
       "pont": "PONT",
       "crm": "CRM",
@@ -89,11 +89,11 @@
       "sousTitre": "Contrôle",
       "controles": [
         {
-          "q": "Connue ?",
+          "q": "Connue ?",
           "r": "non"
         },
         {
-          "q": "Même domaine ?",
+          "q": "Même domaine ?",
           "r": "oui"
         },
         {
@@ -145,7 +145,7 @@
       ]
     },
     "jetons": {
-      "doublon": "même domaine : doublon"
+      "doublon": "même domaine : doublon"
     },
     "legendes": [
       {
@@ -188,7 +188,7 @@
     "kicker": "04 · Livré",
     "titre": "Ce qui a été livré.",
     "liste": [
-      "Une extension Chrome : un panneau sur les pages entreprise de LinkedIn",
+      "Une extension Chrome : un panneau sur les pages entreprise de LinkedIn",
       "Un pont qui vérifie la connexion et synchronise",
       "La mémoire des entreprises déjà reliées",
       "La gestion des doublons et le lien vers la fiche"
@@ -204,12 +204,12 @@
         {
           "code": "État",
           "sens": "pont",
-          "detail": "Connecté ?"
+          "detail": "Connecté ?"
         },
         {
           "code": "Vérification",
           "sens": "pont",
-          "detail": "Déjà reliée ?"
+          "detail": "Déjà reliée ?"
         },
         {
           "code": "Synchronisation",
@@ -238,7 +238,7 @@
     "anneau": "30 MINUTES · EN VISIO · SANS ENGAGEMENT ·",
     "suivant": {
       "label": "Projet suivant",
-      "nom": "Niko' Life Rent"
+      "nom": "Niko’ Life Rent"
     }
   }
 }

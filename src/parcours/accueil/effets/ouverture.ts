@@ -37,7 +37,8 @@ export function demarrerOuverture(P: any, T: any): () => void {
   var plaf = doc.getElementById('sc-plaf'), plafDark = doc.getElementById('sc-plaf-dark'), plafLight = doc.getElementById('sc-plaf-light'), tube = doc.getElementById('sc-tube');
   var live = doc.getElementById('sc-live'), chipT = doc.getElementById('sc-chip-t'), chip = doc.getElementById('sc-chip'), img = doc.getElementById('sc-scr-img');
     var qs = location.search;
-  var pinned = !P.reduced && !/[?&]flat/.test(qs);
+  /* fenêtre trop basse (zoom à 200 %, téléphone à l'horizontale) : mise en page à plat, comme le script d'en-tête */
+  var pinned = !P.reduced && !/[?&]flat/.test(qs) && window.innerHeight >= 480;
   var api = window.__scene = { pinned: pinned, gl: false, idx: -2, frames: 0, running: false, s: 0 };
 
   var clamp = P.clamp, lerp = P.lerp;
@@ -52,7 +53,8 @@ export function demarrerOuverture(P: any, T: any): () => void {
     { n: '03', nom: P.besoins[2].nom, rgb: [255, 194, 26], kind: 'site', tex: 'phoenix', real: T.reals[2] },
     { n: '04', nom: P.besoins[3].nom, rgb: [62, 224, 198], kind: 'tool', tex: null, real: T.reals[3] }
   ];
-  var PHOTOS = { notifai: '/parcours/projects/notifai.jpg', phoenix: '/parcours/projects/phoenix/hero-accueil.jpg', miria: '/parcours/projects/miria.jpg', nikolife: '/parcours/projects/nikolife.jpg' };
+  /* captures de l'écran : webp à la taille du plus grand écran (public/parcours/ecran) ; la première charge au démarrage, les autres à l'approche de leur besoin ou du tour de veille */
+  var PHOTOS = { notifai: '/parcours/ecran/notifai.webp', phoenix: '/parcours/ecran/phoenix.webp', miria: '/parcours/ecran/miria.webp', nikolife: '/parcours/ecran/nikolife.webp' };
   var SITES = T.sites;
   var IDLE = ['notifai', 'phoenix', 'miria', 'nikolife'];
   /* tracé fin par capture : flou (niveau de mipmap), seuils */
@@ -80,6 +82,9 @@ export function demarrerOuverture(P: any, T: any): () => void {
     return d;
   }
   function measure() {
+    /* the stylesheet drew the first layout (ouverture.css): from here the script owns it */
+    var premiere = !root.classList.contains('sc-mesure');
+    root.classList.add('sc-mesure');
     W = pin.clientWidth; H = pin.clientHeight; phone = W < 900; vert = W < 600;
     B = P.barre ? P.barre.offsetHeight : 60;
     PAD = Math.max(20, Math.min(56, W * .034));
@@ -88,7 +93,9 @@ export function demarrerOuverture(P: any, T: any): () => void {
     sec.style.height = Math.round((TOTAL + 1) * H) + 'px';
     var natW = 1, i, sp = h1.children, tsave = h1.style.transform;
     h1.style.transform = 'none';
-    for (i = 0; i < sp.length; i++) natW = Math.max(natW, sp[i].getBoundingClientRect().width);
+    /* offsetWidth ignores the entrance animation's transform (the old getBoundingClientRect read .97 x the width when
+       the script ran early and 1 x when it ran late: the title size depended on the network). .97 keeps the look validated so far. */
+    for (i = 0; i < sp.length; i++) natW = Math.max(natW, sp[i].offsetWidth * .97);
     h1H = h1.offsetHeight;
     h1.style.transform = tsave;
     var x, y, w, h, relY, colW, h1y, ledeY, txtY, yO;
@@ -142,6 +149,7 @@ export function demarrerOuverture(P: any, T: any): () => void {
       yO = Math.min(yO + Math.max(0, (H - 96 - h - yO) * .42), H - h - 90);
     }
     G = { x: x, y: y, w: w, h: h, yO: yO, relY: relY, colW: colW };
+    if (premiere) h1.style.transform = 'scale(' + (phone ? 1 : sOpen).toFixed(4) + ')';
     var st = pin.style;
     st.setProperty('--scr-x', x.toFixed(1) + 'px'); st.setProperty('--scr-y', y.toFixed(1) + 'px');
     st.setProperty('--scr-w', w.toFixed(1) + 'px'); st.setProperty('--scr-h', h.toFixed(1) + 'px');
@@ -359,16 +367,15 @@ export function demarrerOuverture(P: any, T: any): () => void {
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
     return t;
   }
-  function loadPhotos() {
-    var i = 0;
-    (function next() {
-      if (i >= IDLE.length) return;
-      var k = IDLE[i++], im = new Image(); im.decoding = 'async';
-      if (i === 1) im.fetchPriority = 'high';
-      im.onload = function () { if (!alive) return; if (gl) { tex[k] = makeTex(im); } if (k === IDLE[0] && intro && !intro.t0) intro.t0 = performance.now() + 350; kick(); next(); };
-      im.onerror = function () { if (alive) next(); };
-      im.src = PHOTOS[k];
-    })();
+  var asked = {};
+  function loadPhoto(k) {
+    if (asked[k] || !gl) return;
+    asked[k] = 1;
+    var im = new Image(); im.decoding = 'async';
+    if (k === IDLE[0]) im.fetchPriority = 'high';
+    im.onload = function () { if (!alive || !gl) return; tex[k] = makeTex(im); if (k === IDLE[0] && intro && !intro.t0) intro.t0 = performance.now() + 350; kick(); };
+    im.onerror = function () { if (alive) delete asked[k]; };
+    im.src = PHOTOS[k];
   }
   function sizeGL() {
     if (!gl) return;
@@ -425,6 +432,8 @@ export function demarrerOuverture(P: any, T: any): () => void {
     var rp = clamp((u0 - N_B) * L_B / L_R), pp = clamp(((u0 - N_B) * L_B - L_R) / L_P);
     var u = idx < 0 ? 0 : clamp(u0 - idx);
     if (jumping) { idx = lastIdx == null ? idx : lastIdx; }
+    /* les captures des besoins se chargent à l'approche : dès le premier défilement, jusqu'à trois besoins plus loin */
+    if (glReady && (s > 8 || idx >= 0)) for (var j = 0; j < N_B; j++) if (BE[j].tex && j <= idx + 3) loadPhoto(BE[j].tex);
 
     /* repère */
     if (!jumping) {
@@ -588,8 +597,9 @@ export function demarrerOuverture(P: any, T: any): () => void {
     }
     /* cycle de veille */
     if (S.idx < 0 && !jumping) {
-      var T = (now - idleT0) / 1000;
-      if (T > 6.5) {
+      var T = (now - idleT0) / 1000, nxt = IDLE[(idleIdx + 1) % IDLE.length];
+      if (T > 3.5) loadPhoto(nxt);   /* la suivante se charge trois secondes avant d'être montrée */
+      if (T > 6.5 && tex[nxt]) {
         idleT0 = now; idleIdx = (idleIdx + 1) % IDLE.length;
         E.prev = E.cur; E.cur = IDLE[idleIdx]; E.mix = 0; setChip(E.cur);
       }
@@ -647,6 +657,7 @@ export function demarrerOuverture(P: any, T: any): () => void {
   }
   function jumpTo(i, instant) {
     var y = targetY(i), from = window.pageYOffset;
+    if (BE[i] && BE[i].tex) loadPhoto(BE[i].tex);
     if (jumpSt) { cancelAnimationFrame(jumpRaf); jumpSt = null; }
     if (instant || Math.abs(y - from) < 4) { window.scrollTo(0, y); lastIdx = null; dirty = true; P.refresh(); return; }
     jumping = true; lastWrite = -1; startOff();
@@ -684,7 +695,7 @@ export function demarrerOuverture(P: any, T: any): () => void {
     else if (glReady) { intro = { t0: 0 }; introK = 0; E.boot = 0; later(function () { if (intro) { E.boot = 1; endIntro(); kick(); } else root.classList.remove('sc-intro'); }, 6000); }
     else later(function () { root.classList.remove('sc-intro'); }, 3400);
   }
-  if (glReady) loadPhotos();
+  if (glReady) loadPhoto(IDLE[0]);
   idleT0 = performance.now();
   stops.push(P.on(function () {
     update();

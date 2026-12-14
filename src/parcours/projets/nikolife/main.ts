@@ -288,15 +288,22 @@ export function demarrer(P, flotte) {
 
   var gl = null, prog = null, U = {}, ctx2 = null, ready = false, atlasC = null, wallC = null, W = 800, H = 600, B = 60, DPR = 1, narrow = false;
 
+  /* le canevas est lié à WebGL2 : getContext('2d') y renverrait null. On le remplace par un neuf (mêmes attributs, aucun écouteur n'a encore été posé). */
+  function renewCanvas() {
+    gl = null;
+    var n = cv.cloneNode(false);
+    if (cv.parentNode) cv.parentNode.replaceChild(n, cv);
+    cv = n;
+  }
   function initGL() {
     if (/[?&]nogl/.test(qs)) return false;
     try { gl = cv.getContext('webgl2', { antialias: false, alpha: false, powerPreference: 'low-power' }); } catch (e) { gl = null; }
     if (!gl) return false;
     function sh(t, s) { var x = gl.createShader(t); gl.shaderSource(x, s); gl.compileShader(x); if (!gl.getShaderParameter(x, gl.COMPILE_STATUS)) { console.error(gl.getShaderInfoLog(x)); return null; } return x; }
     var v = sh(gl.VERTEX_SHADER, VS), f = sh(gl.FRAGMENT_SHADER, FS);
-    if (!v || !f) return (gl = null, false);
+    if (!v || !f) return (renewCanvas(), false);
     prog = gl.createProgram(); gl.attachShader(prog, v); gl.attachShader(prog, f); gl.linkProgram(prog);
-    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) { console.error(gl.getProgramInfoLog(prog)); return (gl = null, false); }
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) { console.error(gl.getProgramInfoLog(prog)); return (renewCanvas(), false); }
     gl.useProgram(prog);
     var buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);

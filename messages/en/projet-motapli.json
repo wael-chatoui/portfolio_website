@@ -244,16 +244,6 @@
       "retirer": "Withdraw the lesson"
     },
     "entrer": {
-      "titre": "Demo · no account",
-      "sous": "Five exercises on a made-up lesson.",
-      "note": "Answers are not saved.",
-      "langues": [
-        "Français",
-        "English",
-        "Deutsch",
-        "Español"
-      ],
-      "bouton": "Play the 5 exercises",
       "capture": "Capture of the Motapli home page: the exercise “Your turn”, 1 of 5, to complete with “sommes”, “êtes” or “sont”.",
       "legende": "The demo exercise, as it appears on motapli.com."
     },

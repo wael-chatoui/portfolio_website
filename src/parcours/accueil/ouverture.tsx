@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import './ouverture.css';
 import { getTranslations } from 'next-intl/server';
 import { BESOINS, SITES, type Besoin as BesoinDonnee } from './donnees';
 import { icones } from './svg';
@@ -96,17 +97,10 @@ export default async function Ouverture() {
         </div>
 
         <div className="sc-scr" id="sc-scr" role="img" aria-label={t('ouverture.ecran.veille')}>
-          {/* unoptimized: the effects swap `src` when WebGL is missing, which a srcset would override */}
-          <Image
-            className="sc-scr-img"
-            id="sc-scr-img"
-            src="/parcours/projects/notifai.jpg"
-            width={1440}
-            height={900}
-            alt=""
-            loading="eager"
-            unoptimized
-          />
+          {/* A plain <img>, not next/image: the effects swap `src` when WebGL is missing, which a srcset would override.
+              lazy: hidden (display:none) while the room is pinned, so the browser never fetches it then; it loads in flat mode and without WebGL, where it shows. */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img className="sc-scr-img" id="sc-scr-img" src="/parcours/ecran/notifai.webp" width={1440} height={900} alt="" loading="lazy" decoding="async" />
           <div className="sc-frame" aria-hidden="true"><i className="e1" /><i className="e2" /><i className="e3" /><i className="e4" /><s className="h1" /><s className="h2" /><s className="h3" /><s className="h4" /></div>
           <p className="sc-chip" id="sc-chip" aria-hidden="true"><i /><span id="sc-chip-t">{SITES.notifai}</span><span className="sc-chip-s">{t('ouverture.enLigne')}</span></p>
         </div>

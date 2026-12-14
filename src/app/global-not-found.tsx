@@ -3,9 +3,11 @@
 import type { Metadata, Viewport } from 'next';
 import { getLocale, getTranslations } from 'next-intl/server';
 import { fontVariables } from '@/parcours/fonts';
+import { siteUrl } from '@/lib/site';
 import '@/parcours/styles/style.css';
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: '404',
   robots: { index: false, follow: false },
 };
