@@ -60,7 +60,7 @@ export function demarrerOuverture(P: any, T: any): () => void {
   var TUNG = [255, 179, 107];
 
   /* chronologie, en hauteurs d'écran, depuis le haut de la piste */
-  var T_B0 = .2, N_B = 4, L_B = .6, L_R = .25, L_P = .12;   /* ouverture ; nombre de besoins ; longueur d'un besoin ; rideau ; plafonnier */
+  var T_B0 = .2, N_B = 4, L_B = .62, L_R = .2, L_P = .1;   /* ouverture ; nombre de besoins ; longueur d'un besoin ; rideau ; plafonnier */
   var TOTAL = T_B0 + N_B * L_B + L_R + L_P;               /* distance défilée ; la piste mesure TOTAL + 1 écran */
 
   if (!pinned) { flatMode(); return stop; }
@@ -83,6 +83,8 @@ export function demarrerOuverture(P: any, T: any): () => void {
     W = pin.clientWidth; H = pin.clientHeight; phone = W < 900; vert = W < 600;
     B = P.barre ? P.barre.offsetHeight : 60;
     PAD = Math.max(20, Math.min(56, W * .034));
+    L_B = phone ? .48 : .62;   /* un téléphone est haut : la même distance défilée en pixels demande moins de hauteurs d'écran */
+    TOTAL = T_B0 + N_B * L_B + L_R + L_P;
     sec.style.height = Math.round((TOTAL + 1) * H) + 'px';
     var natW = 1, i, sp = h1.children, tsave = h1.style.transform;
     h1.style.transform = 'none';
@@ -449,18 +451,18 @@ export function demarrerOuverture(P: any, T: any): () => void {
     var m = 0, i, d;
     for (i = 0; i < N_B; i++) {
       d = u0 - i;
-      if (d >= 0 && d < .2) m = Math.max(m, 1 - sm(0, .2, d));
-      else if (d < 0 && d > -.18) m = Math.max(m, sm(-.18, 0, d));
+      if (d >= 0 && d < .12) m = Math.max(m, 1 - sm(0, .12, d));
+      else if (d < 0 && d > -.1) m = Math.max(m, sm(-.1, 0, d));
     }
     S.mat = m;
 
     /* phases du besoin courant */
     var f = seg(.02, .16, u), dims = seg(.06, .24, u);
-    var fade = idx < 0 ? 0 : 1 - sm(.86, .97, u);
+    var fade = idx < 0 ? 0 : 1 - sm(.9, .98, u);
     if (idx === N_B - 1) fade = 1 - sm(0, .1, rp);
-    S.ep = site ? sm(.04, .26, u) : 0;
-    S.scan = idx < 0 ? 2 : site ? (u > .62 ? 2 : easeOut(seg(.30, .60, u))) : 2;
-    S.n = [sm(.18, .30, u), sm(.30, .42, u), sm(.42, .54, u)];
+    S.ep = site ? sm(.04, .22, u) : 0;
+    S.scan = idx < 0 ? 2 : site ? (u > .54 ? 2 : easeOut(seg(.24, .52, u))) : 2;
+    S.n = [sm(.14, .24, u), sm(.24, .34, u), sm(.34, .44, u)];
     if (idx < 0) S.n = [0, 0, 0];
     S.spill = site ? .16 + .84 * clamp(S.scan > 1 ? 1 : S.scan) : 1;
     S.fade = sm(.74, .94, rp);
@@ -494,7 +496,7 @@ export function demarrerOuverture(P: any, T: any): () => void {
     for (i = 0; i < arts.length; i++) {
       var ui = u0 - i, a = arts[i];
       var rd = i === N_B - 1 ? 1 - sm(0, .22, rp) : 1;
-      var vi = sm(.03, .13, ui) * (i === N_B - 1 ? 1 - sm(.7, .9, rp) : 1 - sm(.87, .97, ui));
+      var vi = sm(.03, .11, ui) * (i === N_B - 1 ? 1 - sm(.7, .9, rp) : 1 - sm(.9, .98, ui));
       if (jumping) vi = 0;
       put(a, 'opacity', vi.toFixed(3));
       put(a, 'visibility', vi < .02 ? 'hidden' : 'visible');
@@ -502,12 +504,12 @@ export function demarrerOuverture(P: any, T: any): () => void {
       var uu = clamp(ui);
       if (vi > .01) {
         var tt = AR[i].txt, rr = AR[i].rel;
-        put(tt, 'transform', 'translateY(' + ((1 - sm(.03, .13, ui)) * 18).toFixed(1) + 'px)');
+        put(tt, 'transform', 'translateY(' + ((1 - sm(.03, .11, ui)) * 18).toFixed(1) + 'px)');
         put(tt, 'opacity', rd.toFixed(3));
-        var ro = sm(.2, .34, ui);
+        var ro = sm(.14, .26, ui);
         put(rr, 'opacity', (ro * rd).toFixed(3)); put(rr, 'transform', 'translateY(' + ((1 - ro) * 14).toFixed(1) + 'px)');
         var nm = AR[i].num;
-        put(nm, '--fill', seg(.1, .62, ui).toFixed(3)); put(nm, '--rd', rd.toFixed(3));
+        put(nm, '--fill', seg(.08, .5, ui).toFixed(3)); put(nm, '--rd', rd.toFixed(3));
         var fl = AR[i].fl;
         if (fl) {
           for (var q = 0; q < 3; q++) put(AR[i].nodes[q], '--l', S.n[q].toFixed(3));

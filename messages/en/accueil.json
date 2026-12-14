@@ -66,7 +66,7 @@
     },
     "02": {
       "titre": "SaaS and AI applications",
-      "description": "A complete product: customer journey, subscriptions, a mobile app and an AI assistant connected to your tools.",
+      "description": "A complete product, from sign-up to subscription, with a mobile app and an AI assistant connected to your tools.",
       "pitch": "Nora answers a beauty salon’s clients, even while the owner is working, and gets them booked.",
       "etat": "Live",
       "voirSr": " of Notifai",
@@ -109,7 +109,7 @@
     "label": "Parts list of projects",
     "coupe": "Section A–A",
     "planche": "Parts list for this sheet",
-    "intro": "Eight projects. Click a row to enter its presentation, which slides in from the right: the need, the tool at work, what was delivered.",
+    "intro": "Eight projects. Pick a row and its presentation opens.",
     "reperes": "items on the sheet",
     "legende": {
       "aria": "The four needs and the project linked to each",
@@ -122,7 +122,7 @@
       ""
     ],
     "entrer": "Enter",
-    "ouvre": "Opens the project presentation, which slides in from the right.",
+    "ouvre": "View the presentation",
     "cartouche": {
       "planche": "Sheet 1 / 1",
       "reperes": "{count} items",
@@ -185,7 +185,7 @@
         "texte": "A fixed price, with what I deliver agreed before we start."
       },
       {
-        "titre": "Build and go live.",
+        "titre": "Build and launch.",
         "texte": ""
       }
     ]
@@ -221,7 +221,7 @@
     "portrait": "Portrait of Wael Chatoui",
     "role": "Freelance developer",
     "tag": "[ Contact ]",
-    "texte": "A 30-minute video call, no commitment. I then send you a fixed-price scope: the price is set before we start. On delivery, the code and the access are yours.",
+    "texte": "Tell me what you need on a video call: 30 minutes, no commitment. I come back to you with a fixed-price scope.",
     "reserver": "Book a call",
     "ecrire": "Send an email",
     "bas": [
@@ -244,31 +244,31 @@
       {
         "court": "Scope",
         "titre": "Scope the need",
-        "phrase": "We start from your problem, not from a feature list. What is in scope is written down before I begin.",
-        "tech": "Remote, or on site in Paris"
+        "phrase": "I start from the situation as it is. For Notifai, that was a salon owner losing bookings because she can’t answer while she works.",
+        "tech": ""
       },
       {
         "court": "Design",
         "titre": "Design the interface",
-        "phrase": "The screen your team or your customers actually look at, from the dashboard to the public site.",
+        "phrase": "I design what your customers or your team look at. On Phoenix Oasis, a visitor picks a stay, switches language and sends a pre-booking.",
         "tech": "React, Next.js, TypeScript, TailwindCSS, HTML5, CSS3"
       },
       {
         "court": "Integrate AI",
         "titre": "Integrate AI",
-        "phrase": "A language model placed where the tool saves you time: answering, sorting, qualifying.",
+        "phrase": "The model goes where it takes work off someone. With Screen AI Copilot, you ask out loud and the assistant reads the screen to answer.",
         "tech": "AI / LLM, Gemini, Claude Code, Python"
       },
       {
         "court": "Connect",
         "titre": "Connect your existing tools",
-        "phrase": "I build on what you already use (CRM, spreadsheets, databases) and pass the data from one to the other.",
-        "tech": "Python, Node.js, Go, PostgreSQL, Supabase, Prisma, Google Sheets, Chrome extensions"
+        "phrase": "I plug into the tools you already use. Flashscore Scraper, for example, drops its results straight into Google Sheets.",
+        "tech": "Python, Go, PostgreSQL, Supabase, Google Sheets, Chrome extensions"
       },
       {
         "court": "Go live",
         "titre": "Go to production",
-        "phrase": "Going live is part of the job: the tool does not stay on my laptop, it runs on your side.",
+        "phrase": "I take the work all the way to launch. Notifai is live and also exists as a mobile app.",
         "tech": "Git, Bash, Capacitor for mobile apps"
       }
     ],
@@ -289,7 +289,7 @@
     "sous": "Two products of my own, with no client behind them.",
     "compteur": "in service",
     "entrer": "Enter",
-    "ouvre": "Opens the product presentation, which slides in from the right.",
+    "ouvre": "View the presentation",
     "motapli": {
       "nom": "Motapli",
       "phrase": "The corrections from a French lesson, kept and redone for five minutes a day.",

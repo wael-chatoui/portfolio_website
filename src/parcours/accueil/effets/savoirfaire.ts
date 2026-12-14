@@ -20,6 +20,7 @@ export function demarrerSavoirFaire(P: any): () => void {
   var nI = doc.getElementById('sf-i'), nC = doc.getElementById('sf-chiffre');
   var pas = [].slice.call(sec.querySelectorAll('.sf-pas'));
   var outils = [].slice.call(sec.querySelectorAll('.sf-outil'));
+  var banc = sec.querySelector('.sf-banc');
   var mq = matchMedia('(min-width:761px)');
   var clamp = P.clamp, lerp = P.lerp, sm = P.smooth;
   var actif = -1, mode = '';   /* '' | 'pin' | 'liste' */
@@ -30,6 +31,7 @@ export function demarrerSavoirFaire(P: any): () => void {
     outils.forEach(function (o) { o.style.removeProperty('--l'); o.removeAttribute('data-lit'); o.__c = null; });
     pas.forEach(function (a) { a.classList.remove('on'); a.removeAttribute('aria-hidden'); });
     pas[0].classList.add('on');
+    banc.style.removeProperty('--fp');
     flood.style.removeProperty('clip-path'); flood.style.removeProperty('visibility'); flood.setAttribute('data-theme', 'sombre');
     piece.__c = null; nC.__c = null; flood.__c = null; actif = -1;
   }
@@ -58,19 +60,22 @@ export function demarrerSavoirFaire(P: any): () => void {
         put(o, '--l', clamp(1 - d / (vh * .3)).toFixed(3));
         if (d < bd) { bd = d; best = i; }
       });
+      var bb = banc.getBoundingClientRect();
+      put(banc, '--fp', clamp((vh * .52 - bb.top) / bb.height).toFixed(3));
       outils.forEach(function (o, i) { var v = i === best && bd < vh * .3 ? '1' : '0'; if (o.getAttribute('data-lit') !== v) o.setAttribute('data-lit', v); });
       return;
     }
 
-    /* épinglé : p va de 0 à 1 sur la piste, avec une avance de .4 écran avant l'épinglage */
-    var extra = sec.offsetHeight - vh, pre = .4 * vh;
-    var p = clamp((-r.top + pre) / (extra + pre));
-    var e = sm(p / .12);
-    var u = clamp((p - .12) / .58) * 4;
+    /* épinglé : p va de 0 (le haut de la section touche le haut de l'écran, point de repos du lien de la barre) à 1.
+       La pièce s'allume pendant que la section monte. Chaque savoir-faire garde un long palier net, le passage au suivant est court. */
+    var extra = sec.offsetHeight - vh;
+    var p = clamp(-r.top / extra);
+    var e = sm((vh - r.top) / (vh * .7));
+    var u = clamp((p - .03) / .70) * 4;
     var k = Math.floor(Math.min(u, 3.9999)), f = u - k;
-    var ue = u >= 4 ? 4 : k + sm((f - .3) / .4);
-    var fi = sm((p - .72) / .07);          /* la ligne de conclusion : les cinq outils se rangent ensemble */
-    var fl = sm((p - .86) / .11);          /* la lumière du plafonnier inonde la pièce : papier */
+    var ue = u >= 4 ? 4 : k + sm((f - .36) / .28);
+    var fi = sm((p - .8) / .06);          /* la ligne de conclusion : les cinq outils se rangent ensemble */
+    var fl = sm((p - .88) / .12);            /* la lumière du plafonnier inonde la pièce : papier */
     var ia = Math.round(ue);
     put(piece, '--e', e.toFixed(3));
     outils.forEach(function (o, i) {
@@ -80,7 +85,7 @@ export function demarrerSavoirFaire(P: any): () => void {
       var v = i === ia && e > .6 && fi < .5 ? '1' : '0';
       if (o.getAttribute('data-lit') !== v) o.setAttribute('data-lit', v);
     });
-    pasActif(fi > .5 ? 5 : ia);
+    pasActif(ia);
     put(nC, '--fill', clamp((ue + 1) / 5 + fi).toFixed(3));
     /* la lampe suit l'outil éclairé, puis revient au milieu de l'établi */
     var sr = scene.getBoundingClientRect(), i0 = Math.min(4, Math.floor(ue)), i1 = Math.min(4, i0 + 1);

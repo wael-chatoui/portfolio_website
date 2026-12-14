@@ -57,6 +57,7 @@ type Etape = { court: string; titre: string; phrase: string; tech: string };
 export default async function SavoirFaire() {
   const t = await getTranslations('accueil');
   const etapes = t.raw('savoirFaire.etapes') as Etape[];
+  const titreSection = t.raw('ouverture.plafonnier.titre') as string[];
   const titreFlood = t.raw('savoirFaire.flood.titre') as string[];
   const legende = (
     <div className="sc-plaf-leg etiquette" aria-hidden="true">
@@ -75,6 +76,8 @@ export default async function SavoirFaire() {
           <h2 id="sf-titre">{t('savoirFaire.kicker')}<span className="sf-l">{t('savoirFaire.kickerSuite')}</span></h2>
           <p className="etiquette sf-cpt" aria-hidden="true"><b id="sf-i">01</b> / 05</p>
         </div>
+
+        <p className="sf-gros t-geant" aria-hidden="true"><Mots mots={titreSection} /></p>
 
         <div className="sf-texte">
           <div className="sf-pile" id="sf-pile">
@@ -103,7 +106,7 @@ export default async function SavoirFaire() {
                   <span className="n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
                   <strong>{e.court}</strong>
                   <span className="sf-phrase">{e.phrase}</span>
-                  <span className="tech">{e.tech}</span>
+                  {e.tech && <span className="tech">{e.tech}</span>}
                 </div>
               </li>
             ))}

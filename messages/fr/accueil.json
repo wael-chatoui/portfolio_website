@@ -66,7 +66,7 @@
     },
     "02": {
       "titre": "SaaS et applications IA",
-      "description": "Un produit complet : parcours client, abonnements, application mobile et assistant IA relié à vos outils.",
+      "description": "Un produit complet, de l’inscription à l’abonnement, avec une application mobile et un assistant IA relié à vos outils.",
       "pitch": "Nora répond aux clientes d’un salon de beauté, même quand la gérante travaille, et les fait réserver.",
       "etat": "En production",
       "voirSr": " de Notifai",
@@ -109,7 +109,7 @@
     "label": "Nomenclature des réalisations",
     "coupe": "Coupe A–A",
     "planche": "Nomenclature de la planche",
-    "intro": "Huit réalisations. Cliquez sur une ligne pour entrer dans sa présentation, qui arrive par la droite : le besoin, l’outil en marche, ce qui a été livré.",
+    "intro": "Huit réalisations. Une ligne, et sa présentation s’ouvre.",
     "reperes": "repères sur la planche",
     "legende": {
       "aria": "Les quatre besoins et la réalisation liée à chacun",
@@ -122,7 +122,7 @@
       ""
     ],
     "entrer": "Entrer",
-    "ouvre": "Ouvre la présentation du projet, qui arrive par la droite.",
+    "ouvre": "Voir la présentation",
     "cartouche": {
       "planche": "Planche 1 / 1",
       "reperes": "{count} repères",
@@ -221,7 +221,7 @@
     "portrait": "Portrait de Wael Chatoui",
     "role": "Développeur freelance",
     "tag": "[ Contact ]",
-    "texte": "30 minutes en visio, sans engagement. Je vous envoie ensuite un périmètre chiffré, au forfait : le prix est fixé avant de démarrer. À la livraison, le code et les accès sont à vous.",
+    "texte": "Racontez-moi votre besoin en visio : 30 minutes, sans engagement. Je reviens vers vous avec un périmètre chiffré.",
     "reserver": "Réserver un appel",
     "ecrire": "Écrire un e-mail",
     "bas": [
@@ -244,31 +244,31 @@
       {
         "court": "Cadrer",
         "titre": "Cadrer un besoin",
-        "phrase": "On part de votre problème, pas d’une liste de fonctions. Ce qui est dans le périmètre est écrit avant que je commence.",
-        "tech": "À distance, ou sur place à Paris"
+        "phrase": "Je commence par la situation de départ. Pour Notifai, c’était une gérante de salon qui perdait des réservations, faute de pouvoir répondre pendant qu’elle travaille.",
+        "tech": ""
       },
       {
         "court": "Concevoir",
         "titre": "Concevoir l’interface",
-        "phrase": "L’écran que vos équipes ou vos clients ont sous les yeux, du tableau de bord au site public.",
+        "phrase": "Je dessine ce que vos clients ou votre équipe ont sous les yeux. Sur Phoenix Oasis, une visiteuse choisit son séjour, change de langue et envoie sa pré-réservation.",
         "tech": "React, Next.js, TypeScript, TailwindCSS, HTML5, CSS3"
       },
       {
         "court": "Intégrer l’IA",
         "titre": "Intégrer l’IA",
-        "phrase": "Un modèle de langage placé à l’endroit de l’outil où il fait gagner du temps : répondre, trier, qualifier.",
+        "phrase": "Le modèle va là où il enlève du travail à quelqu’un. Avec Screen AI Copilot, on pose sa question à voix haute et l’assistant lit l’écran pour y répondre.",
         "tech": "IA / LLM, Gemini, Claude Code, Python"
       },
       {
         "court": "Relier",
         "titre": "Relier les outils existants",
-        "phrase": "Je m’appuie sur ce que vous utilisez déjà (CRM, tableurs, bases de données) et je fais passer les données de l’un à l’autre.",
-        "tech": "Python, Node.js, Go, PostgreSQL, Supabase, Prisma, Google Sheets, extensions Chrome"
+        "phrase": "Je me branche sur les outils que vous utilisez déjà. Flashscore Scraper, par exemple, dépose ses relevés directement dans Google Sheets.",
+        "tech": "Python, Go, PostgreSQL, Supabase, Google Sheets, extensions Chrome"
       },
       {
         "court": "Mettre en ligne",
         "titre": "Mettre en production",
-        "phrase": "La mise en ligne fait partie du travail : l’outil ne reste pas sur mon ordinateur, il tourne chez vous.",
+        "phrase": "Je vais jusqu’à la mise en ligne. Notifai est en service et existe aussi en application mobile.",
         "tech": "Git, Bash, Capacitor pour les applications mobiles"
       }
     ],
@@ -289,7 +289,7 @@
     "sous": "Deux produits à moi, sans client derrière.",
     "compteur": "en service",
     "entrer": "Entrer",
-    "ouvre": "Ouvre la présentation du produit, qui arrive par la droite.",
+    "ouvre": "Voir la présentation",
     "motapli": {
       "nom": "Motapli",
       "phrase": "Les corrections d’un cours de français, gardées et refaites cinq minutes par jour.",
