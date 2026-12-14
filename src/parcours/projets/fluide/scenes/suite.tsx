@@ -1,6 +1,7 @@
 import { getTranslations } from 'next-intl/server';
 import { campaignUrl } from '@/lib/site';
 import FinProjet, { Anneau } from '../../commun/fin-projet';
+import { Bureau } from '../decor';
 
 /** Scene 5: what comes next, then the call to action (open the product), booking as the secondary action, and the band to Motapli. */
 export default async function Suite() {
@@ -8,6 +9,7 @@ export default async function Suite() {
   return (
     <FinProjet
       prefixe="fl"
+      decor={<Bureau rapports={(t.raw('livre.prix.lignes') as { n: string; p: string }[]).slice(0, 2)} illustration={t('suite.illustration')} />}
       kicker={t('suite.kicker')}
       titre={t.raw('suite.titre') as string[]}
       description={t('suite.description')}

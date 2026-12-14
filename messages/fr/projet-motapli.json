@@ -72,7 +72,7 @@
       },
       {
         "k": "Étape 2 · L’IA",
-        "t": "Elle prépare un brouillon.",
+        "t": "L’IA propose un brouillon.",
         "d": "Un bilan avec le résumé, le vocabulaire et les corrections, et des exercices tirés de ce que l’élève a dit. L’élève ne voit rien avant la publication."
       },
       {
@@ -208,7 +208,7 @@
       },
       {
         "k": "Pour le professeur",
-        "t": "Il décide de ce qui part.",
+        "t": "Rien ne part sans son accord.",
         "d": "Il relit le bilan, change ou retire un exercice, puis publie. Ses notes privées ne sont jamais envoyées à l’IA. Un élève dont le professeur n’utilise pas Motapli peut lui envoyer la page des professeurs."
       },
       {
@@ -219,7 +219,7 @@
       {
         "k": "Combien ça coûte",
         "t": "Gratuit pour commencer.",
-        "d": "Trois formules, relevées sur la page des tarifs de motapli.com."
+        "d": "Trois formules figurent sur la page des tarifs de motapli.com."
       }
     ],
     "eleve": {
@@ -253,7 +253,9 @@
         "Deutsch",
         "Español"
       ],
-      "bouton": "Jouer les 5 exercices"
+      "bouton": "Jouer les 5 exercices",
+      "capture": "Capture de la page d’accueil de Motapli : l’exercice « À toi de jouer », 1 sur 5, à compléter avec « sommes », « êtes » ou « sont ».",
+      "legende": "L’exercice de la démo, tel qu’il s’affiche sur motapli.com."
     },
     "tarifs": {
       "lignes": [

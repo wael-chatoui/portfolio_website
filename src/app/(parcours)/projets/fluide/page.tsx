@@ -1,4 +1,5 @@
 import '@/parcours/projets/fluide/fluide.css';
+import '@/parcours/projets/fluide/fluide-decor.css';
 import PageProjet from '@/parcours/projets/commun/page-projet';
 import { metadonneesProjet, viewportProjet } from '@/parcours/projets/commun/metadata';
 import { getTranslations } from 'next-intl/server';

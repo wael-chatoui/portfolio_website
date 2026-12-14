@@ -15,11 +15,19 @@ export default async function Semaine({ live = false }: { live?: boolean }) {
       <i className="fl-noeud" aria-hidden="true" />
       <strong>{nom}</strong>
       <span className="fl-exos">{exos}</span>
+      <span className="fl-ok" aria-hidden="true"><svg viewBox="0 0 12 12" focusable="false"><path d="m2.4 6.4 2.4 2.4 4.8-5.2" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg></span>
+      <i className="fl-doigt" aria-hidden="true" />
     </li>
   );
   return (
     <div className="fl-sem" id={live ? 'fl-sem' : undefined} style={{ '--th': 1 } as CSSProperties}>
+      <div className="fl-planche" aria-hidden="true">
+        <i className="fl-vis v1" /><i className="fl-vis v2" /><i className="fl-vis v3" /><i className="fl-vis v4" />
+        <i className="fl-tablette" /><i className="fl-feutre f1" /><i className="fl-feutre f2" />
+      </div>
       <div className="fl-sem-cadre">
+        <i className="fl-clou fl-clou-h" aria-hidden="true" />
+        <i className="fl-clou fl-clou-b" aria-hidden="true" />
         <ol className="fl-jours" aria-hidden="true">
           {jours.map((j) => <li key={j}><span>{j}</span></li>)}
         </ol>

@@ -4,10 +4,10 @@ import { Colle, Brouillon, Relit, Joue } from '../faces';
 type Etape = { k: string; t: string; d: string };
 
 /**
- * Scene 3: the tool at work, four steps. Pinned: one notebook page (the plateau) stays on the desk while the four
- * steps change on it; each step (text + mock-up) is stacked in the pinned layer and main.ts writes --v (presence)
- * and --t (inner progress) on it. Flat (no pin): the plateau is hidden and the four steps follow each other in
- * the page, each mock-up in its final state (--t: 1).
+ * Scene 3: the tool at work, at the teacher's desk once the lesson is over (evening, lamp on). Pinned: the laptop stays
+ * on the desk and the first three steps change on its screen; the fourth rises in front of it as the student's phone.
+ * Each step (text + mock-up) is stacked in the pinned layer and main.ts writes --v (presence) and --t (inner progress).
+ * Flat (no pin): the desk is hidden and the four steps follow each other in the page, each mock-up in its final state.
  */
 export default async function Outil() {
   const t = await getTranslations('projet-motapli');
@@ -15,14 +15,19 @@ export default async function Outil() {
   const puces = t.raw('outil.puces') as string[];
   const faces = [<Colle key="c" />, <Brouillon key="b" />, <Relit key="r" />, <Joue key="j" />];
   return (
-    <section id="outil" className="pj-piste mp-s3 mp-etage" data-scene data-theme="papier" aria-labelledby="mp-h3" aria-describedby="mp-desc3">
+    <section id="outil" className="pj-piste mp-s3 mp-etage" data-scene data-theme="sombre" aria-labelledby="mp-h3" aria-describedby="mp-desc3">
       <p className="sr-only" id="mp-desc3">{t('outil.description')}</p>
       <div className="pj-calque">
+        <div className="mp-atelier" aria-hidden="true">
+          <i className="mp-mur3" /><i className="mp-fen3" /><i className="mp-lampe3" /><i className="mp-cone3" />
+          <i className="mp-bureau3" />
+          <i className="mp-pc-ecran" /><i className="mp-pc-base" />
+          <ol className="mp-chips">{puces.map((x) => <li key={x} className="mp-chip">{x}</li>)}</ol>
+          <i className="mp-carnet" /><span className="mp-mug"><i /><i /></span><i className="mp-stylo3" />
+          <i className="mp-reflet" />
+        </div>
         <h2 className="mp-h3" id="mp-h3"><span className="etiquette mp-k">{t('outil.kicker')}</span><span className="sr-only">{t('outil.suiteSr')}</span></h2>
         <p className="mp-ill3 etiquette">{t('outil.illustration')}</p>
-        <div className="mp-plateau" aria-hidden="true">
-          <ol className="mp-chips">{puces.map((x) => <li key={x} className="mp-chip">{x}</li>)}</ol>
-        </div>
         <ol className="mp-etapes">
           {etapes.map((e, i) => (
             <li key={i} className="mp-et" data-i={i}>
@@ -31,7 +36,7 @@ export default async function Outil() {
                 <h3 className="mp-et-t">{e.t}</h3>
                 <p className="mp-et-d">{e.d}</p>
               </div>
-              <div className="mp-face">{faces[i]}</div>
+              <div className={i === 3 ? 'mp-face mp-f-tel3' : 'mp-face mp-f-pc'}>{faces[i]}</div>
             </li>
           ))}
         </ol>

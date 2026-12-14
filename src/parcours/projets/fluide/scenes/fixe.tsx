@@ -1,6 +1,7 @@
 import { getTranslations } from 'next-intl/server';
 import Carte from '../carte';
 import Semaine from '../semaine';
+import Decor from '../decor';
 
 // Runs before first paint and before hydration: hides the opening (html.fl-attente) until main.ts plays the entrance.
 // The timer is a failsafe if the effect never starts.
@@ -15,6 +16,7 @@ export default async function Fixe() {
   return (
     <>
       <div className="fl-fixe" id="fl-fixe" aria-hidden="true">
+        <Decor />
         <div className="fl-lueur" id="fl-lueur" />
         <p className="fl-num" id="fl-num">380</p>
         <Semaine live />

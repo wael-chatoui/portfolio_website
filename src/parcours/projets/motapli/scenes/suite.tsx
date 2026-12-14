@@ -20,7 +20,7 @@ export default async function Suite() {
       produitEnPremier
       fine={t('suite.fine')}
       suivant={{ slug: 'fluide', nom: t('suite.suivant.nom'), label: t('suite.suivant.label') }}
-      decor={<p className="mp-fond" aria-hidden="true"><span>{t('suite.fond')}</span><Coche className="mp-fond-coche" /></p>}
+      decor={<><div className="mp-table5" aria-hidden="true"><i className="mp-feuille5" /><i className="mp-anneaux5" /><i className="mp-jour5" /><i className="mp-crayon5" /><i className="mp-gomme5" /><i className="mp-clip5" /></div><p className="mp-fond" aria-hidden="true"><span>{t('suite.fond')}</span><Coche className="mp-fond-coche" /></p></>}
     >
       <Anneau prefixe="mp" texte={t('suite.anneau')} icone={<Logo className="mp-anneau-logo" />} />
     </FinProjet>

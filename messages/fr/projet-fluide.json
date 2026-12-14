@@ -37,19 +37,19 @@
   "besoin": {
     "kicker": "Le besoin",
     "titre": "Votre semaine change.",
-    "lede": "Un exercice remplacé, une séance ajoutée, une semaine décalée. Pour garder le fil, il faut retrouver les séries réellement faites, avec leur charge et leurs répétitions. Le site le dit en une phrase : une série aujourd’hui, un repère pour la suite.",
+    "lede": "Un exercice remplacé, une séance ajoutée, une semaine décalée. Pour garder le fil, il faut retrouver les séries réellement faites, avec leur charge et leurs répétitions : une série aujourd’hui, un repère pour la suite.",
     "changements": [
       {
         "t": "Un exercice remplacé",
-        "d": "Dans une séance, un exercice prend la place d’un autre. Les séries déjà enregistrées restent dans le carnet, avec leur charge et leurs répétitions."
+        "d": "Un exercice en remplace un autre. Pour garder le fil, il faut retrouver les séries réellement faites."
       },
       {
         "t": "Une séance ajoutée",
-        "d": "Une séance de plus entre dans la semaine, libre ou tirée d’un programme manuel. Les séries réellement faites restent à retrouver."
+        "d": "Une séance de plus entre dans la semaine. Les séries réellement faites restent à retrouver."
       },
       {
         "t": "Une semaine décalée",
-        "d": "Là encore, le site annonce qu’on retrouve les séries réellement faites, avec leurs charges et vos notes."
+        "d": "Les jours bougent. Ce qui compte, ce sont les séries réellement faites, avec leur charge et leurs répétitions."
       }
     ],
     "illustration": "Illustration : une semaine inventée",
@@ -112,7 +112,7 @@
       {
         "k": "Ce que vous faites",
         "t": "Séances et volume",
-        "d": "Vous notez vos séries en séance libre ou en programme, sur téléphone et sur ordinateur. Le volume se lit par exercice et par muscle, et un exercice se suit d’une séance à l’autre. Le muscle principal de chaque exercice se modifie, et l’effort ressenti (RPE) est facultatif. Le site annonce aussi des notes, un historique, des programmes manuels, une sauvegarde et un export des données."
+        "d": "Vous notez vos séries en séance libre, sur téléphone et sur ordinateur. Le volume se lit par exercice et par muscle, et un exercice se suit d’une séance à l’autre. Le muscle principal de chaque exercice se modifie, et l’effort ressenti (RPE) est facultatif. Le carnet gratuit garde aussi vos notes et votre historique, accepte des programmes manuels et permet de sauvegarder et d’exporter vos données. La démonstration ne les montre pas."
       },
       {
         "k": "Comment on entre",
@@ -144,7 +144,7 @@
       "note": "Prix provisoires, tels que le site les annonce."
     },
     "captures": {
-      "demo": "Capture de la démonstration de Fluide sur téléphone : la frise de progression du développé couché.",
+      "demo": "Capture de la démonstration de Fluide sur téléphone : la séance avec le volume par muscle, 380 kg au total.",
       "tarifs": "Capture de la page des tarifs de Fluide sur téléphone.",
       "accueil": "Capture de la page d’accueil de Fluide sur téléphone : le titre et l’accès à la démonstration."
     },
@@ -165,7 +165,8 @@
     "suivant": {
       "label": "Présentation suivante",
       "nom": "Motapli"
-    }
+    },
+    "illustration": "Illustration : maquette des rapports annoncés"
   },
   "marqueur": {
     "outil": "L’outil au travail",

@@ -16,15 +16,13 @@ export default async function Motapli() {
   const t = await getTranslations('projet-motapli');
   return (
     <PageProjet slug="motapli" besoin={2} Effets={Effets} attendre="mp-feuille" retour={t('retour')} scenes={{ livre: t('barre.livre'), suite: t('barre.suite') }}>
-      {/* One long notebook page: lines and red margin run behind the five scenes. */}
+      {/* Five places in a row: the desk, the wall, the teacher's evening desk, the café table, then the notebook page. */}
       <div className="mp-cahier" id="mp-cahier">
         <Ouverture />
         <Besoin />
         <Outil />
         <Livre />
         <Suite />
-        {/* The room's light, fixed on screen: window shadows by day, the lamp at night (main.ts drives --nuit). */}
-        <div className="mp-lumiere" aria-hidden="true"><i className="mp-fenetre" /><i className="mp-vignette" /><i className="mp-lampe" /><i className="mp-cone" /></div>
       </div>
     </PageProjet>
   );

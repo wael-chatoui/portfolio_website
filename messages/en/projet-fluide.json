@@ -37,19 +37,19 @@
   "besoin": {
     "kicker": "The need",
     "titre": "Your week changes.",
-    "lede": "An exercise swapped, a session added, a week shifted. To keep the thread, you need to find the sets you really did, with their load and their repetitions. The site puts it in one sentence: a set today, a reference point for what comes next.",
+    "lede": "An exercise swapped, a session added, a week shifted. To keep the thread, you need to find the sets you really did, with their load and their repetitions. That is the idea in one line: a set today, a reference point for what comes next.",
     "changements": [
       {
         "t": "An exercise swapped",
-        "d": "Inside a session, one exercise takes the place of another. The sets already logged stay in the notebook, with their load and their repetitions."
+        "d": "One exercise stands in for another. To keep the thread, you need to find the sets you really did."
       },
       {
         "t": "A session added",
-        "d": "One more session joins the week, free or taken from a manual programme. The sets you really did are still there to find."
+        "d": "One more session joins the week. The sets you really did are still there to find."
       },
       {
         "t": "A week shifted",
-        "d": "Here too, the site says you find the sets you really did, with their loads and your notes."
+        "d": "The days move. What counts is the sets you really did, with their load and their repetitions."
       }
     ],
     "illustration": "Illustration: a made-up week",
@@ -112,7 +112,7 @@
       {
         "k": "What you can do",
         "t": "Sessions and volume",
-        "d": "You log your sets in a free session or a programme, on phone and computer. The volume reads by exercise and by muscle, and you follow an exercise from one session to the next. The main muscle of each exercise can be changed, and perceived effort (RPE) is optional. The site also announces notes, a history, manual programmes, a backup and a data export."
+        "d": "You log your sets in a free session, on phone and computer. The volume reads by exercise and by muscle, and you follow an exercise from one session to the next. The main muscle of each exercise can be changed, and perceived effort (RPE) is optional. The free notebook also keeps your notes and your history, takes manual programmes and lets you back up and export your data. The demo does not show them."
       },
       {
         "k": "How you get in",
@@ -144,7 +144,7 @@
       "note": "Provisional prices, as the site states them."
     },
     "captures": {
-      "demo": "Screenshot of the Fluide demo on a phone: the bench press progression timeline.",
+      "demo": "Screenshot of the Fluide demo on a phone: the session with the volume by muscle, 380 kg in total.",
       "tarifs": "Screenshot of the Fluide pricing page on a phone.",
       "accueil": "Screenshot of the Fluide home page on a phone: the headline and the way into the demo."
     },
@@ -165,7 +165,8 @@
     "suivant": {
       "label": "Next presentation",
       "nom": "Motapli"
-    }
+    },
+    "illustration": "Illustration: mock-up of the announced reports"
   },
   "marqueur": {
     "outil": "The tool at work",

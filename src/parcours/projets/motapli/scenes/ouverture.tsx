@@ -8,6 +8,14 @@ export default async function Ouverture() {
   return (
     <section id="ouverture" className="pj-piste mp-s1" data-scene data-theme="papier" aria-labelledby="mp-h1">
       <div className="pj-calque">
+        {/* the desk: wood, window light, and what lies on it (pure decoration) */}
+        <div className="mp-bureau" aria-hidden="true">
+          <i className="mp-bois" /><i className="mp-jour" />
+          <i className="mp-regle-o" />
+          <i className="mp-gomme" /><i className="mp-crayon" /><i className="mp-stylo" />
+          <span className="mp-tasse"><i /><i /><i /></span>
+          <i className="mp-ombre-o" />
+        </div>
         <div className="mp-s1-in">
           <div className="mp-s1-txt">
             <p className="etiquette mp-k">{t('ouverture.kicker')}</p>
@@ -31,10 +39,10 @@ export default async function Ouverture() {
                 <span>{suite}</span>
               </p>
               <p className="mp-note">{t('ouverture.feuille.note')}</p>
+              <p className="mp-marge">{t('ouverture.feuille.marge')}</p>
               <Coche className="mp-coche" />
             </div>
           </div>
-          <p className="mp-marge" aria-hidden="true">{t('ouverture.feuille.marge')}</p>
         </div>
         <p className="mp-cue" aria-hidden="true"><span>{t('ouverture.defiler')}</span><i /></p>
       </div>
