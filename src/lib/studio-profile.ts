@@ -1,5 +1,5 @@
-import { dueDateIn30Days, invoiceTerms, parisDate, followingInvoiceNumber } from './studio-invoice-policy';
-import { invoiceBillingMode } from './studio-invoice-lines';
+import { dueDateIn30Days, invoiceTerms, parisDate, followingInvoiceNumber, validInvoiceDate } from './studio-invoice-policy';
+import { formatCents, invoiceBillingMode, linesForDraft, linesTotal } from './studio-invoice-lines';
 export const billingProfileId = '18f147f3-e2bd-4c42-9c0c-9652e2d55881';
 export type BillingProfile = Record<string, string>;
 
@@ -22,6 +22,32 @@ export function editableInvoice(data: Record<string,string>, profile: BillingPro
   }
   for (const [key,value] of Object.entries(invoiceTerms)) result[key] = data[key] || value;
   return result;
+}
+
+export function newRectifyingInvoice(id: string, original: Record<string, string>, profile: BillingProfile | null): Record<string, string> {
+  const data = newInvoice(profile);
+  for (const key of [
+    'language', 'name', 'clientId', 'client', 'clientAddress', 'clientAddressSource', 'clientEmail',
+    'clientWarning', 'clientSiret', 'clientSiren', 'clientVatNumber', 'serviceDate', 'purchaseOrder',
+    'discountTerms', 'latePenalty', 'recoveryTerms', 'declared',
+  ]) {
+    if (original[key]) data[key] = original[key];
+  }
+  const lines = linesForDraft(original);
+  const total = linesTotal(lines);
+  const originalDueDate = validInvoiceDate(original.dueDate) ? original.dueDate : '';
+  return {
+    ...data,
+    billingMode: invoiceBillingMode(original.billingMode),
+    items: JSON.stringify(lines),
+    amount: total === null ? '' : formatCents(total),
+    dueDateMode: originalDueDate ? 'custom' : '30days',
+    dueDate: originalDueDate || data.dueDate,
+    replacesInvoiceId: id,
+    replacesInvoiceNumber: original.invoiceNumber,
+    replacesInvoiceDate: original.issueDate,
+    replacesInvoiceDueDate: originalDueDate,
+  };
 }
 
 export function paymentStatus(value?: string): string {

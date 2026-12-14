@@ -1,12 +1,14 @@
 import { jsPDF } from 'jspdf';
 import { displayCents, invoiceBillingMode, lineTotal, linesForDraft, linesTotal } from './studio-invoice-lines';
+import { invoicePdfFilename } from './studio-invoice-policy';
 
-import { invoiceLanguage, invoiceText, invoiceDate, invoiceQuantity, invoiceTermsText } from './studio-invoice-i18n';
+import { invoiceLanguage, invoiceText, invoiceDate, invoiceQuantity, invoiceReplacementText, invoiceTermsText } from './studio-invoice-i18n';
 
 /** Create a selectable, paginated PDF from the recorded invoice and an embedded font. */
 export function createInvoicePdf(data: Record<string, string>, font: Uint8Array): ArrayBuffer {
   const lines = linesForDraft(data);
   const language = invoiceLanguage(data.language); const t = invoiceText[language];
+  const replaces = invoiceReplacementText(data, language);
   const terms = invoiceTermsText(data, language);
   const daily = invoiceBillingMode(data.billingMode) === 'daily';
   const supplied = (value?: string) => value || t.missing;
@@ -35,6 +37,7 @@ export function createInvoicePdf(data: Record<string, string>, font: Uint8Array)
   doc.setFontSize(10); doc.setTextColor(muted); doc.text(formatDate(data.issueDate), right, y + 5, { align: 'right' });
   if (data.invoiceNumber) { doc.setFontSize(11); doc.setTextColor(ink); doc.text(`${t.numberPrefix} ${data.invoiceNumber}`, right, y + 27, { align: 'right' }); }
   y += 50; rule(y); y += 26;
+  if (replaces) y = wrapped(replaces, left, y, contentWidth) + 18;
   const columnWidth = (contentWidth - 28) / 2;
   smallHeading(t.from, left, y); smallHeading(t.to, left + columnWidth + 28, y);
   const seller = [supplied(data.seller), supplied(data.sellerAddress), data.sellerSiret ? `SIRET : ${data.sellerSiret}` : data.siren ? `SIREN : ${data.siren}` : `SIRET : ${t.missing}`].join('\n');
@@ -89,6 +92,6 @@ export async function downloadInvoicePdf(data: Record<string, string>): Promise<
   if (!response.ok) throw new Error('Police indisponible');
   const bytes = createInvoicePdf(data, new Uint8Array(await response.arrayBuffer()));
   const url = URL.createObjectURL(new Blob([bytes], { type: 'application/pdf' }));
-  const link = document.createElement('a'); link.href = url; link.download = `${invoiceLanguage(data.language) === 'en' ? 'invoice' : 'facture'}-${(data.invoiceNumber || 'sans-numero').replace(/[^A-Za-z0-9._-]/g, '-')}.pdf`;
+  const link = document.createElement('a'); link.href = url; link.download = invoicePdfFilename(data.invoiceNumber);
   document.body.appendChild(link); link.click(); link.remove(); window.setTimeout(() => URL.revokeObjectURL(url), 1000);
 }

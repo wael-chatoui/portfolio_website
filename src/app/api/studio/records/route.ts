@@ -2,7 +2,7 @@ import { cookies } from 'next/headers';
 import { NextResponse } from 'next/server';
 import { createHash, randomUUID } from 'node:crypto';
 import { billingProfileId } from '@/lib/studio-profile';
-import { invoiceIssueProblem, invoiceNumberKey, invoiceNumberParts, followingInvoiceNumber, parisDate, deletableInvoiceId, rewoundSequence } from '@/lib/studio-invoice-policy';
+import { invoiceIssueProblem, invoiceNumberKey, invoiceNumberParts, followingInvoiceNumber, parisDate, deletableInvoiceId, rewoundSequence, validInvoiceDate, invoiceReplacementProblem, invoiceSendDates, invoiceSendUpdate } from '@/lib/studio-invoice-policy';
 import { nextPaidAt } from '@/lib/studio-collection';
 import { clean, cookieName, db, kinds, sameOrigin, validSession, type Kind } from '@/lib/studio';
 
@@ -20,12 +20,18 @@ export async function POST(request: Request) {
   try {
     const body = await request.json(); const kind = body.kind as Kind;
     if (!kinds.includes(kind)) return NextResponse.json({ error: 'Type inconnu.' }, { status: 400 });
-    const data = clean(kind, body.data); if (!data) return NextResponse.json({ error: 'Vérifie le nom et les champs saisis.' }, { status: 400 });
+    const submitted = kind === 'invoice' && body.data && typeof body.data === 'object' && !Array.isArray(body.data)
+      ? { ...body.data, replacesInvoiceId: body.id && body.issue !== true ? '' : body.data.replacesInvoiceId,
+        ...(body.issue === true && body.data.replacesInvoiceId ? { invoiceNumber: '' } : {}),
+        replacesInvoiceNumber: '', replacesInvoiceDate: '', replacesInvoiceDueDate: '' } : body.data;
+    const data = clean(kind, submitted); if (!data) return NextResponse.json({ error: 'Vérifie le nom et les champs saisis.' }, { status: 400 });
     const paymentOnly = body.update === 'payment';
+    const sendOnly = body.update === 'send';
+    if (sendOnly && (kind !== 'invoice' || !body.id)) return NextResponse.json({ error: 'Choisis une facture déjà créée.' }, { status: 400 });
     if (paymentOnly && (kind !== 'invoice' || !body.id || !['Payé', 'Non payé'].includes(data.status))) {
       return NextResponse.json({ error: 'Choisis un état de paiement valide.' }, { status: 400 });
     }
-    const id = body.id || randomUUID();
+    const id = typeof body.id === 'string' ? body.id.toLowerCase() : body.id || randomUUID();
     if (id === billingProfileId || data.role === 'billing-profile') return NextResponse.json({ error: 'Élément réservé.' }, { status: 400 });
     if (typeof id !== 'string' || !/^[0-9a-f-]{36}$/i.test(id)) return NextResponse.json({ error: 'Identifiant invalide.' }, { status: 400 });
     if (kind !== 'invoice') {
@@ -40,9 +46,41 @@ export async function POST(request: Request) {
       await client.query('BEGIN');
       const profileResult = await client.query("SELECT data FROM studio_records WHERE id = $1 AND kind = 'contact' FOR UPDATE", [billingProfileId]);
       const profile = profileResult.rows[0]?.data;
-      const previousResult = body.id ? await client.query("SELECT data FROM studio_records WHERE id = $1 AND kind = 'invoice' FOR UPDATE", [id]) : null;
+      const previousResult = body.id ? await client.query("SELECT data, updated_at FROM studio_records WHERE id = $1 AND kind = 'invoice' FOR UPDATE", [id]) : null;
       if (body.id && !previousResult?.rowCount) { await client.query('ROLLBACK'); return NextResponse.json({ error: 'Élément introuvable.' }, { status: 404 }); }
       const previous = previousResult?.rows[0]?.data;
+      const invoices = await client.query("SELECT id, kind, data - 'sourcePdf' AS data FROM studio_records WHERE kind = 'invoice'");
+      const successor = invoices.rows.find(r => r.data.issuedAt && r.data.replacesInvoiceId === id);
+      if (sendOnly) {
+        const result = invoiceSendUpdate(previous || {}, body.sentOn, parisDate(), successor?.data.issueDate);
+        if (!result.data) { await client.query('ROLLBACK'); return NextResponse.json({ field: 'sentOn', error: result.error }, { status: 400 }); }
+        const updated = result.data;
+        const changed = JSON.stringify(updated) !== JSON.stringify(previous);
+        if (changed) await client.query("UPDATE studio_records SET data = $1, updated_at = now() WHERE id = $2", [updated, id]);
+        await client.query('COMMIT');
+        const publicData = { ...updated }; delete publicData.sourcePdf;
+        return NextResponse.json({ id, record: { id, kind, data: publicData, updated_at: changed ? new Date().toISOString() : previousResult?.rows[0]?.updated_at } });
+      }
+      if (successor) { await client.query('ROLLBACK'); return NextResponse.json({ error: 'Cette facture est remplacée. Seul son historique d’envoi peut être complété.' }, { status: 409 }); }
+      // References are always read from the original, never trusted from the submitted form.
+      const replacementId = previous?.issuedAt ? previous.replacesInvoiceId || '' : data.replacesInvoiceId;
+      data.replacesInvoiceId = replacementId;
+      data.replacesInvoiceNumber = ''; data.replacesInvoiceDate = ''; data.replacesInvoiceDueDate = '';
+      if (replacementId) {
+        if (!/^[0-9a-f-]{36}$/i.test(replacementId) || replacementId === id || data.historical === 'yes') { await client.query('ROLLBACK'); return NextResponse.json({ field: 'replacesInvoiceId', error: 'Référence de facture originale invalide.' }, { status: 400 }); }
+        const original = invoices.rows.find(r => r.id === replacementId)?.data;
+        if (!original) { await client.query('ROLLBACK'); return NextResponse.json({ field: 'replacesInvoiceId', error: 'Facture originale introuvable.' }, { status: 404 }); }
+        if (invoices.rows.some(r => r.id !== id && r.data.issuedAt && r.data.replacesInvoiceId === replacementId)) { await client.query('ROLLBACK'); return NextResponse.json({ error: 'Cette facture a déjà une rectificative.' }, { status: 409 }); }
+        if (!previous?.issuedAt && body.confirmUnpaid !== true) { await client.query('ROLLBACK'); return NextResponse.json({ field: 'confirmUnpaid', error: 'Confirme explicitement que la facture originale n’a reçu aucun règlement.' }, { status: 400 }); }
+        // Metadata-only updates do not resubmit the issue date.
+        const problem = invoiceReplacementProblem(original, previous?.issuedAt && body.update !== 'edit' ? previous : data);
+        if (problem) { await client.query('ROLLBACK'); return NextResponse.json({ field: 'replacesInvoiceId', error: problem }, { status: 400 }); }
+        const replacementDate = previous?.issuedAt && body.update !== 'edit' ? previous.issueDate : data.issueDate;
+        if (invoiceSendDates(original).some(day => day > replacementDate)) { await client.query('ROLLBACK'); return NextResponse.json({ field: 'issueDate', error: 'La rectificative ne peut pas précéder un envoi enregistré de l’original.' }, { status: 400 }); }
+        data.replacesInvoiceNumber = original.invoiceNumber;
+        data.replacesInvoiceDate = original.issueDate;
+        data.replacesInvoiceDueDate = validInvoiceDate(original.dueDate) ? original.dueDate : '';
+      }
       if (previous?.issuedAt && body.update === 'edit') {
         // An invoice that has not been sent yet stays editable; its number and creation stamp are kept.
         if (previous.unsent !== 'yes' || previous.historical === 'yes') { await client.query('ROLLBACK'); return NextResponse.json({ error: 'Cette facture a été envoyée : elle ne peut plus être modifiée. Fais une facture rectificative.' }, { status: 409 }); }
@@ -60,7 +98,7 @@ export async function POST(request: Request) {
           ...data, invoiceNumber: previous.invoiceNumber, numberConflict: previous.numberConflict || '', issuedAt: previous.issuedAt,
           historical: '', sourcePdf: '', sourceName: '', sourceSha256: '', paymentUnconfirmed: '', status,
           paidAt: status === 'Payé' ? nextPaidAt(status, data.paidAt, previous.paidAt || '', today) : '',
-          unsent: stillUnsent ? 'yes' : '', sentAt: stillUnsent ? '' : today,
+          unsent: stillUnsent ? 'yes' : '', sentAt: previous.sentAt || (stillUnsent ? '' : today), sendHistory: previous.sendHistory || '',
         };
         await client.query("UPDATE studio_records SET data = $1, updated_at = now() WHERE id = $2", [updated, id]);
         await client.query('COMMIT');
@@ -78,7 +116,7 @@ export async function POST(request: Request) {
         let updated;
         if (paymentOnly) {
           // Choosing a payment state on an unsent invoice means it has now been sent.
-          updated = { ...previous, status, paymentUnconfirmed: '', paidAt, unsent: '', sentAt: previous.unsent === 'yes' ? today : previous.sentAt || '' };
+          updated = { ...previous, status, paymentUnconfirmed: '', paidAt, unsent: '', sentAt: previous.sentAt || (previous.unsent === 'yes' ? today : '') };
         } else if (body.update === 'declaration') {
           updated = { ...previous, declared };
         } else {
@@ -102,7 +140,7 @@ export async function POST(request: Request) {
       let last = profile.invoiceLastNumber || `INV${String(maxInv).padStart(3, '0')}`;
       const lastParts = invoiceNumberParts(last);
       if (lastParts?.prefix.replace(/[^A-Za-z0-9]/g,'').toUpperCase() === 'INV' && lastParts.number < maxInv) last = lastParts.prefix + String(maxInv).padStart(lastParts.digits.length, '0');
-      let number = data.invoiceNumber;
+      let number = replacementId ? '' : data.invoiceNumber;
       if (data.historical === 'yes' && !number) { await client.query('ROLLBACK'); return NextResponse.json({ field: 'invoiceNumber', error: 'Renseigne le numéro exact du PDF original.' }, { status: 400 }); }
       if (number && !invoiceNumberParts(number)) { await client.query('ROLLBACK'); return NextResponse.json({ field: 'invoiceNumber', error: 'Le numéro doit se terminer par des chiffres et contenir uniquement lettres, chiffres, points, tirets ou barres obliques.' }, { status: 400 }); }
       if (!number) {
@@ -131,10 +169,11 @@ export async function POST(request: Request) {
         if (latestDate && data.issueDate < latestDate) { await client.query('ROLLBACK'); return NextResponse.json({ field: 'issueDate', error: 'La date doit respecter la chronologie des factures déjà enregistrées.' }, { status: 400 }); }
         data.sourcePdf = ''; data.sourceName = ''; data.sourceSha256 = '';
       }
+      if (replacementId) { data.status = 'Non payé'; data.paidAt = ''; data.paymentUnconfirmed = ''; }
       data.issuedAt = new Date().toISOString();
       // New invoices start unsent and editable; imported originals were already sent.
       data.unsent = data.historical === 'yes' ? '' : 'yes';
-      data.sentAt = '';
+      data.sentAt = ''; data.sendHistory = '';
       const chosen = invoiceNumberParts(number)!; const currentLast = invoiceNumberParts(last);
       const sameSeries = currentLast && chosen.prefix.replace(/[^A-Za-z0-9]/g,'').toUpperCase() === currentLast.prefix.replace(/[^A-Za-z0-9]/g,'').toUpperCase();
       if ((sameSeries && chosen.number > currentLast!.number) || (!sameSeries && data.historical !== 'yes')) last = number;
@@ -162,7 +201,7 @@ export async function DELETE(request: Request) {
       if (!record) { await client.query('ROLLBACK'); return NextResponse.json({ error: 'Élément introuvable.' }, { status: 404 }); }
       if (record.kind === 'invoice' && record.data.issuedAt) {
         const invoices = await client.query("SELECT id, data - 'sourcePdf' AS data FROM studio_records WHERE kind = 'invoice'");
-        if (deletableInvoiceId(invoices.rows) !== id) { await client.query('ROLLBACK'); return NextResponse.json({ error: 'Seule la dernière facture, jamais envoyée ni payée, peut être supprimée. Les autres sont conservées pour la numérotation.' }, { status: 409 }); }
+        if (invoices.rows.some(r => r.data.issuedAt && r.data.replacesInvoiceId === id) || deletableInvoiceId(invoices.rows) !== id) { await client.query('ROLLBACK'); return NextResponse.json({ error: 'Seule la dernière facture, jamais envoyée ni payée, peut être supprimée. Les autres sont conservées pour la numérotation.' }, { status: 409 }); }
         const profile = profileResult.rows[0]?.data;
         if (profile) await client.query("UPDATE studio_records SET data = $1, updated_at = now() WHERE id = $2", [rewoundSequence(profile, record.data.invoiceNumber), billingProfileId]);
       }

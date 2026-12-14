@@ -1,8 +1,9 @@
+import { supersededInvoiceIds } from './studio-invoice-policy';
 // Cash collection and URSSAF revenue for the Studio.
 // « Déclaré » (declared === 'yes') marks a real invoice that will be declared to the URSSAF.
 // Unchecked invoices are not real: they are never chased for payment nor counted as revenue to declare.
 
-type CollectionRecord = { kind: string; data: Record<string, string> };
+type CollectionRecord = { id?: string; kind: string; data: Record<string, string> };
 
 const isoDate = /^\d{4}-\d{2}-\d{2}$/;
 
@@ -36,7 +37,9 @@ export function daysLate(dueDate: string, today: string): number {
 
 export function collectionSummary(records: CollectionRecord[], today: string) {
   const summary = { toCollect: 0, toCollectCount: 0, late: 0, lateCount: 0, unconfirmedCount: 0, unsent: 0, unsentCount: 0 };
-  for (const { kind, data } of records) {
+  const superseded = supersededInvoiceIds(records);
+  for (const { id, kind, data } of records) {
+    if (id && superseded.has(id)) continue;
     if (kind !== 'invoice') continue;
     const state = collectionState(data, today);
     const cents = invoiceCents(data.amount);
@@ -87,7 +90,9 @@ export function periodBounds(period: RevenuePeriod, today: string): { from: stri
 export function declarableRevenue(records: CollectionRecord[], period: RevenuePeriod, today: string) {
   const { from, to } = periodBounds(period, today);
   const result = { total: 0, count: 0, withoutPaymentDate: 0, from, to };
-  for (const { kind, data } of records) {
+  const superseded = supersededInvoiceIds(records);
+  for (const { id, kind, data } of records) {
+    if (id && superseded.has(id)) continue;
     if (kind !== 'invoice' || !data.issuedAt || data.declared !== 'yes' || !invoicePaid(data)) continue;
     const day = isoDate.test(data.paidAt || '') ? data.paidAt : data.issueDate || data.date || '';
     const cents = invoiceCents(data.amount);
@@ -115,7 +120,9 @@ export function nextPaidAt(status: string, requested: string, previous: string, 
 export function potentialRevenue(records: CollectionRecord[], period: RevenuePeriod, today: string) {
   const { from, to } = periodBounds(period, today);
   const result = { total: 0, count: 0, undeclared: 0, undeclaredCount: 0 };
-  for (const { kind, data } of records) {
+  const superseded = supersededInvoiceIds(records);
+  for (const { id, kind, data } of records) {
+    if (id && superseded.has(id)) continue;
     if (kind !== 'invoice' || !data.issuedAt) continue;
     const day = data.issueDate || data.date || '';
     const cents = invoiceCents(data.amount);

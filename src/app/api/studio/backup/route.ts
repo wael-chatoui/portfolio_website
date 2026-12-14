@@ -2,7 +2,7 @@ import { cookies } from 'next/headers';
 import { NextResponse } from 'next/server';
 import { createHash } from 'node:crypto';
 import { billingProfileId } from '@/lib/studio-profile';
-import { invoiceNumberKey } from '@/lib/studio-invoice-policy';
+import { invoiceNumberKey, invoiceReplacementLinksProblem, invoiceSendDates, validInvoiceDate, parisDate } from '@/lib/studio-invoice-policy';
 import { clean, cookieName, db, kinds, sameOrigin, validSession, type Kind } from '@/lib/studio';
 
 export const dynamic = 'force-dynamic';
@@ -42,14 +42,23 @@ export async function POST(request: Request) {
       if (!data) return NextResponse.json({ error: 'Données invalides dans la sauvegarde.' }, { status: 400 });
       const validDate = (value: unknown): value is string => typeof value === 'string' && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/.test(value) && Number.isFinite(Date.parse(value));
       if (!validDate(item.created_at) || !validDate(item.updated_at)) return NextResponse.json({ error: 'Date invalide dans la sauvegarde.' }, { status: 400 });
-      ids.add(item.id.toLowerCase()); items.push({ id: item.id, kind: item.kind as Kind, data, createdAt: item.created_at, updatedAt: item.updated_at });
+      ids.add(item.id.toLowerCase()); items.push({ id: item.id.toLowerCase(), kind: item.kind as Kind, data, createdAt: item.created_at, updatedAt: item.updated_at });
     }
     const client = await db().connect();
     try {
       await client.query('BEGIN'); let inserted = 0;
       await client.query('SELECT id FROM studio_records WHERE id = $1 FOR UPDATE', [billingProfileId]);
-      const existing = await client.query("SELECT id, kind, data->>'invoiceNumber' AS number, data->>'sourceSha256' AS hash FROM studio_records");
+      const existing = await client.query("SELECT id, kind, data, data->>'invoiceNumber' AS number, data->>'sourceSha256' AS hash FROM studio_records");
       const existingIds = new Set(existing.rows.map(row => row.id));
+      const restored = items.filter(item => !existingIds.has(item.id));
+      const linkProblem = invoiceReplacementLinksProblem([...existing.rows, ...restored]);
+      if (linkProblem) { await client.query('ROLLBACK'); return NextResponse.json({ error: linkProblem }, { status: 409 }); }
+      for (const item of restored) {
+        if (item.kind !== 'invoice' || !item.data.sendHistory) continue;
+        const dates = invoiceSendDates(item.data);
+        if (dates.length && (!item.data.issuedAt || item.data.unsent === 'yes' || !validInvoiceDate(item.data.issueDate) || dates.some(day => day < item.data.issueDate || day > parisDate()))) { await client.query('ROLLBACK'); return NextResponse.json({ error: 'Historique d’envoi incohérent dans la sauvegarde.' }, { status: 400 }); }
+      }
+
       const numbers = new Set(existing.rows.filter(row => row.kind === 'invoice' && row.number).map(row => invoiceNumberKey(row.number)));
       const hashes = new Set(existing.rows.filter(row => row.kind === 'invoice' && row.hash).map(row => row.hash));
       const conflictNumbers = new Set(items.filter(item => item.kind === 'invoice' && item.data.historical === 'yes' && item.data.numberConflict === 'yes').map(item => invoiceNumberKey(item.data.invoiceNumber)));

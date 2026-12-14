@@ -82,3 +82,15 @@ test('unsent invoices are neither due nor late until they are sent', () => {
   assert.equal(collectionState(records[2].data, today), 'fictive');
   assert.deepEqual(collectionSummary(records, today), { toCollect: 45000, toCollectCount: 1, late: 45000, lateCount: 1, unconfirmedCount: 0, unsent: 80000, unsentCount: 1 });
 });
+
+test('a replaced invoice never doubles collection, potential or declarable revenue', () => {
+  const original = { id: 'original', ...invoice({ declared: 'yes', status: 'Non payé', amount: '270', issueDate: '2026-11-06', dueDate: '2026-11-20' }) };
+  const child = { id: 'child', ...invoice({ replacesInvoiceId: 'original', declared: 'yes', status: 'Non payé', unsent: 'yes', amount: '300', issueDate: '2026-11-30', dueDate: '2026-11-20' }) };
+  assert.deepEqual(collectionSummary([original, child], today), { toCollect: 0, toCollectCount: 0, late: 0, lateCount: 0, unconfirmedCount: 0, unsent: 30000, unsentCount: 1 });
+  assert.deepEqual(potentialRevenue([original, child], 'month', today), { total: 30000, count: 1, undeclared: 0, undeclaredCount: 0 });
+  assert.equal(collectionSummary([original], today).toCollect, 27000);
+  const paidOriginal = { ...original, data: { ...original.data, status: 'Payé', paidAt: today } };
+  const paidChild = { ...child, data: { ...child.data, status: 'Payé', paidAt: today, unsent: '' } };
+  assert.equal(declarableRevenue([paidOriginal, paidChild], 'month', today).total, 30000);
+  assert.equal(collectionSummary([original, { ...child, data: { ...child.data, unsent: '' } }], today).toCollect, 30000);
+});
