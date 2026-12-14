@@ -5,7 +5,9 @@ import { metadonnees } from '@/parcours/metadata';
 import Lancement from '@/parcours/accueil/lancement';
 import Ouverture from '@/parcours/accueil/ouverture';
 import Realisations from '@/parcours/accueil/realisations';
-import Deroule from '@/parcours/accueil/deroule';
+import SavoirFaire from '@/parcours/accueil/savoirfaire';
+import Produits from '@/parcours/accueil/produits';
+import Deroule, { FinDePapier } from '@/parcours/accueil/deroule';
 import Engagements from '@/parcours/accueil/engagements';
 import Contact from '@/parcours/accueil/contact';
 import { BESOINS, SITES } from '@/parcours/accueil/donnees';
@@ -32,7 +34,10 @@ export default async function Accueil() {
       <Barre avecLangue={false} />
       <main id="contenu">
         <Ouverture />
+        <SavoirFaire />
         <Realisations />
+        <FinDePapier />
+        <Produits />
         <Deroule />
         <Engagements />
       </main>

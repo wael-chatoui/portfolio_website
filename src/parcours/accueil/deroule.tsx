@@ -4,20 +4,26 @@ import { Mots } from './mots';
 // "Fin de papier" strip, then the "déroulé" section: iris reveal, then the three steps along a wire.
 // Effects: effets/fin.ts (iris, circuit).
 
+/** Strip that closes the paper sheet of the réalisations (sits right after them, before the dark "produits"). */
+export async function FinDePapier() {
+  const t = await getTranslations('accueil');
+  return (
+    <div className="fn-papier m-grille m-grille-120" data-theme="papier" aria-hidden="true">
+      <div className="fn-papier-in">
+        <span className="etiquette">{t('deroule.fin.gauche')}</span>
+        <i className="fn-papier-cote" />
+        <span className="etiquette">{t('deroule.fin.droite')}</span>
+      </div>
+    </div>
+  );
+}
+
 export default async function Deroule() {
   const t = await getTranslations('accueil');
   const titre = t.raw('deroule.titre') as string[];
   const etapes = t.raw('deroule.etapes') as { titre: string; texte: string }[];
   return (
     <>
-      <div className="fn-papier m-grille m-grille-120" data-theme="papier" aria-hidden="true">
-        <div className="fn-papier-in">
-          <span className="etiquette">{t('deroule.fin.gauche')}</span>
-          <i className="fn-papier-cote" />
-          <span className="etiquette">{t('deroule.fin.droite')}</span>
-        </div>
-      </div>
-
       <section id="deroule" className="fn-deroule m-points" data-theme="sombre" aria-labelledby="deroule-t">
         <div className="fn-iris" id="fn-iris" data-theme="papier">
           <div className="fn-iris-stick">

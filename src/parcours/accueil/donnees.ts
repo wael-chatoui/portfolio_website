@@ -4,19 +4,18 @@ export type Projet = {
   slug: string;
   /** Preview in the list: a screenshot, or the tool drawing of svg.tsx (apercus[slug]). */
   vignette: { image: string; largeur: number; hauteur: number } | 'outil';
-  /** Need (1-4) whose scene presents this project, when there is one. */
-  besoin?: 1 | 2 | 3 | 4;
 };
 
 /** Order of the list: its position gives the item number of the parts list. */
 export const PROJETS: Projet[] = [
-  { slug: 'notifai', vignette: { image: '/parcours/projects/notifai.jpg', largeur: 1440, hauteur: 900 }, besoin: 2 },
-  { slug: 'phoenix', vignette: { image: '/parcours/projects/phoenix/hero-accueil.jpg', largeur: 960, hauteur: 600 }, besoin: 3 },
+  { slug: 'notifai', vignette: { image: '/parcours/projects/notifai.jpg', largeur: 1440, hauteur: 900 } },
+  { slug: 'phoenix', vignette: { image: '/parcours/projects/phoenix/hero-accueil.jpg', largeur: 960, hauteur: 600 } },
   { slug: 'miria', vignette: { image: '/parcours/projects/miria.jpg', largeur: 1440, hauteur: 900 } },
-  { slug: 'leads', vignette: 'outil', besoin: 1 },
-  { slug: 'attio', vignette: 'outil', besoin: 4 },
+  { slug: 'leads', vignette: 'outil' },
+  { slug: 'attio', vignette: 'outil' },
   { slug: 'nikolife', vignette: { image: '/parcours/projects/nikolife.jpg', largeur: 1440, hauteur: 900 } },
   { slug: 'flashscore', vignette: 'outil' },
+  { slug: 'screen-ai-copilot', vignette: 'outil' },
 ];
 
 /** The four needs, in scene order: project shown by each, and whether its screen is a site (screenshot) or a tool (schematic). */

@@ -1,7 +1,7 @@
 {
   "meta": {
-    "titre": "Wael Chatoui, développeur freelance : outils métier, CRM, SaaS et IA",
-    "description": "Wael Chatoui, développeur freelance : outils métier, CRM, SaaS et automatisation IA. Chaque besoin a son outil : faites défiler pour voir la réalisation qui y répond."
+    "titre": "Wael Chatoui, développeur freelance : outils métier, CRM, SaaS et IA",
+    "description": "Wael Chatoui, développeur freelance : outils métier, CRM, SaaS et automatisation IA. Chaque besoin a son outil : faites défiler pour voir la réalisation qui y répond."
   },
   "ouverture": {
     "label": "Ouverture et quatre besoins",
@@ -13,21 +13,21 @@
     "lede": "Développeur freelance : outils métier, CRM, SaaS et automatisation IA.",
     "ecran": {
       "veille": "Écran de la pièce. En veille, il fait défiler les sites en production.",
-      "site": "Écran allumé : capture du site {projet}.",
-      "outil": "Écran allumé : schéma de principe de {projet}, outil interne, en trois étapes : ce qui arrive, ce que fait l’outil, ce que vous obtenez."
+      "site": "Écran allumé : capture du site {projet}.",
+      "outil": "Écran allumé : schéma de principe de {projet}, outil interne, en trois étapes : ce qui arrive, ce que fait l’outil, ce que vous obtenez."
     },
     "enLigne": "en ligne",
     "veille": "En veille · 4 sites en production",
     "cue": "Faites défiler",
-    "annonce": "Besoin {n} : {besoin}. Réalisation : {projet}.",
+    "annonce": "Besoin {n} : {besoin}. Réalisation : {projet}.",
     "plafonnier": {
       "titre": [
-        "Huit réalisations,",
-        "en pleine lumière."
+        "Cinq",
+        "savoir-faire."
       ],
-      "planche": "Planche 02 · Nomenclature",
-      "compte": "8 réalisations · 4 besoins",
-      "echelle": "Échelle 1:1 · captures réelles"
+      "planche": "Planche 01 · Établi",
+      "compte": "5 savoir-faire",
+      "echelle": "Échelle 1:1"
     }
   },
   "besoins": {
@@ -36,71 +36,70 @@
       "nom": "Nom",
       "etat": "État",
       "besoin": "Besoin",
-      "techno": "Technologies",
       "voir": "Voir la présentation",
       "reserver": "Réserver un appel",
-      "flux": "Schéma en trois étapes : {projet}"
+      "flux": "Schéma en trois étapes : {projet}"
     },
     "01": {
       "titre": "Outils métier et CRM",
-      "description": "Centraliser contacts, dossiers et opérations dans une interface adaptée à votre équipe.",
-      "pitch": "Mon outil interne d’acquisition : scrapers Python, scoring de prospects et suivi des opportunités en Next.js.",
+      "description": "Vos contacts, vos dossiers et vos opérations au même endroit, dans une interface faite pour votre équipe.",
+      "pitch": "Mon outil interne qui cherche des entreprises, les note et suit les opportunités.",
       "etat": "Outil interne, code source privé",
       "flux": [
         {
           "cap": "Ce qui arrive",
           "titre": "Une nouvelle demande",
-          "detail": "Scrapers Google Maps, ESN et PME"
+          "detail": "Des entreprises repérées automatiquement"
         },
         {
           "cap": "Ce que fait l’outil",
           "titre": "Un dossier partagé",
-          "detail": "Scoring Gemini, stockage Supabase"
+          "detail": "Chaque entreprise est notée et rangée"
         },
         {
           "cap": "Ce que vous obtenez",
           "titre": "Une prochaine action claire",
-          "detail": "Tableau de suivi des opportunités"
+          "detail": "Un tableau de suivi des opportunités"
         }
       ],
       "voirSr": " de Lead Generation CRM"
     },
     "02": {
       "titre": "SaaS et applications IA",
-      "description": "Construire un produit complet : parcours, abonnements, application mobile, assistant IA branché sur vos outils.",
-      "pitch": "Assistante IA pour salons de beauté : Nora répond aux clientes sur Instagram et WhatsApp et les fait réserver.",
+      "description": "Un produit complet : parcours client, abonnements, application mobile et assistant IA relié à vos outils.",
+      "pitch": "Nora répond aux clientes d’un salon de beauté, même quand la gérante travaille, et les fait réserver.",
       "etat": "En production",
       "voirSr": " de Notifai",
       "capture": "Capture d’écran du site Notifai"
     },
     "03": {
       "titre": "Sites et plateformes multilingues",
-      "description": "Un site rapide en plusieurs langues, avec réservation, contenus éditables et dashboard d’exploitation.",
-      "pitch": "Site d’un centre de séjours sportifs 100 % féminins en Colombie, en français, anglais et espagnol.",
+      "description": "Un site rapide en plusieurs langues, avec réservation, contenus que vous modifiez vous-même et tableau de bord.",
+      "pitch": "Le site d’un centre de séjours sportifs 100 % féminins, en Colombie, en trois langues, avec pré-réservation avant l’ouverture.",
       "etat": "En production",
       "voirSr": " de Phoenix Oasis",
       "capture": "Capture d’écran du site Phoenix Oasis"
     },
     "04": {
       "titre": "Automatisation et workflows IA",
-      "description": "Connecter vos outils, automatiser la collecte, la qualification et la synchronisation CRM.",
-      "pitch": "Extension Chrome et backend Go pour relier la recherche d’entreprises LinkedIn au CRM Attio.",
+      "description": "Vos outils reliés entre eux : collecte, qualification et synchronisation avec votre CRM, sans ressaisie.",
+      "pitch": "Un clic envoie l’entreprise que vous consultez vers votre CRM, sans doublon.",
       "etat": "Outil interne, code source privé",
       "flux": [
         {
           "cap": "Ce qui arrive",
           "titre": "Une source identifiée",
-          "detail": "Entreprise consultée sur LinkedIn"
+          "detail": "Entreprise consultée dans le navigateur"
         },
         {
           "cap": "Ce que fait l’outil",
           "titre": "Une transformation contrôlée",
-          "detail": "Extension Chrome, API Go et PostgreSQL, gestion des doublons"
+          "detail": "Vérification des doublons"
         },
         {
           "cap": "Ce que vous obtenez",
           "titre": "Une mise à jour dans votre outil",
-          "detail": "Fiche Attio avec lien direct"
+          "detail": "Fiche créée dans votre CRM, avec lien direct"
         }
       ],
       "voirSr": " d’Attio Bridge"
@@ -110,7 +109,7 @@
     "label": "Nomenclature des réalisations",
     "coupe": "Coupe A–A",
     "planche": "Nomenclature de la planche",
-    "intro": "Une sélection de réalisations, avec le besoin de départ. Cliquez sur une ligne pour entrer dans sa présentation, qui arrive par la droite : le besoin, l’outil en marche, ce qui a été livré.",
+    "intro": "Huit réalisations. Cliquez sur une ligne pour entrer dans sa présentation, qui arrive par la droite : le besoin, l’outil en marche, ce qui a été livré.",
     "reperes": "repères sur la planche",
     "legende": {
       "aria": "Les quatre besoins et la réalisation liée à chacun",
@@ -119,14 +118,11 @@
     "colonnes": [
       "Rep.",
       "Désignation",
-      "Nature",
-      "Matière",
       "Aperçu",
       ""
     ],
     "entrer": "Entrer",
     "ouvre": "Ouvre la présentation du projet, qui arrive par la droite.",
-    "besoinSr": " : {titre}",
     "cartouche": {
       "planche": "Planche 1 / 1",
       "reperes": "{count} repères",
@@ -135,73 +131,42 @@
     "projets": {
       "notifai": {
         "nom": "Notifai",
-        "description": "Assistante IA pour salons de beauté : Nora répond aux clientes sur Instagram et WhatsApp et les fait réserver.",
-        "nature": [
-          "Site en ligne",
-          "SaaS et IA"
-        ],
-        "matiere": "React, TypeScript, Node.js, PostgreSQL, AI / LLMs, Capacitor"
+        "description": "Nora répond aux clientes d’un salon de beauté, même quand la gérante travaille, et les fait réserver."
       },
       "phoenix": {
         "nom": "Phoenix Oasis",
-        "description": "Site d’un centre de séjours sportifs 100 % féminins en Colombie, en français, anglais et espagnol.",
-        "nature": [
-          "Site en ligne",
-          "Site multilingue"
-        ],
-        "matiere": "Next.js, TypeScript, Prisma, next-intl, AI / LLMs"
+        "description": "Le site d’un centre de séjours sportifs 100 % féminins, en Colombie, en trois langues, avec pré-réservation avant l’ouverture."
       },
       "miria": {
         "nom": "Miria.ai",
-        "description": "Mon travail sur la plateforme d’experts IA : chat, voix, abonnements et backoffice.",
-        "nature": [
-          "Site en ligne",
-          "CRM, SaaS et IA"
-        ],
-        "matiere": "Next.js, TypeScript, Supabase, AI / LLMs, Stripe"
+        "description": "Ma part d’une plateforme où l’on parle à des experts IA, à l’écrit ou à la voix, et où l’on s’abonne."
       },
       "leads": {
         "nom": "Lead Generation CRM",
-        "description": "Mon outil interne d’acquisition : scrapers Python, scoring de prospects et suivi des opportunités en Next.js.",
-        "nature": [
-          "Outil interne",
-          "CRM, automatisation"
-        ],
-        "matiere": "Python, Supabase, Next.js, Gemini AI"
+        "description": "Mon outil interne qui cherche des entreprises, les note et suit les opportunités."
       },
       "attio": {
         "nom": "Attio Bridge",
-        "description": "Extension Chrome et backend Go pour relier la recherche d’entreprises LinkedIn au CRM Attio.",
-        "nature": [
-          "Outil interne",
-          "CRM, automatisation"
-        ],
-        "matiere": "Chrome Extension, Go, PostgreSQL, CRM"
+        "description": "Un clic envoie l’entreprise que vous consultez vers votre CRM, sans doublon."
       },
       "nikolife": {
         "nom": "Niko’ Life Rent",
-        "description": "Site de location de véhicules : catalogue de la flotte, tarification et contact client direct.",
-        "nature": [
-          "Site en ligne",
-          "Site web"
-        ],
-        "matiere": "Next.js, TypeScript, TailwindCSS"
+        "description": "La flotte, les tarifs et le contact direct avec le loueur, sur un seul site."
       },
       "flashscore": {
         "nom": "Flashscore Scraper",
-        "description": "Outil Python qui relevait chaque jour les matchs et leurs statistiques pour les ranger dans Google Sheets. Service arrêté en avril 2026, code public.",
-        "nature": [
-          "Projet open source",
-          "Service arrêté"
-        ],
-        "matiere": "Python, Scraping, Data Pipeline"
+        "description": "Relevait chaque jour les matchs et leurs statistiques, et les rangeait dans une feuille de calcul."
+      },
+      "screen-ai-copilot": {
+        "nom": "Screen AI Copilot",
+        "description": "Un assistant qui écoute votre question, regarde votre écran et répond à voix haute."
       }
     }
   },
   "deroule": {
     "fin": {
       "gauche": "Fin de la nomenclature",
-      "droite": "Suite : le déroulé"
+      "droite": "Suite : les produits"
     },
     "kick": "[ Déroulé ]",
     "titre": [
@@ -217,7 +182,7 @@
       },
       {
         "titre": "Un périmètre chiffré.",
-        "texte": "Au forfait, avec les livrables définis avant de démarrer."
+        "texte": "Au forfait, avec ce que je livre défini avant de démarrer."
       },
       {
         "titre": "La réalisation et la mise en production.",
@@ -269,5 +234,74 @@
       "linkedin": "LinkedIn"
     },
     "copyright": "© 2026 Wael Chatoui"
+  },
+  "savoirFaire": {
+    "label": "Savoir-faire : comment je travaille",
+    "kicker": "Savoir-faire",
+    "kickerSuite": " · comment je travaille",
+    "outils": "Les cinq savoir-faire, avec les outils de chacun",
+    "etapes": [
+      {
+        "court": "Cadrer",
+        "titre": "Cadrer un besoin",
+        "phrase": "On part de votre problème, pas d’une liste de fonctions. Ce qui est dans le périmètre est écrit avant que je commence.",
+        "tech": "À distance, ou sur place à Paris"
+      },
+      {
+        "court": "Concevoir",
+        "titre": "Concevoir l’interface",
+        "phrase": "L’écran que vos équipes ou vos clients ont sous les yeux, du tableau de bord au site public.",
+        "tech": "React, Next.js, TypeScript, TailwindCSS, HTML5, CSS3"
+      },
+      {
+        "court": "Intégrer l’IA",
+        "titre": "Intégrer l’IA",
+        "phrase": "Un modèle de langage placé à l’endroit de l’outil où il fait gagner du temps : répondre, trier, qualifier.",
+        "tech": "IA / LLM, Gemini, Claude Code, Python"
+      },
+      {
+        "court": "Relier",
+        "titre": "Relier les outils existants",
+        "phrase": "Je m’appuie sur ce que vous utilisez déjà (CRM, tableurs, bases de données) et je fais passer les données de l’un à l’autre.",
+        "tech": "Python, Node.js, Go, PostgreSQL, Supabase, Prisma, Google Sheets, extensions Chrome"
+      },
+      {
+        "court": "Mettre en ligne",
+        "titre": "Mettre en production",
+        "phrase": "La mise en ligne fait partie du travail : l’outil ne reste pas sur mon ordinateur, il tourne chez vous.",
+        "tech": "Git, Bash, Capacitor pour les applications mobiles"
+      }
+    ],
+    "flood": {
+      "titre": [
+        "Huit",
+        "réalisations."
+      ],
+      "planche": "Planche 02 · Nomenclature",
+      "compte": "8 réalisations · 4 besoins",
+      "echelle": "Échelle 1:1"
+    }
+  },
+  "produits": {
+    "label": "Mes deux produits",
+    "kicker": "Produits",
+    "titre": "Sortis de l’établi.",
+    "sous": "Deux produits à moi, sans client derrière.",
+    "compteur": "en service",
+    "entrer": "Entrer",
+    "ouvre": "Ouvre la présentation du produit, qui arrive par la droite.",
+    "motapli": {
+      "nom": "Motapli",
+      "phrase": "Les corrections d’un cours de français, gardées et refaites cinq minutes par jour.",
+      "alt": "Fiche de corrections de Motapli : « je veux » barré, « je voudrais » écrit au-dessus, minuteur de cinq minutes.",
+      "avant": "je veux",
+      "apres": "je voudrais"
+    },
+    "fluide": {
+      "nom": "Fluide",
+      "phrase": "Un carnet de musculation où chaque série reste lisible quand la semaine change.",
+      "alt": "Carnet de musculation de Fluide : deux semaines côte à côte, séries lisibles.",
+      "sem": "Sem."
+    }
   }
 }

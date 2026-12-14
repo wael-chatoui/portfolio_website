@@ -15,7 +15,9 @@
   "liens": {
     "realisations": "Projects",
     "deroule": "Process",
-    "contact": "Contact"
+    "contact": "Contact",
+    "savoirFaire": "Skills",
+    "produits": "Products"
   },
   "cta": "Book",
   "ctaSuite": "a call",

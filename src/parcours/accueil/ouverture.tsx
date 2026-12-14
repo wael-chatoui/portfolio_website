@@ -1,6 +1,5 @@
 import Image from 'next/image';
 import { getTranslations } from 'next-intl/server';
-import { calendlyUrl } from '@/lib/site';
 import { BESOINS, SITES, type Besoin as BesoinDonnee } from './donnees';
 import { icones } from './svg';
 import { Mots } from './mots';
@@ -10,7 +9,6 @@ import { Mots } from './mots';
 
 async function Besoin({ b }: { b: BesoinDonnee }) {
   const t = await getTranslations('accueil');
-  const p = await getTranslations('parcours');
   const k = `besoins.${b.cle}` as const;
   const c = (cle: string, valeurs?: Record<string, string>) => t(`besoins.commun.${cle}` as never, valeurs as never);
   const projet = t(`realisations.projets.${b.slug}.nom` as never);
@@ -31,7 +29,6 @@ async function Besoin({ b }: { b: BesoinDonnee }) {
                 <span className="sc-node-cap">{e.cap}</span>
                 {icones[`${b.slug}${i + 1}`]}
                 <strong className="sc-node-t">{e.titre}</strong>
-                <span className="sc-node-r">{e.detail}</span>
               </li>
             ))}
           </ol>
@@ -48,16 +45,9 @@ async function Besoin({ b }: { b: BesoinDonnee }) {
         </figure>
       )}
       <div className="sc-b-rel">
-        <p className="sc-b-pitch">{t(`${k}.pitch` as never)}</p>
-        <dl className="sc-spec">
-          <div className="sc-sp-nom"><dt className="etiquette">{c('nom')}</dt><dd>{projet}</dd></div>
-          <div className="sc-sp-etat"><dt className="etiquette">{c('etat')}</dt><dd><i className="sc-dot" aria-hidden="true" />{t(`${k}.etat` as never)}</dd></div>
-          <div className="sc-sp-b"><dt className="etiquette">{c('besoin')}</dt><dd>{t(`${k}.titre` as never)}</dd></div>
-          <div className="sc-sp-t"><dt className="etiquette">{c('techno')}</dt><dd>{t(`realisations.projets.${b.slug}.matiere` as never)}</dd></div>
-        </dl>
         <p className="sc-b-a">
           <a className="btn" href={`/projets/${b.slug}`} data-vers="droite" data-projet={b.slug}>{c('voir')}<span className="sr-only">{t(`${k}.voirSr` as never)}</span></a>
-          <a className="lien" href={calendlyUrl} target="_blank" rel="noopener noreferrer">{c('reserver')}<span className="sr-only"> {p('nouvelOnglet')}</span></a>
+          <span className="sc-b-proj etiquette" aria-hidden="true">{projet}</span>
         </p>
       </div>
     </article>

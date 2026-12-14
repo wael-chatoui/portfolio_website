@@ -11,10 +11,8 @@ async function Ligne({ slug, index }: { slug: string; index: number }) {
   const t = await getTranslations('accueil');
   const p = PROJETS[index];
   const k = `realisations.projets.${slug}` as const;
-  const nature = t.raw(`${k}.nature`) as string[];
-  const besoin = p.besoin ? BESOINS.find((b) => b.n === p.besoin) : undefined;
   return (
-    <li className={`rg-row rg-ext${besoin ? ' rg-has' : ''}`} id={`project-${slug}`} data-besoin={p.besoin}>
+    <li className="rg-row rg-ext" id={`project-${slug}`}>
       <div className="rg-hd">
         <h3 className="rg-h">
           <a
@@ -30,17 +28,17 @@ async function Ligne({ slug, index }: { slug: string; index: number }) {
               <span className="rg-name" id={`rn-${slug}`}>{t(`${k}.nom` as never)}</span>
               <span className="rg-desc" id={`rd-${slug}`}>{t(`${k}.description` as never)}</span>
             </span>
-            <span className="rg-nat"><span>{nature[0]}</span><span>{nature[1]}</span></span>
-            <span className="rg-mat">{t(`${k}.matiere` as never)}</span>
             {p.vignette === 'outil' ? (
-              <span className="rg-th rg-th-tool" data-ecran aria-hidden="true">{apercus[slug]}</span>
+              <span className="rg-th rg-th-tool" data-ecran suppressHydrationWarning aria-hidden="true">{apercus[slug]}</span>
             ) : (
-              <span className="rg-th" data-ecran>
+              <span className="rg-th" data-ecran suppressHydrationWarning>
                 <Image
                   src={p.vignette.image}
                   width={p.vignette.largeur}
                   height={p.vignette.hauteur}
-                  sizes="560px"
+                  sizes="176px"
+                  loading="eager"
+                  fetchPriority="low"
                   alt=""
                 />
               </span>
@@ -49,12 +47,6 @@ async function Ligne({ slug, index }: { slug: string; index: number }) {
             <span className="sr-only" id={`rg-lib-${slug}`}>{t('realisations.ouvre')}</span>
           </a>
         </h3>
-        {besoin && (
-          <a className="rg-besoin" href={`#besoin-${besoin.cle}`}>
-            {t('besoins.commun.etiquette', { n: besoin.cle })}
-            <span className="sr-only">{t('realisations.besoinSr', { titre: t(`besoins.${besoin.cle}.titre` as never) })}</span>
-          </a>
-        )}
       </div>
     </li>
   );

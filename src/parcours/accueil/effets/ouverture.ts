@@ -60,8 +60,8 @@ export function demarrerOuverture(P: any, T: any): () => void {
   var TUNG = [255, 179, 107];
 
   /* chronologie, en hauteurs d'écran, depuis le haut de la piste */
-  var T_B0 = .6, N_B = 4, T_R = T_B0 + N_B, L_R = 1, T_P = T_R + L_R, L_P = 1.4;
-  var TOTAL = T_P + L_P;               /* distance défilée ; la piste mesure TOTAL + 1 écran */
+  var T_B0 = .2, N_B = 4, L_B = .6, L_R = .25, L_P = .12;   /* ouverture ; nombre de besoins ; longueur d'un besoin ; rideau ; plafonnier */
+  var TOTAL = T_B0 + N_B * L_B + L_R + L_P;               /* distance défilée ; la piste mesure TOTAL + 1 écran */
 
   if (!pinned) { flatMode(); return stop; }
   root.classList.add('sc-pin');
@@ -417,10 +417,10 @@ export function demarrerOuverture(P: any, T: any): () => void {
     var r = sec.getBoundingClientRect();
     var s = -r.top, vis = r.bottom > 0 && r.top < H;
     S.vis = vis; api.s = s;
-    var u0 = (s / H) - T_B0;      /* 0 = début du besoin 01 ; i = début du besoin i+1 */
+    var u0 = (s / H - T_B0) / L_B;      /* en longueurs de besoin : 0 = début du besoin 01 ; i = début du besoin i+1 */
     S.u0 = u0;
     var idx = u0 < 0 ? -1 : Math.min(N_B - 1, Math.floor(u0));
-    var rp = clamp((u0 - N_B) / L_R), pp = clamp((u0 - N_B - L_R) / L_P);
+    var rp = clamp((u0 - N_B) * L_B / L_R), pp = clamp(((u0 - N_B) * L_B - L_R) / L_P);
     var u = idx < 0 ? 0 : clamp(u0 - idx);
     if (jumping) { idx = lastIdx == null ? idx : lastIdx; }
 
@@ -456,7 +456,7 @@ export function demarrerOuverture(P: any, T: any): () => void {
 
     /* phases du besoin courant */
     var f = seg(.02, .16, u), dims = seg(.06, .24, u);
-    var fade = idx < 0 ? 0 : 1 - sm(.82, .95, u);
+    var fade = idx < 0 ? 0 : 1 - sm(.86, .97, u);
     if (idx === N_B - 1) fade = 1 - sm(0, .1, rp);
     S.ep = site ? sm(.04, .26, u) : 0;
     S.scan = idx < 0 ? 2 : site ? (u > .62 ? 2 : easeOut(seg(.30, .60, u))) : 2;
@@ -494,7 +494,7 @@ export function demarrerOuverture(P: any, T: any): () => void {
     for (i = 0; i < arts.length; i++) {
       var ui = u0 - i, a = arts[i];
       var rd = i === N_B - 1 ? 1 - sm(0, .22, rp) : 1;
-      var vi = sm(.04, .17, ui) * (i === N_B - 1 ? 1 - sm(.7, .9, rp) : 1 - sm(.83, .96, ui));
+      var vi = sm(.03, .13, ui) * (i === N_B - 1 ? 1 - sm(.7, .9, rp) : 1 - sm(.87, .97, ui));
       if (jumping) vi = 0;
       put(a, 'opacity', vi.toFixed(3));
       put(a, 'visibility', vi < .02 ? 'hidden' : 'visible');
@@ -502,9 +502,9 @@ export function demarrerOuverture(P: any, T: any): () => void {
       var uu = clamp(ui);
       if (vi > .01) {
         var tt = AR[i].txt, rr = AR[i].rel;
-        put(tt, 'transform', 'translateY(' + ((1 - sm(.04, .17, ui)) * 18).toFixed(1) + 'px)');
+        put(tt, 'transform', 'translateY(' + ((1 - sm(.03, .13, ui)) * 18).toFixed(1) + 'px)');
         put(tt, 'opacity', rd.toFixed(3));
-        var ro = sm(.26, .44, ui);
+        var ro = sm(.2, .34, ui);
         put(rr, 'opacity', (ro * rd).toFixed(3)); put(rr, 'transform', 'translateY(' + ((1 - ro) * 14).toFixed(1) + 'px)');
         var nm = AR[i].num;
         put(nm, '--fill', seg(.1, .62, ui).toFixed(3)); put(nm, '--rd', rd.toFixed(3));
@@ -529,12 +529,12 @@ export function demarrerOuverture(P: any, T: any): () => void {
 
     /* plafonnier */
     var dk = sm(.8, .94, rp);
-    var flood = sm(.4, .85, pp);
+    var flood = 0;   /* le plafonnier n'inonde plus de papier : la scène du savoir-faire prend le relais, dans la même pièce sombre */
     put(plafDark, 'opacity', dk.toFixed(3));
     put(plafDark, 'visibility', dk < .01 ? 'hidden' : 'visible');
     put(plafDark, '--to', sm(.82, .95, rp).toFixed(3));
     put(plafDark, '--ty2', ((1 - sm(.8, .95, rp)) * 24).toFixed(1) + 'px');
-    put(tube, '--tube', (rp >= 1 ? tubeAt(pp) : 0).toFixed(3));
+    put(tube, '--tube', (rp >= 1 ? tubeAt(pp) * (1 - sm(.6, .95, pp)) : 0).toFixed(3));
     put(tube, 'display', flood > .95 ? 'none' : '');
     put(plafLight, 'clipPath', 'inset(' + (50 - 50 * flood).toFixed(2) + '% 0)');
     put(plafLight, 'visibility', flood > 0 ? 'visible' : 'hidden');
@@ -635,7 +635,7 @@ export function demarrerOuverture(P: any, T: any): () => void {
 
   /* ---------------------------------------------------------------- défilement piloté (repère) */
   var jumpRaf = 0, jumpSt = null, lastWrite = -1;
-  function targetY(i) { return sec.getBoundingClientRect().top + window.pageYOffset + (T_B0 + i + .7) * H; }
+  function targetY(i) { return sec.getBoundingClientRect().top + window.pageYOffset + (T_B0 + (i + .7) * L_B) * H; }
   function cancelJump() { if (!jumpSt) return; cancelAnimationFrame(jumpRaf); finishJump(false); }
   function finishJump(arrived) {
     if (!jumpSt) return;

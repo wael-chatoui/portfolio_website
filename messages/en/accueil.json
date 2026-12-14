@@ -22,12 +22,12 @@
     "annonce": "Need {n}: {besoin}. Project: {projet}.",
     "plafonnier": {
       "titre": [
-        "Eight projects,",
-        "in full light."
+        "Five",
+        "skills."
       ],
-      "planche": "Sheet 02 · Parts list",
-      "compte": "8 projects · 4 needs",
-      "echelle": "Scale 1:1 · real screenshots"
+      "planche": "Sheet 01 · Workbench",
+      "compte": "5 skills",
+      "echelle": "Scale 1:1"
     }
   },
   "besoins": {
@@ -36,71 +36,70 @@
       "nom": "Name",
       "etat": "Status",
       "besoin": "Need",
-      "techno": "Stack",
       "voir": "View the presentation",
       "reserver": "Book a call",
       "flux": "Three-step schematic: {projet}"
     },
     "01": {
       "titre": "Business tools and CRM",
-      "description": "Bring contacts, cases and operations together in an interface built for your team.",
-      "pitch": "My in-house prospecting tool: Python scrapers, lead scoring and opportunity tracking in Next.js.",
+      "description": "Your contacts, cases and operations in one place, in an interface built for your team.",
+      "pitch": "My in-house tool that finds companies, scores them and tracks opportunities.",
       "etat": "Internal tool, private source code",
       "flux": [
         {
           "cap": "What comes in",
           "titre": "A new lead",
-          "detail": "Google Maps, IT services and SME scrapers"
+          "detail": "Companies found automatically"
         },
         {
           "cap": "What the tool does",
           "titre": "A shared record",
-          "detail": "Gemini scoring, Supabase storage"
+          "detail": "Each company scored and filed"
         },
         {
           "cap": "What you get",
           "titre": "A clear next step",
-          "detail": "Opportunity tracking board"
+          "detail": "An opportunity tracking board"
         }
       ],
       "voirSr": " of Lead Generation CRM"
     },
     "02": {
       "titre": "SaaS and AI applications",
-      "description": "Build a complete product: user journeys, subscriptions, mobile app, an AI assistant connected to your tools.",
-      "pitch": "AI assistant for beauty salons: Nora answers clients on Instagram and WhatsApp and gets them booked.",
+      "description": "A complete product: customer journey, subscriptions, a mobile app and an AI assistant connected to your tools.",
+      "pitch": "Nora answers a beauty salon’s clients, even while the owner is working, and gets them booked.",
       "etat": "Live",
       "voirSr": " of Notifai",
       "capture": "Screenshot of the website Notifai"
     },
     "03": {
       "titre": "Multilingual websites and platforms",
-      "description": "A fast website in several languages, with booking, editable content and an operations dashboard.",
-      "pitch": "Website for a women-only sports retreat centre in Colombia, in French, English and Spanish.",
+      "description": "A fast website in several languages, with booking, content you edit yourself and a dashboard.",
+      "pitch": "The website of a women-only sports retreat centre in Colombia, in three languages, with pre-booking before it opens.",
       "etat": "Live",
       "voirSr": " of Phoenix Oasis",
       "capture": "Screenshot of the website Phoenix Oasis"
     },
     "04": {
       "titre": "Automation and AI workflows",
-      "description": "Connect your tools and automate data collection, lead qualification and CRM sync.",
-      "pitch": "Chrome extension and Go backend linking LinkedIn company research to the Attio CRM.",
+      "description": "Your tools connected to each other: collection, qualification and CRM sync, without retyping.",
+      "pitch": "One click sends the company you’re viewing to your CRM, without duplicates.",
       "etat": "Internal tool, private source code",
       "flux": [
         {
           "cap": "What comes in",
           "titre": "An identified source",
-          "detail": "Company viewed on LinkedIn"
+          "detail": "Company viewed in the browser"
         },
         {
           "cap": "What the tool does",
           "titre": "A controlled transformation",
-          "detail": "Chrome extension, Go and PostgreSQL API, duplicate handling"
+          "detail": "Duplicate check"
         },
         {
           "cap": "What you get",
           "titre": "An update in your tool",
-          "detail": "Attio record with a direct link"
+          "detail": "Record created in your CRM, with a direct link"
         }
       ],
       "voirSr": " of Attio Bridge"
@@ -110,7 +109,7 @@
     "label": "Parts list of projects",
     "coupe": "Section A–A",
     "planche": "Parts list for this sheet",
-    "intro": "A selection of projects, each with the need it started from. Click a row to enter its presentation, which slides in from the right: the need, the tool at work, what was delivered.",
+    "intro": "Eight projects. Click a row to enter its presentation, which slides in from the right: the need, the tool at work, what was delivered.",
     "reperes": "items on the sheet",
     "legende": {
       "aria": "The four needs and the project linked to each",
@@ -119,14 +118,11 @@
     "colonnes": [
       "Item",
       "Name",
-      "Type",
-      "Stack",
       "Preview",
       ""
     ],
     "entrer": "Enter",
     "ouvre": "Opens the project presentation, which slides in from the right.",
-    "besoinSr": " : {titre}",
     "cartouche": {
       "planche": "Sheet 1 / 1",
       "reperes": "{count} items",
@@ -135,73 +131,42 @@
     "projets": {
       "notifai": {
         "nom": "Notifai",
-        "description": "AI assistant for beauty salons: Nora answers clients on Instagram and WhatsApp and gets them booked.",
-        "nature": [
-          "Live site",
-          "SaaS and AI"
-        ],
-        "matiere": "React, TypeScript, Node.js, PostgreSQL, AI / LLMs, Capacitor"
+        "description": "Nora answers a beauty salon’s clients, even while the owner is working, and gets them booked."
       },
       "phoenix": {
         "nom": "Phoenix Oasis",
-        "description": "Website for a women-only sports retreat centre in Colombia, in French, English and Spanish.",
-        "nature": [
-          "Live site",
-          "Multilingual site"
-        ],
-        "matiere": "Next.js, TypeScript, Prisma, next-intl, AI / LLMs"
+        "description": "The website of a women-only sports retreat centre in Colombia, in three languages, with pre-booking before it opens."
       },
       "miria": {
         "nom": "Miria.ai",
-        "description": "My work on the AI experts platform: chat, voice, subscriptions and back office.",
-        "nature": [
-          "Live site",
-          "CRM, SaaS and AI"
-        ],
-        "matiere": "Next.js, TypeScript, Supabase, AI / LLMs, Stripe"
+        "description": "My share of a platform where you talk to AI experts, in writing or by voice, and subscribe."
       },
       "leads": {
         "nom": "Lead Generation CRM",
-        "description": "My in-house prospecting tool: Python scrapers, lead scoring and opportunity tracking in Next.js.",
-        "nature": [
-          "Internal tool",
-          "CRM, automation"
-        ],
-        "matiere": "Python, Supabase, Next.js, Gemini AI"
+        "description": "My in-house tool that finds companies, scores them and tracks opportunities."
       },
       "attio": {
         "nom": "Attio Bridge",
-        "description": "Chrome extension and Go backend linking LinkedIn company research to the Attio CRM.",
-        "nature": [
-          "Internal tool",
-          "CRM, automation"
-        ],
-        "matiere": "Chrome Extension, Go, PostgreSQL, CRM"
+        "description": "One click sends the company you’re viewing to your CRM, without duplicates."
       },
       "nikolife": {
         "nom": "Niko’ Life Rent",
-        "description": "Vehicle rental website: fleet catalogue, pricing and direct customer contact.",
-        "nature": [
-          "Live site",
-          "Website"
-        ],
-        "matiere": "Next.js, TypeScript, TailwindCSS"
+        "description": "The fleet, the prices and a direct line to the owner, on one site."
       },
       "flashscore": {
         "nom": "Flashscore Scraper",
-        "description": "Python tool that collected each day’s matches and their statistics and filed them in Google Sheets. Service stopped in April 2026, public code.",
-        "nature": [
-          "Open-source project",
-          "Service stopped"
-        ],
-        "matiere": "Python, Scraping, Data Pipeline"
+        "description": "Collected the day’s matches and their statistics every day and filed them in a spreadsheet."
+      },
+      "screen-ai-copilot": {
+        "nom": "Screen AI Copilot",
+        "description": "An assistant that listens to your question, looks at your screen and answers out loud."
       }
     }
   },
   "deroule": {
     "fin": {
       "gauche": "End of parts list",
-      "droite": "Next: the process"
+      "droite": "Next: the products"
     },
     "kick": "[ Process ]",
     "titre": [
@@ -217,10 +182,10 @@
       },
       {
         "titre": "A fixed-price scope.",
-        "texte": "A fixed price, with deliverables agreed before we start."
+        "texte": "A fixed price, with what I deliver agreed before we start."
       },
       {
-        "titre": "Build and go-live.",
+        "titre": "Build and go live.",
         "texte": ""
       }
     ]
@@ -269,5 +234,74 @@
       "linkedin": "LinkedIn"
     },
     "copyright": "© 2026 Wael Chatoui"
+  },
+  "savoirFaire": {
+    "label": "Skills: how I work",
+    "kicker": "Skills",
+    "kickerSuite": " · how I work",
+    "outils": "The five skills, with the tools of each",
+    "etapes": [
+      {
+        "court": "Scope",
+        "titre": "Scope the need",
+        "phrase": "We start from your problem, not from a feature list. What is in scope is written down before I begin.",
+        "tech": "Remote, or on site in Paris"
+      },
+      {
+        "court": "Design",
+        "titre": "Design the interface",
+        "phrase": "The screen your team or your customers actually look at, from the dashboard to the public site.",
+        "tech": "React, Next.js, TypeScript, TailwindCSS, HTML5, CSS3"
+      },
+      {
+        "court": "Integrate AI",
+        "titre": "Integrate AI",
+        "phrase": "A language model placed where the tool saves you time: answering, sorting, qualifying.",
+        "tech": "AI / LLM, Gemini, Claude Code, Python"
+      },
+      {
+        "court": "Connect",
+        "titre": "Connect your existing tools",
+        "phrase": "I build on what you already use (CRM, spreadsheets, databases) and pass the data from one to the other.",
+        "tech": "Python, Node.js, Go, PostgreSQL, Supabase, Prisma, Google Sheets, Chrome extensions"
+      },
+      {
+        "court": "Go live",
+        "titre": "Go to production",
+        "phrase": "Going live is part of the job: the tool does not stay on my laptop, it runs on your side.",
+        "tech": "Git, Bash, Capacitor for mobile apps"
+      }
+    ],
+    "flood": {
+      "titre": [
+        "Eight",
+        "projects."
+      ],
+      "planche": "Sheet 02 · Parts list",
+      "compte": "8 projects · 4 needs",
+      "echelle": "Scale 1:1"
+    }
+  },
+  "produits": {
+    "label": "My two products",
+    "kicker": "Products",
+    "titre": "Out of the workshop.",
+    "sous": "Two products of my own, with no client behind them.",
+    "compteur": "in service",
+    "entrer": "Enter",
+    "ouvre": "Opens the product presentation, which slides in from the right.",
+    "motapli": {
+      "nom": "Motapli",
+      "phrase": "The corrections from a French lesson, kept and redone for five minutes a day.",
+      "alt": "Motapli correction sheet: “je veux” crossed out, “je voudrais” written above it, a five-minute timer.",
+      "avant": "je veux",
+      "apres": "je voudrais"
+    },
+    "fluide": {
+      "nom": "Fluide",
+      "phrase": "A strength-training notebook where every set stays readable when the week changes.",
+      "alt": "Fluide training notebook: two weeks side by side, readable sets.",
+      "sem": "Wk"
+    }
   }
 }

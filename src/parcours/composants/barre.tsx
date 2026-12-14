@@ -47,7 +47,9 @@ export async function Barre({ avecLangue = true }: { avecLangue?: boolean } = {}
           ))}
         </nav>
         <nav className="barre-liens" aria-label={t('liensSections')}>
+          <a href="#savoir-faire">{t('liens.savoirFaire')}</a>
           <a href="#realisations">{t('liens.realisations')}</a>
+          <a href="#produits">{t('liens.produits')}</a>
           <a href="#deroule">{t('liens.deroule')}</a>
           <a href="#contact">{t('liens.contact')}</a>
         </nav>

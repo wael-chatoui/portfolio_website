@@ -15,7 +15,9 @@
   "liens": {
     "realisations": "Réalisations",
     "deroule": "Déroulé",
-    "contact": "Contact"
+    "contact": "Contact",
+    "savoirFaire": "Savoir-faire",
+    "produits": "Produits"
   },
   "cta": "Réserver",
   "ctaSuite": "un appel",
