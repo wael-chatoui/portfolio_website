@@ -45,10 +45,6 @@ export function getProjects(english: boolean): Project[] {
       id: 'flashscore', title: 'Flashscore Scraper', tags: ['Python', 'Scraping', 'Data Pipeline'], kind: 'code', link: 'https://github.com/wael-chatoui/flashscore-scraper', privateCode: false,
       description: english ? 'An automated sports data pipeline: score, odds and statistics extraction with Google Sheets synchronization.' : 'Pipeline automatisé de données sportives : extraction des scores, cotes et statistiques, avec synchronisation Google Sheets.',
     },
-    {
-      id: 'blackbox', title: 'AI Call / Blackbox', tags: ['Python', 'AI / NLP', 'Voice', 'API'], kind: 'code', link: 'https://github.com/wael-chatoui/AI-CALL-Blackbox', privateCode: false,
-      description: english ? 'A voice assistant project for handling and qualifying incoming phone calls through AI APIs.' : 'Projet d’assistant vocal pour l’accueil et la qualification d’appels téléphoniques via des APIs IA.',
-    },
   ];
 }
 
