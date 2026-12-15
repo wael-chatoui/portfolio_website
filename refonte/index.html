@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Refonte du portfolio : 11 propositions</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23111'/%3E%3C/svg%3E">
+<style>
+  :root { --ink: #14171a; --soft: #555d66; --line: #d9dde1; --ground: #ffffff; --plate: #f3f5f6; }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--ground); color: var(--ink); font: 400 1.0625rem/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid #1b2fd1; outline-offset: 3px; }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: clamp(24px, 4vw, 56px) clamp(16px, 4vw, 48px) 96px; }
+  header { max-width: 62ch; margin-bottom: clamp(40px, 6vw, 80px); }
+  h1 { font-size: clamp(2rem, 1.2rem + 3vw, 3.5rem); line-height: 1.04; letter-spacing: -0.025em; font-weight: 650; margin: 0 0 20px; }
+  header p { margin: 0; color: var(--soft); }
+  .proposal { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 64px); align-items: start; padding: clamp(32px, 5vw, 64px) 0; border-top: 1px solid var(--line); }
+  .shots { display: grid; grid-template-columns: minmax(0, 1fr) clamp(84px, 13%, 132px); gap: 12px; align-items: start; }
+  .shots img { display: block; width: 100%; height: auto; background: var(--plate); border-radius: 6px; }
+  .shots a { display: block; border-radius: 6px; }
+  .shots figure { margin: 0; grid-column: 1; }
+  .shots figcaption { margin-top: 8px; font-size: 0.875rem; line-height: 1.45; color: var(--soft); }
+  h2 { font-size: clamp(1.75rem, 1.2rem + 1.8vw, 2.5rem); line-height: 1.05; letter-spacing: -0.02em; font-weight: 650; margin: 0 0 6px; }
+  .structure { margin: 0 0 20px; color: var(--soft); font-weight: 550; }
+  .proposal p { margin: 0 0 16px; max-width: 54ch; }
+  dl { margin: 24px 0; display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 10px 20px; font-size: 0.9375rem; }
+  dt { color: var(--soft); }
+  dd { margin: 0; }
+  .swatches { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 0; padding: 0; }
+  .swatches li { width: 28px; height: 28px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(20, 23, 26, 0.18); }
+  .open { display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border-radius: 999px; background: var(--ink); color: #fff; text-decoration: none; font-weight: 600; }
+  .open:hover { background: #2b3238; }
+  footer { border-top: 1px solid var(--line); padding-top: 32px; color: var(--soft); font-size: 0.9375rem; max-width: 70ch; }
+  footer p { margin: 0 0 8px; }
+  .group { font-size: 0.875rem; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 650; color: var(--soft); margin: clamp(40px, 6vw, 72px) 0 8px; }
+  .group:first-child { margin-top: 0; }
+  .group-note { margin: 0 0 8px; max-width: 62ch; color: var(--soft); }
+  .reco { display: inline-block; margin: 0 0 10px !important; padding: 3px 10px; border-radius: 999px; background: var(--ink); color: #fff; font-size: 0.8125rem; font-weight: 600; }
+  @media (max-width: 820px) {
+    .proposal { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Refonte du portfolio : onze propositions</h1>
+    <p>Onze prototypes de la page d’accueil, avec le contenu réel du site. Le premier, Parcours, est construit à partir des trois premières propositions (Le tableau, L’établi, L’appareil), sans leurs interrupteurs. Les trois suivants sont la version sobre d’avant : moins de texte, une question à la fois. Viennent ensuite les trois premières propositions avec interrupteurs, puis les quatre d’origine. Ouvre-les sur ordinateur et sur téléphone.</p>
+  </header>
+
+  <main>
+    <h2 class="group">Mélange des trois premières propositions, guidé au défilement</h2>
+    <p class="group-note">Le décor, la matière et les grands titres du Tableau, de L’établi et de L’appareil, sans leurs interrupteurs : le défilement fait passer d’un besoin à l’autre. Quatre longues barres dans la barre du haut, une par besoin, se remplissent au défilement : elles montrent où en est le visiteur et permettent de sauter à un besoin. Le pied de page reprend celui de Lama Lama, avec son animation.</p>
+
+    <article class="proposal" id="parcours">
+      <div class="shots">
+        <a href="parcours/"><img src="assets/thumbs/parcours-desktop.jpg" width="1440" height="900" alt="Aperçu ordinateur de la proposition Parcours"></a>
+        <a href="parcours/"><img src="assets/thumbs/parcours-mobile.jpg" width="390" height="844" alt="Aperçu téléphone de la proposition Parcours"></a>
+        <figure>
+          <a href="parcours/"><img src="assets/thumbs/parcours-moment.jpg" width="1440" height="900" loading="lazy" alt="Le besoin 03 allumé dans la proposition Parcours"></a>
+          <figcaption>Besoin 03 : Phoenix Oasis est allumé dans son cadre, la pièce et le titre prennent la couleur du besoin, le chiffre géant est rempli.</figcaption>
+        </figure>
+      </div>
+      <div>
+        <p class="reco">Dernière version</p>
+        <h2>Parcours</h2>
+        <p class="structure">La pièce noire, quatre besoins au défilement, la planche des réalisations, le pied de page animé</p>
+        <p>La page s’ouvre dans la pièce noire du Tableau, avec une entrée animée : le titre « Chaque besoin a son outil. » se révèle ligne par ligne, l’écran s’allume en scintillant, puis une seule phrase d’offre arrive. Le défilement allume ensuite les quatre besoins l’un après l’autre. À chaque besoin, la pièce et le titre prennent sa couleur, un chiffre géant 01 à 04 se remplit, et l’écran montre l’épure de L’établi, dans un cadre à poignées, qui devient le vrai site par balayage. Pour les deux outils internes (01 et 04), un schéma en trois nœuds s’allume à la place. Le passage d’un besoin au suivant se fait en matrice de points, comme dans L’appareil. Après le besoin 04, l’écran grandit jusqu’à la pleine page, un néon scintille et le papier s’ouvre sur « Huit réalisations, en pleine lumière. ».</p>
+        <dl>
+          <dt>Réalisations</dt><dd>La nomenclature de L’établi sur papier quadrillé : huit lignes numérotées, noms de 84 px, vignettes d’épure pour les outils sans site, bande « Coupe A-A ». La ligne se remplit d’encre au survol et s’ouvre sur la capture, le besoin, la réalisation et le schéma en trois étapes.</dd>
+          <dt>Déroulé</dt><dd>Retour au noir par un iris, fil lumineux et chiffres 1, 2, 3 géants qui s’allument en orange. Puis une bande orange s’allume en scintillant avec les quatre faits : appel de 30 minutes sans engagement, prix fixé avant de démarrer, un seul interlocuteur, code et accès gardés.</dd>
+          <dt>Pied de page</dt><dd>Celui de Lama Lama : titre géant « Parler du projet. » révélé ligne par ligne, textes mono brouillés puis résolus, filet qui se trace, portrait encadré avec le nom, « Développeur freelance » et le numéro. Cette animation se joue une fois, à l’arrivée. Ensuite une boucle prend le relais : un rai de lumière traverse tout le pied de page, teinte le titre en orange à son passage, rebrouille les textes mono et fait courir un point lumineux sur le filet.</dd>
+          <dt>Typographie</dt><dd>Big Shoulders Display en capitales, Schibsted Grotesk, Martian Mono pour les étiquettes</dd>
+          <dt>Couleurs</dt><dd><ul class="swatches" aria-label="Palette"><li style="background:#07080A" title="#07080A"></li><li style="background:#E6EAE5" title="#E6EAE5"></li><li style="background:#FF5B1F" title="#FF5B1F"></li><li style="background:#FF8A3D" title="#FF8A3D"></li><li style="background:#B79CFF" title="#B79CFF"></li><li style="background:#FFC21A" title="#FFC21A"></li><li style="background:#3EE0C6" title="#3EE0C6"></li></ul></dd>
+          <dt>Limites</dt><dd>Page longue : environ dix-sept écrans sur ordinateur. Sur une fenêtre basse (moins de 660 px de haut environ), la scène des besoins retire la phrase de présentation de la réalisation pour que tout tienne à l’écran. Sans WebGL, l’écran montre la capture avec un balayage simple, sans épure ni matrice de points. En mouvement réduit ou sans JavaScript, les quatre besoins sont empilés, sans scène. Sur téléphone, la description de la réalisation est masquée dans la scène (elle reste dans la planche), les schémas des besoins 01 et 04 sont abrégés, et sous le titre « Huit réalisations » le papier reste vide sur un demi-écran. Vérifié dans Chromium seulement, sans carte graphique : la fluidité réelle reste à juger sur ta machine. Non testé sous Safari ni Firefox.</dd>
+        </dl>
+        <a class="open" href="parcours/">Ouvrir Parcours</a>
+      </div>
+    </article>
+
+    <h2 class="group">Version sobre, une question à la fois</h2>
+    <p class="group-note">Trois compositions du même parti pris : page noire, « Chaque besoin a son outil. », quatre bascules plates, et l’écran du site qui éclaire la page. Même texte dans les trois, environ 600 mots au lieu de 1 250. La section en trois étapes a disparu.</p>
+
+    <article class="proposal" id="deux-colonnes">
+      <div class="shots">
+        <a href="deux-colonnes/"><img src="assets/thumbs/deux-colonnes-desktop.jpg" width="1440" height="900" alt="Aperçu ordinateur de la proposition Deux colonnes"></a>
+        <a href="deux-colonnes/"><img src="assets/thumbs/deux-colonnes-mobile.jpg" width="390" height="844" alt="Aperçu téléphone de la proposition Deux colonnes"></a>
+        <figure>
+          <a href="deux-colonnes/"><img src="assets/thumbs/deux-colonnes-moment.jpg" width="1440" height="900" loading="lazy" alt="Le moment fort de la proposition Deux colonnes"></a>
+          <figcaption>Bascule 02 : Notifai s’allume, la fiche et ses deux actions se posent à droite.</figcaption>
+        </figure>
+      </div>
+      <div>
+        <h2>Deux colonnes</h2>
+        <p class="structure">La phrase et les bascules à gauche, l’écran à droite</p>
+        <p>La composition la plus tenue : les lignes des besoins à gauche partagent leurs filets avec la fiche à droite. Au repos, les quatre sites en production passent à l’écran. Une bascule allume la réalisation, la fiche se pose sur les mêmes lignes, avec deux actions : voir le site, réserver un appel.</p>
+        <dl>
+          <dt>Moment fort</dt><dd>L’écran s’allume en moins d’une seconde et sa lumière, tirée des pixels du site, déborde sur la page. La bascule et le bouton d’appel prennent la couleur du site.</dd>
+          <dt>Typographie</dt><dd>Host Grotesk ou Hanken Grotesk, IBM Plex Mono pour les numéros et les domaines</dd>
+          <dt>Couleurs</dt><dd><ul class="swatches" aria-label="Palette"><li style="background:#0B0B0C" title="#0B0B0C"></li><li style="background:#F1F1ED" title="#F1F1ED"></li><li style="background:#B79CFF" title="#B79CFF"></li><li style="background:#FFC21A" title="#FFC21A"></li></ul></dd>
+          <dt>Limites</dt><dd>Sur un téléphone très bas (360 × 640), les bascules descendent d’environ 110 px après un toucher. Au repos, l’écran recadre la capture : on ne voit que les deux tiers de la largeur du site.</dd>
+        </dl>
+        <a class="open" href="deux-colonnes/">Ouvrir Deux colonnes</a>
+      </div>
+    </article>
+
+    <article class="proposal" id="ecran-central">
+      <div class="shots">
+        <a href="ecran-central/"><img src="assets/thumbs/ecran-central-desktop.jpg" width="1440" height="900" alt="Aperçu ordinateur de la proposition Écran au centre"></a>
+        <a href="ecran-central/"><img src="assets/thumbs/ecran-central-mobile.jpg" width="390" height="844" alt="Aperçu téléphone de la proposition Écran au centre"></a>
+        <figure>
+          <a href="ecran-central/"><img src="assets/thumbs/ecran-central-moment.jpg" width="1440" height="900" loading="lazy" alt="Le moment fort de la proposition Écran au centre"></a>
+          <figcaption>Bascule 02 : Notifai au centre, la fiche à droite.</figcaption>
+        </figure>
+      </div>
+      <div>
+        <h2>Écran au centre</h2>
+        <p class="structure">L’écran d’abord, les bascules en rangée dessous</p>
+        <p>L’écran des sites occupe les trois quarts de la largeur, les quatre bascules sont alignées dessous sur la même grille. La fiche et ses actions arrivent dans la colonne de droite, sans rien déplacer.</p>
+        <dl>
+          <dt>Moment fort</dt><dd>Le même allumage, sur le plus grand écran des trois.</dd>
+          <dt>Typographie</dt><dd>Host Grotesk ou Hanken Grotesk, IBM Plex Mono pour les numéros et les domaines</dd>
+          <dt>Couleurs</dt><dd><ul class="swatches" aria-label="Palette"><li style="background:#0B0B0C" title="#0B0B0C"></li><li style="background:#F1F1ED" title="#F1F1ED"></li><li style="background:#B79CFF" title="#B79CFF"></li><li style="background:#FFC21A" title="#FFC21A"></li></ul></dd>
+          <dt>Limites</dt><dd>Le jury y voit la composition la plus proche d’une page de produit. Au repos, la colonne de droite reste vide. Sur téléphone, après un toucher sur 02 ou 03, la page défile seule de 90 à 140 px pour montrer la fiche.</dd>
+        </dl>
+        <a class="open" href="ecran-central/">Ouvrir Écran au centre</a>
+      </div>
+    </article>
+
+    <article class="proposal" id="colonne-guidee">
+      <div class="shots">
+        <a href="colonne-guidee/"><img src="assets/thumbs/colonne-guidee-desktop.jpg" width="1440" height="900" alt="Aperçu ordinateur de la proposition Colonne guidée"></a>
+        <a href="colonne-guidee/"><img src="assets/thumbs/colonne-guidee-mobile.jpg" width="390" height="844" alt="Aperçu téléphone de la proposition Colonne guidée"></a>
+        <figure>
+          <a href="colonne-guidee/"><img src="assets/thumbs/colonne-guidee-moment.jpg" width="1440" height="900" loading="lazy" alt="Le moment fort de la proposition Colonne guidée"></a>
+          <figcaption>Bascule 02 : Notifai s’allume, la fiche à droite de l’écran.</figcaption>
+        </figure>
+      </div>
+      <div>
+        <h2>Colonne guidée</h2>
+        <p class="structure">Une seule colonne qui se déroule</p>
+        <p>Tout tient dans une colonne : le titre, l’écran, la question, les bascules en deux rangées, puis la fiche à côté de l’écran. La plus proche d’un dialogue.</p>
+        <dl>
+          <dt>Moment fort</dt><dd>Le même allumage, avec la fiche qui vient se ranger à droite de l’écran.</dd>
+          <dt>Typographie</dt><dd>Host Grotesk ou Hanken Grotesk, IBM Plex Mono pour les numéros et les domaines</dd>
+          <dt>Couleurs</dt><dd><ul class="swatches" aria-label="Palette"><li style="background:#0B0B0C" title="#0B0B0C"></li><li style="background:#F1F1ED" title="#F1F1ED"></li><li style="background:#B79CFF" title="#B79CFF"></li><li style="background:#FFC21A" title="#FFC21A"></li></ul></dd>
+          <dt>Limites</dt><dd>L’écran est le plus petit des trois, et la colonne laisse de larges marges noires. Sur téléphone, la page défile de 230 à 270 px après un toucher : l’écran allumé sort en partie de la fenêtre.</dd>
+        </dl>
+        <a class="open" href="colonne-guidee/">Ouvrir Colonne guidée</a>
+      </div>
+    </article>
+
+    <h2 class="group">Premières propositions avec interrupteurs</h2>
+    <p class="group-note">Trois directions construites à partir du plan d’inspiration. Dans chacune, un interrupteur par besoin allume la réalisation correspondante. Le défilement ne change jamais le besoin choisi.</p>
+
+    <article class="proposal" id="tableau">
+      <div class="shots">
+        <a href="tableau/"><img src="assets/thumbs/tableau-desktop.jpg" width="1440" height="900" alt="Aperçu ordinateur de la proposition Le tableau"></a>
+        <a href="tableau/"><img src="assets/thumbs/tableau-mobile.jpg" width="390" height="844" alt="Aperçu téléphone de la proposition Le tableau"></a>
+        <figure>
+          <a href="tableau/"><img src="assets/thumbs/tableau-moment.jpg" width="1440" height="900" loading="lazy" alt="Le moment fort de la proposition Le tableau"></a>
+          <figcaption>Interrupteur 03 allumé : Phoenix Oasis éclaire la pièce, le titre prend sa couleur.</figcaption>
+        </figure>
+      </div>
+      <div>
+        <h2>Le tableau</h2>
+        <p class="structure">« Chaque besoin a son outil. Allumez le vôtre. »</p>
+        <p>Une pièce noire et un tableau de quatre interrupteurs à bascule. Au repos, l’écran montre les quatre sites en production, en veille. Un interrupteur allume la réalisation, qui devient la seule lumière de la pièce : le titre et la page prennent ses couleurs. Suite de Lumière d’ambiance, avec le geste demandé.</p>
+        <dl>
+          <dt>Moment fort</dt><dd>L’allumage : l’écran scintille puis se met au point, et la lumière des vrais pixels de la capture déborde sur la pièce. Plus bas, le plafonnier fait basculer la page du noir au clair, et le contact s’allume en orange.</dd>
+          <dt>Typographie</dt><dd>Big Shoulders Display, Schibsted Grotesk, Martian Mono</dd>
+          <dt>Couleurs</dt><dd><ul class="swatches" aria-label="Palette"><li style="background:#07080A" title="#07080A"></li><li style="background:#E6EAE5" title="#E6EAE5"></li><li style="background:#FF5B1F" title="#FF5B1F"></li><li style="background:#FFB36B" title="#FFB36B"></li><li style="background:#B79CFF" title="#B79CFF"></li><li style="background:#FFC21A" title="#FFC21A"></li><li style="background:#3EE0C6" title="#3EE0C6"></li></ul></dd>
+          <dt>Limites</dt><dd>La lumière demande WebGL2 ; sans lui, l’écran affiche la capture sans effet. Lead Generation CRM et Attio Bridge n’ont pas de site en ligne : l’écran montre leur schéma de principe.</dd>
+        </dl>
+        <a class="open" href="tableau/">Ouvrir Le tableau</a>
+      </div>
+    </article>
+
+    <article class="proposal" id="etabli">
+      <div class="shots">
+        <a href="etabli/"><img src="assets/thumbs/etabli-desktop.jpg" width="1440" height="900" alt="Aperçu ordinateur de la proposition L’établi"></a>
+        <a href="etabli/"><img src="assets/thumbs/etabli-mobile.jpg" width="390" height="844" alt="Aperçu téléphone de la proposition L’établi"></a>
+        <figure>
+          <a href="etabli/"><img src="assets/thumbs/etabli-moment.jpg" width="1440" height="900" loading="lazy" alt="Le moment fort de la proposition L’établi"></a>
+          <figcaption>Tirette 03 poussée : Phoenix Oasis passe de l’épure au réel.</figcaption>
+        </figure>
+      </div>
+      <div>
+        <h2>L’établi</h2>
+        <p class="structure">« De l’épure à l’outil. »</p>
+        <p>Un tapis de découpe bleu de Prusse. Chaque réalisation est d’abord une épure cotée, en bleu. Pousser la tirette met la pièce sous tension : la capture arrive en couleur dans le cadre dessiné. La suite garde la matière : nomenclature de plan sur papier, gamme de fabrication 10, 20, 30, contact sur jaune de marquage.</p>
+        <dl>
+          <dt>Moment fort</dt><dd>La mise sous tension : un balayage jaune traverse la plaque, l’épure devient le site réel, les cotes et le mot « épure » du titre passent au jaune.</dd>
+          <dt>Typographie</dt><dd>Big Shoulders Display, Schibsted Grotesk, Spline Sans Mono</dd>
+          <dt>Couleurs</dt><dd><ul class="swatches" aria-label="Palette"><li style="background:#0B2038" title="#0B2038"></li><li style="background:#E8EBEE" title="#E8EBEE"></li><li style="background:#FFD028" title="#FFD028"></li></ul></dd>
+          <dt>Limites</dt><dd>Pas de WebGL : le mouvement vient de tracés en canvas 2D, plus sage que Le tableau. Sur un téléphone très bas (360 × 640), il faut défiler pour atteindre les interrupteurs 02 à 04.</dd>
+        </dl>
+        <a class="open" href="etabli/">Ouvrir L’établi</a>
+      </div>
+    </article>
+
+    <article class="proposal" id="appareil">
+      <div class="shots">
+        <a href="appareil/"><img src="assets/thumbs/appareil-desktop.jpg" width="1440" height="900" alt="Aperçu ordinateur de la proposition L’appareil"></a>
+        <a href="appareil/"><img src="assets/thumbs/appareil-mobile.jpg" width="390" height="844" alt="Aperçu téléphone de la proposition L’appareil"></a>
+        <figure>
+          <a href="appareil/"><img src="assets/thumbs/appareil-moment.jpg" width="1440" height="900" loading="lazy" alt="Le moment fort de la proposition L’appareil"></a>
+          <figcaption>Interrupteur 03 basculé : l’écran se fixe sur Phoenix Oasis.</figcaption>
+        </figure>
+      </div>
+      <div>
+        <h2>L’appareil</h2>
+        <p class="structure">« Des outils qui tournent. »</p>
+        <p>Toute la page est la façade d’un même appareil, claire, orange et encre. Quatre interrupteurs à bascule, leurs voyants et un écran. Au repos, l’écran affiche les quatre sites en ligne. Un interrupteur fixe l’écran sur la réalisation, avec son état, son besoin et ses technologies. La proposition la plus lisible pour un dirigeant pressé.</p>
+        <dl>
+          <dt>Moment fort</dt><dd>L’écran qui grandit : au défilement, l’écran de l’appareil prend toute la page et devient le fond sombre du registre des réalisations. Au contact, un disque orange recouvre la page.</dd>
+          <dt>Typographie</dt><dd>Anybody, Schibsted Grotesk, Martian Mono</dd>
+          <dt>Couleurs</dt><dd><ul class="swatches" aria-label="Palette"><li style="background:#E4E6E2" title="#E4E6E2"></li><li style="background:#0E1112" title="#0E1112"></li><li style="background:#FF5A1F" title="#FF5A1F"></li></ul></dd>
+          <dt>Limites</dt><dd>Pas de WebGL, et un premier écran plus proche d’un produit soigné que d’un site primé. Sur téléphone, le cadrage de la capture agrandie coupe le côté droit des sites.</dd>
+        </dl>
+        <a class="open" href="appareil/">Ouvrir L’appareil</a>
+      </div>
+    </article>
+
+    <h2 class="group">Propositions précédentes</h2>
+    <p class="group-note">Les quatre prototypes d’avant le plan d’inspiration.</p>
+
+    <article class="proposal" id="fusion">
+      <div class="shots">
+        <a href="fusion/"><img src="assets/thumbs/fusion-desktop.jpg" width="1440" height="900" alt="Aperçu ordinateur de la proposition Fusion"></a>
+        <a href="fusion/"><img src="assets/thumbs/fusion-mobile.jpg" width="390" height="844" alt="Aperçu téléphone de la proposition Fusion"></a>
+        <figure>
+          <a href="fusion/"><img src="assets/thumbs/fusion-moment.jpg" width="1440" height="900" loading="lazy" alt="Le moment fort de la proposition Fusion"></a>
+          <figcaption>Fiche branchée sur « Sites et plateformes multilingues » : Phoenix Oasis s’allume, la page prend ses couleurs.</figcaption>
+        </figure>
+      </div>
+      <div>
+        <h2>Fusion</h2>
+        <p class="structure">Le besoin d’abord, la preuve comme récompense</p>
+        <p>Mélange de Lumière d’ambiance et de Brassage. Une pièce sombre, une baie de brassage et une fiche. Le visiteur la branche sur son besoin : le courant remonte le cordon, la capture du site le plus proche s’allume et toute la page prend ses couleurs. Le défilement rebranche la fiche d’un site à l’autre.</p>
+        <dl>
+          <dt>Moment fort</dt><dd>Le branchement : un seul geste (glisser, toucher ou flèches du clavier) déclenche la LED, le courant le long du cordon, le shader WebGL qui révèle la capture depuis l’arrivée du cordon, et la teinte de la page.</dd>
+          <dt>Typographie</dt><dd>Archivo (large, légère) et Instrument Sans</dd>
+          <dt>Couleurs</dt><dd><ul class="swatches" aria-label="Palette"><li style="background:#141F25" title="#141F25"></li><li style="background:#F2F3EE" title="#F2F3EE"></li><li style="background:#34D07C" title="#34D07C"></li><li style="background:#B9A8F7" title="#B9A8F7"></li><li style="background:#F6B91A" title="#F6B91A"></li><li style="background:#A9BFD0" title="#A9BFD0"></li><li style="background:#2FE37A" title="#2FE37A"></li></ul></dd>
+          <dt>Limites</dt><dd>Sur téléphone, pas de cordon ni de shader : le toucher branche et l’image se fond. Automatisation n’a pas de site en ligne : l’écran montre un schéma de principe, pas une capture.</dd>
+        </dl>
+        <a class="open" href="fusion/">Ouvrir Fusion</a>
+      </div>
+    </article>
+
+    <article class="proposal" id="lumiere-d-ambiance">
+      <div class="shots">
+        <a href="lumiere-d-ambiance/"><img src="assets/thumbs/lumiere-d-ambiance-desktop.jpg" width="1440" height="900" alt="Aperçu ordinateur de la proposition Lumière d’ambiance"></a>
+        <a href="lumiere-d-ambiance/"><img src="assets/thumbs/lumiere-d-ambiance-mobile.jpg" width="390" height="844" alt="Aperçu téléphone de la proposition Lumière d’ambiance"></a>
+        <figure>
+          <a href="lumiere-d-ambiance/"><img src="assets/thumbs/lumiere-d-ambiance-moment.jpg" width="1440" height="900" loading="lazy" alt="Le moment fort de la proposition Lumière d’ambiance"></a>
+          <figcaption>En défilant : l’écran passe à Phoenix Oasis, la page prend ses couleurs.</figcaption>
+        </figure>
+      </div>
+      <div>
+        <h2>Lumière d’ambiance</h2>
+        <p class="structure">La preuve d’abord</p>
+        <p>Une pièce sombre où tes quatre sites en production sont les seules sources de lumière. En défilant, l’écran passe d’un site à l’autre et toute la page prend ses couleurs.</p>
+        <dl>
+          <dt>Moment fort</dt><dd>Le changement de tirage : un shader WebGL fait passer d’une capture à la suivante, et la lumière autour vient des vrais pixels du site.</dd>
+          <dt>Typographie</dt><dd>Archivo, large et légère</dd>
+          <dt>Couleurs</dt><dd><ul class="swatches" aria-label="Palette"><li style="background:#141F25" title="#141F25"></li><li style="background:#F2F3EE" title="#F2F3EE"></li><li style="background:#1E1D3C" title="#1E1D3C"></li><li style="background:#B9A8F7" title="#B9A8F7"></li><li style="background:#10281B" title="#10281B"></li><li style="background:#F6B91A" title="#F6B91A"></li><li style="background:#A9BFD0" title="#A9BFD0"></li><li style="background:#2FE37A" title="#2FE37A"></li></ul></dd>
+        </dl>
+        <a class="open" href="lumiere-d-ambiance/">Ouvrir Lumière d’ambiance</a>
+      </div>
+    </article>
+
+    <article class="proposal" id="brassage">
+      <div class="shots">
+        <a href="brassage/"><img src="assets/thumbs/brassage-desktop.jpg" width="1440" height="900" alt="Aperçu ordinateur de la proposition Brassage"></a>
+        <a href="brassage/"><img src="assets/thumbs/brassage-mobile.jpg" width="390" height="844" alt="Aperçu téléphone de la proposition Brassage"></a>
+        <figure>
+          <a href="brassage/"><img src="assets/thumbs/brassage-moment.jpg" width="1440" height="900" loading="lazy" alt="Le moment fort de la proposition Brassage"></a>
+          <figcaption>Fiche branchée sur « SaaS et applications IA » : la page se réorganise.</figcaption>
+        </figure>
+      </div>
+      <div>
+        <h2>Brassage</h2>
+        <p class="structure">Le besoin d’abord</p>
+        <p>Le site devient une baie de brassage. Le visiteur branche une fiche sur son besoin et la page se recâble autour : le flux, la réalisation la plus proche, ce qui est livré, puis l’appel.</p>
+        <dl>
+          <dt>Moment fort</dt><dd>Brancher la fiche : un cordon physique que l’on glisse, que l’on touche ou que l’on commande au clavier.</dd>
+          <dt>Typographie</dt><dd>Instrument Sans, deux largeurs</dd>
+          <dt>Couleurs</dt><dd><ul class="swatches" aria-label="Palette"><li style="background:#E4E8E5" title="#E4E8E5"></li><li style="background:#F7F8F6" title="#F7F8F6"></li><li style="background:#1A2A33" title="#1A2A33"></li><li style="background:#55606B" title="#55606B"></li><li style="background:#0A6B3C" title="#0A6B3C"></li><li style="background:#BCC4C0" title="#BCC4C0"></li></ul></dd>
+        </dl>
+        <a class="open" href="brassage/">Ouvrir Brassage</a>
+      </div>
+    </article>
+
+    <article class="proposal" id="liasse">
+      <div class="shots">
+        <a href="liasse/"><img src="assets/thumbs/liasse-desktop.jpg" width="1440" height="900" alt="Aperçu ordinateur de la proposition La liasse"></a>
+        <a href="liasse/"><img src="assets/thumbs/liasse-mobile.jpg" width="390" height="844" alt="Aperçu téléphone de la proposition La liasse"></a>
+        <figure>
+          <a href="liasse/"><img src="assets/thumbs/liasse-moment.jpg" width="1440" height="900" loading="lazy" alt="Le moment fort de la proposition La liasse"></a>
+          <figcaption>Étape 2 de la scène : les trois exemplaires recopiés.</figcaption>
+        </figure>
+      </div>
+      <div>
+        <h2>La liasse</h2>
+        <p class="structure">Le parcours d’abord</p>
+        <p>Une liasse autocopiante bleu carbone, jaune et rose. En défilant, trois exemplaires recopiés se fondent en une seule fiche vivante, dont le bouton est « Réserver un appel ».</p>
+        <dl>
+          <dt>Moment fort</dt><dd>Retirer le carbone : une scène pilotée par le défilement, du papier recopié à l’outil livré, en trois étapes.</dd>
+          <dt>Typographie</dt><dd>Anybody, Atkinson Hyperlegible Next, Courier Prime</dd>
+          <dt>Couleurs</dt><dd><ul class="swatches" aria-label="Palette"><li style="background:#1B2FD1" title="#1B2FD1"></li><li style="background:#F8F9F6" title="#F8F9F6"></li><li style="background:#F6D743" title="#F6D743"></li><li style="background:#F4A9BC" title="#F4A9BC"></li><li style="background:#0B1470" title="#0B1470"></li><li style="background:#D6301E" title="#D6301E"></li></ul></dd>
+        </dl>
+        <a class="open" href="liasse/">Ouvrir La liasse</a>
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    <p>Prototypes statiques en HTML, CSS et JavaScript, sans bibliothèque. Le bouton FR | EN est visuel. Les liens vers /produits et /prestations ne naviguent pas.</p>
+    <p>Vérifiés sous Chrome, en 1440 px et 390 px, avec et sans animation. Les six propositions les plus récentes chargent leurs polices depuis Google Fonts. Pas encore testés sous Safari, Firefox ni sur un vrai téléphone.</p>
+  </footer>
+</div>
+</body>
+</html>

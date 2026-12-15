@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en" data-page="projet" data-projet="leads">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#050912">
+<title>Lead Generation CRM: an internal prospecting tool | Wael Chatoui</title>
+<meta name="description" content="Lead Generation CRM: my in-house prospecting tool. Python scrapers find companies, a score ranks them, a tracking board keeps the opportunities.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23050912'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23ff80b2'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&amp;family=Martian+Mono:wght@400;500;600&amp;family=Schibsted+Grotesk:wght@400;500;600;700&amp;display=swap">
+<script>document.documentElement.classList.add('js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!/[?&]flat/.test(location.search))document.documentElement.classList.add('pj-pin')</script>
+<script src="../../../parcours/projets/transition.js"></script>
+<link rel="expect" href="#lg-ecran" blocking="render">
+<link rel="stylesheet" href="../../../parcours/style.css">
+<link rel="stylesheet" href="../../../parcours/projets/transition.css">
+<link rel="stylesheet" href="../../../parcours/projets/projet.css">
+<link rel="stylesheet" href="../../../parcours/projets/leads/leads.css">
+</head>
+<body class="pj lg">
+<a class="skip" href="#contenu">Skip to content</a>
+
+<header class="barre pj-barre" id="barre" data-theme="sombre">
+  <div class="barre-in">
+    <a class="pj-retour" href="../../index.html#project-leads" data-vers="gauche"><svg viewBox="0 0 18 18" aria-hidden="true" focusable="false"><path d="M16 9H3m5-5L3 9l5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>Projects</span></a>
+    <a class="marque pj-marque" href="../../index.html" data-vers="gauche" aria-label="Wael Chatoui, back to home"><span class="marque-nom">Wael Chatoui</span></a>
+    <nav class="repere" id="repere" aria-label="The five scenes of this presentation">
+      <a href="#ouverture" data-besoin="1"><span class="rp-n">Opening</span><i class="rp-led" aria-hidden="true"></i><span class="rp-t" aria-hidden="true">Opening</span></a>
+      <a href="#besoin" data-besoin="1"><span class="rp-n">The need</span><i class="rp-led" aria-hidden="true"></i><span class="rp-t" aria-hidden="true">The need</span></a>
+      <a href="#outil" data-besoin="1"><span class="rp-n">The tool at work</span><i class="rp-led" aria-hidden="true"></i><span class="rp-t" aria-hidden="true">The tool at work</span></a>
+      <a href="#livre" data-besoin="1"><span class="rp-n">What was delivered</span><i class="rp-led" aria-hidden="true"></i><span class="rp-t" aria-hidden="true">What was delivered</span></a>
+      <a href="#suite" data-besoin="1"><span class="rp-n">What’s next</span><i class="rp-led" aria-hidden="true"></i><span class="rp-t" aria-hidden="true">What’s next</span></a>
+    </nav>
+    <a class="barre-cta" href="https://calendly.com/chatoui-wael" target="_blank" rel="noopener noreferrer">Book <span class="cta-suite">a call</span><span class="sr-only"> (new tab)</span></a>
+  </div>
+</header>
+
+<main id="contenu">
+
+<!-- ====== MONDE : scènes 1 à 3, une seule table de contrôle (carte collante derrière les textes) ====== -->
+<div class="lg-monde" id="lg-monde">
+  <canvas class="lg-cv" id="lg-cv" aria-hidden="true"></canvas>
+  <div class="lg-fixe" id="lg-fixe" aria-hidden="true">
+    <div class="lg-suivi" id="lg-suivi">
+      <p class="lg-suivi-h"><span class="etiquette lg-suivi-t"><i class="lg-led"></i>Tracking board</span><span class="etiquette lg-suivi-i">Illustration · fictional data</span></p>
+      <div class="lg-suivi-c etiquette"><span>Score</span><span>Company</span><span>Status</span></div>
+      <ol class="lg-lignes" id="lg-lignes">
+        <li class="lg-slot"><div class="lg-fiche" data-n="0"><span class="lg-sc">72</span><span class="lg-fn"><strong>Restaurant</strong><small>4.9 ★ · 2,310 reviews</small></span><span class="lg-st"><b class="lg-st-n">New</b><b class="lg-st-c">Contacted</b></span></div></li>
+        <li class="lg-slot"><div class="lg-fiche" data-n="1"><span class="lg-sc">70</span><span class="lg-fn"><strong>Dental practice</strong><small>4.8 ★ · 1,540 reviews</small></span><span class="lg-st"><b class="lg-st-n">New</b><b class="lg-st-c">Contacted</b></span></div></li>
+        <li class="lg-slot"><div class="lg-fiche" data-n="2"><span class="lg-sc">70</span><span class="lg-fn"><strong>Car repair shop</strong><small>4.9 ★ · 812 reviews</small></span><span class="lg-st"><b class="lg-st-n">New</b><b class="lg-st-c">Contacted</b></span></div></li>
+        <li class="lg-slot"><div class="lg-fiche" data-n="3"><span class="lg-sc">70</span><span class="lg-fn"><strong>Gym</strong><small>4.7 ★ · 2,650 reviews</small></span><span class="lg-st"><b class="lg-st-n">New</b><b class="lg-st-c">Contacted</b></span></div></li>
+      </ol>
+      <p class="lg-suivi-b etiquette"><span>Points <b id="lg-k-pts">0</b></span><span>Scored <b id="lg-k-sc">0</b></span><span>Priority <b id="lg-k-top">0</b></span></p>
+    </div>
+  </div>
+
+  <!-- 1. Ouverture -->
+  <section id="ouverture" class="pj-piste lg-s1" data-scene data-theme="sombre" aria-labelledby="lg-h1">
+    <div class="pj-calque">
+      <div class="lg-s1-txt">
+        <p class="etiquette lg-k">Need 01 · Business tools and CRM</p>
+        <h1 class="lg-titre" id="lg-h1"><span class="lg-t1">Lead Generation</span> <span class="lg-t2">CRM</span></h1>
+        <p class="lg-lede">My in-house prospecting tool: it searches for companies, gives each one a score and keeps track of opportunities.</p>
+        <ul class="lg-puces">
+          <li class="lg-puce"><i class="lg-led" aria-hidden="true"></i>Internal tool · private code</li>
+          <li class="lg-ill">Illustration: fictional map and companies</li>
+        </ul>
+      </div>
+      <figure class="lg-feuille-w">
+        <div class="lg-ecran" id="lg-ecran" data-ecran>
+          <svg viewBox="0 0 150 94" role="img" aria-label="Diagram: a map with a point, a score file, a tracking list." focusable="false"><rect class="tf" x="6" y="12" width="138" height="62"/><rect class="an" x="3" y="9" width="6" height="6"/><rect class="an" x="141" y="9" width="6" height="6"/><rect class="an" x="3" y="71" width="6" height="6"/><rect class="an" x="141" y="71" width="6" height="6"/><path class="cote" d="M6 84h138M6 81v6M144 81v6M6 84h52M92 84h52"/><rect class="bx" x="12" y="22" width="36" height="42"/><rect class="bx" x="57" y="22" width="36" height="42"/><rect class="bx" x="102" y="22" width="36" height="42"/><path d="M48 43h9M95 43h9M54 40l3 3-3 3M101 40l3 3-3 3"/><path d="M30 30c-4 0-7 3-7 7 0 5 7 11 7 11s7-6 7-11c0-4-3-7-7-7z"/><circle cx="30" cy="37" r="2"/><path d="M65 32h10l3 4h8v18H65zM65 40h22"/><path d="M110 33l4 4 7-8M110 46l4 4 7-8M125 33h8M125 46h8"/></svg>
+          <i class="pj-coin c1" aria-hidden="true"></i><i class="pj-coin c2" aria-hidden="true"></i><i class="pj-coin c3" aria-hidden="true"></i><i class="pj-coin c4" aria-hidden="true"></i>
+        </div>
+        <figcaption class="etiquette lg-feuille-l">Plan: from map to tracking</figcaption>
+      </figure>
+      <ul class="lg-hud etiquette" aria-label="Control table legend">
+        <li class="is-on"><i></i>Map · fictional city</li>
+        <li><i></i>Score · from 0 to 100</li>
+        <li><i></i>Tracking · board of records</li>
+      </ul>
+      <p class="lg-cue" aria-hidden="true"><span>Scroll down</span><i></i></p>
+    </div>
+  </section>
+
+  <!-- 2. Le besoin -->
+  <section id="besoin" class="pj-piste lg-s2" data-scene data-theme="sombre" aria-labelledby="lg-h2">
+    <div class="pj-calque">
+      <p class="lg-num lg-num2 t-chiffre" aria-hidden="true" data-besoin="1">02</p>
+      <div class="lg-s2-txt">
+        <p class="etiquette lg-k">02 · The need</p>
+        <h2 class="lg-titre2" id="lg-h2">Too many lists, no overview.</h2>
+        <p class="lg-lede">Bring research, qualification and follow-up together instead of juggling scattered lead lists.</p>
+      </div>
+      <div class="lg-feuilles" id="lg-feuilles" role="group" aria-label="Three lists of companies with different columns. Illustration, fictional data.">
+        <article class="lg-feuille" style="--dx:0px;--dy:0px;--rot:-5deg" data-i="0">
+          <p class="lg-f-h etiquette"><span>Google Maps</span><i></i></p>
+          <table class="lg-f-t"><thead><tr><th>Name</th><th>Rating</th><th>Reviews</th></tr></thead><tbody><tr><td>Bakery</td><td>4.6</td><td>128</td></tr><tr><td>Florist</td><td>4.2</td><td>96</td></tr><tr><td>Car repair shop</td><td>4.9</td><td>812</td></tr><tr><td>Optician</td><td>3.8</td><td>41</td></tr></tbody></table>
+        </article>
+        <article class="lg-feuille" style="--dx:0px;--dy:0px;--rot:3deg" data-i="1">
+          <p class="lg-f-h etiquette"><span>Public directory</span><i></i></p>
+          <table class="lg-f-t"><thead><tr><th>Business</th><th>Staff</th><th>Website</th></tr></thead><tbody><tr><td>Plumbing</td><td>3 to 5</td><td>no</td></tr><tr><td>Caterer</td><td>6 to 9</td><td>yes</td></tr><tr><td>Joinery</td><td>1 to 2</td><td>no</td></tr><tr><td>Dry cleaner</td><td>3 to 5</td><td>yes</td></tr></tbody></table>
+        </article>
+        <article class="lg-feuille" style="--dx:0px;--dy:0px;--rot:-2deg" data-i="2">
+          <p class="lg-f-h etiquette"><span>Freelance platforms</span><i></i></p>
+          <table class="lg-f-t"><thead><tr><th>Listing</th><th>Mode</th></tr></thead><tbody><tr><td>React contract</td><td>remote</td></tr><tr><td>Python developer</td><td>on site</td></tr><tr><td>Node.js contract</td><td>remote</td></tr><tr><td>Project manager</td><td>hybrid</td></tr></tbody></table>
+        </article>
+        <p class="lg-feuilles-l etiquette">Three sources, three formats · illustration</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. L'outil fonctionne -->
+  <section id="outil" class="pj-piste lg-s3" data-scene data-theme="sombre" aria-labelledby="lg-h3" aria-describedby="lg-desc3">
+    <p class="sr-only" id="lg-desc3">Illustrated scene, fictional companies: on a city map seen at night from a control table, points light up, each one gets a score out of 100, duplicates are set aside, four points pass 70 and become records in a tracking board. One record moves from New to Contacted.</p>
+    <div class="pj-calque">
+      <div class="lg-s3-tete">
+        <p class="lg-num lg-num3 t-chiffre" aria-hidden="true" data-besoin="1">03</p>
+        <h2 class="lg-h3" id="lg-h3"><span class="etiquette lg-k">The tool at work</span><span class="sr-only"> : from map to tracking</span></h2>
+      </div>
+      <div class="lg-legs" id="lg-legs">
+        <article class="lg-leg" data-i="0"><p class="etiquette lg-leg-k">AREA EXPLORED</p><h3 class="lg-leg-t">The points light up.</h3><p class="lg-leg-d">The scraper covers an area: every listing it finds becomes a point on the map.</p></article>
+        <article class="lg-leg" data-i="1"><p class="etiquette lg-leg-k">STEP 1 · THE SCORE</p><h3 class="lg-leg-t">Each one gets a score.</h3><p class="lg-leg-d">Out of 100. For a Google Maps listing, it combines the rating and the number of reviews.</p></article>
+        <article class="lg-leg" data-i="2"><p class="etiquette lg-leg-k">STEP 2 · DUPLICATES</p><h3 class="lg-leg-t">A duplicate is set aside.</h3><p class="lg-leg-d">The scraper checks the listing’s link against the database: a company only goes in once.</p></article>
+        <article class="lg-leg" data-i="3"><p class="etiquette lg-leg-k">STEP 3 · PRIORITY</p><h3 class="lg-leg-t">The best ones rise.</h3><p class="lg-leg-d">From 70 out of 100, a record is a priority and triggers a message.</p></article>
+        <article class="lg-leg" data-i="4"><p class="etiquette lg-leg-k">STEP 4 · THE RECORDS</p><h3 class="lg-leg-t">They become records.</h3><p class="lg-leg-d">Priority companies join the tracking board, with their score.</p></article>
+        <article class="lg-leg" data-i="5"><p class="etiquette lg-leg-k">RESULT</p><h3 class="lg-leg-t">Tracking begins.</h3><p class="lg-leg-d">A record moves from New to Contacted, and the board keeps the history.</p></article>
+      </div>
+      <div class="lg-regle" id="lg-regle" aria-hidden="true"><i class="lg-regle-c" id="lg-regle-c"></i></div>
+    </div>
+    <ol class="lg-story">
+      <li class="lg-vig"><canvas class="lg-mini" data-etat="0" aria-hidden="true"></canvas><div class="lg-vig-t"><p class="etiquette lg-vig-k">AREA EXPLORED</p><h3 class="lg-leg-t">The points light up.</h3><p class="lg-leg-d">The scraper covers an area: every listing it finds becomes a point on the map.</p></div></li>
+      <li class="lg-vig"><canvas class="lg-mini" data-etat="1" aria-hidden="true"></canvas><div class="lg-vig-t"><p class="etiquette lg-vig-k">STEP 1 · THE SCORE</p><h3 class="lg-leg-t">Each one gets a score.</h3><p class="lg-leg-d">Out of 100. For a Google Maps listing, it combines the rating and the number of reviews.</p></div></li>
+      <li class="lg-vig"><canvas class="lg-mini" data-etat="2" aria-hidden="true"></canvas><div class="lg-vig-t"><p class="etiquette lg-vig-k">STEP 2 · DUPLICATES</p><h3 class="lg-leg-t">A duplicate is set aside.</h3><p class="lg-leg-d">The scraper checks the listing’s link against the database: a company only goes in once.</p></div></li>
+      <li class="lg-vig"><canvas class="lg-mini" data-etat="3" aria-hidden="true"></canvas><div class="lg-vig-t"><p class="etiquette lg-vig-k">STEP 3 · PRIORITY</p><h3 class="lg-leg-t">The best ones rise.</h3><p class="lg-leg-d">From 70 out of 100, a record is a priority and triggers a message.</p></div></li>
+      <li class="lg-vig"><canvas class="lg-mini" data-etat="4" aria-hidden="true"></canvas><div class="lg-vig-t"><p class="etiquette lg-vig-k">STEP 4 · THE RECORDS</p><h3 class="lg-leg-t">They become records.</h3><p class="lg-leg-d">Priority companies join the tracking board, with their score.</p></div></li>
+      <li class="lg-vig"><canvas class="lg-mini" data-etat="5" aria-hidden="true"></canvas><div class="lg-vig-t"><p class="etiquette lg-vig-k">RESULT</p><h3 class="lg-leg-t">Tracking begins.</h3><p class="lg-leg-d">A record moves from New to Contacted, and the board keeps the history.</p></div></li>
+    </ol>
+    <div class="lg-tabsr">
+      <table>
+        <caption>Tracking board (illustration, fictional companies and data)</caption>
+        <thead><tr><th scope="col">Score</th><th scope="col">Company</th><th scope="col">Rating out of 5</th><th scope="col">Reviews</th><th scope="col">Status</th></tr></thead>
+        <tbody>
+          <tr><td>72</td><th scope="row">Restaurant</th><td>4.9</td><td>2,310</td><td>New</td></tr>
+          <tr><td>70</td><th scope="row">Dental practice</th><td>4.8</td><td>1,540</td><td>Contacted</td></tr>
+          <tr><td>70</td><th scope="row">Car repair shop</th><td>4.9</td><td>812</td><td>New</td></tr>
+          <tr><td>70</td><th scope="row">Gym</th><td>4.7</td><td>2,650</td><td>New</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>
+
+<!-- ====== 4. Ce qui a été livré ====== -->
+<section id="livre" class="lg-s4 m-grain" data-scene data-theme="papier" aria-labelledby="lg-h4">
+  <div class="lg-echelle" id="lg-echelle" aria-hidden="true">
+    <span class="etiquette">Score 0 → 100</span>
+    <i class="lg-echelle-r"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i>
+    <span class="etiquette">03 → 04</span>
+  </div>
+  <i class="lg-quad" aria-hidden="true"></i>
+  <div class="lg-s4-in">
+    <div class="lg-s4-txt">
+      <p class="etiquette lg-k4">04 · What was delivered</p>
+      <h2 class="lg-t4" id="lg-h4">What was delivered.</h2>
+      <ol class="lg-liste" id="lg-liste">
+        <li><span class="lg-n" aria-hidden="true">01</span><span class="lg-lt">Scrapers for Google Maps, IT services companies and SMEs</span></li>
+        <li><span class="lg-n" aria-hidden="true">02</span><span class="lg-lt">Gemini scoring, with a fallback rule</span></li>
+        <li><span class="lg-n" aria-hidden="true">03</span><span class="lg-lt">Supabase storage, duplicates set aside</span></li>
+        <li><span class="lg-n" aria-hidden="true">04</span><span class="lg-lt">Opportunity tracking board</span></li>
+      </ol>
+      <ul class="lg-tags" aria-label="Stack"><li>Python</li><li>Supabase</li><li>Next.js</li><li>Gemini AI</li></ul>
+    </div>
+    <figure class="lg-plan" id="lg-plan">
+      <div class="lg-plan-in">
+        <svg class="lg-fil" viewBox="0 0 600 60" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path id="lg-fil-p" d="M75 30H525" pathLength="1"/><path class="lg-fil-a" d="M185 24l8 6-8 6M335 24l8 6-8 6M485 24l8 6-8 6" pathLength="1"/></svg>
+        <ol class="lg-etapes">
+          <li class="lg-et" style="--k:0"><span class="lg-et-i"><svg viewBox="0 0 28 28" aria-hidden="true" focusable="false"><path d="M14 4c-4.4 0-8 3.4-8 7.8 0 5.8 8 12.2 8 12.2s8-6.4 8-12.2C22 7.4 18.4 4 14 4z"/><circle cx="14" cy="11.5" r="2.8"/></svg></span><span class="etiquette lg-et-n">Collection</span><ul class="lg-et-l"><li>Google Maps</li><li>Public company directory</li><li>Freelance platforms</li></ul></li>
+          <li class="lg-et" style="--k:1"><span class="lg-et-i"><svg viewBox="0 0 28 28" aria-hidden="true" focusable="false"><path d="M5 20a9 9 0 0 1 18 0"/><path d="M14 20l5-7"/><circle cx="14" cy="20" r="1.4"/></svg></span><span class="etiquette lg-et-n">Score</span><ul class="lg-et-l"><li>From 0 to 100</li><li>Gemini for job listings</li><li>Rating and reviews for Maps</li></ul></li>
+          <li class="lg-et" style="--k:2"><span class="lg-et-i"><svg viewBox="0 0 28 28" aria-hidden="true" focusable="false"><ellipse cx="14" cy="7" rx="8" ry="3"/><path d="M6 7v14c0 1.7 3.6 3 8 3s8-1.3 8-3V7M6 14c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span><span class="etiquette lg-et-n">Storage</span><ul class="lg-et-l"><li>Supabase database</li><li>Duplicates set aside</li><li>Message above 70</li></ul></li>
+          <li class="lg-et" style="--k:3"><span class="lg-et-i"><svg viewBox="0 0 28 28" aria-hidden="true" focusable="false"><path d="M6 8l2.5 2.5L12 6.5M6 17l2.5 2.5L12 15.5M16 8h6M16 17h6"/></svg></span><span class="etiquette lg-et-n">Tracking</span><ul class="lg-et-l"><li>Next.js board</li><li>New, then Contacted</li><li>One record per company</li></ul></li>
+        </ol>
+        <i class="pj-coin c1" aria-hidden="true"></i><i class="pj-coin c2" aria-hidden="true"></i><i class="pj-coin c3" aria-hidden="true"></i><i class="pj-coin c4" aria-hidden="true"></i>
+      </div>
+      <div class="lg-calc" id="lg-calc">
+        <p class="etiquette lg-calc-t">Score of a Google Maps listing · fictional example</p>
+        <p class="lg-calc-f"><span>rating × 12</span><i>+</i><span>log<sub>10</sub>(reviews + 1) × 4</span><i>=</i><span>100 at most</span></p>
+        <p class="lg-calc-n"><span>4.9 × 12 = <b>58.8</b></span><i>+</i><span>log<sub>10</sub>(2,311) × 4 = <b>13.5</b></span><i>→</i><b class="lg-calc-r">72</b></p>
+      </div>
+      <figcaption class="etiquette lg-legende">Reconstructed diagram: internal tool, no screenshot</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ====== 5. La suite ====== -->
+<section id="suite" class="pj-fin lg-s5" data-scene data-theme="papier" aria-labelledby="lg-h5">
+  <div class="lg-s5-in">
+    <p class="etiquette lg-k5">05 · What’s next</p>
+    <h2 class="lg-t5" id="lg-h5"><span class="ln"><span>A tracking tool</span></span> <span class="ln"><span>for your own</span></span> <span class="ln"><span>business?</span></span></h2>
+    <p class="lg-d5">30 minutes, by video, no commitment. Pick a slot on Calendly.</p>
+    <div class="lg-btns">
+      <a class="btn lg-reserver" href="https://calendly.com/chatoui-wael" target="_blank" rel="noopener noreferrer"><svg class="lg-cal" viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="4" width="15" height="13" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M2.5 8.2h15M6.5 2.5v3M13.5 2.5v3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Book a call<span class="sr-only"> (new tab)</span></a>
+      <p class="lg-fine etiquette">Internal tool: no site to visit, the code stays private.</p>
+    </div>
+    <div class="lg-rond" aria-hidden="true">
+      <svg class="lg-anneau" id="lg-anneau" data-anneau viewBox="0 0 200 200" focusable="false"><defs><path id="lg-cercle" d="M100 100m-82 0a82 82 0 1 1 164 0a82 82 0 1 1-164 0"/></defs><text><textPath href="#lg-cercle" startOffset="0" textLength="508" lengthAdjust="spacing">BUSINESS TOOLS · CRM · AUTOMATION ·</textPath></text></svg>
+      <span class="lg-rond-c"><svg viewBox="0 0 20 20" focusable="false"><path d="M10 2.5c-3.2 0-5.8 2.5-5.8 5.7 0 4.3 5.8 9.3 5.8 9.3s5.8-5 5.8-9.3c0-3.2-2.6-5.7-5.8-5.7z" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="10" cy="8.2" r="2" fill="currentColor"/></svg></span>
+    </div>
+  </div>
+  <a class="pj-suivant lg-suivant" href="../attio/index.html" data-vers="droite" data-projet="attio"><span class="pj-suivant-t"><span class="etiquette">Next project</span><strong>Attio Bridge</strong></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-5-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
+</section>
+</main>
+<script src="../../../parcours/socle.js"></script>
+<script src="../../../parcours/projets/projet.js"></script>
+<script src="../../../parcours/projets/leads/leads.js"></script>
+</body>
+</html>

@@ -1,0 +1,500 @@
+<!doctype html>
+<html lang="fr" data-page="projet" data-projet="miria">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#07090d">
+<title>Miria.ai : chat, voix et abonnements pour une plateforme d’experts IA | Wael Chatoui</title>
+<meta name="description" content="Miria.ai : ma part du travail sur la plateforme d’experts IA. Chat, voix, abonnements Stripe, backoffice et workflows CRM, en Next.js, TypeScript et Supabase.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2307090d'/%3E%3Cpath d='M8 25V14a8 8 0 0 1 16 0v11z' fill='%23037aff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&amp;family=Martian+Mono:wght@400;500;600&amp;family=Schibsted+Grotesk:wght@400;500;600;700&amp;family=Source+Serif+4:ital,wght@1,400;1,600&amp;display=swap">
+<script>document.documentElement.classList.add('js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!/[?&]flat/.test(location.search))document.documentElement.classList.add('pj-pin')</script>
+<script src="../transition.js"></script>
+<link rel="expect" href="#mi-moniteur" blocking="render">
+<link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="../transition.css">
+<link rel="stylesheet" href="../projet.css">
+<link rel="stylesheet" href="miria.css">
+</head>
+<body class="pj mi">
+<a class="skip" href="#contenu">Aller au contenu</a>
+
+<header class="barre pj-barre" id="barre" data-theme="sombre">
+  <div class="barre-in">
+    <a class="pj-retour" href="../../index.html#project-miria" data-vers="gauche"><svg viewBox="0 0 18 18" aria-hidden="true" focusable="false"><path d="M16 9H3m5-5L3 9l5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>Réalisations</span></a>
+    <a class="marque pj-marque" href="../../index.html" data-vers="gauche" aria-label="Wael Chatoui, retour à l’accueil"><span class="marque-nom">Wael Chatoui</span></a>
+    <nav class="repere" id="repere" aria-label="Les cinq scènes de la présentation">
+      <a href="#ouverture"><span class="rp-n">Ouverture</span><i class="rp-led" aria-hidden="true"></i><span class="rp-t" aria-hidden="true">Ouverture</span></a>
+      <a href="#besoin"><span class="rp-n">Le besoin</span><i class="rp-led" aria-hidden="true"></i><span class="rp-t" aria-hidden="true">Le besoin</span></a>
+      <a href="#outil"><span class="rp-n">L’outil fonctionne</span><i class="rp-led" aria-hidden="true"></i><span class="rp-t" aria-hidden="true">L’outil fonctionne</span></a>
+      <a href="#livre"><span class="rp-n">Ce qui a été livré</span><i class="rp-led" aria-hidden="true"></i><span class="rp-t" aria-hidden="true">Ce qui a été livré</span></a>
+      <a href="#suite"><span class="rp-n">La suite</span><i class="rp-led" aria-hidden="true"></i><span class="rp-t" aria-hidden="true">La suite</span></a>
+    </nav>
+    <a class="barre-cta" href="https://calendly.com/chatoui-wael" target="_blank" rel="noopener noreferrer">Réserver <span class="cta-suite">un appel</span><span class="sr-only"> (nouvel onglet)</span></a>
+  </div>
+</header>
+
+<main id="contenu">
+
+<!-- ====== MONDE : scènes 1 à 3, une seule paroi de dos de livres qui s'allument (canevas collant derrière les scènes) ====== -->
+<div class="mi-monde" id="mi-monde">
+  <canvas class="mi-gl" id="mi-gl" aria-hidden="true"></canvas>
+
+  <!-- 1. Ouverture -->
+  <section id="ouverture" class="pj-piste mi-s1" data-scene data-theme="sombre" aria-labelledby="mi-h1">
+    <div class="pj-calque">
+      <figure class="mi-moniteur" aria-hidden="true">
+        <div class="mi-m-ecran" id="mi-moniteur" data-ecran><img src="../../../assets/projects/miria/accueil-bureau.jpg" width="1440" height="900" alt="" decoding="async"></div>
+        <figcaption class="etiquette mi-m-etq"><i class="mi-led"></i>Le site public, tel qu’il est en ligne</figcaption>
+      </figure>
+      <div class="mi-s1-txt">
+        <p class="etiquette mi-k">Rep. 3 · Plateforme d’experts IA</p>
+        <h1 class="mi-titre" id="mi-h1">Miria.ai</h1>
+        <p class="mi-lede">Une plateforme où l’on parle à des experts IA : on leur écrit, on leur parle, on s’abonne. Voici ma part du travail.</p>
+        <ul class="mi-puces">
+          <li class="mi-puce"><i class="mi-led mi-vert" aria-hidden="true"></i>miria.ai · en ligne</li>
+          <li class="mi-ill">Illustration : expert et abonné fictifs</li>
+        </ul>
+      </div>
+      <p class="mi-cue" aria-hidden="true"><span>Faites défiler</span><i></i></p>
+    </div>
+  </section>
+
+  <!-- 2. Le besoin -->
+  <section id="besoin" class="pj-piste mi-s2" data-scene data-theme="sombre" aria-labelledby="mi-h2">
+    <div class="pj-calque">
+      <p class="mi-num mi-num2 t-chiffre" aria-hidden="true">02</p>
+      <div class="mi-s2-txt">
+        <p class="etiquette mi-k">02 · Le besoin</p>
+        <h2 class="mi-titre2" id="mi-h2">Le savoir, la conversation, l’abonnement.</h2>
+        <p class="mi-lede">Il fallait relier, dans un même produit, les connaissances des experts, les conversations avec les clients et les abonnements récurrents.</p>
+      </div>
+      <div class="mi-isles" id="mi-isles" aria-hidden="true">
+   <div class="mi-isle i1"><p class="etiquette mi-isle-k"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 1.5h6l3 3v10h-9z" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M9.5 1.5v3h3M5.5 8h5M5.5 10.5h5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>Les connaissances</p>
+    <ul><li><b>Guide</b>Fixer le prix d’une offre</li><li><b>Épisode</b>Les paliers d’abonnement</li><li><b>Note</b>Tester avant de baisser</li><li><b>Fiche</b>Premiers clients</li></ul></div>
+   <div class="mi-isle i2"><p class="etiquette mi-isle-k"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3.5h12v7H8l-3 2.5v-2.5H2z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>Les conversations</p>
+    <p class="mi-i-b ex">Bonjour, une question sur mon offre.</p><p class="mi-i-b ro">Voici ce que je ferais…</p><p class="mi-i-b ex">Je peux vous appeler ?</p></div>
+   <div class="mi-isle i3"><p class="etiquette mi-isle-k"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.8" y="3.5" width="12.4" height="9" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M1.8 6.6h12.4M4 10h3" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>Les abonnements</p>
+    <p class="mi-i-r"><span>Mensuel</span><em class="mi-pill act on">Actif</em></p><p class="mi-i-r"><span>Annuel</span><em class="mi-pill act on">Actif</em></p><p class="mi-i-r"><span>Mensuel</span><em class="mi-pill att">En attente</em></p></div>
+   <p class="mi-pont" id="mi-pont"><span class="etiquette">Un seul produit</span></p>
+  </div>
+    </div>
+  </section>
+
+  <!-- 3. L'outil fonctionne -->
+  <section id="outil" class="pj-piste mi-s3" data-scene data-theme="sombre" aria-labelledby="mi-h3" aria-describedby="mi-desc3">
+    <p class="sr-only" id="mi-desc3">Scène illustrée, personnages et données fictifs : un abonné écrit une question à une experte, la conversation passe à la voix, l’experte répond à voix haute, sa réponse s’appuie sur trois documents de sa bibliothèque de connaissances, puis le backoffice affiche l’abonnement créé, payé et actif.</p>
+    <div class="pj-calque">
+      <div class="mi-live" id="mi-live" aria-hidden="true"><div class="mi-cadre" id="mi-cadre">
+<div class="mi-st" style="--a1:1;--a2:0.45;--a3:0.45;--q:0;--vo:0;--mic:0;--lv:0;--ans:0;--s1:0;--s2:0;--s3:0;--row:0;--act:0;--e1:0;--e2:0;--e3:0;--f1:0;--f2:0">
+<span class="mi-etq mi-etq1">1 · L’application</span><span class="mi-etq mi-etq2">2 · Les connaissances</span><span class="mi-etq mi-etq3">3 · Le backoffice</span>
+<section class="mi-p mi-p1">
+ <header class="mi-ph"><span class="mi-av"><b>I</b></span><span class="mi-ph-t"><strong>Inès</strong><small>Experte en tarification · fictive</small></span><span class="mi-ph-r"><i class="mi-ph-ch">Chat</i><i class="mi-ph-vx">Voix</i></span></header>
+ <div class="mi-v mi-chat">
+  <p class="mi-msg mi-msg-e">Bonjour, je suis Inès. Posez-moi votre question, par écrit ou à la voix.</p>
+  <p class="mi-msg mi-msg-u" data-k="q"><span class="g">Comment fixer le prix de mon premier abonnement ?</span><span class="t"></span></p>
+  <div class="mi-in"><span class="mi-in-t">Écrire à Inès…</span><i class="mi-mic"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><rect x="7" y="2.5" width="6" height="10" rx="3" fill="currentColor"/><path d="M4.5 9.5a5.5 5.5 0 0 0 11 0M10 15v2.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></i></div>
+ </div>
+ <div class="mi-v mi-call">
+  <p class="mi-call-h"><i class="mi-rec"></i>Appel avec Inès<time data-k="tm">00:07</time></p>
+  <div class="mi-arche"><i class="mi-onde"></i><i class="mi-onde o2"></i><span class="mi-arche-i">I</span></div>
+  <div class="mi-bars" data-k="bars"><i style="--b:0.3"></i><i style="--b:0.55"></i><i style="--b:0.8"></i><i style="--b:0.45"></i><i style="--b:0.9"></i><i style="--b:0.6"></i><i style="--b:0.35"></i><i style="--b:0.75"></i><i style="--b:1"></i><i style="--b:0.5"></i><i style="--b:0.7"></i><i style="--b:0.4"></i><i style="--b:0.85"></i><i style="--b:0.6"></i><i style="--b:0.3"></i><i style="--b:0.65"></i><i style="--b:0.95"></i><i style="--b:0.5"></i><i style="--b:0.4"></i><i style="--b:0.8"></i><i style="--b:0.55"></i><i style="--b:0.7"></i><i style="--b:0.35"></i><i style="--b:0.6"></i><i style="--b:0.45"></i><i style="--b:0.3"></i></div>
+  <div class="mi-cap">
+   <p class="mi-cap-q"><span class="mi-cap-k">Léo, à la voix</span><span>Comment fixer le prix de mon premier abonnement ?</span></p>
+   <p class="mi-cap-a" data-k="a"><span class="mi-cap-k">Inès répond</span><span class="g">Partez de la valeur pour votre client, pas de votre temps. Proposez deux formules, testez-les un mois, puis gardez celle qui se vend sans remise.</span><span class="t"></span></p>
+  </div>
+  <ul class="mi-chips"><li class="s1"><b>1</b>Guide</li><li class="s2"><b>2</b>Épisode</li><li class="s3"><b>3</b>Note</li></ul>
+ </div>
+</section>
+<i class="mi-lien mi-lien1"></i>
+<section class="mi-p mi-p2">
+ <header class="mi-ph"><span class="mi-ph-ico"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 1.5h6l3 3v10h-9z" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M9.5 1.5v3h3M5.5 8h5M5.5 10.5h5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></span><span class="mi-ph-t"><strong>Connaissances d’Inès</strong><small>Bibliothèque fictive</small></span></header>
+ <ul class="mi-ks">
+ <li class="mi-kc"><span class="mi-k-t">Fiche</span><span class="mi-k-n">Premiers clients, première semaine</span></li>
+ <li class="mi-kc mi-k-s s1"><span class="mi-k-t">Guide</span><span class="mi-k-n">Fixer le prix d’une offre</span><b class="mi-k-b" aria-hidden="true">1</b></li>
+ <li class="mi-kc"><span class="mi-k-t">Atelier</span><span class="mi-k-n">Construire une offre claire</span></li>
+ <li class="mi-kc mi-k-s s2"><span class="mi-k-t">Épisode</span><span class="mi-k-n">Les paliers d’abonnement</span><b class="mi-k-b" aria-hidden="true">2</b></li>
+ <li class="mi-kc"><span class="mi-k-t">Guide</span><span class="mi-k-n">Prospecter sans forcer</span></li>
+ <li class="mi-kc mi-k-s s3"><span class="mi-k-t">Note</span><span class="mi-k-n">Tester avant de baisser le prix</span><b class="mi-k-b" aria-hidden="true">3</b></li>
+ </ul>
+ <p class="mi-p2-pied">Consultées pour cette réponse : 1, 2, 3</p>
+</section>
+<i class="mi-lien mi-lien2"></i>
+<section class="mi-p mi-p3">
+ <header class="mi-ph"><span class="mi-ph-ico"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.8" y="3.5" width="12.4" height="9" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M1.8 6.6h12.4M4 10h3" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></span><span class="mi-ph-t"><strong>Backoffice</strong><small>Abonnements · illustration</small></span></header>
+ <div class="mi-tb">
+  <p class="mi-tb-h"><span>Abonné</span><span>Offre</span><span>Statut</span></p>
+  <div class="mi-tb-new"><p class="mi-tb-r mi-tb-n"><span><b class="mi-ini">L.</b>Léo</span><span>Mensuel</span><span class="mi-st-w"><em class="mi-pill att">En attente</em><em class="mi-pill act">Actif</em></span></p></div>
+  <p class="mi-tb-r"><span><b class="mi-ini">A.</b>A. M.</span><span>Annuel</span><span><em class="mi-pill act on">Actif</em></span></p>
+  <p class="mi-tb-r"><span><b class="mi-ini">S.</b>S. T.</span><span>Mensuel</span><span><em class="mi-pill act on">Actif</em></span></p>
+  <p class="mi-tb-r"><span><b class="mi-ini">R.</b>R. B.</span><span>Mensuel</span><span><em class="mi-pill fin">Résilié</em></span></p>
+ </div>
+ <div class="mi-fiche">
+  <p class="mi-fiche-h">Fiche de Léo</p>
+  <ol class="mi-ev">
+   <li class="e1"><i></i>Abonnement créé</li>
+   <li class="e2"><i></i>Paiement confirmé par Stripe</li>
+   <li class="e3"><i></i>Accès à l’experte ouvert</li>
+  </ol>
+ </div>
+</section>
+</div>
+      </div></div>
+      <div class="mi-s3-bas">
+        <h2 class="mi-h3" id="mi-h3"><span class="etiquette mi-k">03 · L’outil fonctionne</span><span class="etiquette mi-ill3"><i class="mi-led"></i>Illustration : expert, abonné et données fictifs</span></h2>
+        <div class="mi-legs" id="mi-legs">
+        <article class="mi-leg" data-i="0"><p class="etiquette mi-leg-k">ÉTAPE 1 : LA QUESTION ARRIVE PAR ÉCRIT.</p><h3 class="mi-leg-t">Une question arrive.</h3><p class="mi-leg-d">Un abonné écrit à l’expert, dans la conversation.</p></article>
+        <article class="mi-leg" data-i="1"><p class="etiquette mi-leg-k">ÉTAPE 2 : ELLE PASSE À LA VOIX.</p><h3 class="mi-leg-t">Elle passe à la voix.</h3><p class="mi-leg-d">La même conversation continue à l’oral.</p></article>
+        <article class="mi-leg" data-i="2"><p class="etiquette mi-leg-k">ÉTAPE 3 : L’EXPERT RÉPOND.</p><h3 class="mi-leg-t">L’expert répond.</h3><p class="mi-leg-d">Il répond à voix haute, en direct.</p></article>
+        <article class="mi-leg" data-i="3"><p class="etiquette mi-leg-k">ÉTAPE 4 : SES CONNAISSANCES.</p><h3 class="mi-leg-t">Elle s’appuie sur son savoir.</h3><p class="mi-leg-d">Guides, épisodes, notes : ce que l’expert a transmis nourrit la réponse.</p></article>
+        <article class="mi-leg" data-i="4"><p class="etiquette mi-leg-k">ÉTAPE 5 : LE BACKOFFICE.</p><h3 class="mi-leg-t">L’abonnement est suivi.</h3><p class="mi-leg-d">Le backoffice montre l’abonnement : créé, payé, accès ouvert.</p></article>
+        </div>
+      </div>
+      <div class="mi-s3-dr">
+        <p class="mi-num mi-num3 t-chiffre" aria-hidden="true">03</p>
+        <div class="mi-regle" id="mi-regle" aria-hidden="true"><i class="mi-regle-c"></i><span class="mi-regle-n"></span><span class="mi-regle-n"></span><span class="mi-regle-n"></span><span class="mi-regle-n"></span><span class="mi-regle-n"></span><span class="mi-regle-n"></span><span class="mi-regle-l">1</span><span class="mi-regle-l">2</span><span class="mi-regle-l">3</span><span class="mi-regle-l">4</span><span class="mi-regle-l">5</span></div>
+      </div>
+    </div>
+    <ol class="mi-story">
+      <li class="mi-vig">
+       <div class="mi-vig-st" role="group" aria-label="Conversation écrite : Léo demande comment fixer le prix de son premier abonnement."><div class="mi-st" data-solo="1" style="--a1:1;--a2:1;--a3:1;--q:1;--vo:0;--mic:0.6;--lv:0;--ans:0;--s1:0;--s2:0;--s3:0;--row:0;--act:0;--e1:0;--e2:0;--e3:0;--f1:0;--f2:0">
+<span class="mi-etq mi-etq1">1 · L’application</span><span class="mi-etq mi-etq2">2 · Les connaissances</span><span class="mi-etq mi-etq3">3 · Le backoffice</span>
+<section class="mi-p mi-p1">
+ <header class="mi-ph"><span class="mi-av"><b>I</b></span><span class="mi-ph-t"><strong>Inès</strong><small>Experte en tarification · fictive</small></span><span class="mi-ph-r"><i class="mi-ph-ch">Chat</i><i class="mi-ph-vx">Voix</i></span></header>
+ <div class="mi-v mi-chat">
+  <p class="mi-msg mi-msg-e">Bonjour, je suis Inès. Posez-moi votre question, par écrit ou à la voix.</p>
+  <p class="mi-msg mi-msg-u" data-k="q"><span class="g">Comment fixer le prix de mon premier abonnement ?</span><span class="t">Comment fixer le prix de mon premier abonnement ?</span></p>
+  <div class="mi-in"><span class="mi-in-t">Écrire à Inès…</span><i class="mi-mic"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><rect x="7" y="2.5" width="6" height="10" rx="3" fill="currentColor"/><path d="M4.5 9.5a5.5 5.5 0 0 0 11 0M10 15v2.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></i></div>
+ </div>
+ <div class="mi-v mi-call">
+  <p class="mi-call-h"><i class="mi-rec"></i>Appel avec Inès<time data-k="tm">00:07</time></p>
+  <div class="mi-arche"><i class="mi-onde"></i><i class="mi-onde o2"></i><span class="mi-arche-i">I</span></div>
+  <div class="mi-bars" data-k="bars"><i style="--b:0.3"></i><i style="--b:0.55"></i><i style="--b:0.8"></i><i style="--b:0.45"></i><i style="--b:0.9"></i><i style="--b:0.6"></i><i style="--b:0.35"></i><i style="--b:0.75"></i><i style="--b:1"></i><i style="--b:0.5"></i><i style="--b:0.7"></i><i style="--b:0.4"></i><i style="--b:0.85"></i><i style="--b:0.6"></i><i style="--b:0.3"></i><i style="--b:0.65"></i><i style="--b:0.95"></i><i style="--b:0.5"></i><i style="--b:0.4"></i><i style="--b:0.8"></i><i style="--b:0.55"></i><i style="--b:0.7"></i><i style="--b:0.35"></i><i style="--b:0.6"></i><i style="--b:0.45"></i><i style="--b:0.3"></i></div>
+  <div class="mi-cap">
+   <p class="mi-cap-q"><span class="mi-cap-k">Léo, à la voix</span><span>Comment fixer le prix de mon premier abonnement ?</span></p>
+   <p class="mi-cap-a" data-k="a"><span class="mi-cap-k">Inès répond</span><span class="g">Partez de la valeur pour votre client, pas de votre temps. Proposez deux formules, testez-les un mois, puis gardez celle qui se vend sans remise.</span><span class="t">Partez de la valeur pour votre client, pas de votre temps. Proposez deux formules, testez-les un mois, puis gardez celle qui se vend sans remise.</span></p>
+  </div>
+  <ul class="mi-chips"><li class="s1"><b>1</b>Guide</li><li class="s2"><b>2</b>Épisode</li><li class="s3"><b>3</b>Note</li></ul>
+ </div>
+</section>
+<i class="mi-lien mi-lien1"></i>
+<section class="mi-p mi-p2">
+ <header class="mi-ph"><span class="mi-ph-ico"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 1.5h6l3 3v10h-9z" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M9.5 1.5v3h3M5.5 8h5M5.5 10.5h5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></span><span class="mi-ph-t"><strong>Connaissances d’Inès</strong><small>Bibliothèque fictive</small></span></header>
+ <ul class="mi-ks">
+ <li class="mi-kc"><span class="mi-k-t">Fiche</span><span class="mi-k-n">Premiers clients, première semaine</span></li>
+ <li class="mi-kc mi-k-s s1"><span class="mi-k-t">Guide</span><span class="mi-k-n">Fixer le prix d’une offre</span><b class="mi-k-b" aria-hidden="true">1</b></li>
+ <li class="mi-kc"><span class="mi-k-t">Atelier</span><span class="mi-k-n">Construire une offre claire</span></li>
+ <li class="mi-kc mi-k-s s2"><span class="mi-k-t">Épisode</span><span class="mi-k-n">Les paliers d’abonnement</span><b class="mi-k-b" aria-hidden="true">2</b></li>
+ <li class="mi-kc"><span class="mi-k-t">Guide</span><span class="mi-k-n">Prospecter sans forcer</span></li>
+ <li class="mi-kc mi-k-s s3"><span class="mi-k-t">Note</span><span class="mi-k-n">Tester avant de baisser le prix</span><b class="mi-k-b" aria-hidden="true">3</b></li>
+ </ul>
+ <p class="mi-p2-pied">Consultées pour cette réponse : 1, 2, 3</p>
+</section>
+<i class="mi-lien mi-lien2"></i>
+<section class="mi-p mi-p3">
+ <header class="mi-ph"><span class="mi-ph-ico"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.8" y="3.5" width="12.4" height="9" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M1.8 6.6h12.4M4 10h3" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></span><span class="mi-ph-t"><strong>Backoffice</strong><small>Abonnements · illustration</small></span></header>
+ <div class="mi-tb">
+  <p class="mi-tb-h"><span>Abonné</span><span>Offre</span><span>Statut</span></p>
+  <div class="mi-tb-new"><p class="mi-tb-r mi-tb-n"><span><b class="mi-ini">L.</b>Léo</span><span>Mensuel</span><span class="mi-st-w"><em class="mi-pill att">En attente</em><em class="mi-pill act">Actif</em></span></p></div>
+  <p class="mi-tb-r"><span><b class="mi-ini">A.</b>A. M.</span><span>Annuel</span><span><em class="mi-pill act on">Actif</em></span></p>
+  <p class="mi-tb-r"><span><b class="mi-ini">S.</b>S. T.</span><span>Mensuel</span><span><em class="mi-pill act on">Actif</em></span></p>
+  <p class="mi-tb-r"><span><b class="mi-ini">R.</b>R. B.</span><span>Mensuel</span><span><em class="mi-pill fin">Résilié</em></span></p>
+ </div>
+ <div class="mi-fiche">
+  <p class="mi-fiche-h">Fiche de Léo</p>
+  <ol class="mi-ev">
+   <li class="e1"><i></i>Abonnement créé</li>
+   <li class="e2"><i></i>Paiement confirmé par Stripe</li>
+   <li class="e3"><i></i>Accès à l’experte ouvert</li>
+  </ol>
+ </div>
+</section>
+</div></div>
+       <div class="mi-vig-t"><p class="etiquette mi-vig-k">Étape 1 : la question arrive par écrit.</p><h3 class="mi-leg-t">Une question arrive.</h3><p class="mi-leg-d">Un abonné écrit à l’expert, dans la conversation.</p></div>
+      </li>
+      <li class="mi-vig">
+       <div class="mi-vig-st" role="group" aria-label="Appel : la question de Léo est posée à la voix."><div class="mi-st" data-solo="1" style="--a1:1;--a2:1;--a3:1;--q:1;--vo:1;--mic:1;--lv:0.5;--ans:0;--s1:0;--s2:0;--s3:0;--row:0;--act:0;--e1:0;--e2:0;--e3:0;--f1:0;--f2:0">
+<span class="mi-etq mi-etq1">1 · L’application</span><span class="mi-etq mi-etq2">2 · Les connaissances</span><span class="mi-etq mi-etq3">3 · Le backoffice</span>
+<section class="mi-p mi-p1">
+ <header class="mi-ph"><span class="mi-av"><b>I</b></span><span class="mi-ph-t"><strong>Inès</strong><small>Experte en tarification · fictive</small></span><span class="mi-ph-r"><i class="mi-ph-ch">Chat</i><i class="mi-ph-vx">Voix</i></span></header>
+ <div class="mi-v mi-chat">
+  <p class="mi-msg mi-msg-e">Bonjour, je suis Inès. Posez-moi votre question, par écrit ou à la voix.</p>
+  <p class="mi-msg mi-msg-u" data-k="q"><span class="g">Comment fixer le prix de mon premier abonnement ?</span><span class="t">Comment fixer le prix de mon premier abonnement ?</span></p>
+  <div class="mi-in"><span class="mi-in-t">Écrire à Inès…</span><i class="mi-mic"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><rect x="7" y="2.5" width="6" height="10" rx="3" fill="currentColor"/><path d="M4.5 9.5a5.5 5.5 0 0 0 11 0M10 15v2.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></i></div>
+ </div>
+ <div class="mi-v mi-call">
+  <p class="mi-call-h"><i class="mi-rec"></i>Appel avec Inès<time data-k="tm">00:07</time></p>
+  <div class="mi-arche"><i class="mi-onde"></i><i class="mi-onde o2"></i><span class="mi-arche-i">I</span></div>
+  <div class="mi-bars" data-k="bars"><i style="--b:0.3"></i><i style="--b:0.55"></i><i style="--b:0.8"></i><i style="--b:0.45"></i><i style="--b:0.9"></i><i style="--b:0.6"></i><i style="--b:0.35"></i><i style="--b:0.75"></i><i style="--b:1"></i><i style="--b:0.5"></i><i style="--b:0.7"></i><i style="--b:0.4"></i><i style="--b:0.85"></i><i style="--b:0.6"></i><i style="--b:0.3"></i><i style="--b:0.65"></i><i style="--b:0.95"></i><i style="--b:0.5"></i><i style="--b:0.4"></i><i style="--b:0.8"></i><i style="--b:0.55"></i><i style="--b:0.7"></i><i style="--b:0.35"></i><i style="--b:0.6"></i><i style="--b:0.45"></i><i style="--b:0.3"></i></div>
+  <div class="mi-cap">
+   <p class="mi-cap-q"><span class="mi-cap-k">Léo, à la voix</span><span>Comment fixer le prix de mon premier abonnement ?</span></p>
+   <p class="mi-cap-a" data-k="a"><span class="mi-cap-k">Inès répond</span><span class="g">Partez de la valeur pour votre client, pas de votre temps. Proposez deux formules, testez-les un mois, puis gardez celle qui se vend sans remise.</span><span class="t">Partez de la valeur pour votre client, pas de votre temps. Proposez deux formules, testez-les un mois, puis gardez celle qui se vend sans remise.</span></p>
+  </div>
+  <ul class="mi-chips"><li class="s1"><b>1</b>Guide</li><li class="s2"><b>2</b>Épisode</li><li class="s3"><b>3</b>Note</li></ul>
+ </div>
+</section>
+<i class="mi-lien mi-lien1"></i>
+<section class="mi-p mi-p2">
+ <header class="mi-ph"><span class="mi-ph-ico"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 1.5h6l3 3v10h-9z" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M9.5 1.5v3h3M5.5 8h5M5.5 10.5h5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></span><span class="mi-ph-t"><strong>Connaissances d’Inès</strong><small>Bibliothèque fictive</small></span></header>
+ <ul class="mi-ks">
+ <li class="mi-kc"><span class="mi-k-t">Fiche</span><span class="mi-k-n">Premiers clients, première semaine</span></li>
+ <li class="mi-kc mi-k-s s1"><span class="mi-k-t">Guide</span><span class="mi-k-n">Fixer le prix d’une offre</span><b class="mi-k-b" aria-hidden="true">1</b></li>
+ <li class="mi-kc"><span class="mi-k-t">Atelier</span><span class="mi-k-n">Construire une offre claire</span></li>
+ <li class="mi-kc mi-k-s s2"><span class="mi-k-t">Épisode</span><span class="mi-k-n">Les paliers d’abonnement</span><b class="mi-k-b" aria-hidden="true">2</b></li>
+ <li class="mi-kc"><span class="mi-k-t">Guide</span><span class="mi-k-n">Prospecter sans forcer</span></li>
+ <li class="mi-kc mi-k-s s3"><span class="mi-k-t">Note</span><span class="mi-k-n">Tester avant de baisser le prix</span><b class="mi-k-b" aria-hidden="true">3</b></li>
+ </ul>
+ <p class="mi-p2-pied">Consultées pour cette réponse : 1, 2, 3</p>
+</section>
+<i class="mi-lien mi-lien2"></i>
+<section class="mi-p mi-p3">
+ <header class="mi-ph"><span class="mi-ph-ico"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.8" y="3.5" width="12.4" height="9" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M1.8 6.6h12.4M4 10h3" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></span><span class="mi-ph-t"><strong>Backoffice</strong><small>Abonnements · illustration</small></span></header>
+ <div class="mi-tb">
+  <p class="mi-tb-h"><span>Abonné</span><span>Offre</span><span>Statut</span></p>
+  <div class="mi-tb-new"><p class="mi-tb-r mi-tb-n"><span><b class="mi-ini">L.</b>Léo</span><span>Mensuel</span><span class="mi-st-w"><em class="mi-pill att">En attente</em><em class="mi-pill act">Actif</em></span></p></div>
+  <p class="mi-tb-r"><span><b class="mi-ini">A.</b>A. M.</span><span>Annuel</span><span><em class="mi-pill act on">Actif</em></span></p>
+  <p class="mi-tb-r"><span><b class="mi-ini">S.</b>S. T.</span><span>Mensuel</span><span><em class="mi-pill act on">Actif</em></span></p>
+  <p class="mi-tb-r"><span><b class="mi-ini">R.</b>R. B.</span><span>Mensuel</span><span><em class="mi-pill fin">Résilié</em></span></p>
+ </div>
+ <div class="mi-fiche">
+  <p class="mi-fiche-h">Fiche de Léo</p>
+  <ol class="mi-ev">
+   <li class="e1"><i></i>Abonnement créé</li>
+   <li class="e2"><i></i>Paiement confirmé par Stripe</li>
+   <li class="e3"><i></i>Accès à l’experte ouvert</li>
+  </ol>
+ </div>
+</section>
+</div></div>
+       <div class="mi-vig-t"><p class="etiquette mi-vig-k">Étape 2 : elle passe à la voix.</p><h3 class="mi-leg-t">Elle passe à la voix.</h3><p class="mi-leg-d">La même conversation continue à l’oral.</p></div>
+      </li>
+      <li class="mi-vig">
+       <div class="mi-vig-st" role="group" aria-label="Appel : Inès répond à voix haute."><div class="mi-st" data-solo="1" style="--a1:1;--a2:1;--a3:1;--q:1;--vo:1;--mic:0;--lv:0.85;--ans:1;--s1:0;--s2:0;--s3:0;--row:0;--act:0;--e1:0;--e2:0;--e3:0;--f1:0;--f2:0">
+<span class="mi-etq mi-etq1">1 · L’application</span><span class="mi-etq mi-etq2">2 · Les connaissances</span><span class="mi-etq mi-etq3">3 · Le backoffice</span>
+<section class="mi-p mi-p1">
+ <header class="mi-ph"><span class="mi-av"><b>I</b></span><span class="mi-ph-t"><strong>Inès</strong><small>Experte en tarification · fictive</small></span><span class="mi-ph-r"><i class="mi-ph-ch">Chat</i><i class="mi-ph-vx">Voix</i></span></header>
+ <div class="mi-v mi-chat">
+  <p class="mi-msg mi-msg-e">Bonjour, je suis Inès. Posez-moi votre question, par écrit ou à la voix.</p>
+  <p class="mi-msg mi-msg-u" data-k="q"><span class="g">Comment fixer le prix de mon premier abonnement ?</span><span class="t">Comment fixer le prix de mon premier abonnement ?</span></p>
+  <div class="mi-in"><span class="mi-in-t">Écrire à Inès…</span><i class="mi-mic"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><rect x="7" y="2.5" width="6" height="10" rx="3" fill="currentColor"/><path d="M4.5 9.5a5.5 5.5 0 0 0 11 0M10 15v2.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></i></div>
+ </div>
+ <div class="mi-v mi-call">
+  <p class="mi-call-h"><i class="mi-rec"></i>Appel avec Inès<time data-k="tm">00:07</time></p>
+  <div class="mi-arche"><i class="mi-onde"></i><i class="mi-onde o2"></i><span class="mi-arche-i">I</span></div>
+  <div class="mi-bars" data-k="bars"><i style="--b:0.3"></i><i style="--b:0.55"></i><i style="--b:0.8"></i><i style="--b:0.45"></i><i style="--b:0.9"></i><i style="--b:0.6"></i><i style="--b:0.35"></i><i style="--b:0.75"></i><i style="--b:1"></i><i style="--b:0.5"></i><i style="--b:0.7"></i><i style="--b:0.4"></i><i style="--b:0.85"></i><i style="--b:0.6"></i><i style="--b:0.3"></i><i style="--b:0.65"></i><i style="--b:0.95"></i><i style="--b:0.5"></i><i style="--b:0.4"></i><i style="--b:0.8"></i><i style="--b:0.55"></i><i style="--b:0.7"></i><i style="--b:0.35"></i><i style="--b:0.6"></i><i style="--b:0.45"></i><i style="--b:0.3"></i></div>
+  <div class="mi-cap">
+   <p class="mi-cap-q"><span class="mi-cap-k">Léo, à la voix</span><span>Comment fixer le prix de mon premier abonnement ?</span></p>
+   <p class="mi-cap-a" data-k="a"><span class="mi-cap-k">Inès répond</span><span class="g">Partez de la valeur pour votre client, pas de votre temps. Proposez deux formules, testez-les un mois, puis gardez celle qui se vend sans remise.</span><span class="t">Partez de la valeur pour votre client, pas de votre temps. Proposez deux formules, testez-les un mois, puis gardez celle qui se vend sans remise.</span></p>
+  </div>
+  <ul class="mi-chips"><li class="s1"><b>1</b>Guide</li><li class="s2"><b>2</b>Épisode</li><li class="s3"><b>3</b>Note</li></ul>
+ </div>
+</section>
+<i class="mi-lien mi-lien1"></i>
+<section class="mi-p mi-p2">
+ <header class="mi-ph"><span class="mi-ph-ico"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 1.5h6l3 3v10h-9z" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M9.5 1.5v3h3M5.5 8h5M5.5 10.5h5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></span><span class="mi-ph-t"><strong>Connaissances d’Inès</strong><small>Bibliothèque fictive</small></span></header>
+ <ul class="mi-ks">
+ <li class="mi-kc"><span class="mi-k-t">Fiche</span><span class="mi-k-n">Premiers clients, première semaine</span></li>
+ <li class="mi-kc mi-k-s s1"><span class="mi-k-t">Guide</span><span class="mi-k-n">Fixer le prix d’une offre</span><b class="mi-k-b" aria-hidden="true">1</b></li>
+ <li class="mi-kc"><span class="mi-k-t">Atelier</span><span class="mi-k-n">Construire une offre claire</span></li>
+ <li class="mi-kc mi-k-s s2"><span class="mi-k-t">Épisode</span><span class="mi-k-n">Les paliers d’abonnement</span><b class="mi-k-b" aria-hidden="true">2</b></li>
+ <li class="mi-kc"><span class="mi-k-t">Guide</span><span class="mi-k-n">Prospecter sans forcer</span></li>
+ <li class="mi-kc mi-k-s s3"><span class="mi-k-t">Note</span><span class="mi-k-n">Tester avant de baisser le prix</span><b class="mi-k-b" aria-hidden="true">3</b></li>
+ </ul>
+ <p class="mi-p2-pied">Consultées pour cette réponse : 1, 2, 3</p>
+</section>
+<i class="mi-lien mi-lien2"></i>
+<section class="mi-p mi-p3">
+ <header class="mi-ph"><span class="mi-ph-ico"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.8" y="3.5" width="12.4" height="9" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M1.8 6.6h12.4M4 10h3" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></span><span class="mi-ph-t"><strong>Backoffice</strong><small>Abonnements · illustration</small></span></header>
+ <div class="mi-tb">
+  <p class="mi-tb-h"><span>Abonné</span><span>Offre</span><span>Statut</span></p>
+  <div class="mi-tb-new"><p class="mi-tb-r mi-tb-n"><span><b class="mi-ini">L.</b>Léo</span><span>Mensuel</span><span class="mi-st-w"><em class="mi-pill att">En attente</em><em class="mi-pill act">Actif</em></span></p></div>
+  <p class="mi-tb-r"><span><b class="mi-ini">A.</b>A. M.</span><span>Annuel</span><span><em class="mi-pill act on">Actif</em></span></p>
+  <p class="mi-tb-r"><span><b class="mi-ini">S.</b>S. T.</span><span>Mensuel</span><span><em class="mi-pill act on">Actif</em></span></p>
+  <p class="mi-tb-r"><span><b class="mi-ini">R.</b>R. B.</span><span>Mensuel</span><span><em class="mi-pill fin">Résilié</em></span></p>
+ </div>
+ <div class="mi-fiche">
+  <p class="mi-fiche-h">Fiche de Léo</p>
+  <ol class="mi-ev">
+   <li class="e1"><i></i>Abonnement créé</li>
+   <li class="e2"><i></i>Paiement confirmé par Stripe</li>
+   <li class="e3"><i></i>Accès à l’experte ouvert</li>
+  </ol>
+ </div>
+</section>
+</div></div>
+       <div class="mi-vig-t"><p class="etiquette mi-vig-k">Étape 3 : l’expert répond.</p><h3 class="mi-leg-t">L’expert répond.</h3><p class="mi-leg-d">Il répond à voix haute, en direct.</p></div>
+      </li>
+      <li class="mi-vig">
+       <div class="mi-vig-st" role="group" aria-label="Bibliothèque d’Inès : trois documents sont mis en avant pour la réponse."><div class="mi-st" data-solo="2" style="--a1:1;--a2:1;--a3:1;--q:1;--vo:1;--mic:0;--lv:0;--ans:0;--s1:1;--s2:1;--s3:1;--row:0;--act:0;--e1:0;--e2:0;--e3:0;--f1:1;--f2:0">
+<span class="mi-etq mi-etq1">1 · L’application</span><span class="mi-etq mi-etq2">2 · Les connaissances</span><span class="mi-etq mi-etq3">3 · Le backoffice</span>
+<section class="mi-p mi-p1">
+ <header class="mi-ph"><span class="mi-av"><b>I</b></span><span class="mi-ph-t"><strong>Inès</strong><small>Experte en tarification · fictive</small></span><span class="mi-ph-r"><i class="mi-ph-ch">Chat</i><i class="mi-ph-vx">Voix</i></span></header>
+ <div class="mi-v mi-chat">
+  <p class="mi-msg mi-msg-e">Bonjour, je suis Inès. Posez-moi votre question, par écrit ou à la voix.</p>
+  <p class="mi-msg mi-msg-u" data-k="q"><span class="g">Comment fixer le prix de mon premier abonnement ?</span><span class="t">Comment fixer le prix de mon premier abonnement ?</span></p>
+  <div class="mi-in"><span class="mi-in-t">Écrire à Inès…</span><i class="mi-mic"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><rect x="7" y="2.5" width="6" height="10" rx="3" fill="currentColor"/><path d="M4.5 9.5a5.5 5.5 0 0 0 11 0M10 15v2.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></i></div>
+ </div>
+ <div class="mi-v mi-call">
+  <p class="mi-call-h"><i class="mi-rec"></i>Appel avec Inès<time data-k="tm">00:07</time></p>
+  <div class="mi-arche"><i class="mi-onde"></i><i class="mi-onde o2"></i><span class="mi-arche-i">I</span></div>
+  <div class="mi-bars" data-k="bars"><i style="--b:0.3"></i><i style="--b:0.55"></i><i style="--b:0.8"></i><i style="--b:0.45"></i><i style="--b:0.9"></i><i style="--b:0.6"></i><i style="--b:0.35"></i><i style="--b:0.75"></i><i style="--b:1"></i><i style="--b:0.5"></i><i style="--b:0.7"></i><i style="--b:0.4"></i><i style="--b:0.85"></i><i style="--b:0.6"></i><i style="--b:0.3"></i><i style="--b:0.65"></i><i style="--b:0.95"></i><i style="--b:0.5"></i><i style="--b:0.4"></i><i style="--b:0.8"></i><i style="--b:0.55"></i><i style="--b:0.7"></i><i style="--b:0.35"></i><i style="--b:0.6"></i><i style="--b:0.45"></i><i style="--b:0.3"></i></div>
+  <div class="mi-cap">
+   <p class="mi-cap-q"><span class="mi-cap-k">Léo, à la voix</span><span>Comment fixer le prix de mon premier abonnement ?</span></p>
+   <p class="mi-cap-a" data-k="a"><span class="mi-cap-k">Inès répond</span><span class="g">Partez de la valeur pour votre client, pas de votre temps. Proposez deux formules, testez-les un mois, puis gardez celle qui se vend sans remise.</span><span class="t">Partez de la valeur pour votre client, pas de votre temps. Proposez deux formules, testez-les un mois, puis gardez celle qui se vend sans remise.</span></p>
+  </div>
+  <ul class="mi-chips"><li class="s1"><b>1</b>Guide</li><li class="s2"><b>2</b>Épisode</li><li class="s3"><b>3</b>Note</li></ul>
+ </div>
+</section>
+<i class="mi-lien mi-lien1"></i>
+<section class="mi-p mi-p2">
+ <header class="mi-ph"><span class="mi-ph-ico"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 1.5h6l3 3v10h-9z" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M9.5 1.5v3h3M5.5 8h5M5.5 10.5h5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></span><span class="mi-ph-t"><strong>Connaissances d’Inès</strong><small>Bibliothèque fictive</small></span></header>
+ <ul class="mi-ks">
+ <li class="mi-kc"><span class="mi-k-t">Fiche</span><span class="mi-k-n">Premiers clients, première semaine</span></li>
+ <li class="mi-kc mi-k-s s1"><span class="mi-k-t">Guide</span><span class="mi-k-n">Fixer le prix d’une offre</span><b class="mi-k-b" aria-hidden="true">1</b></li>
+ <li class="mi-kc"><span class="mi-k-t">Atelier</span><span class="mi-k-n">Construire une offre claire</span></li>
+ <li class="mi-kc mi-k-s s2"><span class="mi-k-t">Épisode</span><span class="mi-k-n">Les paliers d’abonnement</span><b class="mi-k-b" aria-hidden="true">2</b></li>
+ <li class="mi-kc"><span class="mi-k-t">Guide</span><span class="mi-k-n">Prospecter sans forcer</span></li>
+ <li class="mi-kc mi-k-s s3"><span class="mi-k-t">Note</span><span class="mi-k-n">Tester avant de baisser le prix</span><b class="mi-k-b" aria-hidden="true">3</b></li>
+ </ul>
+ <p class="mi-p2-pied">Consultées pour cette réponse : 1, 2, 3</p>
+</section>
+<i class="mi-lien mi-lien2"></i>
+<section class="mi-p mi-p3">
+ <header class="mi-ph"><span class="mi-ph-ico"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.8" y="3.5" width="12.4" height="9" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M1.8 6.6h12.4M4 10h3" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></span><span class="mi-ph-t"><strong>Backoffice</strong><small>Abonnements · illustration</small></span></header>
+ <div class="mi-tb">
+  <p class="mi-tb-h"><span>Abonné</span><span>Offre</span><span>Statut</span></p>
+  <div class="mi-tb-new"><p class="mi-tb-r mi-tb-n"><span><b class="mi-ini">L.</b>Léo</span><span>Mensuel</span><span class="mi-st-w"><em class="mi-pill att">En attente</em><em class="mi-pill act">Actif</em></span></p></div>
+  <p class="mi-tb-r"><span><b class="mi-ini">A.</b>A. M.</span><span>Annuel</span><span><em class="mi-pill act on">Actif</em></span></p>
+  <p class="mi-tb-r"><span><b class="mi-ini">S.</b>S. T.</span><span>Mensuel</span><span><em class="mi-pill act on">Actif</em></span></p>
+  <p class="mi-tb-r"><span><b class="mi-ini">R.</b>R. B.</span><span>Mensuel</span><span><em class="mi-pill fin">Résilié</em></span></p>
+ </div>
+ <div class="mi-fiche">
+  <p class="mi-fiche-h">Fiche de Léo</p>
+  <ol class="mi-ev">
+   <li class="e1"><i></i>Abonnement créé</li>
+   <li class="e2"><i></i>Paiement confirmé par Stripe</li>
+   <li class="e3"><i></i>Accès à l’experte ouvert</li>
+  </ol>
+ </div>
+</section>
+</div></div>
+       <div class="mi-vig-t"><p class="etiquette mi-vig-k">Étape 4 : ses connaissances.</p><h3 class="mi-leg-t">Elle s’appuie sur son savoir.</h3><p class="mi-leg-d">Guides, épisodes, notes : ce que l’expert a transmis nourrit la réponse.</p></div>
+      </li>
+      <li class="mi-vig">
+       <div class="mi-vig-st" role="group" aria-label="Backoffice : l’abonnement de Léo est actif, avec trois événements dans sa fiche."><div class="mi-st" data-solo="3" style="--a1:1;--a2:1;--a3:1;--q:1;--vo:1;--mic:0;--lv:0;--ans:0;--s1:1;--s2:1;--s3:1;--row:1;--act:1;--e1:1;--e2:1;--e3:1;--f1:1;--f2:1">
+<span class="mi-etq mi-etq1">1 · L’application</span><span class="mi-etq mi-etq2">2 · Les connaissances</span><span class="mi-etq mi-etq3">3 · Le backoffice</span>
+<section class="mi-p mi-p1">
+ <header class="mi-ph"><span class="mi-av"><b>I</b></span><span class="mi-ph-t"><strong>Inès</strong><small>Experte en tarification · fictive</small></span><span class="mi-ph-r"><i class="mi-ph-ch">Chat</i><i class="mi-ph-vx">Voix</i></span></header>
+ <div class="mi-v mi-chat">
+  <p class="mi-msg mi-msg-e">Bonjour, je suis Inès. Posez-moi votre question, par écrit ou à la voix.</p>
+  <p class="mi-msg mi-msg-u" data-k="q"><span class="g">Comment fixer le prix de mon premier abonnement ?</span><span class="t">Comment fixer le prix de mon premier abonnement ?</span></p>
+  <div class="mi-in"><span class="mi-in-t">Écrire à Inès…</span><i class="mi-mic"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><rect x="7" y="2.5" width="6" height="10" rx="3" fill="currentColor"/><path d="M4.5 9.5a5.5 5.5 0 0 0 11 0M10 15v2.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></i></div>
+ </div>
+ <div class="mi-v mi-call">
+  <p class="mi-call-h"><i class="mi-rec"></i>Appel avec Inès<time data-k="tm">00:07</time></p>
+  <div class="mi-arche"><i class="mi-onde"></i><i class="mi-onde o2"></i><span class="mi-arche-i">I</span></div>
+  <div class="mi-bars" data-k="bars"><i style="--b:0.3"></i><i style="--b:0.55"></i><i style="--b:0.8"></i><i style="--b:0.45"></i><i style="--b:0.9"></i><i style="--b:0.6"></i><i style="--b:0.35"></i><i style="--b:0.75"></i><i style="--b:1"></i><i style="--b:0.5"></i><i style="--b:0.7"></i><i style="--b:0.4"></i><i style="--b:0.85"></i><i style="--b:0.6"></i><i style="--b:0.3"></i><i style="--b:0.65"></i><i style="--b:0.95"></i><i style="--b:0.5"></i><i style="--b:0.4"></i><i style="--b:0.8"></i><i style="--b:0.55"></i><i style="--b:0.7"></i><i style="--b:0.35"></i><i style="--b:0.6"></i><i style="--b:0.45"></i><i style="--b:0.3"></i></div>
+  <div class="mi-cap">
+   <p class="mi-cap-q"><span class="mi-cap-k">Léo, à la voix</span><span>Comment fixer le prix de mon premier abonnement ?</span></p>
+   <p class="mi-cap-a" data-k="a"><span class="mi-cap-k">Inès répond</span><span class="g">Partez de la valeur pour votre client, pas de votre temps. Proposez deux formules, testez-les un mois, puis gardez celle qui se vend sans remise.</span><span class="t">Partez de la valeur pour votre client, pas de votre temps. Proposez deux formules, testez-les un mois, puis gardez celle qui se vend sans remise.</span></p>
+  </div>
+  <ul class="mi-chips"><li class="s1"><b>1</b>Guide</li><li class="s2"><b>2</b>Épisode</li><li class="s3"><b>3</b>Note</li></ul>
+ </div>
+</section>
+<i class="mi-lien mi-lien1"></i>
+<section class="mi-p mi-p2">
+ <header class="mi-ph"><span class="mi-ph-ico"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 1.5h6l3 3v10h-9z" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M9.5 1.5v3h3M5.5 8h5M5.5 10.5h5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></span><span class="mi-ph-t"><strong>Connaissances d’Inès</strong><small>Bibliothèque fictive</small></span></header>
+ <ul class="mi-ks">
+ <li class="mi-kc"><span class="mi-k-t">Fiche</span><span class="mi-k-n">Premiers clients, première semaine</span></li>
+ <li class="mi-kc mi-k-s s1"><span class="mi-k-t">Guide</span><span class="mi-k-n">Fixer le prix d’une offre</span><b class="mi-k-b" aria-hidden="true">1</b></li>
+ <li class="mi-kc"><span class="mi-k-t">Atelier</span><span class="mi-k-n">Construire une offre claire</span></li>
+ <li class="mi-kc mi-k-s s2"><span class="mi-k-t">Épisode</span><span class="mi-k-n">Les paliers d’abonnement</span><b class="mi-k-b" aria-hidden="true">2</b></li>
+ <li class="mi-kc"><span class="mi-k-t">Guide</span><span class="mi-k-n">Prospecter sans forcer</span></li>
+ <li class="mi-kc mi-k-s s3"><span class="mi-k-t">Note</span><span class="mi-k-n">Tester avant de baisser le prix</span><b class="mi-k-b" aria-hidden="true">3</b></li>
+ </ul>
+ <p class="mi-p2-pied">Consultées pour cette réponse : 1, 2, 3</p>
+</section>
+<i class="mi-lien mi-lien2"></i>
+<section class="mi-p mi-p3">
+ <header class="mi-ph"><span class="mi-ph-ico"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.8" y="3.5" width="12.4" height="9" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M1.8 6.6h12.4M4 10h3" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></span><span class="mi-ph-t"><strong>Backoffice</strong><small>Abonnements · illustration</small></span></header>
+ <div class="mi-tb">
+  <p class="mi-tb-h"><span>Abonné</span><span>Offre</span><span>Statut</span></p>
+  <div class="mi-tb-new"><p class="mi-tb-r mi-tb-n"><span><b class="mi-ini">L.</b>Léo</span><span>Mensuel</span><span class="mi-st-w"><em class="mi-pill att">En attente</em><em class="mi-pill act">Actif</em></span></p></div>
+  <p class="mi-tb-r"><span><b class="mi-ini">A.</b>A. M.</span><span>Annuel</span><span><em class="mi-pill act on">Actif</em></span></p>
+  <p class="mi-tb-r"><span><b class="mi-ini">S.</b>S. T.</span><span>Mensuel</span><span><em class="mi-pill act on">Actif</em></span></p>
+  <p class="mi-tb-r"><span><b class="mi-ini">R.</b>R. B.</span><span>Mensuel</span><span><em class="mi-pill fin">Résilié</em></span></p>
+ </div>
+ <div class="mi-fiche">
+  <p class="mi-fiche-h">Fiche de Léo</p>
+  <ol class="mi-ev">
+   <li class="e1"><i></i>Abonnement créé</li>
+   <li class="e2"><i></i>Paiement confirmé par Stripe</li>
+   <li class="e3"><i></i>Accès à l’experte ouvert</li>
+  </ol>
+ </div>
+</section>
+</div></div>
+       <div class="mi-vig-t"><p class="etiquette mi-vig-k">Étape 5 : le backoffice.</p><h3 class="mi-leg-t">L’abonnement est suivi.</h3><p class="mi-leg-d">Le backoffice montre l’abonnement : créé, payé, accès ouvert.</p></div>
+      </li>
+    </ol>
+    <div class="mi-transcript">
+      <h3>Conversation illustrée (fictive)</h3>
+      <ol><li>Léo, abonné, par écrit puis à la voix : Comment fixer le prix de mon premier abonnement ?</li><li>Inès, experte, à la voix : Partez de la valeur pour votre client, pas de votre temps. Proposez deux formules, testez-les un mois, puis gardez celle qui se vend sans remise.</li></ol>
+    </div>
+  </section>
+</div>
+
+<!-- ====== 4. Ce qui a été livré ====== -->
+<section id="livre" class="mi-s4 m-grain" data-scene data-theme="papier" aria-labelledby="mi-h4">
+  <div class="mi-rang" id="mi-rang" aria-hidden="true"><i style="--h:29;--w:13"></i><i style="--h:41;--w:16"></i><i style="--h:38;--w:24"></i><i style="--h:61;--w:15;--lit:1"></i><i style="--h:22;--w:24"></i><i style="--h:32;--w:25"></i><i style="--h:53;--w:14;--lit:1"></i><i style="--h:36;--w:18"></i><i style="--h:43;--w:19"></i><i style="--h:57;--w:17;--lit:1"></i><i style="--h:55;--w:14"></i><i style="--h:21;--w:15;--lit:1"></i><i style="--h:50;--w:17"></i><i style="--h:53;--w:20"></i><i style="--h:35;--w:18"></i><i style="--h:23;--w:17;--lit:1"></i><i style="--h:47;--w:25"></i><i style="--h:27;--w:25"></i><i style="--h:55;--w:14"></i><i style="--h:34;--w:17;--lit:1"></i><i style="--h:59;--w:19;--lit:1"></i><i style="--h:57;--w:15;--lit:1"></i><i style="--h:47;--w:20"></i><i style="--h:27;--w:25"></i><i style="--h:57;--w:14;--lit:1"></i><i style="--h:63;--w:22"></i><i style="--h:18;--w:15"></i><i style="--h:23;--w:11"></i><i style="--h:27;--w:16;--lit:1"></i><i style="--h:18;--w:25"></i><i style="--h:37;--w:23"></i><i style="--h:34;--w:17"></i><i style="--h:29;--w:18"></i><i style="--h:71;--w:16"></i><i style="--h:27;--w:10"></i><i style="--h:37;--w:22;--lit:1"></i><i style="--h:57;--w:17"></i><i style="--h:52;--w:18"></i><i style="--h:18;--w:12"></i><i style="--h:52;--w:14"></i><i style="--h:46;--w:24"></i><i style="--h:36;--w:12"></i><i style="--h:32;--w:22"></i><i style="--h:36;--w:16;--lit:1"></i><i style="--h:61;--w:20"></i><i style="--h:28;--w:14"></i><i style="--h:32;--w:16;--lit:1"></i><i style="--h:46;--w:18"></i><i style="--h:71;--w:24"></i><i style="--h:57;--w:18"></i><i style="--h:44;--w:19"></i><i style="--h:65;--w:12"></i><i style="--h:35;--w:15;--lit:1"></i><i style="--h:17;--w:10"></i><i style="--h:70;--w:17"></i><i style="--h:25;--w:14"></i><i style="--h:49;--w:13"></i><i style="--h:44;--w:19"></i><i style="--h:51;--w:25"></i><i style="--h:49;--w:17"></i><i style="--h:22;--w:14"></i><i style="--h:28;--w:13"></i><i style="--h:14;--w:14"></i><i style="--h:48;--w:12"></i></div>
+  <div class="mi-s4-in">
+    <div class="mi-s4-txt">
+      <p class="etiquette mi-k4">04 · Ce qui a été livré</p>
+      <h2 class="mi-t4" id="mi-h4">Ma part du travail.</h2>
+      <p class="mi-s4-note">Miria s’est construit à plusieurs. Voici les parties sur lesquelles j’ai travaillé.</p>
+      <ol class="mi-fiches" id="mi-fiches">
+        <li class="mi-fch"><span class="mi-fch-n" aria-hidden="true">01</span><span class="mi-fch-t">Parcours de chat</span><span class="mi-fch-d">La conversation écrite avec l’expert.</span></li>
+        <li class="mi-fch"><span class="mi-fch-n" aria-hidden="true">02</span><span class="mi-fch-t">Voix</span><span class="mi-fch-d">La même conversation, à l’oral.</span></li>
+        <li class="mi-fch"><span class="mi-fch-n" aria-hidden="true">03</span><span class="mi-fch-t">Abonnements Stripe</span><span class="mi-fch-d">Les abonnements récurrents des clients.</span></li>
+        <li class="mi-fch"><span class="mi-fch-n" aria-hidden="true">04</span><span class="mi-fch-t">Backoffice et workflows CRM</span><span class="mi-fch-d">Le suivi des abonnés et des contacts.</span></li>
+      </ol>
+      <ul class="mi-tags" aria-label="Technologies"><li>Next.js</li><li>TypeScript</li><li>Supabase</li><li>AI / LLMs</li><li>Stripe</li></ul>
+    </div>
+    <figure class="mi-fen" id="mi-fen">
+      <p class="mi-fine">Le site public met aujourd’hui l’offre pour l’industrie en avant ; ma part concerne la plateforme d’experts.</p>
+      <div class="mi-fen-c">
+      <div class="mi-w mi-w2" id="mi-w2"><p class="mi-w-b" aria-hidden="true"><i></i><i></i><i></i><span>miria.ai</span></p><img src="../../../assets/projects/miria/cerveau-bureau.jpg" width="1440" height="900" alt="Capture du site public miria.ai sur ordinateur : la section « Des agents branchés sur votre savoir-faire », avec le schéma du second cerveau." loading="lazy" decoding="async"></div>
+      <div class="mi-w mi-w1" id="mi-w1"><p class="mi-w-b" aria-hidden="true"><i></i><i></i><i></i><span>miria.ai</span></p><img src="../../../assets/projects/miria/accueil-bureau.jpg" width="1440" height="900" alt="Capture du site public miria.ai sur ordinateur : le titre de l’accueil, « Des agents IA pour l’industrie, branchés sur votre savoir-faire », et le bouton Réserver une démo." loading="lazy" decoding="async"></div>
+      <div class="mi-w mi-w3" id="mi-w3"><img src="../../../assets/projects/miria/accueil-mobile.jpg" width="780" height="1688" alt="Capture du site public miria.ai sur mobile : le titre de l’accueil et le bouton Réserver une démo." loading="lazy" decoding="async"></div>
+      </div>
+      <figcaption class="etiquette mi-legende">Captures du site public miria.ai</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ====== 5. La suite ====== -->
+<section id="suite" class="pj-fin mi-s5" data-scene data-theme="papier" aria-labelledby="mi-h5">
+  <div class="mi-mur" id="mi-mur" aria-hidden="true"><i style="--h:47;--w:22"></i><i style="--h:90;--w:21"></i><i style="--h:65;--w:14;--lit:1"></i><i style="--h:91;--w:11"></i><i style="--h:65;--w:20;--lit:1"></i><i style="--h:89;--w:18"></i><i style="--h:91;--w:11"></i><i style="--h:55;--w:22"></i><i style="--h:72;--w:18"></i><i style="--h:61;--w:18"></i><i style="--h:50;--w:23"></i><i style="--h:59;--w:26"></i><i style="--h:92;--w:15"></i><i style="--h:51;--w:24"></i><i style="--h:58;--w:20;--lit:1"></i><i style="--h:41;--w:11;--lit:1"></i><i style="--h:85;--w:15;--lit:1"></i><i style="--h:62;--w:12"></i><i style="--h:30;--w:21"></i><i style="--h:51;--w:19"></i><i style="--h:58;--w:20;--lit:1"></i><i style="--h:46;--w:11"></i><i style="--h:94;--w:25;--lit:1"></i><i style="--h:64;--w:12"></i><i style="--h:36;--w:20"></i><i style="--h:83;--w:14"></i><i style="--h:95;--w:11"></i><i style="--h:93;--w:11"></i><i style="--h:99;--w:15"></i><i style="--h:50;--w:13"></i><i style="--h:44;--w:12"></i><i style="--h:73;--w:19"></i><i style="--h:43;--w:12"></i><i style="--h:57;--w:16"></i><i style="--h:75;--w:15;--lit:1"></i><i style="--h:68;--w:19"></i><i style="--h:40;--w:15"></i><i style="--h:59;--w:19"></i><i style="--h:44;--w:14"></i><i style="--h:93;--w:12"></i><i style="--h:57;--w:14"></i><i style="--h:95;--w:20;--lit:1"></i><i style="--h:38;--w:13"></i><i style="--h:76;--w:17"></i><i style="--h:84;--w:14"></i><i style="--h:33;--w:24"></i></div>
+  <div class="mi-s5-in">
+    <p class="etiquette mi-k5">05 · La suite</p>
+    <h2 class="mi-t5" id="mi-h5"><span class="ln"><span>Du chat, de la voix,</span></span> <span class="ln"><span>des abonnements</span></span> <span class="ln"><span>pour votre produit&nbsp;?</span></span></h2>
+    <p class="mi-d5">30 minutes, en visio, sans engagement. Choisissez un créneau sur Calendly.</p>
+    <div class="mi-btns">
+      <a class="btn btn-ink mi-reserver" href="https://calendly.com/chatoui-wael" target="_blank" rel="noopener noreferrer"><svg class="mi-cal" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><rect x="2.5" y="4" width="15" height="13" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M2.5 8.2h15M6.5 2.5v3M13.5 2.5v3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Réserver un appel<span class="sr-only"> (nouvel onglet)</span></a>
+      <div class="mi-voir-w"><a class="btn btn-ligne mi-voir" href="https://miria.ai" target="_blank" rel="noopener noreferrer">Voir miria.ai <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5l7-7M3.5 2.5h6v6" fill="none" stroke="currentColor" stroke-width="1.3"/></svg><span class="sr-only"> (nouvel onglet)</span></a>
+      <p class="mi-fine5 etiquette">Code source privé.</p></div>
+    </div>
+  </div>
+  <a class="pj-suivant mi-suivant" href="../leads/index.html" data-vers="droite" data-projet="leads"><span class="pj-suivant-t"><span class="etiquette">Projet suivant</span><strong>Lead Generation CRM</strong></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-5-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
+</section>
+
+</main>
+
+<script src="../../socle.js"></script>
+<script src="../projet.js"></script>
+<script src="miria.js"></script>
+</body>
+</html>

@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="fr" data-page="projet" data-projet="flashscore">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#05080c">
+<title>Flashscore Scraper : des statistiques de matchs rangées dans Google Sheets | Wael Chatoui</title>
+<meta name="description" content="Flashscore Scraper : un outil Python qui relève les matchs du jour et leurs statistiques de volley, hockey et football, puis les range dans Google Sheets. Service arrêté en avril 2026, code public.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2305080c'/%3E%3Crect x='7' y='17' width='5' height='8' fill='%23c8f24a'/%3E%3Crect x='14' y='9' width='5' height='16' fill='%23c8f24a'/%3E%3Crect x='21' y='13' width='5' height='12' fill='%23ffb52e'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&amp;family=Martian+Mono:wght@400;500;600&amp;family=Schibsted+Grotesk:wght@400;500;600;700&amp;display=swap">
+<script>document.documentElement.classList.add('js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!/[?&]flat/.test(location.search))document.documentElement.classList.add('pj-pin')</script>
+<script src="../transition.js"></script>
+<link rel="expect" href="#fs-ecran" blocking="render">
+<link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="../transition.css">
+<link rel="stylesheet" href="../projet.css">
+<link rel="stylesheet" href="flashscore.css">
+</head>
+<body class="pj fs">
+<a class="skip" href="#contenu">Aller au contenu</a>
+
+<header class="barre pj-barre" id="barre" data-theme="sombre">
+  <div class="barre-in">
+    <a class="pj-retour" href="../../index.html#project-flashscore" data-vers="gauche"><svg viewBox="0 0 18 18" aria-hidden="true" focusable="false"><path d="M16 9H3m5-5L3 9l5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>Réalisations</span></a>
+    <a class="marque pj-marque" href="../../index.html" data-vers="gauche" aria-label="Wael Chatoui, retour à l’accueil"><span class="marque-nom">Wael Chatoui</span></a>
+    <nav class="repere" id="repere" aria-label="Les cinq scènes de la présentation">
+      <a href="#ouverture"><span class="rp-n">Ouverture</span><i class="rp-led" aria-hidden="true"></i><span class="rp-t" aria-hidden="true">Ouverture</span></a>
+      <a href="#besoin"><span class="rp-n">Le besoin</span><i class="rp-led" aria-hidden="true"></i><span class="rp-t" aria-hidden="true">Le besoin</span></a>
+      <a href="#outil"><span class="rp-n">L’outil fonctionne</span><i class="rp-led" aria-hidden="true"></i><span class="rp-t" aria-hidden="true">L’outil fonctionne</span></a>
+      <a href="#livre"><span class="rp-n">Ce qui a été livré</span><i class="rp-led" aria-hidden="true"></i><span class="rp-t" aria-hidden="true">Ce qui a été livré</span></a>
+      <a href="#suite"><span class="rp-n">La suite</span><i class="rp-led" aria-hidden="true"></i><span class="rp-t" aria-hidden="true">La suite</span></a>
+    </nav>
+    <a class="barre-cta" href="https://calendly.com/chatoui-wael" target="_blank" rel="noopener noreferrer">Réserver <span class="cta-suite">un appel</span><span class="sr-only"> (nouvel onglet)</span></a>
+  </div>
+</header>
+
+<main id="contenu">
+
+<!-- ====== 1. Ouverture : le stade dans le noir, le tableau à volets ====== -->
+<section id="ouverture" class="pj-piste fs-s1" data-scene data-theme="sombre" aria-labelledby="fs-h1">
+  <div class="pj-calque" id="fs-c1">
+    <div class="fs-monde" aria-hidden="true">
+      <div class="fs-ciel"></div>
+      <div class="fs-gazon"></div>
+      <i class="fs-fx fs-fx-g"></i><i class="fs-fx fs-fx-d"></i><i class="fs-fx fs-fx-gl"></i><i class="fs-fx fs-fx-dl"></i>
+      <div class="fs-mat fs-mat-g"><div class="fs-lampes"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><i class="fs-mast"></i></div>
+      <div class="fs-mat fs-mat-d"><div class="fs-lampes"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><i class="fs-mast"></i></div>
+      <div class="fs-mat fs-mat-gl"><div class="fs-lampes"><i></i><i></i><i></i><i></i><i></i><i></i></div><i class="fs-mast"></i></div>
+      <div class="fs-mat fs-mat-dl"><div class="fs-lampes"><i></i><i></i><i></i><i></i><i></i><i></i></div><i class="fs-mast"></i></div>
+      <div class="fs-gradins"><i class="fs-gr-g"></i><i class="fs-gr-d"></i></div>
+    </div>
+    <div class="fs-s1-in">
+      <div class="fs-tableau" id="fs-tableau">
+        <i class="fs-cable fs-cable-g"></i><i class="fs-cable fs-cable-d"></i>
+        <div class="fs-tableau-in">
+          <div class="fs-s1-titre">
+            <h1 class="fs-titre" id="fs-h1"><span class="sr-only">Flashscore Scraper</span><span class="fs-mots" aria-hidden="true"><span class="fs-mot"><span class="fs-tu" style="--i:0"><span>F</span></span><span class="fs-tu" style="--i:1"><span>L</span></span><span class="fs-tu" style="--i:2"><span>A</span></span><span class="fs-tu" style="--i:3"><span>S</span></span><span class="fs-tu" style="--i:4"><span>H</span></span></span><span class="fs-mot"><span class="fs-tu" style="--i:5"><span>S</span></span><span class="fs-tu" style="--i:6"><span>C</span></span><span class="fs-tu" style="--i:7"><span>O</span></span><span class="fs-tu" style="--i:8"><span>R</span></span><span class="fs-tu" style="--i:9"><span>E</span></span></span></span></h1>
+            <p class="fs-sous" aria-hidden="true"><span class="fs-mot fs-mot-p"><span class="fs-tu fs-tu-p" style="--i:10"><span>S</span></span><span class="fs-tu fs-tu-p" style="--i:11"><span>C</span></span><span class="fs-tu fs-tu-p" style="--i:12"><span>R</span></span><span class="fs-tu fs-tu-p" style="--i:13"><span>A</span></span><span class="fs-tu fs-tu-p" style="--i:14"><span>P</span></span><span class="fs-tu fs-tu-p" style="--i:15"><span>E</span></span><span class="fs-tu fs-tu-p" style="--i:16"><span>R</span></span></span><span class="fs-pile etiquette">Python · Playwright · Google Sheets</span></p>
+            <ul class="fs-tick" aria-hidden="true"><li class="fs-tk" style="--k:0"><span>17:30</span> AUR <em>vs</em> CAP</li><li class="fs-tk" style="--k:1"><span>18:00</span> MOU <em>vs</em> RIV</li><li class="fs-tk" style="--k:2"><span>18:45</span> ETO <em>vs</em> VAL</li></ul>
+          </div>
+          <div class="fs-ecran" id="fs-ecran" data-ecran aria-hidden="true">
+            <svg viewBox="0 0 150 94" focusable="false" preserveAspectRatio="xMidYMid meet">
+              <defs><clipPath id="fs-cl"><rect x="6" y="12" width="138" height="62"/></clipPath></defs>
+              <rect class="tf" x="6" y="12" width="138" height="62"/>
+              <rect class="an" x="3" y="9" width="6" height="6"/><rect class="an" x="141" y="9" width="6" height="6"/><rect class="an" x="3" y="71" width="6" height="6"/><rect class="an" x="141" y="71" width="6" height="6"/>
+              <path class="cote" d="M6 84h138M6 81v6M144 81v6M6 84h52M92 84h52"/>
+              <path class="cote" d="M16 66V20M16 66h122"/>
+              <rect class="bx" x="24" y="46" width="12" height="20"/><rect class="bx" x="42" y="36" width="12" height="30"/><rect class="bx" x="60" y="42" width="12" height="24"/><rect class="bx bx-h" x="78" y="28" width="12" height="38"/><rect class="bx" x="96" y="38" width="12" height="28"/><rect class="bx" x="114" y="32" width="12" height="34"/>
+              <path class="ln" d="M30 38l18-10 18 6 18-14 18 8 18-6"/>
+              <circle class="an2" cx="48" cy="28" r="2.5"/><circle class="an2" cx="84" cy="20" r="2.5"/>
+              <rect class="balai" id="fs-balai" x="6" y="12" width="14" height="62" clip-path="url(#fs-cl)"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+      <div class="fs-s1-txt">
+        <div class="fs-s1-g">
+          <p class="etiquette fs-k">Projet open source · Automatisation</p>
+          <p class="fs-lede">Un outil Python qui relève chaque jour les matchs et leurs statistiques sur Flashscore, puis les range dans Google Sheets.</p>
+        </div>
+        <ul class="fs-puces">
+          <li class="fs-puce fs-puce-statut"><i class="fs-led fs-led-arret" aria-hidden="true"></i>Service arrêté en avril 2026</li>
+          <li class="fs-puce"><i class="fs-led" aria-hidden="true"></i>Code public sur GitHub</li>
+          <li class="fs-ill">Illustration : équipes fictives</li>
+        </ul>
+      </div>
+    </div>
+    <p class="fs-cue" aria-hidden="true"><span>Faites défiler</span><i></i></p>
+  </div>
+</section>
+
+<!-- ====== 2. Le besoin ====== -->
+<section id="besoin" class="pj-piste fs-s2" data-scene data-theme="sombre" aria-labelledby="fs-h2">
+  <div class="pj-calque" id="fs-c2">
+    <div class="fs-monde fs-monde-v" aria-hidden="true"><div class="fs-ciel"></div><div class="fs-gazon"></div><i class="fs-fx fs-fx-g"></i><i class="fs-fx fs-fx-d"></i><div class="fs-mat fs-mat-g"><div class="fs-lampes"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><i class="fs-mast"></i></div><div class="fs-mat fs-mat-d"><div class="fs-lampes"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><i class="fs-mast"></i></div><div class="fs-gradins"><i class="fs-gr-g"></i><i class="fs-gr-d"></i></div></div>
+    <div class="fs-fond2" aria-hidden="true" id="fs-fond2">
+      <div class="fs-ligne g"><div class="fs-defil"><span class="fs-mc"><b>17:30</b><span>Aurore Nord <em>/</em> Cap Salin</span><u>? · ? · ?</u></span><span class="fs-mc"><b>18:00</b><span>Les Mouettes <em>/</em> Rive Haute</span><u>? · ? · ?</u></span><span class="fs-mc"><b>18:45</b><span>Étoile Basse <em>/</em> Vallon VB</span><u>? · ? · ?</u></span><span class="fs-mc"><b>19:00</b><span>Port Clair <em>/</em> Mont Ardent</span><u>? · ? · ?</u></span><span class="fs-mc"><b>20:00</b><span>Sablier VB <em>/</em> Tour Vive</span><u>? · ? · ?</u></span><span class="fs-mc"><b>20:30</b><span>Lande Rouge <em>/</em> Écume Club</span><u>? · ? · ?</u></span><span class="fs-mc"><b>17:30</b><span>Aurore Nord <em>/</em> Cap Salin</span><u>? · ? · ?</u></span><span class="fs-mc"><b>18:00</b><span>Les Mouettes <em>/</em> Rive Haute</span><u>? · ? · ?</u></span><span class="fs-mc"><b>18:45</b><span>Étoile Basse <em>/</em> Vallon VB</span><u>? · ? · ?</u></span><span class="fs-mc"><b>19:00</b><span>Port Clair <em>/</em> Mont Ardent</span><u>? · ? · ?</u></span><span class="fs-mc"><b>20:00</b><span>Sablier VB <em>/</em> Tour Vive</span><u>? · ? · ?</u></span><span class="fs-mc"><b>20:30</b><span>Lande Rouge <em>/</em> Écume Club</span><u>? · ? · ?</u></span></div></div><div class="fs-ligne d"><div class="fs-defil"><span class="fs-mc"><b>18:45</b><span>Étoile Basse <em>/</em> Vallon VB</span><u>? · ? · ?</u></span><span class="fs-mc"><b>19:00</b><span>Port Clair <em>/</em> Mont Ardent</span><u>? · ? · ?</u></span><span class="fs-mc"><b>20:00</b><span>Sablier VB <em>/</em> Tour Vive</span><u>? · ? · ?</u></span><span class="fs-mc"><b>20:30</b><span>Lande Rouge <em>/</em> Écume Club</span><u>? · ? · ?</u></span><span class="fs-mc"><b>17:30</b><span>Aurore Nord <em>/</em> Cap Salin</span><u>? · ? · ?</u></span><span class="fs-mc"><b>18:00</b><span>Les Mouettes <em>/</em> Rive Haute</span><u>? · ? · ?</u></span><span class="fs-mc"><b>18:45</b><span>Étoile Basse <em>/</em> Vallon VB</span><u>? · ? · ?</u></span><span class="fs-mc"><b>19:00</b><span>Port Clair <em>/</em> Mont Ardent</span><u>? · ? · ?</u></span><span class="fs-mc"><b>20:00</b><span>Sablier VB <em>/</em> Tour Vive</span><u>? · ? · ?</u></span><span class="fs-mc"><b>20:30</b><span>Lande Rouge <em>/</em> Écume Club</span><u>? · ? · ?</u></span><span class="fs-mc"><b>17:30</b><span>Aurore Nord <em>/</em> Cap Salin</span><u>? · ? · ?</u></span><span class="fs-mc"><b>18:00</b><span>Les Mouettes <em>/</em> Rive Haute</span><u>? · ? · ?</u></span></div></div><div class="fs-ligne g"><div class="fs-defil"><span class="fs-mc"><b>20:00</b><span>Sablier VB <em>/</em> Tour Vive</span><u>? · ? · ?</u></span><span class="fs-mc"><b>20:30</b><span>Lande Rouge <em>/</em> Écume Club</span><u>? · ? · ?</u></span><span class="fs-mc"><b>17:30</b><span>Aurore Nord <em>/</em> Cap Salin</span><u>? · ? · ?</u></span><span class="fs-mc"><b>18:00</b><span>Les Mouettes <em>/</em> Rive Haute</span><u>? · ? · ?</u></span><span class="fs-mc"><b>18:45</b><span>Étoile Basse <em>/</em> Vallon VB</span><u>? · ? · ?</u></span><span class="fs-mc"><b>19:00</b><span>Port Clair <em>/</em> Mont Ardent</span><u>? · ? · ?</u></span><span class="fs-mc"><b>20:00</b><span>Sablier VB <em>/</em> Tour Vive</span><u>? · ? · ?</u></span><span class="fs-mc"><b>20:30</b><span>Lande Rouge <em>/</em> Écume Club</span><u>? · ? · ?</u></span><span class="fs-mc"><b>17:30</b><span>Aurore Nord <em>/</em> Cap Salin</span><u>? · ? · ?</u></span><span class="fs-mc"><b>18:00</b><span>Les Mouettes <em>/</em> Rive Haute</span><u>? · ? · ?</u></span><span class="fs-mc"><b>18:45</b><span>Étoile Basse <em>/</em> Vallon VB</span><u>? · ? · ?</u></span><span class="fs-mc"><b>19:00</b><span>Port Clair <em>/</em> Mont Ardent</span><u>? · ? · ?</u></span></div></div><div class="fs-ligne d"><div class="fs-defil"><span class="fs-mc"><b>18:00</b><span>Les Mouettes <em>/</em> Rive Haute</span><u>? · ? · ?</u></span><span class="fs-mc"><b>18:45</b><span>Étoile Basse <em>/</em> Vallon VB</span><u>? · ? · ?</u></span><span class="fs-mc"><b>19:00</b><span>Port Clair <em>/</em> Mont Ardent</span><u>? · ? · ?</u></span><span class="fs-mc"><b>20:00</b><span>Sablier VB <em>/</em> Tour Vive</span><u>? · ? · ?</u></span><span class="fs-mc"><b>20:30</b><span>Lande Rouge <em>/</em> Écume Club</span><u>? · ? · ?</u></span><span class="fs-mc"><b>17:30</b><span>Aurore Nord <em>/</em> Cap Salin</span><u>? · ? · ?</u></span><span class="fs-mc"><b>18:00</b><span>Les Mouettes <em>/</em> Rive Haute</span><u>? · ? · ?</u></span><span class="fs-mc"><b>18:45</b><span>Étoile Basse <em>/</em> Vallon VB</span><u>? · ? · ?</u></span><span class="fs-mc"><b>19:00</b><span>Port Clair <em>/</em> Mont Ardent</span><u>? · ? · ?</u></span><span class="fs-mc"><b>20:00</b><span>Sablier VB <em>/</em> Tour Vive</span><u>? · ? · ?</u></span><span class="fs-mc"><b>20:30</b><span>Lande Rouge <em>/</em> Écume Club</span><u>? · ? · ?</u></span><span class="fs-mc"><b>17:30</b><span>Aurore Nord <em>/</em> Cap Salin</span><u>? · ? · ?</u></span></div></div>
+    </div>
+    <div class="fs-s2-txt">
+      <p class="etiquette fs-k">02 · Le besoin</p>
+      <h2 class="fs-titre2" id="fs-h2">Chaque match demande sa propre page.</h2>
+      <p class="fs-lede2">Pour chaque rencontre du jour, il faut ouvrir la page tête-à-tête, compter les derniers résultats de chaque équipe, puis recopier les chiffres au bon endroit du tableau. Sur une journée entière, ce travail se répète match après match.</p>
+      <p class="fs-ill fs-ill2">Illustration : équipes fictives</p>
+    </div>
+    <div class="fs-pages" id="fs-pages" aria-hidden="true"><div class="fs-pg" style="--k:0"><div class="fs-pg-b"><i></i><i></i><i></i><span>tête-à-tête · AUR · CAP</span></div><p class="fs-pg-t etiquette">Dernières rencontres</p><ul><li><span class="fs-pg-n" style="--w:72%"></span><b>3 – 1</b></li><li><span class="fs-pg-n" style="--w:58%"></span><b>3 – 0</b></li><li><span class="fs-pg-n" style="--w:66%"></span><b>2 – 3</b></li><li><span class="fs-pg-n" style="--w:50%"></span><b>3 – 2</b></li></ul></div><div class="fs-pg" style="--k:1"><div class="fs-pg-b"><i></i><i></i><i></i><span>tête-à-tête · MOU · RIV</span></div><p class="fs-pg-t etiquette">Dernières rencontres</p><ul><li><span class="fs-pg-n" style="--w:58%"></span><b>3 – 0</b></li><li><span class="fs-pg-n" style="--w:66%"></span><b>3 – 1</b></li><li><span class="fs-pg-n" style="--w:50%"></span><b>3 – 2</b></li><li><span class="fs-pg-n" style="--w:72%"></span><b>0 – 3</b></li></ul></div><div class="fs-pg" style="--k:2"><div class="fs-pg-b"><i></i><i></i><i></i><span>tête-à-tête · ETO · VAL</span></div><p class="fs-pg-t etiquette">Dernières rencontres</p><ul><li><span class="fs-pg-n" style="--w:66%"></span><b>1 – 3</b></li><li><span class="fs-pg-n" style="--w:50%"></span><b>3 – 2</b></li><li><span class="fs-pg-n" style="--w:72%"></span><b>3 – 0</b></li><li><span class="fs-pg-n" style="--w:58%"></span><b>3 – 1</b></li></ul></div><div class="fs-pg" style="--k:3"><div class="fs-pg-b"><i></i><i></i><i></i><span>tête-à-tête · POR · MON</span></div><p class="fs-pg-t etiquette">Dernières rencontres</p><ul><li><span class="fs-pg-n" style="--w:50%"></span><b>3 – 2</b></li><li><span class="fs-pg-n" style="--w:72%"></span><b>2 – 3</b></li><li><span class="fs-pg-n" style="--w:58%"></span><b>3 – 1</b></li><li><span class="fs-pg-n" style="--w:66%"></span><b>3 – 0</b></li></ul></div><div class="fs-pg" style="--k:4"><div class="fs-pg-b"><i></i><i></i><i></i><span>tête-à-tête · SAB · TOU</span></div><p class="fs-pg-t etiquette">Dernières rencontres</p><ul><li><span class="fs-pg-n" style="--w:72%"></span><b>3 – 0</b></li><li><span class="fs-pg-n" style="--w:58%"></span><b>3 – 0</b></li><li><span class="fs-pg-n" style="--w:66%"></span><b>1 – 3</b></li><li><span class="fs-pg-n" style="--w:50%"></span><b>3 – 2</b></li></ul></div></div>
+    <ol class="fs-onglets" id="fs-onglets" aria-hidden="true"><li class="fs-og" style="--k:0"><i></i><span>AUR · CAP</span></li><li class="fs-og" style="--k:1"><i></i><span>MOU · RIV</span></li><li class="fs-og" style="--k:2"><i></i><span>ETO · VAL</span></li><li class="fs-og" style="--k:3"><i></i><span>POR · MON</span></li><li class="fs-og" style="--k:4"><i></i><span>SAB · TOU</span></li><li class="fs-og" style="--k:5"><i></i><span>LAN · ECU</span></li><li class="fs-og" style="--k:6"><i></i><span>AUR · CAP</span></li><li class="fs-og" style="--k:7"><i></i><span>MOU · RIV</span></li></ol>
+  </div>
+</section>
+
+<!-- ====== 3. L'outil fonctionne ====== -->
+<section id="outil" class="pj-piste fs-s3" data-scene data-theme="sombre" aria-labelledby="fs-h3" aria-describedby="fs-desc3">
+  <p class="sr-only" id="fs-desc3">Scène illustrée, équipes et chiffres fictifs : un tableau d’affichage de stade à volets présente six matchs. Les volets s’ouvrent un à un et laissent voir l’heure et les deux équipes. Pour chaque match, des barres montrent combien de rencontres récentes de chaque équipe, et des confrontations directes, se sont terminées en 3, 4 ou 5 sets. Les six lignes de chiffres glissent ensuite dans une feuille de calcul. Le contenu de la feuille est aussi donné dans le tableau ci-dessous.</p>
+  <div class="pj-calque" id="fs-c3">
+    <div class="fs-monde fs-monde-v" aria-hidden="true"><div class="fs-ciel"></div><div class="fs-gazon"></div><i class="fs-fx fs-fx-g"></i><i class="fs-fx fs-fx-d"></i><div class="fs-mat fs-mat-g"><div class="fs-lampes"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><i class="fs-mast"></i></div><div class="fs-mat fs-mat-d"><div class="fs-lampes"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><i class="fs-mast"></i></div><div class="fs-gradins"><i class="fs-gr-g"></i><i class="fs-gr-d"></i></div></div>
+    <div class="fs-s3-in">
+      <div class="fs-tete">
+        <div class="fs-tete-g">
+          <p class="etiquette fs-k">03 · L’outil fonctionne</p>
+          <h2 class="fs-titre3" id="fs-h3">Du match à la feuille de calcul.</h2>
+        </div>
+        <p class="fs-horloge" id="fs-horloge" aria-hidden="true"><span class="etiquette">Minute</span><b id="fs-min">90</b><i>’</i></p>
+      </div>
+      <ol class="fs-pas" id="fs-pas">
+        <li class="fs-pa on"><span class="fs-pa-t"><b>1</b>Les matchs tombent</span><span class="fs-pa-d">Un navigateur sans fenêtre ouvre la page du jour et relève le pays, la ligue, les équipes et l’horaire.</span></li>
+        <li class="fs-pa on"><span class="fs-pa-t"><b>2</b>Les statistiques sortent</span><span class="fs-pa-d">La page tête-à-tête de chaque match est lue. En volley : combien de matchs ont fini en 3, 4 ou 5 sets.</span></li>
+        <li class="fs-pa on"><span class="fs-pa-t"><b>3</b>La feuille se remplit</span><span class="fs-pa-d">Les lignes arrivent dans Google Sheets : doublons retirés, tri par date, formules recalculées.</span></li>
+      </ol>
+      <div class="fs-pan" id="fs-pan">
+        <div class="fs-tab" id="fs-tab" aria-hidden="true">
+          <div class="fs-tab-bar"><span class="etiquette">Ligue fictive</span><span class="fs-tab-l etiquette"><i></i>Direct</span></div>
+          <div class="fs-tab-en etiquette"><span>Heure</span><span>Match</span><span class="fs-en-g"><em>Éq. A</em><em>Éq. B</em><em>Duel</em></span></div>
+          <ol class="fs-lgs" id="fs-lgs">
+          <li class="fs-lg" style="--k:0">
+            <span class="fs-h">17:30</span>
+            <span class="fs-eq"><b>Aurore Nord</b><b>Cap Salin</b></span>
+            <span class="fs-grs"><span class="fs-gr"><i style="--v:4"></i><i style="--v:3"></i><i style="--v:2"></i></span><span class="fs-gr"><i style="--v:2"></i><i style="--v:5"></i><i style="--v:3"></i></span><span class="fs-gr"><i style="--v:1"></i><i style="--v:2"></i><i style="--v:0"></i></span></span>
+          </li>
+          <li class="fs-lg" style="--k:1">
+            <span class="fs-h">18:00</span>
+            <span class="fs-eq"><b>Les Mouettes</b><b>Rive Haute</b></span>
+            <span class="fs-grs"><span class="fs-gr"><i style="--v:5"></i><i style="--v:2"></i><i style="--v:1"></i></span><span class="fs-gr"><i style="--v:3"></i><i style="--v:3"></i><i style="--v:2"></i></span><span class="fs-gr"><i style="--v:2"></i><i style="--v:0"></i><i style="--v:1"></i></span></span>
+          </li>
+          <li class="fs-lg" style="--k:2">
+            <span class="fs-h">18:45</span>
+            <span class="fs-eq"><b>Étoile Basse</b><b>Vallon VB</b></span>
+            <span class="fs-grs"><span class="fs-gr"><i style="--v:3"></i><i style="--v:4"></i><i style="--v:3"></i></span><span class="fs-gr"><i style="--v:6"></i><i style="--v:1"></i><i style="--v:1"></i></span><span class="fs-gr"><i style="--v:0"></i><i style="--v:2"></i><i style="--v:1"></i></span></span>
+          </li>
+          <li class="fs-lg" style="--k:3">
+            <span class="fs-h">19:00</span>
+            <span class="fs-eq"><b>Port Clair</b><b>Mont Ardent</b></span>
+            <span class="fs-grs"><span class="fs-gr"><i style="--v:2"></i><i style="--v:5"></i><i style="--v:2"></i></span><span class="fs-gr"><i style="--v:4"></i><i style="--v:2"></i><i style="--v:2"></i></span><span class="fs-gr"><i style="--v:1"></i><i style="--v:1"></i><i style="--v:1"></i></span></span>
+          </li>
+          <li class="fs-lg" style="--k:4">
+            <span class="fs-h">20:00</span>
+            <span class="fs-eq"><b>Sablier VB</b><b>Tour Vive</b></span>
+            <span class="fs-grs"><span class="fs-gr"><i style="--v:4"></i><i style="--v:2"></i><i style="--v:3"></i></span><span class="fs-gr"><i style="--v:3"></i><i style="--v:4"></i><i style="--v:1"></i></span><span class="fs-gr"><i style="--v:2"></i><i style="--v:1"></i><i style="--v:0"></i></span></span>
+          </li>
+          <li class="fs-lg" style="--k:5">
+            <span class="fs-h">20:30</span>
+            <span class="fs-eq"><b>Lande Rouge</b><b>Écume Club</b></span>
+            <span class="fs-grs"><span class="fs-gr"><i style="--v:3"></i><i style="--v:3"></i><i style="--v:2"></i></span><span class="fs-gr"><i style="--v:5"></i><i style="--v:2"></i><i style="--v:1"></i></span><span class="fs-gr"><i style="--v:1"></i><i style="--v:0"></i><i style="--v:2"></i></span></span>
+          </li>
+          </ol>
+          <i class="fs-scan" id="fs-scan"></i>
+          <div class="fs-tab-pied etiquette"><span>Sets : 3 · 4 · 5</span><span>Volley</span></div>
+          <i class="pj-coin c1"></i><i class="pj-coin c2"></i><i class="pj-coin c3"></i><i class="pj-coin c4"></i>
+        </div>
+        <div class="fs-feu" id="fs-feu">
+          <div class="fs-feu-bar"><span class="fs-fx-b etiquette">fx</span><span class="etiquette">Feuille · illustration</span></div>
+          <table class="fs-feuille" id="fs-feuille">
+            <caption class="sr-only">Illustration : feuille de calcul fictive, un match par ligne, avec l’heure, les deux équipes et le nombre de matchs terminés en 3, 4 ou 5 sets pour chaque équipe et pour leurs confrontations directes.</caption>
+            <colgroup><col class="c-r"><col class="c-h"><col class="c-e"><col class="c-e"><col class="c-n"><col class="c-n"><col class="c-n"><col class="c-n"><col class="c-n"><col class="c-n"><col class="c-n"><col class="c-n"><col class="c-n"></colgroup>
+            <thead>
+              <tr class="fs-lettres" aria-hidden="true"><th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th><th>G</th><th>H</th><th>I</th><th>J</th><th>K</th><th>L</th></tr>
+              <tr class="fs-gr1"><th></th><th scope="col" rowspan="2">Heure</th><th scope="colgroup" colspan="2" rowspan="2">Match</th><th scope="colgroup" colspan="3"><span aria-hidden="true">Éq. A</span><span class="sr-only">Équipe A</span></th><th scope="colgroup" colspan="3"><span aria-hidden="true">Éq. B</span><span class="sr-only">Équipe B</span></th><th scope="colgroup" colspan="3"><span aria-hidden="true">Duel</span><span class="sr-only">Face à face</span></th></tr>
+              <tr class="fs-gr2"><th></th><th scope="col"><span class="sr-only">Matchs en </span>3<span class="sr-only"> sets</span></th><th scope="col"><span class="sr-only">Matchs en </span>4<span class="sr-only"> sets</span></th><th scope="col"><span class="sr-only">Matchs en </span>5<span class="sr-only"> sets</span></th><th scope="col"><span class="sr-only">Matchs en </span>3<span class="sr-only"> sets</span></th><th scope="col"><span class="sr-only">Matchs en </span>4<span class="sr-only"> sets</span></th><th scope="col"><span class="sr-only">Matchs en </span>5<span class="sr-only"> sets</span></th><th scope="col"><span class="sr-only">Matchs en </span>3<span class="sr-only"> sets</span></th><th scope="col"><span class="sr-only">Matchs en </span>4<span class="sr-only"> sets</span></th><th scope="col"><span class="sr-only">Matchs en </span>5<span class="sr-only"> sets</span></th></tr>
+            </thead>
+            <tbody>
+            <tr style="--k:0"><th scope="row">2</th><td class="h">17:30</td><td class="e"><span aria-hidden="true">AUR</span><span class="sr-only">Aurore Nord</span></td><td class="e"><span aria-hidden="true">CAP</span><span class="sr-only">Cap Salin</span></td><td class="n">4</td><td class="n">3</td><td class="n">2</td><td class="n">2</td><td class="n">5</td><td class="n">3</td><td class="n">1</td><td class="n">2</td><td class="n">0</td></tr>
+            <tr style="--k:1"><th scope="row">3</th><td class="h">18:00</td><td class="e"><span aria-hidden="true">MOU</span><span class="sr-only">Les Mouettes</span></td><td class="e"><span aria-hidden="true">RIV</span><span class="sr-only">Rive Haute</span></td><td class="n">5</td><td class="n">2</td><td class="n">1</td><td class="n">3</td><td class="n">3</td><td class="n">2</td><td class="n">2</td><td class="n">0</td><td class="n">1</td></tr>
+            <tr style="--k:2"><th scope="row">4</th><td class="h">18:45</td><td class="e"><span aria-hidden="true">ETO</span><span class="sr-only">Étoile Basse</span></td><td class="e"><span aria-hidden="true">VAL</span><span class="sr-only">Vallon VB</span></td><td class="n">3</td><td class="n">4</td><td class="n">3</td><td class="n">6</td><td class="n">1</td><td class="n">1</td><td class="n">0</td><td class="n">2</td><td class="n">1</td></tr>
+            <tr style="--k:3"><th scope="row">5</th><td class="h">19:00</td><td class="e"><span aria-hidden="true">POR</span><span class="sr-only">Port Clair</span></td><td class="e"><span aria-hidden="true">MON</span><span class="sr-only">Mont Ardent</span></td><td class="n">2</td><td class="n">5</td><td class="n">2</td><td class="n">4</td><td class="n">2</td><td class="n">2</td><td class="n">1</td><td class="n">1</td><td class="n">1</td></tr>
+            <tr style="--k:4"><th scope="row">6</th><td class="h">20:00</td><td class="e"><span aria-hidden="true">SAB</span><span class="sr-only">Sablier VB</span></td><td class="e"><span aria-hidden="true">TOU</span><span class="sr-only">Tour Vive</span></td><td class="n">4</td><td class="n">2</td><td class="n">3</td><td class="n">3</td><td class="n">4</td><td class="n">1</td><td class="n">2</td><td class="n">1</td><td class="n">0</td></tr>
+            <tr style="--k:5"><th scope="row">7</th><td class="h">20:30</td><td class="e"><span aria-hidden="true">LAN</span><span class="sr-only">Lande Rouge</span></td><td class="e"><span aria-hidden="true">ECU</span><span class="sr-only">Écume Club</span></td><td class="n">3</td><td class="n">3</td><td class="n">2</td><td class="n">5</td><td class="n">2</td><td class="n">1</td><td class="n">1</td><td class="n">0</td><td class="n">2</td></tr>
+            </tbody>
+          </table>
+          <p class="fs-feu-pied etiquette"><span class="fs-onglet-f">Volley</span><span>Écrit sans doublon</span></p>
+        </div>
+        <div class="fs-vols" id="fs-vols" aria-hidden="true"><i class="fs-vol" style="--k:0"><i style="--v:4"></i><i style="--v:3"></i><i style="--v:2"></i><i style="--v:2"></i><i style="--v:5"></i><i style="--v:3"></i><i style="--v:1"></i><i style="--v:2"></i><i style="--v:0"></i></i><i class="fs-vol" style="--k:1"><i style="--v:5"></i><i style="--v:2"></i><i style="--v:1"></i><i style="--v:3"></i><i style="--v:3"></i><i style="--v:2"></i><i style="--v:2"></i><i style="--v:0"></i><i style="--v:1"></i></i><i class="fs-vol" style="--k:2"><i style="--v:3"></i><i style="--v:4"></i><i style="--v:3"></i><i style="--v:6"></i><i style="--v:1"></i><i style="--v:1"></i><i style="--v:0"></i><i style="--v:2"></i><i style="--v:1"></i></i><i class="fs-vol" style="--k:3"><i style="--v:2"></i><i style="--v:5"></i><i style="--v:2"></i><i style="--v:4"></i><i style="--v:2"></i><i style="--v:2"></i><i style="--v:1"></i><i style="--v:1"></i><i style="--v:1"></i></i><i class="fs-vol" style="--k:4"><i style="--v:4"></i><i style="--v:2"></i><i style="--v:3"></i><i style="--v:3"></i><i style="--v:4"></i><i style="--v:1"></i><i style="--v:2"></i><i style="--v:1"></i><i style="--v:0"></i></i><i class="fs-vol" style="--k:5"><i style="--v:3"></i><i style="--v:3"></i><i style="--v:2"></i><i style="--v:5"></i><i style="--v:2"></i><i style="--v:1"></i><i style="--v:1"></i><i style="--v:0"></i><i style="--v:2"></i></i></div>
+      </div>
+      <p class="fs-ill fs-ill3 etiquette"><i class="fs-led" aria-hidden="true"></i>Illustration : équipes et chiffres fictifs</p>
+    </div>
+  </div>
+</section>
+
+<!-- ====== 4. Ce qui a été livré ====== -->
+<section id="livre" class="fs-s4 m-grain" data-scene data-theme="papier" aria-labelledby="fs-h4">
+  <div class="fs-formule" aria-hidden="true"><span class="fs-fx-c">fx</span><span class="etiquette">Livré : un outil, du match à la feuille</span><span class="fs-formule-b" id="fs-formule-b"></span></div>
+  <i class="fs-quad" aria-hidden="true"></i>
+  <div class="fs-s4-in">
+    <div class="fs-s4-tete">
+      <div>
+        <p class="etiquette fs-k4">04 · Ce qui a été livré</p>
+        <h2 class="fs-t4" id="fs-h4">Un outil, de la page du match à la ligne de la feuille.</h2>
+      </div>
+      <div class="fs-bloc fs-bloc-statut" id="fs-statut">
+        <h3 class="etiquette"><i class="fs-led fs-led-arret" aria-hidden="true"></i>Statut</h3>
+        <p><strong>Service arrêté en avril 2026.</strong> L’outil tournait sur un serveur loué, chaque jour. Cet hébergement n’est plus disponible depuis le 18 avril 2026. Le code reste public.</p>
+      </div>
+    </div>
+    <ol class="fs-chaine" id="fs-chaine">
+      <li class="fs-st" style="--k:0"><span class="fs-st-n" aria-hidden="true">01</span><span class="fs-st-i"><svg viewBox="0 0 28 28" aria-hidden="true" focusable="false"><rect x="3" y="5" width="22" height="18" rx="2"/><path d="M3 10h22M7 7.5h.01M10.5 7.5h.01"/></svg></span><h3>Navigateur sans fenêtre</h3><p>Playwright pilote Chromium sur Flashscore.fr, avec des pauses et plusieurs essais par page.</p></li>
+      <li class="fs-st" style="--k:1"><span class="fs-st-n" aria-hidden="true">02</span><span class="fs-st-i"><svg viewBox="0 0 28 28" aria-hidden="true" focusable="false"><rect x="4" y="6" width="20" height="18" rx="2"/><path d="M4 11h20M9 4v4M19 4v4M9 16h4M9 20h8"/></svg></span><h3>Matchs du jour</h3><p>Pays, ligue, équipes et horaires, puis les classements pour donner un rang à chaque équipe.</p></li>
+      <li class="fs-st" style="--k:2"><span class="fs-st-n" aria-hidden="true">03</span><span class="fs-st-i"><svg viewBox="0 0 28 28" aria-hidden="true" focusable="false"><circle cx="9" cy="14" r="4.5"/><circle cx="19" cy="14" r="4.5"/><path d="M13.5 14h1"/></svg></span><h3>Tête-à-tête</h3><p>Pour chaque match, les résultats récents de chaque équipe et leurs confrontations directes.</p></li>
+      <li class="fs-st" style="--k:3"><span class="fs-st-n" aria-hidden="true">04</span><span class="fs-st-i"><svg viewBox="0 0 28 28" aria-hidden="true" focusable="false"><path d="M5 23V5M5 23h19"/><rect x="9" y="14" width="3.5" height="9"/><rect x="15" y="9" width="3.5" height="14"/><rect x="21" y="12" width="3" height="11"/></svg></span><h3>Statistiques par sport</h3><p>Volley, hockey et football, chacun avec sa propre règle de calcul.</p></li>
+      <li class="fs-st" style="--k:4"><span class="fs-st-n" aria-hidden="true">05</span><span class="fs-st-i"><svg viewBox="0 0 28 28" aria-hidden="true" focusable="false"><rect x="4" y="4" width="20" height="20" rx="1.5"/><path d="M4 10h20M4 16h20M11 4v20"/></svg></span><h3>Google Sheets</h3><p>Écriture dans les bonnes colonnes, doublons retirés, tri par date et formules.</p></li>
+    </ol>
+    <div class="fs-bas">
+      <div class="fs-bloc">
+        <h3 class="etiquette">Ce que chaque sport mesure</h3>
+        <dl class="fs-sports">
+          <div><dt>Volley</dt><dd>Matchs terminés en 3, 4 ou 5 sets</dd></div>
+          <div><dt>Hockey</dt><dd>Buts totaux des 15 derniers matchs de chaque équipe</dd></div>
+          <div><dt>Football</dt><dd>Buts totaux des 20 derniers matchs de chaque équipe</dd></div>
+        </dl>
+      </div>
+      <div class="fs-bloc">
+        <h3 class="etiquette">Pour tourner seul</h3>
+        <ul class="fs-gardes">
+          <li>3 essais par chargement de page, 90 secondes au plus par match</li>
+          <li>Pause de 90 secondes tous les 30 matchs</li>
+          <li>Sauvegarde partielle tous les 25 matchs</li>
+          <li>Docker, planificateur quotidien, analyse du code, tests et déploiement automatiques</li>
+        </ul>
+      </div>
+    </div>
+    <ul class="fs-tags" aria-label="Technologies"><li>Python</li><li>Playwright</li><li>Google Sheets API</li><li>Docker</li><li>GitHub Actions</li><li>pytest</li></ul>
+  </div>
+</section>
+
+<!-- ====== 5. La suite ====== -->
+<section id="suite" class="pj-fin fs-s5" data-scene data-theme="papier" aria-labelledby="fs-h5">
+  <div class="fs-s5-in">
+    <p class="etiquette fs-k5">05 · La suite</p>
+    <h2 class="fs-t5" id="fs-h5"><span class="ln"><span>Des données</span></span> <span class="ln"><span>à collecter</span></span> <span class="ln"><span>chaque jour&nbsp;?</span></span></h2>
+    <p class="fs-d5">Parlons-en : 30 minutes, en visio, sans engagement. Choisissez un créneau sur Calendly.</p>
+    <div class="fs-btns">
+      <a class="btn fs-reserver" href="https://calendly.com/chatoui-wael" target="_blank" rel="noopener noreferrer"><svg class="fs-cal" viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="4" width="15" height="13" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M2.5 8.2h15M6.5 2.5v3M13.5 2.5v3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Réserver un appel<span class="sr-only"> (nouvel onglet)</span></a>
+      <div class="fs-voir-w"><a class="btn btn-ligne fs-voir" href="https://github.com/wael-chatoui/flashscore-scraper" target="_blank" rel="noopener noreferrer">Voir le code sur GitHub <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5l7-7M3.5 2.5h6v6" fill="none" stroke="currentColor" stroke-width="1.3"/></svg><span class="sr-only"> (nouvel onglet)</span></a>
+      <p class="fs-fine etiquette">Code public · service arrêté en avril 2026.</p></div>
+    </div>
+    <div class="fs-fin" aria-hidden="true">
+      <p class="fs-fin-m"><span class="etiquette">Fin du match</span><b>90<i>’</i></b></p>
+      <div class="fs-fin-t"><span class="fs-tu" style="--i:0"><span>F</span></span><span class="fs-tu" style="--i:1"><span>I</span></span><span class="fs-tu" style="--i:2"><span>N</span></span></div>
+    </div>
+  </div>
+  <a class="pj-suivant fs-suivant" href="../notifai/index.html" data-vers="droite" data-projet="notifai"><span class="pj-suivant-t"><span class="etiquette">Projet suivant</span><strong>Notifai</strong></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-5-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
+</section>
+
+</main>
+
+<script src="../../socle.js"></script>
+<script src="../projet.js"></script>
+<script src="flashscore.js"></script>
+</body>
+</html>

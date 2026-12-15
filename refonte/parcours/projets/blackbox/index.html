@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="fr" data-page="projet" data-projet="blackbox">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#05080d">
+<title>AI Call / Blackbox : un assistant vocal qui lit l’écran | Wael Chatoui</title>
+<meta name="description" content="AI Call / Blackbox : un assistant vocal en Python. Vous posez une question à voix haute, il capture l’écran, l’analyse avec une IA et répond à voix haute. Prototype en pause, code public.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2305080d'/%3E%3Cpath d='M8 13v6M12 9v14M16 6v20M20 10v12M24 13v6' stroke='%237fd0ff' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&amp;family=Martian+Mono:wght@400;500;600&amp;family=Schibsted+Grotesk:wght@400;500;600;700&amp;display=swap">
+<script>document.documentElement.classList.add('js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!/[?&]flat/.test(location.search))document.documentElement.classList.add('pj-pin')</script>
+<script src="../transition.js"></script>
+<link rel="expect" href="#bb-verre" blocking="render">
+<link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="../transition.css">
+<link rel="stylesheet" href="../projet.css">
+<link rel="stylesheet" href="blackbox.css">
+</head>
+<body class="pj bb">
+<a class="skip" href="#contenu">Aller au contenu</a>
+
+<header class="barre pj-barre" id="barre" data-theme="sombre">
+  <div class="barre-in">
+    <a class="pj-retour" href="../../index.html#project-blackbox" data-vers="gauche"><svg viewBox="0 0 18 18" aria-hidden="true" focusable="false"><path d="M16 9H3m5-5L3 9l5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>Réalisations</span></a>
+    <a class="marque pj-marque" href="../../index.html" data-vers="gauche" aria-label="Wael Chatoui, retour à l’accueil"><span class="marque-nom">Wael Chatoui</span></a>
+    <nav class="repere" id="repere" aria-label="Les cinq scènes de la présentation">
+      <a href="#ouverture"><span class="rp-n">Ouverture</span><i class="rp-led" aria-hidden="true"></i><span class="rp-t" aria-hidden="true">Ouverture</span></a>
+      <a href="#besoin"><span class="rp-n">Le besoin</span><i class="rp-led" aria-hidden="true"></i><span class="rp-t" aria-hidden="true">Le besoin</span></a>
+      <a href="#outil"><span class="rp-n">L’outil fonctionne</span><i class="rp-led" aria-hidden="true"></i><span class="rp-t" aria-hidden="true">L’outil fonctionne</span></a>
+      <a href="#livre"><span class="rp-n">Ce qui a été livré</span><i class="rp-led" aria-hidden="true"></i><span class="rp-t" aria-hidden="true">Ce qui a été livré</span></a>
+      <a href="#suite"><span class="rp-n">La suite</span><i class="rp-led" aria-hidden="true"></i><span class="rp-t" aria-hidden="true">La suite</span></a>
+    </nav>
+    <a class="barre-cta" href="https://calendly.com/chatoui-wael" target="_blank" rel="noopener noreferrer">Réserver <span class="cta-suite">un appel</span><span class="sr-only"> (nouvel onglet)</span></a>
+  </div>
+</header>
+
+<main id="contenu">
+
+<!-- ====== MONDE : scènes 1 à 3, un seul bureau (le décor et l’écran restent collants derrière les textes) ====== -->
+<div class="bb-monde" id="bb-monde">
+  <div class="bb-fixe" id="bb-fixe" aria-hidden="true">
+    <div class="bb-mur"></div>
+    <svg class="bb-fenetre" viewBox="0 0 300 340" focusable="false"><defs><linearGradient id="bb-ciel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a1226"/><stop offset=".6" stop-color="#16264a"/><stop offset="1" stop-color="#22345f"/></linearGradient></defs><rect x="4" y="4" width="292" height="332" rx="3" fill="#0d141f" stroke="#26364b" stroke-width="2"/><rect x="16" y="16" width="268" height="308" fill="url(#bb-ciel)"/><rect x="16.0" y="222.6" width="24.2" height="101.4" fill="#0b1324"/><rect x="28.0" y="226.6" width="4" height="6" fill="#7fd0ff" opacity="0.87"/><rect x="19.0" y="240.6" width="4" height="6" fill="#7fd0ff" opacity="0.50"/><rect x="28.0" y="240.6" width="4" height="6" fill="#7fd0ff" opacity="0.59"/><rect x="19.0" y="310.6" width="4" height="6" fill="#7fd0ff" opacity="0.84"/><rect x="28.0" y="310.6" width="4" height="6" fill="#ffcf8a" opacity="0.51"/><rect x="44.6" y="209.8" width="19.3" height="114.2" fill="#0b1324"/><rect x="47.6" y="241.8" width="4" height="6" fill="#ffcf8a" opacity="0.84"/><rect x="56.6" y="241.8" width="4" height="6" fill="#ffcf8a" opacity="0.88"/><rect x="47.6" y="255.8" width="4" height="6" fill="#ffcf8a" opacity="0.89"/><rect x="47.6" y="283.8" width="4" height="6" fill="#ffcf8a" opacity="0.75"/><rect x="56.6" y="297.8" width="4" height="6" fill="#ffcf8a" opacity="0.68"/><rect x="47.6" y="311.8" width="4" height="6" fill="#7fd0ff" opacity="0.52"/><rect x="56.6" y="311.8" width="4" height="6" fill="#ffcf8a" opacity="0.65"/><rect x="68.2" y="114.8" width="25.3" height="209.2" fill="#0b1324"/><rect x="71.2" y="118.8" width="4" height="6" fill="#ffcf8a" opacity="0.47"/><rect x="71.2" y="132.8" width="4" height="6" fill="#ffcf8a" opacity="0.82"/><rect x="71.2" y="146.8" width="4" height="6" fill="#ffcf8a" opacity="0.55"/><rect x="80.2" y="160.8" width="4" height="6" fill="#ffcf8a" opacity="0.80"/><rect x="80.2" y="174.8" width="4" height="6" fill="#ffcf8a" opacity="0.63"/><rect x="71.2" y="202.8" width="4" height="6" fill="#7fd0ff" opacity="0.73"/><rect x="80.2" y="216.8" width="4" height="6" fill="#ffcf8a" opacity="0.64"/><rect x="71.2" y="230.8" width="4" height="6" fill="#ffcf8a" opacity="0.90"/><rect x="80.2" y="258.8" width="4" height="6" fill="#ffcf8a" opacity="0.68"/><rect x="71.2" y="272.8" width="4" height="6" fill="#ffcf8a" opacity="0.61"/><rect x="80.2" y="272.8" width="4" height="6" fill="#ffcf8a" opacity="0.78"/><rect x="97.7" y="147.7" width="20.6" height="176.3" fill="#0b1324"/><rect x="100.7" y="165.7" width="4" height="6" fill="#ffcf8a" opacity="0.63"/><rect x="109.7" y="165.7" width="4" height="6" fill="#ffcf8a" opacity="0.48"/><rect x="100.7" y="179.7" width="4" height="6" fill="#ffcf8a" opacity="0.91"/><rect x="100.7" y="235.7" width="4" height="6" fill="#ffcf8a" opacity="0.69"/><rect x="100.7" y="249.7" width="4" height="6" fill="#ffcf8a" opacity="0.71"/><rect x="109.7" y="277.7" width="4" height="6" fill="#ffcf8a" opacity="0.70"/><rect x="123.2" y="251.3" width="24.6" height="72.7" fill="#0b1324"/><rect x="135.2" y="269.3" width="4" height="6" fill="#ffcf8a" opacity="0.49"/><rect x="135.2" y="283.3" width="4" height="6" fill="#7fd0ff" opacity="0.93"/><rect x="135.2" y="297.3" width="4" height="6" fill="#7fd0ff" opacity="0.87"/><rect x="126.2" y="311.3" width="4" height="6" fill="#ffcf8a" opacity="0.59"/><rect x="150.3" y="241.3" width="31.2" height="82.7" fill="#0b1324"/><rect x="153.3" y="259.3" width="4" height="6" fill="#7fd0ff" opacity="0.48"/><rect x="162.3" y="259.3" width="4" height="6" fill="#7fd0ff" opacity="0.72"/><rect x="171.3" y="259.3" width="4" height="6" fill="#ffcf8a" opacity="0.46"/><rect x="153.3" y="273.3" width="4" height="6" fill="#ffcf8a" opacity="0.53"/><rect x="162.3" y="273.3" width="4" height="6" fill="#ffcf8a" opacity="0.62"/><rect x="171.3" y="273.3" width="4" height="6" fill="#ffcf8a" opacity="0.77"/><rect x="162.3" y="287.3" width="4" height="6" fill="#ffcf8a" opacity="0.80"/><rect x="162.3" y="301.3" width="4" height="6" fill="#ffcf8a" opacity="0.86"/><rect x="171.3" y="301.3" width="4" height="6" fill="#ffcf8a" opacity="0.46"/><rect x="186.1" y="186.9" width="33.0" height="137.1" fill="#0b1324"/><rect x="207.1" y="218.9" width="4" height="6" fill="#ffcf8a" opacity="0.92"/><rect x="189.1" y="232.9" width="4" height="6" fill="#ffcf8a" opacity="0.80"/><rect x="198.1" y="246.9" width="4" height="6" fill="#ffcf8a" opacity="0.95"/><rect x="207.1" y="260.9" width="4" height="6" fill="#ffcf8a" opacity="0.69"/><rect x="189.1" y="302.9" width="4" height="6" fill="#ffcf8a" opacity="0.77"/><rect x="198.1" y="302.9" width="4" height="6" fill="#7fd0ff" opacity="0.46"/><rect x="224.4" y="143.5" width="24.1" height="180.5" fill="#0b1324"/><rect x="227.4" y="147.5" width="4" height="6" fill="#7fd0ff" opacity="0.79"/><rect x="227.4" y="161.5" width="4" height="6" fill="#ffcf8a" opacity="0.68"/><rect x="227.4" y="175.5" width="4" height="6" fill="#ffcf8a" opacity="0.72"/><rect x="227.4" y="203.5" width="4" height="6" fill="#ffcf8a" opacity="0.94"/><rect x="227.4" y="217.5" width="4" height="6" fill="#7fd0ff" opacity="0.73"/><rect x="227.4" y="259.5" width="4" height="6" fill="#ffcf8a" opacity="0.87"/><rect x="236.4" y="273.5" width="4" height="6" fill="#7fd0ff" opacity="0.51"/><rect x="250.6" y="116.3" width="41.1" height="207.7" fill="#0b1324"/><rect x="262.6" y="134.3" width="4" height="6" fill="#ffcf8a" opacity="0.52"/><rect x="271.6" y="134.3" width="4" height="6" fill="#ffcf8a" opacity="0.64"/><rect x="262.6" y="162.3" width="4" height="6" fill="#7fd0ff" opacity="0.60"/><rect x="271.6" y="162.3" width="4" height="6" fill="#ffcf8a" opacity="0.54"/><rect x="271.6" y="190.3" width="4" height="6" fill="#ffcf8a" opacity="0.55"/><rect x="253.6" y="204.3" width="4" height="6" fill="#ffcf8a" opacity="0.67"/><rect x="271.6" y="204.3" width="4" height="6" fill="#7fd0ff" opacity="0.69"/><rect x="280.6" y="218.3" width="4" height="6" fill="#7fd0ff" opacity="0.89"/><rect x="280.6" y="232.3" width="4" height="6" fill="#ffcf8a" opacity="0.70"/><rect x="253.6" y="246.3" width="4" height="6" fill="#ffcf8a" opacity="0.56"/><rect x="271.6" y="260.3" width="4" height="6" fill="#ffcf8a" opacity="0.85"/><rect x="280.6" y="260.3" width="4" height="6" fill="#7fd0ff" opacity="0.73"/><rect x="280.6" y="274.3" width="4" height="6" fill="#7fd0ff" opacity="0.90"/><rect x="253.6" y="288.3" width="4" height="6" fill="#ffcf8a" opacity="0.85"/><rect x="262.6" y="302.3" width="4" height="6" fill="#ffcf8a" opacity="0.82"/><rect x="271.6" y="302.3" width="4" height="6" fill="#ffcf8a" opacity="0.86"/><rect x="12" y="16" width="276" height="7" fill="#101a29"/><rect x="12" y="16" width="276" height="1.4" fill="#2c4160"/><rect x="12" y="22" width="276" height="1" fill="#05080d" opacity=".7"/><rect x="12" y="27" width="276" height="7" fill="#101a29"/><rect x="12" y="27" width="276" height="1.4" fill="#2c4160"/><rect x="12" y="33" width="276" height="1" fill="#05080d" opacity=".7"/><rect x="12" y="38" width="276" height="7" fill="#101a29"/><rect x="12" y="38" width="276" height="1.4" fill="#2c4160"/><rect x="12" y="44" width="276" height="1" fill="#05080d" opacity=".7"/><rect x="12" y="49" width="276" height="7" fill="#101a29"/><rect x="12" y="49" width="276" height="1.4" fill="#2c4160"/><rect x="12" y="55" width="276" height="1" fill="#05080d" opacity=".7"/><rect x="12" y="60" width="276" height="7" fill="#101a29"/><rect x="12" y="60" width="276" height="1.4" fill="#2c4160"/><rect x="12" y="66" width="276" height="1" fill="#05080d" opacity=".7"/><rect x="12" y="71" width="276" height="7" fill="#101a29"/><rect x="12" y="71" width="276" height="1.4" fill="#2c4160"/><rect x="12" y="77" width="276" height="1" fill="#05080d" opacity=".7"/><rect x="12" y="82" width="276" height="7" fill="#101a29"/><rect x="12" y="82" width="276" height="1.4" fill="#2c4160"/><rect x="12" y="88" width="276" height="1" fill="#05080d" opacity=".7"/><rect x="12" y="93" width="276" height="7" fill="#101a29"/><rect x="12" y="93" width="276" height="1.4" fill="#2c4160"/><rect x="12" y="99" width="276" height="1" fill="#05080d" opacity=".7"/><rect x="12" y="104" width="276" height="7" fill="#101a29"/><rect x="12" y="104" width="276" height="1.4" fill="#2c4160"/><rect x="12" y="110" width="276" height="1" fill="#05080d" opacity=".7"/><rect x="12" y="8" width="276" height="10" rx="2" fill="#18263a"/><path d="M270 118V250" stroke="#46566e" stroke-width="1.6"/><circle cx="270" cy="254" r="4" fill="#5d6e85"/><path d="M150 16V324" stroke="#0d141f" stroke-width="5"/></svg>
+    <svg class="bb-etagere" viewBox="0 0 300 270" focusable="false"><rect x="14.0" y="16.2" width="21.1" height="93.8" rx="1.5" fill="#244a5d"/><rect x="16.0" y="24.2" width="17.1" height="2" fill="#7fd0ff" opacity=".25"/><rect x="60.7" y="27.9" width="12.4" height="82.1" rx="1.5" fill="#244a5d"/><rect x="62.7" y="35.9" width="8.4" height="2" fill="#7fd0ff" opacity=".25"/><rect x="74.7" y="31.0" width="10.5" height="79.0" rx="1.5" fill="#1b2c44"/><rect x="76.7" y="39.0" width="6.5" height="2" fill="#7fd0ff" opacity=".25"/><rect x="86.8" y="26.2" width="13.6" height="83.8" rx="1.5" fill="#3a2f2a"/><rect x="88.8" y="34.2" width="9.6" height="2" fill="#7fd0ff" opacity=".25"/><rect x="102.0" y="41.0" width="23.2" height="69.0" rx="1.5" fill="#244a5d"/><rect x="104.0" y="49.0" width="19.2" height="2" fill="#7fd0ff" opacity=".25"/><rect x="126.9" y="4.5" width="15.2" height="105.5" rx="1.5" fill="#1b2c44"/><rect x="128.9" y="12.5" width="11.2" height="2" fill="#7fd0ff" opacity=".25"/><rect x="143.7" y="40.2" width="18.2" height="69.8" rx="1.5" fill="#122033"/><rect x="145.7" y="48.2" width="14.2" height="2" fill="#7fd0ff" opacity=".25"/><rect x="163.5" y="41.8" width="14.7" height="68.2" rx="1.5" fill="#2a3550"/><rect x="165.5" y="49.8" width="10.7" height="2" fill="#7fd0ff" opacity=".25"/><rect x="6" y="110" width="288" height="8" rx="2" fill="#1d2a3b"/><rect x="6" y="110" width="288" height="1.6" fill="#3b5069"/><rect x="14.0" y="151.0" width="15.5" height="79.0" rx="1.5" fill="#16263d"/><rect x="16.0" y="159.0" width="11.5" height="2" fill="#7fd0ff" opacity=".25"/><rect x="31.1" y="176.0" width="11.2" height="54.0" rx="1.5" fill="#122033"/><rect x="33.1" y="184.0" width="7.2" height="2" fill="#7fd0ff" opacity=".25"/><rect x="43.9" y="181.6" width="10.7" height="48.4" rx="1.5" fill="#2a3550"/><rect x="45.9" y="189.6" width="6.7" height="2" fill="#7fd0ff" opacity=".25"/><rect x="56.2" y="146.4" width="16.3" height="83.6" rx="1.5" fill="#1b2c44"/><rect x="58.2" y="154.4" width="12.3" height="2" fill="#7fd0ff" opacity=".25"/><rect x="74.2" y="125.4" width="14.5" height="104.6" rx="1.5" fill="#1d3a52"/><rect x="76.2" y="133.4" width="10.5" height="2" fill="#7fd0ff" opacity=".25"/><rect x="90.3" y="167.8" width="19.8" height="62.2" rx="1.5" fill="#4b3a2c"/><rect x="92.3" y="175.8" width="15.8" height="2" fill="#7fd0ff" opacity=".25"/><rect x="111.6" y="171.6" width="14.2" height="58.4" rx="1.5" fill="#3a2f2a"/><rect x="113.6" y="179.6" width="10.2" height="2" fill="#7fd0ff" opacity=".25"/><rect x="127.4" y="135.5" width="17.5" height="94.5" rx="1.5" fill="#244a5d"/><rect x="129.4" y="143.5" width="13.5" height="2" fill="#7fd0ff" opacity=".25"/><rect x="146.5" y="137.5" width="11.9" height="92.5" rx="1.5" fill="#3a2f2a"/><rect x="148.5" y="145.5" width="7.9" height="2" fill="#7fd0ff" opacity=".25"/><rect x="160.1" y="157.2" width="18.5" height="72.8" rx="1.5" fill="#244a5d"/><rect x="162.1" y="165.2" width="14.5" height="2" fill="#7fd0ff" opacity=".25"/><rect x="180.2" y="158.9" width="14.2" height="71.1" rx="1.5" fill="#2a3550"/><rect x="182.2" y="166.9" width="10.2" height="2" fill="#7fd0ff" opacity=".25"/><rect x="195.9" y="147.9" width="23.4" height="82.1" rx="1.5" fill="#244a5d"/><rect x="197.9" y="155.9" width="19.4" height="2" fill="#7fd0ff" opacity=".25"/><rect x="220.9" y="151.7" width="21.2" height="78.3" rx="1.5" fill="#4b3a2c"/><rect x="222.9" y="159.7" width="17.2" height="2" fill="#7fd0ff" opacity=".25"/><rect x="243.8" y="181.3" width="19.0" height="48.7" rx="1.5" fill="#16263d"/><rect x="245.8" y="189.3" width="15.0" height="2" fill="#7fd0ff" opacity=".25"/><rect x="264.3" y="153.3" width="18.3" height="76.7" rx="1.5" fill="#16263d"/><rect x="266.3" y="161.3" width="14.3" height="2" fill="#7fd0ff" opacity=".25"/><rect x="6" y="230" width="288" height="8" rx="2" fill="#1d2a3b"/><rect x="6" y="230" width="288" height="1.6" fill="#3b5069"/><rect x="198" y="70" width="64" height="40" rx="5" fill="#0a0f16" stroke="#2b3b52" stroke-width="1.4"/><text class="hr" x="230" y="96" text-anchor="middle">23:12</text><path d="M6 0V270M294 0V270" stroke="#1d2a3b" stroke-width="5"/></svg>
+
+    <div class="bb-bureau" id="bb-bureau">
+      <div class="bb-plan"></div>
+      <svg class="bb-ondes" id="bb-ondes" viewBox="-1500 -300 3000 1000" focusable="false"><g class="ro" id="bb-anneaux"><ellipse/><ellipse/><ellipse/><ellipse/></g><path id="bb-barres" class="ba" d=""/></svg>
+      <svg class="bb-lampe" viewBox="0 0 80 140" focusable="false"><defs><linearGradient id="bb-gl" x1="0" x2="1"><stop offset="0" stop-color="#1a222d"/><stop offset=".5" stop-color="#46556a"/><stop offset="1" stop-color="#151c26"/></linearGradient><linearGradient id="bb-gs" x1="0" x2="1"><stop offset="0" stop-color="#2a1f17"/><stop offset=".45" stop-color="#9b6a43"/><stop offset="1" stop-color="#2a1d14"/></linearGradient></defs><ellipse cx="22" cy="132" rx="20" ry="5" fill="#0d121a"/><rect x="2" y="126" width="40" height="6" rx="3" fill="url(#bb-gl)"/><path d="M22 126 L30 66 L52 34" fill="none" stroke="url(#bb-gl)" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="30" cy="66" r="3.4" fill="#5d6e85"/><path d="M40 22 L74 36 L66 56 L36 44 Z" fill="url(#bb-gs)"/><path d="M40 22 L74 36" stroke="#d4a374" stroke-width="1.2" opacity=".7"/><ellipse class="am" cx="62" cy="52" rx="6" ry="3" fill="#ffd9a6"/></svg>
+      <svg class="bb-micro" viewBox="0 0 60 190" focusable="false"><defs><linearGradient id="bb-gm" x1="0" x2="1"><stop offset="0" stop-color="#202a38"/><stop offset=".4" stop-color="#7f90a8"/><stop offset="1" stop-color="#18202b"/></linearGradient><pattern id="bb-gr" width="5" height="5" patternUnits="userSpaceOnUse"><rect width="5" height="5" fill="#0c1119"/><circle cx="2.5" cy="2.5" r="1.1" fill="#3b4a5e"/></pattern></defs><ellipse cx="30" cy="182" rx="26" ry="6" fill="#0c1119"/><rect x="6" y="174" width="48" height="9" rx="4.5" fill="url(#bb-gm)"/><rect x="26" y="96" width="8" height="80" fill="url(#bb-gm)"/><rect x="8" y="14" width="44" height="82" rx="22" fill="url(#bb-gm)"/><rect x="12" y="18" width="36" height="74" rx="18" fill="url(#bb-gr)"/><rect class="mic-l" x="8" y="94" width="44" height="6" rx="3" fill="#7fd0ff"/></svg>
+      <svg class="bb-hp" viewBox="0 0 70 120" focusable="false"><defs><linearGradient id="bb-gh" x1="0" x2="1"><stop offset="0" stop-color="#151c27"/><stop offset=".35" stop-color="#58677d"/><stop offset=".7" stop-color="#1f2937"/><stop offset="1" stop-color="#10161f"/></linearGradient></defs><ellipse cx="35" cy="114" rx="30" ry="6" fill="#0c1119"/><rect x="5" y="6" width="60" height="108" rx="14" fill="url(#bb-gh)"/><rect x="11" y="14" width="48" height="74" rx="9" fill="url(#bb-gr)"/><rect class="hp-l" x="22" y="98" width="26" height="4" rx="2" fill="#7fd0ff"/></svg>
+      <svg class="bb-clavier" viewBox="0 0 300 70" focusable="false"><path d="M30 4 H270 L298 66 H2 Z" fill="#0f1620" stroke="#27364b" stroke-width="1.2"/><g stroke="#1d2a3b" stroke-width="1.6"><path d="M24 20H276M20 32H280M16 44H284M12 56H288"/><path d="M60 8 52 62M100 8 94 62M140 8 138 62M180 8 182 62M220 8 226 62M260 8 270 62"/></g></svg>
+      <svg class="bb-tasse" viewBox="0 0 60 60" focusable="false"><ellipse cx="26" cy="54" rx="22" ry="4.6" fill="#0a0f16"/><path d="M6 12 H46 V42 Q46 54 26 54 Q6 54 6 42 Z" fill="#26364b"/><path d="M46 20 H54 Q60 20 60 28 Q60 38 46 38" fill="none" stroke="#26364b" stroke-width="5"/><ellipse cx="26" cy="12" rx="20" ry="4.2" fill="#0a0f16"/><ellipse cx="26" cy="13" rx="17" ry="3" fill="#4a2f1f"/></svg>
+      <div class="bb-ecran-w" id="bb-ecran-w">
+<div class="bb-ecran" style="--vl:1;--on:1;--q:0;--cap:0;--ask:0;--t:0;--dim:0;--bur:0">
+  <div class="bb-cadre">
+   <div class="bb-verre" id="bb-verre" data-ecran>
+    <div class="bb-bur">
+     <div class="bb-bar"><i></i><i></i><i></i><span>Editor</span><span class="bb-bar-h">23:12</span></div>
+     <div class="bb-fen bb-ed"><p class="bb-fen-t">quarterly-report.md</p><div class="bb-lignes"><i style="--w:62%"></i><i style="--w:84%"></i><i style="--w:48%"></i><i style="--w:76%"></i><i style="--w:30%"></i><i style="--w:70%"></i><i style="--w:58%"></i><i style="--w:80%"></i></div></div>
+     <div class="bb-fen bb-err"><p class="bb-fen-t">Error</p><p class="bb-err-m"><b aria-hidden="true">!</b>Cannot save the file. The disk is full.</p><span class="bb-ok">OK</span></div>
+    </div>
+    <div class="bb-veille"><svg viewBox="0 0 150 94" focusable="false"><path class="b" d="M28 40V46M36 34V52M44 38V48M52 27V59M60 35V51M68 21V65M76 32V54M84 25V61M92 36V50M100 30V56M108 38V48M116 34V52M124 40V46"/><circle class="r" cx="75" cy="43" r="25"/><rect class="a" x="72" y="16" width="6" height="6"/></svg></div>
+    <div class="bb-cap"><i class="c1"></i><i class="c2"></i><i class="c3"></i><i class="c4"></i><b class="bb-flash"></b><b class="bb-scan"></b><span class="bb-cap-t">PNG</span></div>
+    <div class="bb-term"><p class="bb-term-t"><i></i>python main.py</p><p class="tl" style="--s:0">Ready! Speak your question about the screen.</p><p class="tl" style="--s:1">Listening...</p><p class="tl" style="--s:2">Processing speech...</p><p class="tl tl-q" style="--s:3">You said: What error message do you see?</p><p class="tl" style="--s:4">Capturing screen...</p><p class="tl" style="--s:5">Asking AI...</p><p class="tl tl-r" style="--s:6">AI: The dialog says the file</p><p class="tl tl-r" style="--s:7">cannot be saved because the</p><p class="tl tl-r" style="--s:8">disk is full.</p></div>
+    <div class="bb-ask"><p class="bb-ask-u">POST api.blackbox.ai/api/chat</p>
+      <p class="bb-ask-l"><span class="k">image_url</span> <span class="s">data:image/png;base64,…</span></p>
+      <p class="bb-ask-l"><span class="k">text</span> <span class="s">Look at this screenshot and answer the following question: What error message do you see?</span></p></div>
+   </div>
+  </div>
+  <div class="bb-pied"><i class="bb-cou"></i><i class="bb-soc"></i></div>
+ </div>
+      </div>
+    </div>
+    <div class="bb-noir" id="bb-noir"></div>
+    <div class="bb-lueur" aria-hidden="true"><i class="lu-e"></i><i class="lu-v"></i><i class="lu-l"></i><i class="lu-w"></i></div>
+    <p class="bb-ill3 etiquette" id="bb-ill3"><i class="bb-led"></i>Illustration · question et écran fictifs</p>
+  </div>
+
+  <!-- 1. Ouverture -->
+  <section id="ouverture" class="pj-piste bb-s1" data-scene data-theme="sombre" aria-labelledby="bb-h1">
+    <div class="pj-calque">
+      <p class="etiquette bb-k bb-k1">Projet open source · Python</p>
+      <div class="bb-s1-pile">
+        <div class="bb-s1-g">
+          <p class="bb-lede">Un assistant qui écoute votre question, regarde votre écran et vous répond à voix haute.</p>
+        </div>
+        <ul class="bb-s1-d">
+          <li class="bb-puce"><i class="bb-led bb-led-pause" aria-hidden="true"></i>Prototype, en pause</li>
+          <li class="bb-puce"><i class="bb-led" aria-hidden="true"></i>Code public · licence MIT</li>
+        </ul>
+        <h1 class="bb-titre" id="bb-h1"><span class="bb-pre">AI Call /</span> <span class="bb-nom">Blackbox</span></h1>
+      </div>
+      <p class="bb-cue" aria-hidden="true"><span>Faites défiler</span><i></i></p>
+    </div>
+    <div class="bb-s1-plat" aria-hidden="true"><div class="bb-ecran" style="--vl:1;--on:1;--q:0;--cap:0;--ask:0;--t:0;--dim:0;--bur:0">
+  <div class="bb-cadre">
+   <div class="bb-verre">
+    <div class="bb-bur">
+     <div class="bb-bar"><i></i><i></i><i></i><span>Editor</span><span class="bb-bar-h">23:12</span></div>
+     <div class="bb-fen bb-ed"><p class="bb-fen-t">quarterly-report.md</p><div class="bb-lignes"><i style="--w:62%"></i><i style="--w:84%"></i><i style="--w:48%"></i><i style="--w:76%"></i><i style="--w:30%"></i><i style="--w:70%"></i><i style="--w:58%"></i><i style="--w:80%"></i></div></div>
+     <div class="bb-fen bb-err"><p class="bb-fen-t">Error</p><p class="bb-err-m"><b aria-hidden="true">!</b>Cannot save the file. The disk is full.</p><span class="bb-ok">OK</span></div>
+    </div>
+    <div class="bb-veille"><svg viewBox="0 0 150 94" focusable="false"><path class="b" d="M28 40V46M36 34V52M44 38V48M52 27V59M60 35V51M68 21V65M76 32V54M84 25V61M92 36V50M100 30V56M108 38V48M116 34V52M124 40V46"/><circle class="r" cx="75" cy="43" r="25"/><rect class="a" x="72" y="16" width="6" height="6"/></svg></div>
+    <div class="bb-cap"><i class="c1"></i><i class="c2"></i><i class="c3"></i><i class="c4"></i><b class="bb-flash"></b><b class="bb-scan"></b><span class="bb-cap-t">PNG</span></div>
+    <div class="bb-term"><p class="bb-term-t"><i></i>python main.py</p><p class="tl" style="--s:0">Ready! Speak your question about the screen.</p><p class="tl" style="--s:1">Listening...</p><p class="tl" style="--s:2">Processing speech...</p><p class="tl tl-q" style="--s:3">You said: What error message do you see?</p><p class="tl" style="--s:4">Capturing screen...</p><p class="tl" style="--s:5">Asking AI...</p><p class="tl tl-r" style="--s:6">AI: The dialog says the file</p><p class="tl tl-r" style="--s:7">cannot be saved because the</p><p class="tl tl-r" style="--s:8">disk is full.</p></div>
+    <div class="bb-ask"><p class="bb-ask-u">POST api.blackbox.ai/api/chat</p>
+      <p class="bb-ask-l"><span class="k">image_url</span> <span class="s">data:image/png;base64,…</span></p>
+      <p class="bb-ask-l"><span class="k">text</span> <span class="s">Look at this screenshot and answer the following question: What error message do you see?</span></p></div>
+   </div>
+  </div>
+  <div class="bb-pied"><i class="bb-cou"></i><i class="bb-soc"></i></div>
+ </div></div>
+  </section>
+
+  <!-- 2. Le besoin -->
+  <section id="besoin" class="pj-piste bb-s2" data-scene data-theme="sombre" aria-labelledby="bb-h2">
+    <div class="pj-calque">
+      <div class="bb-s2-txt">
+        <p class="etiquette bb-k">02 · Le besoin</p>
+        <h2 class="bb-titre2" id="bb-h2">Poser la question plutôt que la décrire.</h2>
+        <p class="bb-lede">Le projet part d’une idée simple : demander à voix haute ce que l’on a sous les yeux, et laisser l’assistant lire l’écran à votre place.</p>
+      </div>
+      <div class="bb-s2-v">
+        <p class="etiquette bb-voix-k">Quatre questions types, tirées du README</p>
+        <ul class="bb-voix" id="bb-voix">
+          <li style="--i:0"><span class="bb-onde" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><q lang="en">What application is open on my screen?</q></li>
+          <li style="--i:1"><span class="bb-onde" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><q lang="en">Can you read the text in this window?</q></li>
+          <li style="--i:2"><span class="bb-onde" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><q lang="en">What error message do you see?</q></li>
+          <li style="--i:3"><span class="bb-onde" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><q lang="en">Describe what’s on my screen.</q></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. L'outil fonctionne -->
+  <section id="outil" class="pj-piste bb-s3" data-scene data-theme="sombre" aria-labelledby="bb-h3" aria-describedby="bb-desc3">
+    <p class="sr-only" id="bb-desc3">Scène illustrée, question et écran fictifs : dans un bureau sombre, une personne pose une question à voix haute, le micro la transcrit. L’assistant capture l’écran, où une fenêtre d’erreur indique que le disque est plein. L’image et la question partent ensemble vers l’API Blackbox AI. La réponse revient par écrit, puis une voix de synthèse la lit à voix haute et la pièce s’éclaire.</p>
+    <div class="pj-calque">
+      <div class="bb-s3-tete">
+        <p class="bb-num bb-num3 t-chiffre" aria-hidden="true">03</p>
+        <h2 class="bb-h3" id="bb-h3"><span class="etiquette bb-k">L’outil fonctionne</span><span class="sr-only"> : de la question à la réponse parlée</span></h2>
+      </div>
+      <div class="bb-legs" id="bb-legs">
+        <article class="bb-leg" data-i="0"><p class="etiquette bb-leg-k">Étape 1 · La voix</p><h3 class="bb-leg-t">Vous posez la question.</h3><p class="bb-leg-d">Le micro écoute, la reconnaissance vocale de Google transcrit la phrase en texte.</p></article>
+        <article class="bb-leg" data-i="1"><p class="etiquette bb-leg-k">Étape 2 · L’écran</p><h3 class="bb-leg-t">L’écran est capturé.</h3><p class="bb-leg-d">Une image de l’écran principal, encodée en PNG puis en base64.</p></article>
+        <article class="bb-leg" data-i="2"><p class="etiquette bb-leg-k">Étape 3 · L’analyse</p><h3 class="bb-leg-t">Le modèle regarde.</h3><p class="bb-leg-d">L’image et la question partent ensemble vers l’API Blackbox AI, dans un seul message.</p></article>
+        <article class="bb-leg" data-i="3"><p class="etiquette bb-leg-k">Étape 4 · La réponse</p><h3 class="bb-leg-t">La réponse est parlée.</h3><p class="bb-leg-d">Le texte revient, la voix de synthèse du système le lit à voix haute.</p></article>
+        <article class="bb-leg" data-i="4"><p class="etiquette bb-leg-k">Et ensuite</p><h3 class="bb-leg-t">La boucle repart.</h3><p class="bb-leg-d">L’assistant écoute de nouveau, jusqu’à ce que vous disiez « exit ».</p></article>
+      </div>
+      <div class="bb-regle pj-regle" id="bb-regle" aria-hidden="true"><i class="bb-regle-c" id="bb-regle-c"></i><span class="bb-regle-n"></span><span class="bb-regle-n"></span><span class="bb-regle-n"></span><span class="bb-regle-n"></span><span class="bb-regle-n"></span></div>
+    </div>
+    <ol class="bb-story">
+      <li class="bb-vig">
+   <div class="bb-vig-e" role="group" aria-label="Le terminal affiche : Listening, Processing speech, puis la question transcrite, au-dessus d’une fenêtre d’erreur fictive."><div class="bb-ecran" style="--vl:0;--on:1;--q:1;--cap:0;--ask:0;--t:4;--dim:0;--bur:1">
+  <div class="bb-cadre">
+   <div class="bb-verre">
+    <div class="bb-bur">
+     <div class="bb-bar"><i></i><i></i><i></i><span>Editor</span><span class="bb-bar-h">23:12</span></div>
+     <div class="bb-fen bb-ed"><p class="bb-fen-t">quarterly-report.md</p><div class="bb-lignes"><i style="--w:62%"></i><i style="--w:84%"></i><i style="--w:48%"></i><i style="--w:76%"></i><i style="--w:30%"></i><i style="--w:70%"></i><i style="--w:58%"></i><i style="--w:80%"></i></div></div>
+     <div class="bb-fen bb-err"><p class="bb-fen-t">Error</p><p class="bb-err-m"><b aria-hidden="true">!</b>Cannot save the file. The disk is full.</p><span class="bb-ok">OK</span></div>
+    </div>
+    <div class="bb-veille"><svg viewBox="0 0 150 94" focusable="false"><path class="b" d="M28 40V46M36 34V52M44 38V48M52 27V59M60 35V51M68 21V65M76 32V54M84 25V61M92 36V50M100 30V56M108 38V48M116 34V52M124 40V46"/><circle class="r" cx="75" cy="43" r="25"/><rect class="a" x="72" y="16" width="6" height="6"/></svg></div>
+    <div class="bb-cap"><i class="c1"></i><i class="c2"></i><i class="c3"></i><i class="c4"></i><b class="bb-flash"></b><b class="bb-scan"></b><span class="bb-cap-t">PNG</span></div>
+    <div class="bb-term"><p class="bb-term-t"><i></i>python main.py</p><p class="tl" style="--s:0">Ready! Speak your question about the screen.</p><p class="tl" style="--s:1">Listening...</p><p class="tl" style="--s:2">Processing speech...</p><p class="tl tl-q" style="--s:3">You said: What error message do you see?</p><p class="tl" style="--s:4">Capturing screen...</p><p class="tl" style="--s:5">Asking AI...</p><p class="tl tl-r" style="--s:6">AI: The dialog says the file</p><p class="tl tl-r" style="--s:7">cannot be saved because the</p><p class="tl tl-r" style="--s:8">disk is full.</p></div>
+    <div class="bb-ask"><p class="bb-ask-u">POST api.blackbox.ai/api/chat</p>
+      <p class="bb-ask-l"><span class="k">image_url</span> <span class="s">data:image/png;base64,…</span></p>
+      <p class="bb-ask-l"><span class="k">text</span> <span class="s">Look at this screenshot and answer the following question: What error message do you see?</span></p></div>
+   </div>
+  </div>
+  <div class="bb-pied"><i class="bb-cou"></i><i class="bb-soc"></i></div>
+ </div></div>
+   <div class="bb-vig-t"><p class="etiquette bb-vig-k">Étape 1 · La voix</p><h3 class="bb-leg-t">Vous posez la question.</h3><p class="bb-leg-d">Le micro écoute, la reconnaissance vocale de Google transcrit la phrase en texte.</p></div>
+  </li>
+      <li class="bb-vig">
+   <div class="bb-vig-e" role="group" aria-label="Un balayage lumineux parcourt l’écran : la capture est en cours."><div class="bb-ecran" style="--vl:0;--on:1;--q:1;--cap:0.5;--ask:0;--t:5;--dim:0.25;--bur:1">
+  <div class="bb-cadre">
+   <div class="bb-verre">
+    <div class="bb-bur">
+     <div class="bb-bar"><i></i><i></i><i></i><span>Editor</span><span class="bb-bar-h">23:12</span></div>
+     <div class="bb-fen bb-ed"><p class="bb-fen-t">quarterly-report.md</p><div class="bb-lignes"><i style="--w:62%"></i><i style="--w:84%"></i><i style="--w:48%"></i><i style="--w:76%"></i><i style="--w:30%"></i><i style="--w:70%"></i><i style="--w:58%"></i><i style="--w:80%"></i></div></div>
+     <div class="bb-fen bb-err"><p class="bb-fen-t">Error</p><p class="bb-err-m"><b aria-hidden="true">!</b>Cannot save the file. The disk is full.</p><span class="bb-ok">OK</span></div>
+    </div>
+    <div class="bb-veille"><svg viewBox="0 0 150 94" focusable="false"><path class="b" d="M28 40V46M36 34V52M44 38V48M52 27V59M60 35V51M68 21V65M76 32V54M84 25V61M92 36V50M100 30V56M108 38V48M116 34V52M124 40V46"/><circle class="r" cx="75" cy="43" r="25"/><rect class="a" x="72" y="16" width="6" height="6"/></svg></div>
+    <div class="bb-cap"><i class="c1"></i><i class="c2"></i><i class="c3"></i><i class="c4"></i><b class="bb-flash"></b><b class="bb-scan"></b><span class="bb-cap-t">PNG</span></div>
+    <div class="bb-term"><p class="bb-term-t"><i></i>python main.py</p><p class="tl" style="--s:0">Ready! Speak your question about the screen.</p><p class="tl" style="--s:1">Listening...</p><p class="tl" style="--s:2">Processing speech...</p><p class="tl tl-q" style="--s:3">You said: What error message do you see?</p><p class="tl" style="--s:4">Capturing screen...</p><p class="tl" style="--s:5">Asking AI...</p><p class="tl tl-r" style="--s:6">AI: The dialog says the file</p><p class="tl tl-r" style="--s:7">cannot be saved because the</p><p class="tl tl-r" style="--s:8">disk is full.</p></div>
+    <div class="bb-ask"><p class="bb-ask-u">POST api.blackbox.ai/api/chat</p>
+      <p class="bb-ask-l"><span class="k">image_url</span> <span class="s">data:image/png;base64,…</span></p>
+      <p class="bb-ask-l"><span class="k">text</span> <span class="s">Look at this screenshot and answer the following question: What error message do you see?</span></p></div>
+   </div>
+  </div>
+  <div class="bb-pied"><i class="bb-cou"></i><i class="bb-soc"></i></div>
+ </div></div>
+   <div class="bb-vig-t"><p class="etiquette bb-vig-k">Étape 2 · L’écran</p><h3 class="bb-leg-t">L’écran est capturé.</h3><p class="bb-leg-d">Une image de l’écran principal, encodée en PNG puis en base64.</p></div>
+  </li>
+      <li class="bb-vig">
+   <div class="bb-vig-e" role="group" aria-label="Le message envoyé à l’API : une image et le texte de la question."><div class="bb-ecran" style="--vl:0;--on:1;--q:1;--cap:1;--ask:1;--t:6;--dim:0.6;--bur:1">
+  <div class="bb-cadre">
+   <div class="bb-verre">
+    <div class="bb-bur">
+     <div class="bb-bar"><i></i><i></i><i></i><span>Editor</span><span class="bb-bar-h">23:12</span></div>
+     <div class="bb-fen bb-ed"><p class="bb-fen-t">quarterly-report.md</p><div class="bb-lignes"><i style="--w:62%"></i><i style="--w:84%"></i><i style="--w:48%"></i><i style="--w:76%"></i><i style="--w:30%"></i><i style="--w:70%"></i><i style="--w:58%"></i><i style="--w:80%"></i></div></div>
+     <div class="bb-fen bb-err"><p class="bb-fen-t">Error</p><p class="bb-err-m"><b aria-hidden="true">!</b>Cannot save the file. The disk is full.</p><span class="bb-ok">OK</span></div>
+    </div>
+    <div class="bb-veille"><svg viewBox="0 0 150 94" focusable="false"><path class="b" d="M28 40V46M36 34V52M44 38V48M52 27V59M60 35V51M68 21V65M76 32V54M84 25V61M92 36V50M100 30V56M108 38V48M116 34V52M124 40V46"/><circle class="r" cx="75" cy="43" r="25"/><rect class="a" x="72" y="16" width="6" height="6"/></svg></div>
+    <div class="bb-cap"><i class="c1"></i><i class="c2"></i><i class="c3"></i><i class="c4"></i><b class="bb-flash"></b><b class="bb-scan"></b><span class="bb-cap-t">PNG</span></div>
+    <div class="bb-term"><p class="bb-term-t"><i></i>python main.py</p><p class="tl" style="--s:0">Ready! Speak your question about the screen.</p><p class="tl" style="--s:1">Listening...</p><p class="tl" style="--s:2">Processing speech...</p><p class="tl tl-q" style="--s:3">You said: What error message do you see?</p><p class="tl" style="--s:4">Capturing screen...</p><p class="tl" style="--s:5">Asking AI...</p><p class="tl tl-r" style="--s:6">AI: The dialog says the file</p><p class="tl tl-r" style="--s:7">cannot be saved because the</p><p class="tl tl-r" style="--s:8">disk is full.</p></div>
+    <div class="bb-ask"><p class="bb-ask-u">POST api.blackbox.ai/api/chat</p>
+      <p class="bb-ask-l"><span class="k">image_url</span> <span class="s">data:image/png;base64,…</span></p>
+      <p class="bb-ask-l"><span class="k">text</span> <span class="s">Look at this screenshot and answer the following question: What error message do you see?</span></p></div>
+   </div>
+  </div>
+  <div class="bb-pied"><i class="bb-cou"></i><i class="bb-soc"></i></div>
+ </div></div>
+   <div class="bb-vig-t"><p class="etiquette bb-vig-k">Étape 3 · L’analyse</p><h3 class="bb-leg-t">Le modèle regarde.</h3><p class="bb-leg-d">L’image et la question partent ensemble vers l’API Blackbox AI, dans un seul message.</p></div>
+  </li>
+      <li class="bb-vig">
+   <div class="bb-vig-e" role="group" aria-label="Le terminal affiche la réponse de l’IA, qui est lue à voix haute."><div class="bb-ecran" style="--vl:0;--on:1;--q:1;--cap:1;--ask:0;--t:9;--dim:0;--bur:1">
+  <div class="bb-cadre">
+   <div class="bb-verre">
+    <div class="bb-bur">
+     <div class="bb-bar"><i></i><i></i><i></i><span>Editor</span><span class="bb-bar-h">23:12</span></div>
+     <div class="bb-fen bb-ed"><p class="bb-fen-t">quarterly-report.md</p><div class="bb-lignes"><i style="--w:62%"></i><i style="--w:84%"></i><i style="--w:48%"></i><i style="--w:76%"></i><i style="--w:30%"></i><i style="--w:70%"></i><i style="--w:58%"></i><i style="--w:80%"></i></div></div>
+     <div class="bb-fen bb-err"><p class="bb-fen-t">Error</p><p class="bb-err-m"><b aria-hidden="true">!</b>Cannot save the file. The disk is full.</p><span class="bb-ok">OK</span></div>
+    </div>
+    <div class="bb-veille"><svg viewBox="0 0 150 94" focusable="false"><path class="b" d="M28 40V46M36 34V52M44 38V48M52 27V59M60 35V51M68 21V65M76 32V54M84 25V61M92 36V50M100 30V56M108 38V48M116 34V52M124 40V46"/><circle class="r" cx="75" cy="43" r="25"/><rect class="a" x="72" y="16" width="6" height="6"/></svg></div>
+    <div class="bb-cap"><i class="c1"></i><i class="c2"></i><i class="c3"></i><i class="c4"></i><b class="bb-flash"></b><b class="bb-scan"></b><span class="bb-cap-t">PNG</span></div>
+    <div class="bb-term"><p class="bb-term-t"><i></i>python main.py</p><p class="tl" style="--s:0">Ready! Speak your question about the screen.</p><p class="tl" style="--s:1">Listening...</p><p class="tl" style="--s:2">Processing speech...</p><p class="tl tl-q" style="--s:3">You said: What error message do you see?</p><p class="tl" style="--s:4">Capturing screen...</p><p class="tl" style="--s:5">Asking AI...</p><p class="tl tl-r" style="--s:6">AI: The dialog says the file</p><p class="tl tl-r" style="--s:7">cannot be saved because the</p><p class="tl tl-r" style="--s:8">disk is full.</p></div>
+    <div class="bb-ask"><p class="bb-ask-u">POST api.blackbox.ai/api/chat</p>
+      <p class="bb-ask-l"><span class="k">image_url</span> <span class="s">data:image/png;base64,…</span></p>
+      <p class="bb-ask-l"><span class="k">text</span> <span class="s">Look at this screenshot and answer the following question: What error message do you see?</span></p></div>
+   </div>
+  </div>
+  <div class="bb-pied"><i class="bb-cou"></i><i class="bb-soc"></i></div>
+ </div></div>
+   <div class="bb-vig-t"><p class="etiquette bb-vig-k">Étape 4 · La réponse</p><h3 class="bb-leg-t">La réponse est parlée.</h3><p class="bb-leg-d">Le texte revient, la voix de synthèse du système le lit à voix haute. Puis la boucle repart, jusqu’à « exit ».</p></div>
+  </li>
+    </ol>
+  </section>
+</div>
+
+<!-- ====== 4. Ce qui a été livré ====== -->
+<section id="livre" class="bb-s4 m-grain" data-scene data-theme="papier" aria-labelledby="bb-h4">
+  <i class="bb-quad" aria-hidden="true"></i>
+  <div class="bb-s4-in">
+    <div class="bb-s4-tete">
+      <p class="etiquette bb-k4">04 · Ce qui a été livré</p>
+      <h2 class="bb-t4" id="bb-h4">Six fichiers Python, une boucle.</h2>
+      <p class="bb-d4">Le dépôt est public et tient en 393 lignes. Chaque fichier fait une chose, <code>main.py</code> les enchaîne.</p>
+      <ul class="bb-tags" aria-label="Technologies"><li>Python 3.10</li><li>SpeechRecognition</li><li>mss</li><li>Pillow</li><li>requests</li><li>pyttsx3</li></ul>
+    </div>
+    <figure class="bb-sortie" id="bb-sortie">
+      <div class="bb-fen-sortie">
+        <p class="bb-fen-sortie-t"><i></i><i></i><i></i><span>python main.py</span></p>
+        <pre class="bb-pre-s" tabindex="0" aria-label="Sortie du programme au démarrage, avec une question fictive">==================================================
+  Screen AI Assistant
+  Powered by Blackbox AI
+==================================================
+
+Initializing voice input...
+Calibrating microphone for ambient noise...
+Microphone ready.
+Initializing text-to-speech...
+
+Ready! Speak your question about the screen.
+Say 'exit' or 'quit' to stop.
+--------------------------------------------------
+Listening...
+Processing speech...
+You said: What error message do you see?
+Capturing screen...
+Asking AI...</pre>
+      </div>
+      <p class="bb-tampon etiquette" aria-label="Statut : prototype, en pause"><span>Prototype</span><span>En pause</span></p>
+      <figcaption class="etiquette bb-legende">Sortie du programme · la question est une illustration</figcaption>
+    </figure>
+    <ol class="bb-chaine" id="bb-chaine" aria-label="Le trajet d’une question, fichier par fichier">
+      <li style="--k:0"><span class="bb-ch-n" aria-hidden="true">01</span><p class="bb-ch-f">voice_input.py</p><h3 class="bb-ch-t">La voix</h3><p class="bb-ch-d">Écoute au micro et transcrit avec SpeechRecognition. Attend 10 secondes que vous parliez, 15 secondes de phrase au plus.</p></li>
+      <li style="--k:1"><span class="bb-ch-n" aria-hidden="true">02</span><p class="bb-ch-f">screen_capture.py</p><h3 class="bb-ch-t">L’écran</h3><p class="bb-ch-d">Capture l’écran principal avec mss, puis l’encode en PNG et en base64.</p></li>
+      <li style="--k:2"><span class="bb-ch-n" aria-hidden="true">03</span><p class="bb-ch-f">blackbox_api.py</p><h3 class="bb-ch-t">L’analyse</h3><p class="bb-ch-d">Envoie l’image et la question à l’API Blackbox AI. La réponse est limitée à 1 024 jetons.</p></li>
+      <li style="--k:3"><span class="bb-ch-n" aria-hidden="true">04</span><p class="bb-ch-f">text_to_speech.py</p><h3 class="bb-ch-t">La réponse</h3><p class="bb-ch-d">Lit le texte avec pyttsx3, à 170 mots par minute. La clé d’API reste dans un fichier <code>.env</code> hors du dépôt.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ====== 5. La suite ====== -->
+<section id="suite" class="pj-fin bb-s5" data-scene data-theme="papier" aria-labelledby="bb-h5">
+  <div class="bb-s5-in">
+    <p class="etiquette bb-k5">05 · La suite</p>
+    <h2 class="bb-t5" id="bb-h5"><span class="ln"><span>Une idée</span></span> <span class="ln"><span>à tester en</span></span> <span class="ln"><span>prototype&nbsp;?</span></span></h2>
+    <p class="bb-d5">30 minutes, en visio, sans engagement. Choisissez un créneau sur Calendly.</p>
+    <div class="bb-btns">
+      <a class="btn bb-reserver" href="https://calendly.com/chatoui-wael" target="_blank" rel="noopener noreferrer"><svg class="bb-cal" viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="4" width="15" height="13" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M2.5 8.2h15M6.5 2.5v3M13.5 2.5v3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Réserver un appel<span class="sr-only"> (nouvel onglet)</span></a>
+      <div class="bb-voir-w"><a class="btn btn-ligne bb-voir" href="https://github.com/wael-chatoui/AI-CALL-Blackbox" target="_blank" rel="noopener noreferrer">Voir le code sur GitHub <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5l7-7M3.5 2.5h6v6" fill="none" stroke="currentColor" stroke-width="1.3"/></svg><span class="sr-only"> (nouvel onglet)</span></a>
+      <p class="bb-fine etiquette">Code public. Prototype en pause.</p></div>
+    </div>
+    <div class="bb-rond" aria-hidden="true">
+      <svg class="bb-anneau" id="bb-anneau" data-anneau viewBox="0 0 200 200" focusable="false"><defs><path id="bb-cercle" d="M100 100m-82 0a82 82 0 1 1 164 0a82 82 0 1 1-164 0"/></defs><text><textPath href="#bb-cercle" startOffset="0" textLength="508" lengthAdjust="spacing">VOIX · ÉCRAN · RÉPONSE · VOIX · ÉCRAN · RÉPONSE ·</textPath></text></svg>
+      <span class="bb-rond-c"><svg viewBox="0 0 24 24" focusable="false"><path d="M4 10v4M8 6v12M12 3v18M16 7v10M20 10v4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+    </div>
+  </div>
+  <a class="pj-suivant bb-suivant" href="../notifai/index.html" data-vers="droite" data-projet="notifai"><span class="pj-suivant-t"><span class="etiquette">Projet suivant</span><strong>Notifai</strong></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-5-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
+</section>
+
+</main>
+
+<script src="../../socle.js"></script>
+<script src="../projet.js"></script>
+<script src="blackbox.js"></script>
+</body>
+</html>

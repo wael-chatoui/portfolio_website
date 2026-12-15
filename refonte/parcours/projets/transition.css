@@ -1,0 +1,122 @@
+/* TRANSITION : glissement plein écran liste <-> présentation de projet
+   --------------------------------------------------------------------------
+   Chargé par la liste et par chaque présentation (même fichier, donc même mouvement des deux côtés).
+   Voie 1 : transitions de vue entre documents. Les types vers-droite / vers-gauche sont posés par
+            transition.js (pageswap, pagereveal). Durée 800 ms.
+            Mouvement de caméra : l'ancienne page et la nouvelle avancent d'un même pas, comme une
+            bande de film ; au milieu du trajet la caméra recule un peu (échelle 0,92), s'assombrit et
+            se floute légèrement, puis se pose. Sur la vignette (nom "ecran-projet"), le cadre
+            grandit jusqu'à l'écran d'ouverture, ou rétrécit jusqu'à la ligne au retour.
+   Voie 2 : repli sans transitions de vue, un rideau (html::after) couvre puis découvre.
+   Mouvement réduit : aucune règle active, le changement de page est simple. */
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+}
+
+:root {
+  --tr-duree: 800ms;
+  --tr-courbe: cubic-bezier(.72, 0, .16, 1);
+}
+
+::view-transition { background: #07080a; }
+::view-transition-group(root) { animation-duration: var(--tr-duree); animation-timing-function: var(--tr-courbe); }
+::view-transition-image-pair(root) { isolation: auto; }
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: var(--tr-duree);
+  animation-timing-function: var(--tr-courbe);
+  animation-fill-mode: both;
+  mix-blend-mode: normal;
+  transform-origin: 50% 50%;
+}
+
+/* vers la droite : la liste sort à gauche, la présentation entre par la droite.
+   Sans type posé (script arrivé après l'événement pagereveal), la page d'arrivée décide :
+   une présentation arrive par la droite, la liste par la gauche. */
+:is(:root:active-view-transition-type(vers-droite), :root[data-page="projet"]:not(:active-view-transition-type(vers-gauche)))::view-transition-old(root) { animation-name: tr-quitte-gauche; }
+:is(:root:active-view-transition-type(vers-droite), :root[data-page="projet"]:not(:active-view-transition-type(vers-gauche)))::view-transition-new(root) { animation-name: tr-arrive-droite; }
+/* vers la gauche : le sens inverse */
+:is(:root:active-view-transition-type(vers-gauche), :root[data-page="liste"]:not(:active-view-transition-type(vers-droite)))::view-transition-old(root) { animation-name: tr-quitte-droite; }
+:is(:root:active-view-transition-type(vers-gauche), :root[data-page="liste"]:not(:active-view-transition-type(vers-droite)))::view-transition-new(root) { animation-name: tr-arrive-gauche; }
+
+@keyframes tr-quitte-gauche {
+  0%   { transform: translateX(0) scale(1);          filter: brightness(1) blur(0); }
+  45%  { filter: brightness(.62) blur(3px); }
+  100% { transform: translateX(-100%) scale(.92);    filter: brightness(.4) blur(0); }
+}
+@keyframes tr-arrive-droite {
+  0%   { transform: translateX(100%) scale(.92);     filter: brightness(.55) blur(0); box-shadow: -90px 0 120px -30px rgba(183,156,255,.38); }
+  55%  { filter: brightness(.88) blur(3px); }
+  100% { transform: translateX(0) scale(1);          filter: brightness(1) blur(0); box-shadow: -90px 0 120px -30px rgba(183,156,255,0); }
+}
+@keyframes tr-quitte-droite {
+  0%   { transform: translateX(0) scale(1);          filter: brightness(1) blur(0); }
+  45%  { filter: brightness(.62) blur(3px); }
+  100% { transform: translateX(100%) scale(.92);     filter: brightness(.4) blur(0); }
+}
+@keyframes tr-arrive-gauche {
+  0%   { transform: translateX(-100%) scale(.92);    filter: brightness(.55) blur(0); box-shadow: 90px 0 120px -30px rgba(183,156,255,.38); }
+  55%  { filter: brightness(.88) blur(3px); }
+  100% { transform: translateX(0) scale(1);          filter: brightness(1) blur(0); box-shadow: 90px 0 120px -30px rgba(183,156,255,0); }
+}
+
+/* élément partagé : la vignette devient l'écran d'ouverture (et inversement) */
+::view-transition-group(ecran-projet) {
+  animation-duration: var(--tr-duree);
+  animation-timing-function: var(--tr-courbe);
+  z-index: 5;
+  overflow: clip;
+}
+::view-transition-image-pair(ecran-projet) { isolation: auto; }
+::view-transition-old(ecran-projet),
+::view-transition-new(ecran-projet) {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 0;
+  mix-blend-mode: normal;
+  animation-duration: var(--tr-duree);
+  animation-timing-function: linear;
+  animation-fill-mode: both;
+  filter: none;
+  box-shadow: none;
+}
+::view-transition-old(ecran-projet) { animation-name: tr-ecran-sort; }
+::view-transition-new(ecran-projet) { animation-name: tr-ecran-entre; }
+@keyframes tr-ecran-sort  { 0%, 20% { opacity: 1; } 70%, 100% { opacity: 0; } }
+@keyframes tr-ecran-entre { 0%, 20% { opacity: 0; } 70%, 100% { opacity: 1; } }
+
+/* ---- voie 2 : rideau de repli (JS, sans transitions de vue) ---- */
+html.tr-sortie::after,
+html.tr-entre::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 2147483000;
+  pointer-events: none;
+  will-change: transform;
+}
+/* bord d'attaque lilas : à gauche quand le rideau avance vers la droite du trajet, à droite sinon */
+html.tr-sortie-droite::after,
+html.tr-entre-droite::after {
+  background: linear-gradient(270deg, #1b1838 0, #0d0b1c 14%, #07080a 100%);
+  box-shadow: inset 3px 0 0 rgba(183,156,255,.9), -60px 0 110px rgba(183,156,255,.25);
+}
+html.tr-sortie-gauche::after,
+html.tr-entre-gauche::after {
+  background: linear-gradient(90deg, #1b1838 0, #0d0b1c 14%, #07080a 100%);
+  box-shadow: inset -3px 0 0 rgba(183,156,255,.9), 60px 0 110px rgba(183,156,255,.25);
+}
+html.tr-sortie-droite::after { animation: tr-rideau-couvre-d 430ms var(--tr-courbe) both; }
+html.tr-sortie-gauche::after { animation: tr-rideau-couvre-g 430ms var(--tr-courbe) both; }
+html.tr-entre-droite::after  { animation: tr-rideau-ouvre-g 560ms var(--tr-courbe) 80ms both; }
+html.tr-entre-gauche::after  { animation: tr-rideau-ouvre-d 560ms var(--tr-courbe) 80ms both; }
+@keyframes tr-rideau-couvre-d { from { transform: translateX(100%); }  to { transform: translateX(0); } }
+@keyframes tr-rideau-couvre-g { from { transform: translateX(-100%); } to { transform: translateX(0); } }
+@keyframes tr-rideau-ouvre-g  { from { transform: translateX(0); }     to { transform: translateX(-100%); } }
+@keyframes tr-rideau-ouvre-d  { from { transform: translateX(0); }     to { transform: translateX(100%); } }
+
+@media (prefers-reduced-motion: reduce) {
+  html.tr-sortie::after, html.tr-entre::after { display: none; animation: none; }
+}

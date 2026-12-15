@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en" data-page="projet" data-projet="attio">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#070d0e">
+<title>Attio Bridge: from company page to CRM record | Wael Chatoui</title>
+<meta name="description" content="Attio Bridge: a Chrome extension and a Go bridge that send a company viewed on LinkedIn to the Attio CRM, without duplicates. Internal tool, private code.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23070d0e'/%3E%3Cpath d='M5 21h22M9 21v-6a7 7 0 0 1 14 0v6' fill='none' stroke='%23c8794a' stroke-width='2.4'/%3E%3Ccircle cx='16' cy='21' r='2.6' fill='%233EE0C6'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&amp;family=Martian+Mono:wght@400;500;600&amp;family=Schibsted+Grotesk:wght@400;500;600;700&amp;display=swap">
+<script>document.documentElement.classList.add('js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!/[?&]flat/.test(location.search))document.documentElement.classList.add('pj-pin')</script>
+<script src="../../../parcours/projets/transition.js"></script>
+<link rel="expect" href="#ab-plaque" blocking="render">
+<link rel="stylesheet" href="../../../parcours/style.css">
+<link rel="stylesheet" href="../../../parcours/projets/transition.css">
+<link rel="stylesheet" href="../../../parcours/projets/projet.css">
+<link rel="stylesheet" href="../../../parcours/projets/attio/attio.css">
+</head>
+<body class="pj ab">
+<a class="skip" href="#contenu">Skip to content</a>
+
+<header class="barre pj-barre" id="barre" data-theme="sombre">
+  <div class="barre-in">
+    <a class="pj-retour" href="../../index.html#project-attio" data-vers="gauche"><svg viewBox="0 0 18 18" aria-hidden="true" focusable="false"><path d="M16 9H3m5-5L3 9l5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>Projects</span></a>
+    <a class="marque pj-marque" href="../../index.html" data-vers="gauche" aria-label="Wael Chatoui, back to home"><span class="marque-nom">Wael Chatoui</span></a>
+    <nav class="repere" id="repere" aria-label="The five scenes of this presentation">
+      <a href="#ouverture" data-besoin="4"><span class="rp-n">Opening</span><i class="rp-led" aria-hidden="true"></i><span class="rp-t" aria-hidden="true">Opening</span></a>
+      <a href="#besoin" data-besoin="4"><span class="rp-n">The need</span><i class="rp-led" aria-hidden="true"></i><span class="rp-t" aria-hidden="true">The need</span></a>
+      <a href="#outil" data-besoin="4"><span class="rp-n">The tool at work</span><i class="rp-led" aria-hidden="true"></i><span class="rp-t" aria-hidden="true">The tool at work</span></a>
+      <a href="#livre" data-besoin="4"><span class="rp-n">What was delivered</span><i class="rp-led" aria-hidden="true"></i><span class="rp-t" aria-hidden="true">What was delivered</span></a>
+      <a href="#suite" data-besoin="4"><span class="rp-n">What’s next</span><i class="rp-led" aria-hidden="true"></i><span class="rp-t" aria-hidden="true">What’s next</span></a>
+    </nav>
+    <a class="barre-cta" href="https://calendly.com/chatoui-wael" target="_blank" rel="noopener noreferrer">Book <span class="cta-suite">a call</span><span class="sr-only"> (new tab)</span></a>
+  </div>
+</header>
+
+<main id="contenu">
+
+<!-- ====== MONDE : scènes 1 à 3, un seul banc (mur perforé et plan de travail collants derrière les textes) ====== -->
+<div class="ab-monde" id="ab-monde">
+  <div class="ab-fixe" id="ab-fixe" aria-hidden="true">
+    <svg class="ab-mur-deco" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMin slice" focusable="false">
+      <defs>
+        <linearGradient id="ab-g-cu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0a77a"/><stop offset=".5" stop-color="#c8794a"/><stop offset="1" stop-color="#7a4325"/></linearGradient>
+      </defs>
+      <!-- bobines de câble cuivre suspendues au mur perforé -->
+      <g class="ab-bob" transform="translate(452 30)">
+        <path d="M0 0v22" stroke="#6b7a7a" stroke-width="3" fill="none"/>
+        <circle cx="0" cy="64" r="44" fill="none" stroke="#7a4325" stroke-width="12"/>
+        <circle cx="0" cy="64" r="44" fill="none" stroke="#c8794a" stroke-width="8"/>
+        <circle cx="0" cy="64" r="44" fill="none" stroke="#f0a77a" stroke-width="1.6" stroke-dasharray="2 9" opacity=".8"/>
+        <circle cx="0" cy="64" r="30" fill="none" stroke="#7a4325" stroke-width="10"/>
+        <circle cx="0" cy="64" r="30" fill="none" stroke="#c8794a" stroke-width="6"/>
+        <circle cx="0" cy="64" r="17" fill="#0c1313" stroke="#3c4a47" stroke-width="2"/>
+      </g>
+      <g class="ab-bob" transform="translate(548 14)">
+        <path d="M0 0v22" stroke="#6b7a7a" stroke-width="3" fill="none"/>
+        <circle cx="0" cy="54" r="32" fill="none" stroke="#2f817a" stroke-width="10"/>
+        <circle cx="0" cy="54" r="32" fill="none" stroke="#3EE0C6" stroke-width="6" opacity=".9"/>
+        <circle cx="0" cy="54" r="19" fill="none" stroke="#2f817a" stroke-width="8"/>
+        <circle cx="0" cy="54" r="19" fill="none" stroke="#3EE0C6" stroke-width="4" opacity=".9"/>
+        <circle cx="0" cy="54" r="10" fill="#0c1313" stroke="#3c4a47" stroke-width="2"/>
+      </g>
+    </svg>
+    <div class="ab-lampe"></div>
+    <div class="ab-banc"></div>
+  </div>
+
+  <!-- 1. Ouverture -->
+  <section id="ouverture" class="pj-piste ab-s1" data-scene data-theme="sombre" aria-labelledby="ab-h1">
+    <div class="pj-calque" id="ab-c1">
+      <div class="ab-s1-txt">
+        <p class="etiquette ab-k">Need 04 · Automation and AI workflows</p>
+        <p class="ab-lede">A Chrome extension and a Go bridge send a company viewed on LinkedIn to its record in the Attio CRM.</p>
+        <ul class="ab-puces">
+          <li class="ab-puce"><i class="ab-led" aria-hidden="true"></i>Internal tool · private code</li>
+          <li class="ab-ill">Illustration: fictional company</li>
+        </ul>
+      </div>
+
+      <figure class="ab-plaque" id="ab-plaque" data-ecran role="img" aria-label="Schematic: a company page in the browser, the Go bridge and PostgreSQL, then the record in the CRM.">
+        <svg viewBox="0 0 150 94" focusable="false" aria-hidden="true">
+          <rect class="tf" x="6" y="12" width="138" height="62"/>
+          <rect class="an" x="3" y="9" width="6" height="6"/><rect class="an" x="141" y="9" width="6" height="6"/><rect class="an" x="3" y="71" width="6" height="6"/><rect class="an" x="141" y="71" width="6" height="6"/>
+          <path class="cote" d="M6 84h138M6 81v6M144 81v6M6 84h52M92 84h52"/>
+          <rect class="bx" x="12" y="22" width="36" height="42"/><rect class="bx" x="57" y="22" width="36" height="42"/><rect class="bx" x="102" y="22" width="36" height="42"/>
+          <path d="M48 43h9M95 43h9M54 40l3 3-3 3M101 40l3 3-3 3"/>
+          <path d="M12 31h36"/><circle cx="22" cy="43" r="4"/><path d="M30 41h13M30 48h9"/>
+          <rect x="68" y="34" width="14" height="18"/><path d="M72 34v-4M78 34v-4M72 52v4M78 52v4M68 40h-4M68 46h-4M82 40h4M82 46h4"/>
+          <path d="M102 34h36M102 46h36M118 22v42"/><rect class="an" x="121" y="36" width="14" height="7"/>
+          <text class="lb" x="30" y="70.5">BROWSER</text><text class="lb" x="75" y="70.5">GO BRIDGE</text><text class="lb" x="120" y="70.5">CRM</text>
+          <text class="lb cote-t" x="75" y="88.4">SCHEMATIC</text>
+        </svg>
+        <i class="pj-coin c1" aria-hidden="true"></i><i class="pj-coin c2" aria-hidden="true"></i><i class="pj-coin c3" aria-hidden="true"></i><i class="pj-coin c4" aria-hidden="true"></i>
+      </figure>
+
+      <svg class="ab-cord" id="ab-cord" aria-hidden="true" focusable="false"><g class="ab-cable"><path class="sh"/><path class="c1"/><path class="c2"/><path class="c3"/></g><g class="ab-cable"><path class="sh"/><path class="c1"/><path class="c2"/><path class="c3"/></g><g class="ab-cable"><path class="sh"/><path class="c1"/><path class="c2"/><path class="c3"/></g></svg>
+
+      <div class="ab-rack" id="ab-rack">
+        <i class="ab-oreille l" aria-hidden="true"><b></b><b></b></i><i class="ab-oreille r" aria-hidden="true"><b></b><b></b></i>
+        <div class="ab-rack-in">
+          <h1 class="ab-titre" id="ab-h1"><span>Attio</span> <span>Bridge</span></h1>
+          <div class="ab-ports" aria-hidden="true">
+            <div class="ab-ports-g">
+              <i class="ab-pt"><u class="ab-led" style="--i:0"></u></i><i class="ab-pt"><u class="ab-led" style="--i:1"></u></i><i class="ab-pt"><u class="ab-led" style="--i:2"></u></i><i class="ab-pt"><u class="ab-led" style="--i:3"></u></i><i class="ab-pt"><u class="ab-led" style="--i:4"></u></i><i class="ab-pt"><u class="ab-led" style="--i:5"></u></i>
+              <i class="ab-pt"><u class="ab-led" style="--i:6"></u></i><i class="ab-pt"><u class="ab-led" style="--i:7"></u></i><i class="ab-pt"><u class="ab-led" style="--i:8"></u></i><i class="ab-pt"><u class="ab-led" style="--i:9"></u></i><i class="ab-pt"><u class="ab-led" style="--i:10"></u></i><i class="ab-pt"><u class="ab-led" style="--i:11"></u></i>
+            </div>
+            <span class="ab-gr-t">IN · API · DB · OUT</span>
+          </div>
+        </div>
+      </div>
+      <p class="ab-cue" aria-hidden="true"><span>Scroll down</span><i></i></p>
+    </div>
+  </section>
+
+  <!-- 2. Le besoin -->
+  <section id="besoin" class="pj-piste ab-s2" data-scene data-theme="sombre" aria-labelledby="ab-h2">
+    <div class="pj-calque">
+      <div class="ab-dbl" id="ab-dbl" aria-hidden="true">
+        <div class="ab-mon ab-mon-a">
+          <div class="ab-chrome"><i></i><i></i><i></i><span class="ab-url">Companies viewed</span></div>
+          <ol class="ab-lst">
+            <li class="ab-r" data-k="0"><span class="ab-av">SK</span><span class="ab-rn">Studio Kelvin</span><span class="ab-rd">studio-kelvin.example</span></li>
+            <li class="ab-r" data-k="1"><span class="ab-av">AC</span><span class="ab-rn">Atelier Cobalt</span><span class="ab-rd">atelier-cobalt.example</span></li>
+            <li class="ab-r" data-k="2"><span class="ab-av">MA</span><span class="ab-rn">Maison Ardoise</span><span class="ab-rd">maison-ardoise.example</span></li>
+            <li class="ab-r" data-k="3"><span class="ab-av">AC</span><span class="ab-rn">Atelier Cobalt</span><span class="ab-rd">seen a second time</span></li>
+          </ol>
+        </div>
+        <div class="ab-mon ab-mon-b">
+          <div class="ab-chrome"><i></i><i></i><i></i><span class="ab-url">CRM · Companies</span></div>
+          <div class="ab-tab-h"><span>Name</span><span>Domain</span></div>
+          <ol class="ab-lst ab-tab">
+            <li class="ab-r" data-k="0"><span class="ab-rn">Studio Kelvin</span><span class="ab-rd">studio-kelvin.example</span></li>
+            <li class="ab-r" data-k="1"><span class="ab-rn">Atelier Cobalt</span><span class="ab-rd">atelier-cobalt.example</span></li>
+            <li class="ab-r" data-k="2"><span class="ab-rn">Maison Ardoise</span><span class="ab-rd">maison-ardoise.example</span></li>
+            <li class="ab-r ab-dup" data-k="3"><span class="ab-rn">Atelier Cobalt</span><span class="ab-rd">atelier-cobalt.example</span><em class="ab-flag">duplicate</em></li>
+          </ol>
+        </div>
+        <span class="ab-jeton" id="ab-jeton">Atelier Cobalt</span>
+        <p class="ab-ill2 etiquette"><i class="ab-led"></i>Illustration · typed by hand, fictional data</p>
+      </div>
+      <p class="ab-num ab-num2 t-chiffre" id="ab-num2" aria-hidden="true" data-besoin="4">02</p>
+      <div class="ab-s2-txt" id="ab-s2-txt">
+        <p class="etiquette ab-k">02 · The need</p>
+        <h2 class="ab-titre2" id="ab-h2">Found in the browser, copied into the CRM.</h2>
+        <p class="ab-lede">Cut the copy-pasting between company research in the browser and the CRM. Copying by hand also means risking the same record twice.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. L'outil fonctionne -->
+  <section id="outil" class="pj-piste ab-s3" data-scene data-theme="sombre" aria-labelledby="ab-h3" aria-describedby="ab-desc3">
+    <p class="sr-only" id="ab-desc3">Illustrated scene, fictional company and data, reconstructed interface: in the browser, a company page shows “Not in Attio”. A click on “Add to Attio” sends its name, page identifier and website to the bridge, a Go server. The bridge first looks for the company in its PostgreSQL database, then for the same domain name in Attio. A record already exists: the duplicate is set aside in a tray, the existing record is updated. The browser panel shows “Synced with Attio” with a “View in Attio” link, and the record opens in the CRM.</p>
+    <div class="pj-calque">
+      <h2 class="ab-h3" id="ab-h3"><span class="ab-num t-chiffre" aria-hidden="true" data-besoin="4">03</span><span class="etiquette ab-k">The tool at work</span><span class="sr-only"> : from company page to CRM record</span></h2>
+      <p class="ab-ill3 etiquette"><i class="ab-led"></i><span class="ab-ill3-l">Illustration · fictional company and data, reconstructed interface</span><span class="ab-ill3-c">Illustration · fictional data, reconstructed interface</span></p>
+
+      <div class="ab-stage-w" id="ab-stage-w" aria-hidden="true">
+        <div class="ab-stage" id="ab-stage">
+          <svg class="ab-fils" id="ab-fils" focusable="false">
+            <g id="ab-ca" class="ab-cable"><path class="sh"/><path class="c1"/><path class="c2"/><path class="c3"/></g>
+            <g id="ab-cb" class="ab-cable"><path class="sh"/><path class="c1"/><path class="c2"/><path class="c3"/></g>
+          </svg>
+
+          <!-- navigateur -->
+          <div class="ab-st ab-win ab-nav" id="ab-nav">
+            <div class="ab-chrome"><i></i><i></i><i></i><span class="ab-url">linkedin.com/company/atelier-cobalt</span></div>
+            <div class="ab-page">
+              <div class="ab-ban"></div>
+              <div class="ab-id">
+                <span class="ab-av ab-av-g">AC</span>
+                <div class="ab-id-t"><p class="ab-co">Atelier Cobalt</p><p class="ab-sub">Joinery · fictional company</p><p class="ab-web" id="ab-web"><span>atelier-cobalt.example</span></p></div>
+              </div>
+              <div class="ab-sk"><i></i><i></i><i></i></div>
+              <div class="ab-ext" id="ab-ext">
+                <div class="ab-ext-h">
+                  <span class="ab-ext-t"><b class="s-a">Not in Attio</b><b class="s-c">Synced with Attio</b></span>
+                  <span class="ab-btn"><i class="s-a">Add to Attio</i><i class="s-b">Syncing...</i></span>
+                </div>
+                <p class="ab-ext-p"><span class="s-a">Quickly sync this company to your CRM.</span><span class="s-c">This company is already in Attio.</span></p>
+                <p class="ab-ext-l s-c">View in Attio →</p>
+              </div>
+            </div>
+            <i class="ab-prise" data-a="nav-out"></i>
+          </div>
+
+          <!-- pont -->
+          <div class="ab-st ab-pont" id="ab-pont">
+            <i class="ab-oreille l" aria-hidden="true"><b></b><b></b></i><i class="ab-oreille r" aria-hidden="true"><b></b><b></b></i>
+            <div class="ab-face">
+              <div class="ab-plq"><span class="ab-plq-t">BRIDGE</span><span class="ab-plq-s">Go · PostgreSQL</span><i class="ab-led ab-plq-led"></i></div>
+              <ol class="ab-chk">
+                <li class="c1"><b>1</b><span>Known to the bridge?</span><em>no</em></li>
+                <li class="c2"><b>2</b><span>Same domain in Attio?</span><em>yes</em></li>
+                <li class="c3"><b>3</b><span>Record to write</span><em>updated</em></li>
+              </ol>
+              <div class="ab-slot" id="ab-slot"><i class="g g1" data-a="g1"></i><i class="g g2" data-a="g2"></i><i class="g g3" data-a="g3"></i></div>
+              <div class="ab-bac" id="ab-bac"><span class="ab-bac-t">Duplicates</span><span class="ab-bac-s" id="ab-bac-s">1 aside</span><i class="ab-bac-f" data-a="bac"></i></div>
+            </div>
+            <i class="ab-prise ab-in" data-a="br-in"></i><i class="ab-prise ab-out" data-a="br-out"></i>
+          </div>
+
+          <!-- CRM -->
+          <div class="ab-st ab-win ab-crm" id="ab-crm">
+            <div class="ab-chrome"><i></i><i></i><i></i><span class="ab-url">CRM · Companies</span></div>
+            <div class="ab-crm-b">
+              <div class="ab-tab-h"><span>Name</span><span>Domain</span></div>
+              <ol class="ab-lst ab-tab" id="ab-tab">
+                <li class="ab-r"><span class="ab-rn">Studio Kelvin</span><span class="ab-rd">studio-kelvin.example</span></li>
+                <li class="ab-r ab-cible" id="ab-cible"><span class="ab-rn">Atelier Cobalt</span><span class="ab-rd">atelier-cobalt.example</span><em class="ab-flag ab-flag-up">updated</em></li>
+                <li class="ab-r"><span class="ab-rn">Maison Ardoise</span><span class="ab-rd">maison-ardoise.example</span></li>
+                <li class="ab-r ab-r-x"><span class="ab-rn">Brasserie Orme</span><span class="ab-rd">brasserie-orme.example</span></li>
+                <li class="ab-r ab-r-x"><span class="ab-rn">Électro Sillon</span><span class="ab-rd">electro-sillon.example</span></li>
+                <li class="ab-r ab-r-x"><span class="ab-rn">Librairie Sextant</span><span class="ab-rd">librairie-sextant.example</span></li>
+              </ol>
+              <div class="ab-fiche" id="ab-fiche">
+                <p class="ab-fiche-k etiquette">Company record</p>
+                <div class="ab-fiche-h"><span class="ab-av ab-av-g">AC</span><p class="ab-co">Atelier Cobalt</p></div>
+                <dl class="ab-fiche-d"><div><dt>Name</dt><dd>Atelier Cobalt</dd></div><div><dt>Domain</dt><dd>atelier-cobalt.example</dd></div></dl>
+                <p class="ab-fiche-u"><i class="ab-led"></i>One single record</p>
+              </div>
+            </div>
+            <i class="ab-prise ab-in" data-a="crm-in"></i>
+          </div>
+
+          <svg class="ab-pkts" id="ab-pkts" focusable="false">
+            <defs>
+              <linearGradient id="ab-gp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6b58a"/><stop offset=".55" stop-color="#c8794a"/><stop offset="1" stop-color="#93552f"/></linearGradient>
+            </defs>
+            <g id="ab-p1" class="ab-pkt"><rect x="-95" y="-22" width="190" height="44" rx="6" fill="url(#ab-gp)" stroke="#fbd9bf" stroke-width="1"/><rect x="-95" y="-22" width="6" height="44" rx="3" fill="#3EE0C6"/><text x="-79" y="-4" class="t1">Atelier Cobalt</text><text x="-79" y="12" class="t2">atelier-cobalt.example</text></g>
+            <g id="ab-p2" class="ab-pkt ab-twin"><rect x="-95" y="-22" width="190" height="44" rx="6"/><text x="-79" y="-4" class="t1">Atelier Cobalt</text><text x="-79" y="12" class="t2">same domain: duplicate</text></g>
+          </svg>
+        </div>
+      </div>
+
+      <div class="ab-legs" id="ab-legs">
+        <article class="ab-leg" data-i="0"><p class="etiquette ab-leg-k">STEP 1 · THE BROWSER</p><h3 class="ab-leg-t">A company is viewed.</h3><p class="ab-leg-d">Its page is open on LinkedIn. The extension’s panel shows that it is not in Attio yet.</p></article>
+        <article class="ab-leg" data-i="1"><p class="etiquette ab-leg-k">STEP 2 · THE EXTENSION</p><h3 class="ab-leg-t">One click is enough.</h3><p class="ab-leg-d">The extension picks up the name, the page identifier and the website, then hands them to the bridge.</p></article>
+        <article class="ab-leg" data-i="2"><p class="etiquette ab-leg-k">STEP 3 · THE BRIDGE</p><h3 class="ab-leg-t">It crosses the bridge.</h3><p class="ab-leg-d">The Go server checks its PostgreSQL database, then looks for the same domain name in Attio.</p></article>
+        <article class="ab-leg" data-i="3"><p class="etiquette ab-leg-k">STEP 4 · THE DUPLICATE</p><h3 class="ab-leg-t">The duplicate is set aside.</h3><p class="ab-leg-d">A record already exists for this domain: the bridge updates it instead of creating a second one.</p></article>
+        <article class="ab-leg" data-i="4"><p class="etiquette ab-leg-k">STEP 5 · THE CRM</p><h3 class="ab-leg-t">The record is up to date.</h3><p class="ab-leg-d">Attio returns the record’s identifier. The bridge stores it and passes it to the extension.</p></article>
+        <article class="ab-leg" data-i="5"><p class="etiquette ab-leg-k">RESULT</p><h3 class="ab-leg-t">The record opens.</h3><p class="ab-leg-d">The panel shows “View in Attio”: a direct link to the record, on later visits too.</p></article>
+      </div>
+      <div class="pj-regle ab-regle" id="ab-regle" aria-hidden="true"><i class="ab-regle-c"></i></div>
+    </div>
+  </section>
+</div>
+
+<!-- ====== 4. Ce qui a été livré ====== -->
+<section id="livre" class="ab-s4 m-grain" data-scene data-theme="papier" aria-labelledby="ab-h4">
+  <div class="ab-coupe" id="ab-coupe" aria-hidden="true"><i class="ab-coupe-b"></i><span class="etiquette">Parts list</span><span class="etiquette">03 → 04</span></div>
+  <i class="ab-quad" aria-hidden="true"></i>
+  <div class="ab-s4-in">
+    <div class="ab-s4-txt">
+      <p class="etiquette ab-k4">04 · What was delivered</p>
+      <h2 class="ab-t4" id="ab-h4">What was delivered.</h2>
+      <ol class="ab-liste" id="ab-liste">
+        <li><span class="ab-n" aria-hidden="true">01</span><span class="ab-lt">A Chrome extension: a panel on LinkedIn company pages, and a window to connect your Attio account</span></li>
+        <li><span class="ab-n" aria-hidden="true">02</span><span class="ab-lt">A Go API: sign-in, checks and sync</span></li>
+        <li><span class="ab-n" aria-hidden="true">03</span><span class="ab-lt">A PostgreSQL database that remembers the companies already linked, user by user</span></li>
+        <li><span class="ab-n" aria-hidden="true">04</span><span class="ab-lt">Duplicate handling, and a direct link to the Attio record</span></li>
+      </ol>
+      <ul class="ab-tags" aria-label="Stack"><li>Chrome Extension</li><li>React</li><li>TypeScript</li><li>Go</li><li>PostgreSQL</li><li>Docker</li><li>Attio API</li></ul>
+    </div>
+    <figure class="ab-brs" id="ab-brs">
+      <div class="ab-brs-h"><span class="etiquette">Wiring sheet · Go API</span><span class="etiquette ab-brs-s">localhost:8080</span></div>
+      <ol class="ab-brs-l" id="ab-brs-l">
+        <li class="ab-br"><span class="ab-pn" aria-hidden="true">P1</span><code>POST /api/auth</code><span class="ab-de">Extension → API</span><span class="ab-d">Checks the user’s Attio key and saves it.</span></li>
+        <li class="ab-br"><span class="ab-pn" aria-hidden="true">P2</span><code>GET /api/auth/status</code><span class="ab-de">Extension → API</span><span class="ab-d">Says whether the user is already signed in.</span></li>
+        <li class="ab-br"><span class="ab-pn" aria-hidden="true">P3</span><code>GET /api/check</code><span class="ab-de">Extension → API</span><span class="ab-d">Is the company already linked? Returns the link to the record.</span></li>
+        <li class="ab-br"><span class="ab-pn" aria-hidden="true">P4</span><code>POST /api/sync</code><span class="ab-de">Extension → API</span><span class="ab-d">Writes the record, stores the link, passes it to the extension.</span></li>
+        <li class="ab-br ab-br-at"><span class="ab-pn" aria-hidden="true">P5</span><code>PUT …/records?matching_attribute=domains</code><span class="ab-de">API → Attio</span><span class="ab-d">Matches on domain name: no second record.</span></li>
+      </ol>
+      <p class="ab-brs-n">When no website is found on the page, the record is created from the name alone.</p>
+      <i class="pj-coin c1" aria-hidden="true"></i><i class="pj-coin c2" aria-hidden="true"></i><i class="pj-coin c3" aria-hidden="true"></i><i class="pj-coin c4" aria-hidden="true"></i>
+      <figcaption class="etiquette ab-legende">Reconstructed from the code. No real data.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ====== 5. La suite ====== -->
+<section id="suite" class="pj-fin ab-s5" data-scene data-theme="papier" aria-labelledby="ab-h5">
+  <svg class="ab-s5-fil" aria-hidden="true" focusable="false" viewBox="0 0 1000 200" preserveAspectRatio="none"><g class="ab-cable"><path class="sh" d="M-20 150 C 220 210, 360 90, 600 140 S 900 170, 1010 112" /><path class="c1" d="M-20 150 C 220 210, 360 90, 600 140 S 900 170, 1010 112" /><path class="c2" d="M-20 150 C 220 210, 360 90, 600 140 S 900 170, 1010 112" /><path class="c3" d="M-20 150 C 220 210, 360 90, 600 140 S 900 170, 1010 112" /></g></svg>
+  <div class="ab-s5-in">
+    <p class="etiquette ab-k5">05 · What’s next</p>
+    <h2 class="ab-t5" id="ab-h5"><span class="ln"><span>A bridge between</span></span> <span class="ln"><span>two of your</span></span> <span class="ln"><span>tools?</span></span></h2>
+    <p class="ab-d5">30 minutes, by video, no commitment. Pick a slot on Calendly.</p>
+    <div class="ab-btns">
+      <a class="btn ab-reserver" href="https://calendly.com/chatoui-wael" target="_blank" rel="noopener noreferrer"><svg class="ab-cal" viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="4" width="15" height="13" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M2.5 8.2h15M6.5 2.5v3M13.5 2.5v3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Book a call<span class="sr-only"> (new tab)</span></a>
+      <p class="ab-fine etiquette">Internal tool: no site to visit, the code stays private.</p>
+    </div>
+    <div class="ab-rond" aria-hidden="true">
+      <svg class="ab-anneau" id="ab-anneau" data-anneau viewBox="0 0 200 200" focusable="false"><defs><path id="ab-cercle" d="M100 100m-82 0a82 82 0 1 1 164 0a82 82 0 1 1-164 0"/></defs><text><textPath href="#ab-cercle" startOffset="0" textLength="508" lengthAdjust="spacing">30 MINUTES · VIDEO CALL · NO COMMITMENT ·</textPath></text></svg>
+      <span class="ab-rond-c"><svg viewBox="0 0 24 24" focusable="false"><rect x="3" y="6" width="18" height="12" rx="2.4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M7 18v2.4M17 18v2.4M8 6V3.6h8V6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M7.4 10v4M10.2 10v4M13.8 10v4M16.6 10v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
+    </div>
+  </div>
+  <a class="pj-suivant ab-suivant" href="../nikolife/index.html" data-vers="droite" data-projet="nikolife"><span class="pj-suivant-t"><span class="etiquette">Next project</span><strong>Niko<span class="ab-apos">'</span> Life Rent</strong></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-5-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
+</section>
+
+</main>
+
+<script src="../../../parcours/socle.js"></script>
+<script src="../../../parcours/projets/projet.js"></script>
+<script src="../../../parcours/projets/attio/attio.js"></script>
+</body>
+</html>

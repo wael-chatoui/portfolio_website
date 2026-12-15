@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Wael Chatoui | Développeur freelance, CRM, SaaS et IA</title>
+<meta name="description" content="Développeur freelance : outils métier, CRM, SaaS et automatisation IA. Quatre sites en production. Choisissez votre besoin et voyez la réalisation la plus proche.">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<meta name="theme-color" content="#0b0b0c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500;600&family=IBM+Plex+Mono:wght@400&display=swap">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js')</script>
+<script src="main.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#realisations">Aller aux réalisations</a>
+
+<div class="open" id="top">
+  <canvas class="gl" id="gl" aria-hidden="true"></canvas>
+
+  <header class="bar">
+    <p class="brand">Wael Chatoui</p>
+    <a class="btn btn-primary" href="https://calendly.com/chatoui-wael" target="_blank" rel="noopener noreferrer">Réserver un appel<span class="sr-only"> (nouvel onglet)</span></a>
+  </header>
+
+  <main id="main">
+    <section class="stage" id="stage" aria-labelledby="h1">
+      <div class="cell top-l"><div class="tl-in">
+        <h1 id="h1">Chaque besoin a son outil.</h1>
+        <p class="sub">Wael Chatoui, développeur freelance&nbsp;: outils métier, CRM, SaaS et automatisation IA.</p>
+      </div></div>
+
+      <div class="cell top-r">
+        <div class="screen" id="screen">
+          <img class="screen-img" id="screen-img" src="../assets/projects/notifai.jpg" width="1440" height="900" alt="">
+          <div class="screen-view" id="screen-view" role="img" aria-label="Quatre sites en production défilent à l’écran."></div>
+          <div class="card" id="card-crm" hidden>
+            <div><p class="sc-name">Lead Generation CRM</p><p class="sc-desc">Mon outil interne d’acquisition&nbsp;: scrapers Python, scoring de prospects et suivi des opportunités en Next.js.</p></div>
+            <p class="sc-note">Outil interne, pas de site public</p>
+          </div>
+          <div class="card" id="card-auto" hidden>
+            <div><p class="sc-name">Attio Bridge</p><p class="sc-desc">Extension Chrome et backend Go pour relier la recherche d’entreprises LinkedIn au CRM Attio.</p></div>
+            <p class="sc-note">Outil interne, pas de site public</p>
+          </div>
+        </div>
+      </div>
+
+      <i class="rule" aria-hidden="true"></i>
+
+      <ol class="plain">
+        <li><span class="n" aria-hidden="true">01</span><span class="t"><span class="tt">Outils métier et CRM</span><span class="td">contacts, dossiers, opérations</span></span><a class="pl" href="#r-leads">Lead Generation CRM</a></li>
+        <li><span class="n" aria-hidden="true">02</span><span class="t"><span class="tt">SaaS et applications IA</span><span class="td">web, mobile, abonnements, assistant</span></span><a class="pl" href="#r-notifai">Notifai</a></li>
+        <li><span class="n" aria-hidden="true">03</span><span class="t"><span class="tt">Sites et plateformes multilingues</span><span class="td">plusieurs langues, réservation, contenus</span></span><a class="pl" href="#r-phoenix">Phoenix Oasis</a></li>
+        <li><span class="n" aria-hidden="true">04</span><span class="t"><span class="tt">Automatisation et workflows IA</span><span class="td">collecte, qualification, synchronisation CRM</span></span><a class="pl" href="#r-attio">Attio Bridge</a></li>
+      </ol>
+
+      <div class="needs" id="needs" role="group" aria-labelledby="q">
+        <p class="q" id="q">Quel est le vôtre&nbsp;?</p>
+        <button type="button" role="switch" aria-checked="false" class="need" id="need-crm" data-need="crm">
+          <span class="n" aria-hidden="true">01</span>
+          <span class="t"><span class="tt">Outils métier et CRM</span><span class="td">contacts, dossiers, opérations</span></span>
+          <span class="track" aria-hidden="true"><i></i></span>
+        </button>
+        <button type="button" role="switch" aria-checked="false" class="need" id="need-saas" data-need="saas">
+          <span class="n" aria-hidden="true">02</span>
+          <span class="t"><span class="tt">SaaS et applications IA</span><span class="td">web, mobile, abonnements, assistant</span></span>
+          <span class="track" aria-hidden="true"><i></i></span>
+        </button>
+        <button type="button" role="switch" aria-checked="false" class="need" id="need-multi" data-need="multi">
+          <span class="n" aria-hidden="true">03</span>
+          <span class="t"><span class="tt">Sites et plateformes multilingues</span><span class="td">plusieurs langues, réservation, contenus</span></span>
+          <span class="track" aria-hidden="true"><i></i></span>
+        </button>
+        <button type="button" role="switch" aria-checked="false" class="need" id="need-auto" data-need="auto">
+          <span class="n" aria-hidden="true">04</span>
+          <span class="t"><span class="tt">Automatisation et workflows IA</span><span class="td">collecte, qualification, synchronisation CRM</span></span>
+          <span class="track" aria-hidden="true"><i></i></span>
+        </button>
+      </div>
+      <div class="fiche" id="fiche">
+        <div class="f-head" id="f-head">
+          <p class="f-count" id="f-count">4 sites en production</p>
+          <p class="f-name" id="f-name" hidden></p>
+          <p class="chip" id="chip"><span id="chip-dom">notifai.fr</span><span class="sep" aria-hidden="true">·</span><span>en ligne</span></p>
+        </div>
+
+<article class="f" id="f-saas" data-for="saas" hidden>
+          <p class="f-desc">Assistante IA pour salons de beauté&nbsp;: Nora répond aux clientes sur Instagram et WhatsApp et les fait réserver.</p>
+          <p class="f-tech"><span class="st">En production</span><span class="sep" aria-hidden="true">·</span>React, TypeScript, Node.js, PostgreSQL, AI / LLMs, Capacitor</p>
+          <div class="f-act">
+            <a class="btn btn-ghost" href="https://notifai.fr" target="_blank" rel="noopener noreferrer">Voir notifai.fr<span class="sr-only"> (nouvel onglet)</span></a>
+            <div class="call"><a class="btn btn-primary" href="https://calendly.com/chatoui-wael" target="_blank" rel="noopener noreferrer">Réserver un appel<span class="sr-only"> (nouvel onglet)</span></a><p class="fine">30&nbsp;minutes en visio, sans engagement.</p></div>
+          </div>
+        </article>
+
+        <article class="f" id="f-multi" data-for="multi" hidden>
+          <p class="f-desc">Site d’un centre de séjours sportifs 100&nbsp;% féminins en Colombie, en français, anglais et espagnol.</p>
+          <p class="f-tech"><span class="st">En production</span><span class="sep" aria-hidden="true">·</span><span>Next.js, TypeScript, Prisma, <span class="nb">next-intl</span>, AI / LLMs</span></p>
+          <div class="f-act">
+            <a class="btn btn-ghost" href="https://becomephoenix.com" target="_blank" rel="noopener noreferrer">Voir becomephoenix.com<span class="sr-only"> (nouvel onglet)</span></a>
+            <div class="call"><a class="btn btn-primary" href="https://calendly.com/chatoui-wael" target="_blank" rel="noopener noreferrer">Réserver un appel<span class="sr-only"> (nouvel onglet)</span></a><p class="fine">30&nbsp;minutes en visio, sans engagement.</p></div>
+          </div>
+        </article>
+
+        <article class="f int" id="f-crm" data-for="crm" hidden>
+          <p class="f-tech">Python, Supabase, Next.js, Gemini AI</p>
+          <div class="f-act">
+            <div class="call"><a class="btn btn-primary" href="https://calendly.com/chatoui-wael" target="_blank" rel="noopener noreferrer">Échanger sur ce projet<span class="sr-only"> (nouvel onglet)</span></a><p class="fine">30&nbsp;minutes en visio, sans engagement.</p></div>
+          </div>
+        </article>
+
+        <article class="f int" id="f-auto" data-for="auto" hidden>
+          <p class="f-tech">Chrome Extension, Go, PostgreSQL, CRM</p>
+          <div class="f-act">
+            <div class="call"><a class="btn btn-primary" href="https://calendly.com/chatoui-wael" target="_blank" rel="noopener noreferrer">Échanger sur ce projet<span class="sr-only"> (nouvel onglet)</span></a><p class="fine">30&nbsp;minutes en visio, sans engagement.</p></div>
+          </div>
+        </article>
+      </div>
+    </section>
+    <p class="sr-only" id="live" role="status" aria-live="polite"></p>
+
+    <section class="sec" id="realisations" aria-labelledby="reals-t">
+      <div class="sec-l">
+        <h2 id="reals-t">Réalisations</h2>
+        <p class="recall" id="reals-need" hidden></p>
+        <button type="button" class="more" id="voir-autres" hidden>Voir les 4 autres réalisations</button>
+      </div>
+      <div class="sec-r">
+        <ul class="recs" id="recs">
+          <li class="rec" id="r-notifai" data-id="notifai" data-need="saas" data-live="1"><details>
+            <summary><span class="rn">Notifai</span><span class="rk">Site en ligne</span><img class="th" src="../assets/projects/notifai.jpg" width="1440" height="900" alt="Capture du site Notifai" loading="lazy"></summary>
+            <div class="rb"><div class="rb-t"><p class="rd">Assistante IA pour salons de beauté&nbsp;: Nora répond aux clientes sur Instagram et WhatsApp et les fait réserver.</p>
+              <dl><dt>Le besoin</dt><dd>Les gérantes de salon perdent des réservations faute de pouvoir répondre aux messages pendant leurs prestations.</dd>
+              <dt>Ma réalisation</dt><dd>Application web et mobile, messagerie IA, synchronisation des agendas Planity, Fresha et Treatwell, administration des salons.</dd>
+              <dt>Technologies</dt><dd class="mono">React, TypeScript, Node.js, PostgreSQL, AI / LLMs, Capacitor</dd></dl>
+              <p class="ra"><a class="lnk" href="https://notifai.fr" target="_blank" rel="noopener noreferrer">Voir notifai.fr<span class="sr-only"> (nouvel onglet)</span></a></p></div><figure class="rb-cap"><img src="../assets/projects/notifai.jpg" width="1440" height="900" alt="Capture du site Notifai" loading="lazy"></figure></div>
+          </details></li>
+          <li class="rec" id="r-phoenix" data-id="phoenix" data-need="multi" data-live="1"><details>
+            <summary><span class="rn">Phoenix Oasis</span><span class="rk">Site en ligne</span><img class="th" src="../assets/projects/phoenix.jpg" width="1440" height="900" alt="Capture du site Phoenix Oasis" loading="lazy"></summary>
+            <div class="rb"><div class="rb-t"><p class="rd">Site d’un centre de séjours sportifs 100&nbsp;% féminins en Colombie, en français, anglais et espagnol.</p>
+              <dl><dt>Le besoin</dt><dd>Présenter le projet, les séjours et la pré-réservation avant l’ouverture, pour un public international.</dd>
+              <dt>Ma réalisation</dt><dd>Site multilingue, pré-réservation des séjours, journal et blog, dashboard d’exploitation et hébergement en production.</dd>
+              <dt>Technologies</dt><dd class="mono">Next.js, TypeScript, Prisma, <span class="nb">next-intl</span>, AI / LLMs</dd></dl>
+              <p class="ra"><a class="lnk" href="https://becomephoenix.com" target="_blank" rel="noopener noreferrer">Voir becomephoenix.com<span class="sr-only"> (nouvel onglet)</span></a></p></div><figure class="rb-cap"><img src="../assets/projects/phoenix.jpg" width="1440" height="900" alt="Capture du site Phoenix Oasis" loading="lazy"></figure></div>
+          </details></li>
+          <li class="rec" id="r-miria" data-id="miria" data-need="" data-live="1"><details>
+            <summary><span class="rn">Miria.ai</span><span class="rk">Site en ligne</span><img class="th" src="../assets/projects/miria.jpg" width="1440" height="900" alt="Capture du site Miria.ai" loading="lazy"></summary>
+            <div class="rb"><div class="rb-t"><p class="rd">Mon travail sur la plateforme d’experts IA&nbsp;: chat, voix, abonnements et backoffice.</p>
+              <dl><dt>Le besoin</dt><dd>Relier les connaissances des experts, les conversations clients et les abonnements dans un même produit.</dd>
+              <dt>Ma réalisation</dt><dd>Parcours de chat, abonnements Stripe et workflows CRM développés avec Next.js, TypeScript et Supabase.</dd>
+              <dt>Technologies</dt><dd class="mono">Next.js, TypeScript, Supabase, AI / LLMs, Stripe</dd></dl>
+              <p class="ra"><a class="lnk" href="https://miria.ai" target="_blank" rel="noopener noreferrer">Voir miria.ai<span class="sr-only"> (nouvel onglet)</span></a></p></div><figure class="rb-cap"><img src="../assets/projects/miria.jpg" width="1440" height="900" alt="Capture du site Miria.ai" loading="lazy"></figure></div>
+          </details></li>
+          <li class="rec" id="r-nikolife" data-id="nikolife" data-need="" data-live="1"><details>
+            <summary><span class="rn">Niko’ Life Rent</span><span class="rk">Site en ligne</span><img class="th" src="../assets/projects/nikolife.jpg" width="1440" height="900" alt="Capture du site Niko’ Life Rent" loading="lazy"></summary>
+            <div class="rb"><div class="rb-t"><p class="rd">Site de location de véhicules&nbsp;: catalogue de la flotte, tarification et contact client direct.</p>
+              <dl><dt>Technologies</dt><dd class="mono">Next.js, TypeScript, TailwindCSS</dd></dl>
+              <p class="ra"><a class="lnk" href="https://nikolife-rent.com" target="_blank" rel="noopener noreferrer">Voir nikolife-rent.com<span class="sr-only"> (nouvel onglet)</span></a></p></div><figure class="rb-cap"><img src="../assets/projects/nikolife.jpg" width="1440" height="900" alt="Capture du site Niko’ Life Rent" loading="lazy"></figure></div>
+          </details></li>
+          <li class="rec" id="r-leads" data-id="leads" data-need="crm"><details>
+            <summary><span class="rn">Lead Generation CRM</span><span class="rk">Outil interne</span></summary>
+            <div class="rb"><div class="rb-t"><p class="rd">Mon outil interne d’acquisition&nbsp;: scrapers Python, scoring de prospects et suivi des opportunités en Next.js.</p>
+              <dl><dt>Le besoin</dt><dd>Réunir la recherche, la qualification et le suivi au lieu de gérer des listes de prospects dispersées.</dd>
+              <dt>Ma réalisation</dt><dd>Scrapers Google Maps, ESN et PME, scoring Gemini, stockage Supabase et tableau de suivi des opportunités.</dd>
+              <dt>Technologies</dt><dd class="mono">Python, Supabase, Next.js, Gemini AI</dd></dl>
+              <p class="ra"><a class="lnk" href="https://calendly.com/chatoui-wael" target="_blank" rel="noopener noreferrer">Échanger sur ce projet<span class="sr-only"> (nouvel onglet)</span></a></p></div></div>
+          </details></li>
+          <li class="rec" id="r-attio" data-id="attio" data-need="auto"><details>
+            <summary><span class="rn">Attio Bridge</span><span class="rk">Outil interne</span></summary>
+            <div class="rb"><div class="rb-t"><p class="rd">Extension Chrome et backend Go pour relier la recherche d’entreprises LinkedIn au CRM Attio.</p>
+              <dl><dt>Le besoin</dt><dd>Réduire les recopies entre la recherche d’entreprises dans le navigateur et le CRM.</dd>
+              <dt>Ma réalisation</dt><dd>Extension navigateur, API Go/PostgreSQL, gestion des doublons et liens directs vers les fiches Attio.</dd>
+              <dt>Technologies</dt><dd class="mono">Chrome Extension, Go, PostgreSQL, CRM</dd></dl>
+              <p class="ra"><a class="lnk" href="https://calendly.com/chatoui-wael" target="_blank" rel="noopener noreferrer">Échanger sur ce projet<span class="sr-only"> (nouvel onglet)</span></a></p></div></div>
+          </details></li>
+          <li class="rec" id="r-flashscore" data-id="flashscore" data-need=""><details>
+            <summary><span class="rn">Flashscore Scraper</span><span class="rk">Projet open source</span></summary>
+            <div class="rb"><div class="rb-t"><p class="rd">Pipeline automatisé de données sportives&nbsp;: extraction des scores, cotes et statistiques, avec synchronisation Google Sheets.</p>
+              <dl><dt>Technologies</dt><dd class="mono">Python, Scraping, Data Pipeline</dd></dl>
+              <p class="ra"><a class="lnk" href="https://github.com/wael-chatoui/flashscore-scraper" target="_blank" rel="noopener noreferrer">Voir le code sur GitHub<span class="sr-only"> (nouvel onglet)</span></a></p></div></div>
+          </details></li>
+          <li class="rec" id="r-blackbox" data-id="blackbox" data-need=""><details>
+            <summary><span class="rn">AI Call / Blackbox</span><span class="rk">Projet open source</span></summary>
+            <div class="rb"><div class="rb-t"><p class="rd">Projet d’assistant vocal pour l’accueil et la qualification d’appels téléphoniques via des APIs IA.</p>
+              <dl><dt>Technologies</dt><dd class="mono">Python, AI / NLP, Voice, API</dd></dl>
+              <p class="ra"><a class="lnk" href="https://github.com/wael-chatoui/AI-CALL-Blackbox" target="_blank" rel="noopener noreferrer">Voir le code sur GitHub<span class="sr-only"> (nouvel onglet)</span></a></p></div></div>
+          </details></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <section class="contact" id="contact" aria-labelledby="contact-t">
+    <div class="c-grid">
+      <div class="c-l">
+        <h2 id="contact-t">Parler du projet</h2>
+        <p class="recall" id="c-need" hidden></p>
+        <p class="c-call"><a class="btn btn-primary" href="https://calendly.com/chatoui-wael" target="_blank" rel="noopener noreferrer">Réserver un appel<span class="sr-only"> (nouvel onglet)</span></a></p>
+        <p class="c-text">30&nbsp;minutes en visio, sans engagement. Je vous envoie ensuite un périmètre chiffré, au forfait&nbsp;: le prix est fixé avant de démarrer. Je prends l’appel, je développe et je mets en production <span class="nb">moi‑même</span>. À la livraison, le code et les accès sont à vous.</p>
+        <ul class="coords">
+          <li><a href="mailto:chatoui.wael40@gmail.com">chatoui.wael40@gmail.com</a></li>
+          <li><a href="tel:+33618704659">+33&nbsp;6&nbsp;18&nbsp;70&nbsp;46&nbsp;59</a></li>
+          <li><a href="https://github.com/wael-chatoui" target="_blank" rel="noopener noreferrer">github.com/wael-chatoui<span class="sr-only"> (nouvel onglet)</span></a></li>
+          <li><a href="https://linkedin.com/in/wael-chatoui" target="_blank" rel="noopener noreferrer">linkedin.com/in/wael-chatoui<span class="sr-only"> (nouvel onglet)</span></a></li>
+        </ul>
+      </div>
+      <div class="c-r">
+        <button type="button" role="switch" aria-checked="false" class="lamp" id="lamp"><span>Lumière</span><span class="track" aria-hidden="true"><i></i></span></button>
+        <figure class="c-shot" id="c-shot" hidden><img id="c-img" src="../assets/projects/notifai.jpg" width="1440" height="900" alt="" loading="lazy"></figure>
+      </div>
+    </div>
+    <footer class="foot"><p>© 2026 Wael Chatoui</p></footer>
+  </section>
+</div>
+</body>
+</html>
