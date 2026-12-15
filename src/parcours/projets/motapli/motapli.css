@@ -640,6 +640,8 @@ html.pj-pin .mp-s3 .mp-f-tel3 .mp-pas{gap:.3em}
 html.pj-pin .mp-s3 .mp-f-tel3 .mp-pas li{width:1.9em;height:1.9em}
 @media (max-width:899px){
   html.pj-pin .mp-s3 .mp-f-tel3{left:calc((100vw - var(--phw))/2);--phw:min(60vw,240px)}
+  /* le téléphone descend jusqu'au bas de l'écran : la mention se place au-dessus de l'ordinateur */
+  html.pj-pin .mp-s3 .mp-ill3{top:calc(var(--sy) - 7px);bottom:auto;transform:translateY(-100%);left:calc(var(--gauche) - 8px);right:auto;padding:3px 8px;border-radius:4px;background:rgba(20,16,26,.78);text-align:left}
   html.pj-pin .mp-s3 .mp-et[data-i="2"] .mp-f-pc{padding-right:14px;opacity:calc(1 - var(--ph)*.9)}
   html.pj-pin .mp-s3 .mp-f-pc .mp-colle{font-size:min(3.6cqw,5.2cqh)}
   html.pj-pin .mp-s3 .mp-f-pc .mp-brouillon{font-size:min(2.9cqw,4cqh)}

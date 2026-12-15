@@ -1,0 +1,6 @@
+packages:
+  - '.'
+
+# Turbopack ne résout pas les paquets liés hors de la racine du projet : le store virtuel reste dans node_modules/.pnpm,
+# même si la configuration pnpm de la machine active le store global.
+virtualStoreType: project

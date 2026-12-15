@@ -4,7 +4,7 @@ import nextTypeScript from 'eslint-config-next/typescript';
 const config = [
   ...nextVitals,
   ...nextTypeScript,
-  { ignores: ['.next/**', 'out/**', 'build/**', 'next-env.d.ts', 'refonte/**', 'public/**'] },
+  { ignores: ['.next/**', 'out/**', 'build/**', 'next-env.d.ts', 'refonte/**', 'public/**', '.claude/**', '.impeccable/**'] },
   {
     // Parcours pages navigate with plain <a href>: the slide transition relies on cross-document
     // view transitions (pageswap / pagereveal), which next/link would replace by a client-side navigation.
