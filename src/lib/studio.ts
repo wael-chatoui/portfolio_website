@@ -1,6 +1,7 @@
 import { Pool } from 'pg';
 import { validInvoiceDate } from './studio-invoice-policy';
 import { formatCents, linesTotal, parseLines } from './studio-invoice-lines';
+import { cleanFigures } from './studio-project-data';
 import { createHmac, randomBytes, timingSafeEqual } from 'node:crypto';
 
 declare global { var studioPool: Pool | undefined }
@@ -33,7 +34,7 @@ export function sameOrigin(request: Request) {
 export const kinds = ['project', 'contact', 'invoice', 'expense'] as const;
 export type Kind = typeof kinds[number];
 export const fields: Record<Kind, string[]> = {
-  project: ['name', 'category', 'status', 'priority', 'next', 'url', 'notes'],
+  project: ['name', 'category', 'status', 'priority', 'next', 'url', 'notes', 'figures'],
   contact: ['name', 'company', 'email', 'phone', 'status', 'next', 'notes', 'legalName', 'registeredAddress', 'billingAddress', 'billingEmail', 'billingWarning', 'siren', 'siret', 'vatNumber', 'role', 'iban', 'invoiceSequence', 'invoiceLastNumber'],
   invoice: ['name', 'language', 'billingMode', 'declared', 'issueDate', 'issuedAt', 'historical', 'numberConflict', 'sourceName', 'sourceSha256', 'sourcePdf', 'paymentUnconfirmed', 'taxRegime', 'discountTerms', 'latePenalty', 'recoveryTerms', 'purchaseOrder', 'invoiceNumber', 'items', 'clientId', 'client', 'clientAddress', 'clientAddressSource', 'clientEmail', 'clientWarning', 'clientSiren', 'clientSiret', 'clientVatNumber', 'seller', 'sellerAddress', 'siren', 'sellerSiret', 'iban', 'serviceDate', 'dueDate', 'amountBeforeTax', 'vat', 'amount', 'date', 'status', 'paidAt', 'unsent', 'sentAt', 'sendHistory', 'replacesInvoiceId', 'replacesInvoiceNumber', 'replacesInvoiceDate', 'replacesInvoiceDueDate', 'paymentTerms', 'notes'],
   expense: ['name', 'category', 'amount', 'date', 'status', 'notes'],
@@ -43,10 +44,15 @@ export function clean(kind: Kind, value: unknown): Record<string, string> | null
   const input = value as Record<string, unknown>; const result: Record<string, string> = {};
   for (const field of fields[kind]) {
     const v = input[field] ?? '';
-    if (typeof v !== 'string' || v.length > (field === 'sourcePdf' ? 2800000 : ['items', 'sendHistory'].includes(field) ? 30000 : field === 'notes' ? 4000 : 300)) return null;
+    if (typeof v !== 'string' || v.length > (field === 'sourcePdf' ? 2800000 : ['items', 'sendHistory', 'figures'].includes(field) ? 30000 : field === 'notes' ? 4000 : 300)) return null;
     result[field] = v.trim();
   }
   if (!result.name) return null;
+  if (kind === 'project') {
+    const figures = cleanFigures(result.figures);
+    if (figures === null) return null;
+    result.figures = figures;
+  }
   if (kind === 'invoice' && result.language && !['fr','en'].includes(result.language)) return null;
   if (kind === 'invoice' && result.billingMode && !['services','daily'].includes(result.billingMode)) return null;
   if (kind === 'invoice' && (!['', 'yes'].includes(result.declared) || !['', 'yes'].includes(result.unsent))) return null;
