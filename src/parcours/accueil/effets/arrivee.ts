@@ -6,13 +6,14 @@
      relais.couvre     l'affiche cache toute la pièce : la pièce ne dessine pas
      relais.ecran      { x, y, w, h } de l'écran de la pièce, écrit par elle
      relais.mesure()   appelé par la pièce quand elle a été mesurée ; relais.decouvre() appelé ici quand elle apparaît
+     relais.etapes     les positions où s'arrêter, ajoutées par chaque module
    demarrerArrivee(P, relais) renvoie stop(). window.__arrivee : réglages (va(p), etat()). */
 
 import { affiche, bandes, cadre, clamp, horloge, mix, part, peint, POSES, secteur, sm, trou, ORANGE, JAUNE, VERT, VIOLET } from './lignes';
 
 /** Longueur de l'arrivée, en hauteurs d'écran défilées avant que la pièce ne prenne la suite. */
 export const DUREE = 3.1;
-/* là où chaque phrase est entière : Page suivante et Espace vont de l'une à l'autre */
+/* là où chaque phrase est entière : les étapes du clavier et du frein (effets/frein.ts) */
 var ARRETS = [0, .72, 1.48, 2.3, DUREE];
 /* décalage des étapes 4 et 5 (elles sont écrites comme si l'IA commençait à 1 écran) */
 var D4 = .58, D5 = .52;
@@ -172,24 +173,13 @@ export function demarrerArrivee(P: any, relais: any): () => void {
     mesure(true);
   }
 
-  /* ---------------------------------------------------------------- clavier : une pression, une phrase */
-  on(window, 'keydown', function (e) {
-    var sens = e.key === 'PageDown' || (e.key === ' ' && !e.shiftKey) ? 1 : e.key === 'PageUp' || (e.key === ' ' && e.shiftKey) ? -1 : 0;
-    if (!sens || e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || root.classList.contains('arr-porte')) return;
-    if (e.key === ' ' && e.target.closest && e.target.closest('a,button,input,textarea,select')) return;
-    var haut = sec.getBoundingClientRect().top + window.pageYOffset, y = (window.pageYOffset - haut) / Hp;
-    if (y > DUREE + .04) return;
-    var a = sens > 0 ? ARRETS.filter(function (v) { return v > y + .04; })[0] : ARRETS.filter(function (v) { return v < y - .04; }).pop();
-    if (a === undefined) return;
-    e.preventDefault(); window.scrollTo({ top: haut + a * Hp, behavior: 'smooth' });
-  });
-
   /* ---------------------------------------------------------------- démarrage */
   function ouvre() { debut = performance.now() + 60; relance(); entree = setTimeout(function () { root.classList.remove('arr-ouvre'); }, 2000); }   /* l'entrée du nom ne se rejoue pas au retour en haut */
   mesure(true); lire(); s = cible;
   if (root.classList.contains('arr-porte')) debut = 1e12; else if (cible > .02) debut = -1e6; else ouvre();
   dessine(s, performance.now() - debut);
   root.classList.remove('arr-tard');
+  relais.etapes.push(function () { var t = sec.getBoundingClientRect().top + window.pageYOffset; return ARRETS.map(function (a) { return t + a * Hp; }); });
   relais.mesure = function () { mesure(false); lire(); dessine(s, performance.now() - debut); relance(); };
   on(doc, 'arr:entre', ouvre);
   on(doc, 'visibilitychange', relance);

@@ -41,7 +41,9 @@ pnpm build
 pnpm start -- --port 3195
 ```
 
-Pour vérifier l’accueil : `/?flat` (version sans animation), `/?nogl` (sans WebGL), `/?porte` (écran « Encore mieux sur ordinateur », sinon affiché une seule fois, sur téléphone).
+Pour vérifier l’accueil : `/?flat` (version sans animation), `/?nogl` (sans WebGL), `/?porte` (écran « Encore mieux sur ordinateur », sinon affiché une seule fois, sur téléphone), `/?plafond=0` (sans la limite de défilement).
+
+En haut de l’accueil, un geste de défilement trop fort s’arrête à la phrase ou au besoin suivant. La vitesse maximale est la constante `PLAFOND` de `src/parcours/accueil/effets/frein.ts`, en hauteurs d’écran par seconde ; `/?plafond=1.5` en essaie une autre.
 
 Le fichier `.env.example` contient uniquement les noms et valeurs publiques. Le site n’a plus de formulaire de contact ni d’envoi d’e-mail : le contact passe par Calendly, un lien e-mail et un numéro de téléphone.
 

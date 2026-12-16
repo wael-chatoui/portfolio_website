@@ -84,6 +84,10 @@ html.sc-pin.arr-tard .arr { visibility: hidden; }
 /* le pied de l'écran et la mention de veille attendent le premier site */
 html.sc-pin .sc-chip, html.sc-pin .sc-veille { filter: opacity(var(--arr-fin, 1)); }
 
+/* doigt : un balayage s'arrête à l'étape suivante, même très fort (effets/frein.ts pose les crans et la classe) */
+.sc-cran { position: absolute; left: 0; width: 1px; height: 1px; pointer-events: none; scroll-snap-align: start; scroll-snap-stop: always; }
+html.sc-crans { scroll-snap-type: y mandatory; }
+
 /* invitation à défiler */
 html.sc-pin .arr-cue { display: flex; position: absolute; z-index: 1; left: var(--ap); bottom: calc(var(--u) * 3); align-items: center; gap: 14px; font: 500 11px/1 var(--mono); letter-spacing: .16em; text-transform: uppercase; }
 html.sc-pin .arr-cue span { padding: 4px 6px 4px 0; background: var(--signal); animation: arr-v .5s ease-out .9s backwards; }

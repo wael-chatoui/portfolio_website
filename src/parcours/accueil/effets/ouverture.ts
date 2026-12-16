@@ -93,7 +93,8 @@ export function demarrerOuverture(P: any, T: any, R: any): () => void {
     W = pin.clientWidth; H = pin.clientHeight; phone = W < 900; vert = W < 600;
     B = P.barre ? P.barre.offsetHeight : 60;
     PAD = Math.max(20, Math.min(56, W * .034));
-    L_B = phone ? .48 : .62;   /* un téléphone est haut : la même distance défilée en pixels demande moins de hauteurs d'écran */
+    /* au doigt, un balayage va d'un besoin au suivant (effets/frein.ts) : l'écart reste plus long que la course du doigt, et l'ouverture garde la même proportion */
+    L_B = phone ? .7 : .62; T_B0 = phone ? .3 : .2;
     TOTAL = T_B0 + N_B * L_B + L_R + L_P;
     sec.style.height = Math.round((A0 + TOTAL + 1) * H) + 'px';
     var natW = 1, i, sp = h1.children, tsave = h1.style.transform;
@@ -640,6 +641,7 @@ export function demarrerOuverture(P: any, T: any, R: any): () => void {
   /* ---------------------------------------------------------------- défilement piloté (repère) */
   var jumpRaf = 0, jumpSt = null, lastWrite = -1;
   function targetY(i) { return sec.getBoundingClientRect().top + window.pageYOffset + (A0 + T_B0 + (i + .7) * L_B) * H; }
+  R.etapes.push(function () { return BE.map(function (b, i) { return targetY(i); }); });
   function cancelJump() { if (!jumpSt) return; cancelAnimationFrame(jumpRaf); finishJump(false); }
   function finishJump(arrived) {
     if (!jumpSt) return;

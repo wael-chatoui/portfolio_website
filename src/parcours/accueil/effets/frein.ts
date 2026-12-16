@@ -1,0 +1,166 @@
+// @ts-nocheck -- imperative DOM code in the style of the other effect modules of the home
+/* FREIN : un geste de défilement trop fort ne saute plus les phrases.
+   Zone : tout ce qui est épinglé en haut de l'accueil, de l'arrivée à la fin du savoir-faire. Plus bas, le défilement du navigateur est intact.
+   Étapes : les positions où une phrase ou un besoin est entier (relais.etapes : des fonctions qui rendent des px depuis le haut de la page).
+     molette, pavé tactile   le geste est repris ici. En descendant, la vitesse ne dépasse pas PLAFOND. Un geste plus fort que ce plafond se pose sur
+                             l'étape suivante, et il en faut un nouveau pour repartir. Un geste plus doux passe tel quel. En remontant, aucune limite.
+                             Le savoir-faire n'a pas d'étapes : ses cinq outils se suivent de près, la vitesse y est seulement plus basse (OUTILS),
+                             et le geste qui en sort se pose sur le haut de la section suivante.
+     doigt                   le navigateur s'en charge (html.sc-crans et .sc-cran, arrivee.css) : un balayage s'arrête à l'étape suivante, dans les
+                             deux sens. La zone s'arrête au début du savoir-faire.
+     clavier                 Page suivante et Espace vont d'une étape à l'autre.
+   Barre de défilement, liens et autres touches : jamais limités.
+   demarrerFrein(P, relais) renvoie stop(). ?plafond=1.5 essaie une autre vitesse, ?plafond=0 retire la limite. window.__frein.etat() : réglages. */
+
+/** Vitesse maximale en descendant, en hauteurs d'écran par seconde ; part de cette vitesse dans le savoir-faire. */
+const PLAFOND = 1.3, OUTILS = .7;
+/* temps minimal d'une étape à l'écran quand on la traverse en forçant, silence qui sépare deux gestes (ms) ; lissage (s) */
+const POSE = 450, SILENCE = 180, LISSAGE = .1;
+
+export function demarrerFrein(P: any, relais: any): () => void {
+  var doc = document, root = doc.documentElement;
+  var sec = doc.getElementById('ouverture'), pin = doc.getElementById('sc-pin'), sf = doc.getElementById('savoir-faire'), titre = doc.getElementById('sf-titre');
+  if (!P || !P.barre || !sec || !pin || !sf || !titre || !root.classList.contains('sc-pin')) return function () {};
+  var stops = [];
+  function on(cible, ev, fn, opts) { cible.addEventListener(ev, fn, opts); stops.push(function () { cible.removeEventListener(ev, fn, opts); }); }
+  var essai = /[?&]plafond=([\d.]+)/.exec(location.search), plafond = essai ? Math.min(20, +essai[1] || 0) : PLAFOND;
+  var large = matchMedia('(min-width:761px)');   /* en dessous, le savoir-faire est une liste : la zone s'arrête à son titre */
+  var H = 1, etapes = [], outils = 0, fin = 0, suite = 0;   /* hauteur d'écran, étapes, début du savoir-faire, fin de la zone, début de la section d'après */
+
+  function mesure() {
+    var r = sf.getBoundingClientRect();
+    H = pin.clientHeight; etapes = [];
+    relais.etapes.forEach(function (f) { etapes = etapes.concat(f()); });
+    etapes.sort(function (a, b) { return a - b; });
+    outils = r.top + window.pageYOffset; suite = sf.nextElementSibling.getBoundingClientRect().top + window.pageYOffset;
+    if (!large.matches) outils = Math.min(outils, titre.getBoundingClientRect().top + window.pageYOffset - P.barre.offsetHeight - 20);   /* son étiquette reste visible sous la barre */
+    fin = outils + (large.matches ? Math.max(0, r.height - window.innerHeight) : 0);
+  }
+
+  /* ---------------------------------------------------------------- clavier : une pression, une étape */
+  on(window, 'keydown', function (e) {
+    var sens = e.key === 'PageDown' || (e.key === ' ' && !e.shiftKey) ? 1 : e.key === 'PageUp' || (e.key === ' ' && e.shiftKey) ? -1 : 0;
+    if (!sens || e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || root.classList.contains('arr-porte')) return;
+    if (e.key === ' ' && e.target.closest && e.target.closest('a,button,input,textarea,select')) return;
+    mesure();
+    var y = window.pageYOffset, jeu = .04 * H, a;
+    if (y > fin + jeu) return;
+    a = sens > 0 ? etapes.filter(function (v) { return v > y + jeu; })[0] : etapes.filter(function (v) { return v < y - jeu; }).pop();
+    if (a === undefined) return;
+    e.preventDefault(); window.scrollTo({ top: a, behavior: 'smooth' });
+  });
+
+  mesure();
+  if (plafond) { if (matchMedia('(pointer: coarse)').matches) doigt(); else molette(); }
+  var api = window.__frein = { etat: function () { mesure(); return { H: H, etapes: etapes, fin: fin, plafond: plafond, crans: root.classList.contains('sc-crans') }; } };
+  return function () {
+    stops.forEach(function (f) { f(); }); stops = [];
+    if (window.__frein === api) delete window.__frein;
+  };
+
+  /* ---------------------------------------------------------------- molette et pavé tactile */
+  function molette() {
+    var y = 0, lu = 0, reste = 0, recu = 0, raf = 0, avant = 0, attente = 0;   /* position voulue, position relue, distance à parcourir, distance reçue depuis la dernière image, premier événement reçu depuis elle */
+    var dernier = -1e9, qui = 0, coupure = 0;                     /* dernier événement ; le geste est au navigateur (0), à nous (1), coupé (2) depuis coupure */
+    var v = 0, cime = 0, creux = -1, trop = 0;                    /* vitesse demandée, son sommet, son creux (-1 : pas encore retombée), distance refusée */
+    var seuil = 0, pose = 0, vPose = 0, neuf = false, arme = false;
+
+    function roue(e) {
+      var d = e.deltaY, now = performance.now();   /* deltaY lu avant deltaMode : Firefox le donne alors en px */
+      if (e.deltaMode) d *= e.deltaMode === 1 ? 18 : window.innerHeight;
+      if (!d || Math.abs(e.deltaX) > Math.abs(d) || e.ctrlKey || e.shiftKey || e.defaultPrevented || root.classList.contains('arr-porte')) return;
+      var repos = now - dernier > SILENCE; dernier = now;
+      if (repos) {
+        mesure(); qui = window.pageYOffset < fin - 2 ? 1 : 0;   /* un geste commencé plus bas reste au navigateur */
+        trop = cime = pose = 0; creux = -1; neuf = false;
+        seuil = window.pageYOffset + .1 * H;                    /* une phrase déjà presque entière est lue : on va à la suivante */
+      }
+      if (raf && attente && now - attente > 400) { cancelAnimationFrame(raf); raf = 0; reste = recu = 0; qui = 0; }   /* la page ne dessine plus : le navigateur reprend la main */
+      if (!e.cancelable) qui = 0;
+      if (!qui) return;
+      e.preventDefault();
+      if (qui === 2) { if (now - coupure < 2000) return; qui = 1; }
+      recu += d; attente = attente || now;
+      if (!raf) { y = lu = window.pageYOffset; reste = v = 0; avant = attente = now; raf = requestAnimationFrame(image); }
+    }
+
+    function image(now) {
+      raf = attente = 0;
+      var dt = Math.min(.05, Math.max(.008, (now - avant) / 1000)), d = recu, avance = Math.max(120, .15 * H), pas;
+      avant = now; recu = 0;
+      if (Math.abs(window.pageYOffset - lu) > 2) { coupe(); return; }   /* autre chose a déplacé la page */
+      v += (Math.max(0, d) / dt - v) * (1 - Math.exp(-dt / .06));
+      /* la vitesse retombe, puis remonte : c'est un nouveau geste, même si l'élan du précédent dure encore */
+      if (creux < 0) { cime = Math.max(cime, v); if (v < .6 * cime) creux = v; }
+      else if (v > creux * 1.6 + .45 * H) { neuf = true; cime = v; creux = -1; }
+      else creux = Math.min(creux, v);
+      if (d * reste < 0) reste = 0;
+      reste += d;
+      if (reste > avance) { trop += reste - avance; reste = avance; }
+      if (reste > 0 && trop > 50) reste = Math.min(reste, jusquEtape(now));
+      pas = Math.abs(reste) < .4 ? reste : reste * (1 - Math.exp(-dt / LISSAGE));
+      if (pas > 0) pas = Math.min(pas, plafond * H * dt * (y > outils ? Math.min(1, OUTILS + Math.max(0, y - fin) / H) : 1));
+      reste -= pas; y = P.clamp(y + pas, 0, root.scrollHeight - window.innerHeight);
+      window.scrollTo(0, y); lu = window.pageYOffset;
+      if (Math.abs(reste) > 0 || now - dernier < SILENCE) raf = requestAnimationFrame(image);
+    }
+
+    /* distance permise à un geste fort : jusqu'à l'étape suivante ; on en repart après POSE, sur un nouveau geste ou si la poussée ne faiblit pas */
+    function jusquEtape(now) {
+      var a = etapes.concat(suite).filter(function (e) { return e > seuil && e > y - 1; })[0], d = a - y;
+      if (a === undefined) return 1e9;
+      if (d < .03 * H && !pose) { pose = now; vPose = v; }
+      if (d < 1.5 && now - pose > POSE && (neuf || (v > .4 * H && v > .75 * vPose))) { seuil = a; pose = 0; neuf = false; return jusquEtape(now); }
+      return Math.max(0, d);
+    }
+
+    /* un clic, un lien ou une touche arrête l'élan : ce qui reste du geste ne contrarie pas le déplacement demandé */
+    function coupe() { if (!raf && qui !== 1) return; cancelAnimationFrame(raf); raf = 0; reste = recu = 0; qui = 2; coupure = performance.now(); }
+    ['pointerdown', 'click', 'keydown'].forEach(function (ev) { on(window, ev, coupe, true); });
+
+    /* l'écouteur bloquant n'existe que dans la zone : ailleurs, le navigateur défile seul */
+    function surveille() {
+      var oui = raf || sf.getBoundingClientRect().bottom > -.5 * window.innerHeight;
+      if (!!oui === arme) return;
+      arme = !!oui;
+      if (arme) window.addEventListener('wheel', roue, { passive: false }); else window.removeEventListener('wheel', roue, { passive: false });
+    }
+    surveille();
+    stops.push(P.on(surveille), function () { window.removeEventListener('wheel', roue, { passive: false }); cancelAnimationFrame(raf); });
+  }
+
+  /* ---------------------------------------------------------------- doigt : des crans que le navigateur ne peut pas sauter */
+  function doigt() {
+    var crans = [], cle = '', haut = -1, actif = false, minuteur = 0, touche = false;
+    function place() {
+      mesure(); haut = sec.offsetHeight;
+      var t = sec.getBoundingClientRect().top + window.pageYOffset, l = etapes.concat(outils).map(function (v) { return Math.round(v - t); });
+      if (l.join() === cle) return;
+      cle = l.join(); retire();
+      crans = l.map(function (v) { var i = doc.createElement('i'); i.className = 'sc-cran'; i.style.top = v + 'px'; sec.appendChild(i); return i; });
+    }
+    function retire() { crans.forEach(function (i) { i.remove(); }); crans = []; }
+    function etat(oui) { if (oui !== actif) { actif = oui; root.classList.toggle('sc-crans', oui); } }
+    /* dans la zone et immobile : on rejoint l'étape la plus proche, puis les crans s'activent */
+    function rejoint() {
+      var y = window.pageYOffset, a;
+      if (touche || y >= outils - 2 || root.classList.contains('arr-porte')) return;
+      place();
+      a = etapes.concat(outils).reduce(function (m, v) { return Math.abs(v - y) < Math.abs(m - y) ? v : m; }, 0);
+      if (Math.abs(a - y) > 2) window.scrollTo({ top: a, behavior: 'smooth' }); else etat(true);
+    }
+    function attend() { clearTimeout(minuteur); if (!actif) minuteur = setTimeout(rejoint, 200); }
+    place();
+    stops.push(P.on(function (s) {
+      if (sec.offsetHeight !== haut) place();
+      if (s.y >= outils - 2) etat(false);   /* sorti de la zone : défilement libre */
+      attend();
+    }), function () { clearTimeout(minuteur); etat(false); retire(); });
+    on(window, 'touchstart', function () { touche = true; }, { passive: true });
+    ['touchend', 'touchcancel'].forEach(function (ev) { on(window, ev, function (e) { touche = e.touches.length > 0; attend(); }, { passive: true }); });
+    on(doc, 'arr:entre', attend);
+    /* un lien de la page ou le bouton Retour va droit à sa cible (sur window : avant les modules qui traitent eux-mêmes leurs liens) */
+    on(window, 'click', function (e) { if (e.target.closest && e.target.closest('a[href^="#"]')) { etat(false); attend(); } }, true);
+    on(window, 'popstate', function () { etat(false); attend(); });
+  }
+}
