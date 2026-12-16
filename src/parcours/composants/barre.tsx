@@ -27,12 +27,12 @@ async function Reserver() {
   );
 }
 
-/** Home bar (`avecLangue={false}`: the home keeps the prototype's bar and puts the switch in its footer): brand, the four needs marker, section links, language switch, booking button. */
-export async function Barre({ avecLangue = true }: { avecLangue?: boolean } = {}) {
+/** Home bar (`avecLangue={false}`: the home keeps the prototype's bar and puts the switch in its footer; `theme="affiche"`: it opens on the arrival, see accueil/arrivee.css): brand, the four needs marker, section links, language switch, booking button. */
+export async function Barre({ avecLangue = true, theme = 'sombre' }: { avecLangue?: boolean; theme?: 'sombre' | 'affiche' } = {}) {
   const t = await getTranslations('parcours');
   const langue = avecLangue ? await selecteurLangue() : null;
   return (
-    <header className="barre" id="barre" data-theme="sombre">
+    <header className="barre" id="barre" data-theme={theme}>
       <div className="barre-in">
         <a className="marque" href="#top" aria-label={t('marqueHaut')} data-court={t('marqueCourt')}>
           <span className="marque-nom">{t('marque')}</span>

@@ -6,6 +6,42 @@
     "titre": "Wael Chatoui, développeur freelance : outils métier, CRM, SaaS et IA",
     "description": "Wael Chatoui, développeur freelance : outils métier, CRM, SaaS et automatisation IA. Chaque besoin a son outil : faites défiler pour voir la réalisation qui y répond."
   },
+  "arrivee": {
+    "metier": [
+      "Développeur freelance :",
+      "outils métier, CRM et IA"
+    ],
+    "portrait": "Portrait de Wael Chatoui",
+    "cue": "Faites défiler",
+    "temps": [
+      "Je vous fais",
+      "gagner",
+      "du temps."
+    ],
+    "argent": [
+      "Et le temps,",
+      "c’est de",
+      "l’argent."
+    ],
+    "question": [
+      "Déjà une IA",
+      "en service ?"
+    ],
+    "reponse": [
+      "Je réduis",
+      "sa facture."
+    ],
+    "passer": "Passer l’arrivée",
+    "ordinateur": {
+      "titre": [
+        "Encore mieux",
+        "sur ordinateur."
+      ],
+      "continuer": "Continuer quand même",
+      "lien": "M’envoyer le lien",
+      "copie": "Lien copié"
+    }
+  },
   "ouverture": {
     "label": "Ouverture et quatre besoins",
     "titre": [
@@ -21,7 +57,6 @@
     },
     "enLigne": "en ligne",
     "veille": "En veille · 4 sites en production",
-    "cue": "Faites défiler",
     "annonce": "Besoin {n} : {besoin}. Réalisation : {projet}.",
     "plafonnier": {
       "titre": [

@@ -21,7 +21,7 @@
    PARCOURS.police(nom)        pile font-family réelle de --disp | --sans | --mono (pour ctx.font d'un canvas)
    PARCOURS.aller(cible, instant) défilement doux vers un élément ou un sélecteur
    Thème de la barre : à chaque image, data-theme de la section [data-theme] qui passe sous la
-   barre (sombre | papier | orange), lu en direct (une section peut changer son propre data-theme).
+   barre (sombre | papier | orange | affiche), lu en direct (une section peut changer son propre data-theme).
    Variable CSS --barre-h mise à jour à la mesure réelle. */
 
 import type { Parcours } from './types';
@@ -84,13 +84,14 @@ export function demarrerSocle(noms: string[]): Parcours {
   function measure(){
     if (barre) { root.style.removeProperty('--barre-h'); var bh = barre.offsetHeight; root.style.setProperty('--barre-h', bh + 'px'); }
   }
-  var OK = { sombre: 1, papier: 1, orange: 1 };
+  var OK = { sombre: 1, papier: 1, orange: 1, affiche: 1 };   /* affiche : l'arrivée de l'accueil, posée sur la pièce, passe avant elle */
   function theme(s){
     if (!barre) return;
     var line = Math.min(30, barre.offsetHeight / 2), found = 'sombre';
     for (var i = 0; i < themed.length; i++) {
       var r = themed[i].getBoundingClientRect();
       if (r.height > 0 && r.top <= line && r.bottom > line && OK[themed[i].getAttribute('data-theme')]) found = themed[i].getAttribute('data-theme');
+      if (found === 'affiche') break;
     }
     /* tout en bas, la dernière section est seule à rester lisible : sa couleur prime sur le bord de la précédente */
     if (themed.length && (window.pageYOffset || 0) + window.innerHeight >= doc.documentElement.scrollHeight - 2) {
@@ -100,7 +101,7 @@ export function demarrerSocle(noms: string[]): Parcours {
     if (barre.getAttribute('data-theme') !== found) {
       barre.setAttribute('data-theme', found);
       var m = doc.querySelector('meta[name="theme-color"]');
-      if (m) m.setAttribute('content', found === 'papier' ? '#e6eae5' : found === 'orange' ? '#ff5b1f' : '#07080a');
+      if (m && found !== 'affiche') m.setAttribute('content', found === 'papier' ? '#e6eae5' : found === 'orange' ? '#ff5b1f' : '#07080a');
     }
   }
   collect();

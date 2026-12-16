@@ -6,7 +6,7 @@ Site actif : [wael-chatoui.vercel.app](https://wael-chatoui.vercel.app). La bran
 
 ## Parcours publics
 
-- `/` : accueil « parcours » (quatre besoins, savoir-faire, réalisations, produits, déroulé, contact par Calendly, e-mail et téléphone).
+- `/` : accueil « parcours » (arrivée en quatre affiches : portrait, temps, argent, IA ; puis quatre besoins, savoir-faire, réalisations, produits, déroulé, contact par Calendly, e-mail et téléphone).
 - `/projets/<slug>` : une présentation par réalisation (notifai, phoenix, miria, leads, attio, nikolife, flashscore, screen-ai-copilot) et par produit (motapli, fluide).
 - `/prestations/outils-metier-crm` : page de prestation, dans l’ancien style.
 - `/produits` : redirection permanente vers `/#produits`.
@@ -40,6 +40,8 @@ pnpm lint
 pnpm build
 pnpm start -- --port 3195
 ```
+
+Pour vérifier l’accueil : `/?flat` (version sans animation), `/?nogl` (sans WebGL), `/?porte` (écran « Encore mieux sur ordinateur », sinon affiché une seule fois, sur téléphone).
 
 Le fichier `.env.example` contient uniquement les noms et valeurs publiques. Le site n’a plus de formulaire de contact ni d’envoi d’e-mail : le contact passe par Calendly, un lien e-mail et un numéro de téléphone.
 

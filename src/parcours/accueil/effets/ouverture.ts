@@ -2,12 +2,15 @@
 /* ==========================================================================
    SCÈNE : ouverture, quatre besoins, rideau, plafonnier
    Tout est calculé depuis la position de défilement dans la piste #ouverture.
+   Elle commence DUREE écrans sous le haut de la section, après l'arrivée (effets/arrivee.ts), qui se termine dans l'écran de la pièce.
    Seuls sont minutés : l'allumage (1,5 s), le fondu des sites au repos, le lissage de la couleur.
    Une boucle rAF propre au GL, arrêtée hors écran. API : window.__scene (debug).
-   demarrerOuverture(P, T) renvoie stop() ; T = textes (voir effets/index.ts).
+   demarrerOuverture(P, T, R) renvoie stop() ; T = textes (voir effets/index.ts), R = relais avec l'arrivée.
    ========================================================================== */
 
-export function demarrerOuverture(P: any, T: any): () => void {
+import { DUREE } from './arrivee';
+
+export function demarrerOuverture(P: any, T: any, R: any): () => void {
   var doc = document, root = doc.documentElement;
   var sec = doc.getElementById('ouverture');
   if (!P || !sec) return function () {};
@@ -28,16 +31,18 @@ export function demarrerOuverture(P: any, T: any): () => void {
       if (prog) gl.deleteProgram(prog);
       gl = null; glReady = false;
     }
+    R.decouvre = null;
     if (window.__scene === api) delete window.__scene;
   }
   var pin = doc.getElementById('sc-pin'), canvas = doc.getElementById('sc-gl'), scr = doc.getElementById('sc-scr');
-  var h1 = doc.getElementById('sc-h1'), lede = doc.getElementById('sc-lede'), veille = doc.getElementById('sc-veille'), cue = doc.getElementById('sc-cue');
+  var h1 = doc.getElementById('sc-h1'), lede = doc.getElementById('sc-lede'), veille = doc.getElementById('sc-veille');
   var arts = [].slice.call(sec.querySelectorAll('.sc-b'));
   var AR = arts.map(function (a) { var fl = a.querySelector('.sc-b-fig-flow'); return { txt: a.querySelector('.sc-b-txt'), rel: a.querySelector('.sc-b-rel'), num: a.querySelector('.sc-b-num'), fl: fl, nodes: fl ? [].slice.call(fl.querySelectorAll('.sc-node')) : [] }; });
   var plaf = doc.getElementById('sc-plaf'), plafDark = doc.getElementById('sc-plaf-dark'), plafLight = doc.getElementById('sc-plaf-light'), tube = doc.getElementById('sc-tube');
   var live = doc.getElementById('sc-live'), chipT = doc.getElementById('sc-chip-t'), chip = doc.getElementById('sc-chip'), img = doc.getElementById('sc-scr-img');
     var qs = location.search;
   /* fenêtre trop basse (zoom à 200 %, téléphone à l'horizontale) : mise en page à plat, comme le script d'en-tête */
+  var A0 = DUREE;   /* longueur de l'arrivée, en hauteurs d'écran */
   var pinned = !P.reduced && !/[?&]flat/.test(qs) && window.innerHeight >= 480;
   var api = window.__scene = { pinned: pinned, gl: false, idx: -2, frames: 0, running: false, s: 0 };
 
@@ -65,7 +70,7 @@ export function demarrerOuverture(P: any, T: any): () => void {
   var T_B0 = .2, N_B = 4, L_B = .62, L_R = .2, L_P = .03;   /* ouverture ; nombre de besoins ; longueur d'un besoin ; rideau ; plafonnier */
   var TOTAL = T_B0 + N_B * L_B + L_R + L_P;               /* distance défilée ; la piste mesure TOTAL + 1 écran */
 
-  if (!pinned) { flatMode(); return stop; }
+  if (!pinned) { root.classList.remove('sc-pin'); flatMode(); return stop; }
   root.classList.add('sc-pin');
   plaf.setAttribute('data-theme', 'sombre');
 
@@ -90,7 +95,7 @@ export function demarrerOuverture(P: any, T: any): () => void {
     PAD = Math.max(20, Math.min(56, W * .034));
     L_B = phone ? .48 : .62;   /* un téléphone est haut : la même distance défilée en pixels demande moins de hauteurs d'écran */
     TOTAL = T_B0 + N_B * L_B + L_R + L_P;
-    sec.style.height = Math.round((TOTAL + 1) * H) + 'px';
+    sec.style.height = Math.round((A0 + TOTAL + 1) * H) + 'px';
     var natW = 1, i, sp = h1.children, tsave = h1.style.transform;
     h1.style.transform = 'none';
     /* offsetWidth ignores the entrance animation's transform (the old getBoundingClientRect read .97 x the width when
@@ -160,6 +165,8 @@ export function demarrerOuverture(P: any, T: any): () => void {
     fitNodes();
     sizeGL();
     dirty = true;
+    R.ecran = { x: x, y: phone ? yO : y, w: w, h: h };
+    if (R.mesure) R.mesure();
   }
   /* cartes du schéma : le texte réduit jusqu'à tenir dans son cadre (fenêtres basses) */
   function fitNodes() {
@@ -372,8 +379,7 @@ export function demarrerOuverture(P: any, T: any): () => void {
     if (asked[k] || !gl) return;
     asked[k] = 1;
     var im = new Image(); im.decoding = 'async';
-    if (k === IDLE[0]) im.fetchPriority = 'high';
-    im.onload = function () { if (!alive || !gl) return; tex[k] = makeTex(im); if (k === IDLE[0] && intro && !intro.t0) intro.t0 = performance.now() + 350; kick(); };
+    im.onload = function () { if (!alive || !gl) return; tex[k] = makeTex(im); if (R.couvre) draw(performance.now()); else kick(); };   /* sous l'arrivée : une image d'avance, pour ne pas saccader quand la pièce apparaît */
     im.onerror = function () { if (alive) delete asked[k]; };
     im.src = PHOTOS[k];
   }
@@ -395,9 +401,6 @@ export function demarrerOuverture(P: any, T: any): () => void {
     for (var i = 1; i < FLICK.length; i++) if (t <= FLICK[i][0]) { var a = FLICK[i - 1], b = FLICK[i]; return a[1] + (b[1] - a[1]) * (t - a[0]) / (b[0] - a[0]); }
     return 1;
   }
-  /* entrée sur le site : l'écran en veille s'allume en scintillant, une fois */
-  var intro = null, introK = 1;
-  function endIntro() { intro = null; introK = 1; root.classList.remove('sc-intro'); }
   function startOn() { anim = { kind: 'on', t0: performance.now(), dur: 1500 }; E.lit = 0; E.boot = 0; E.bloom = 0; kick(); }
   function startOff() { anim = { kind: 'off', t0: performance.now(), dur: 260, from: E.lit }; kick(); }
 
@@ -424,7 +427,7 @@ export function demarrerOuverture(P: any, T: any): () => void {
 
   function update() {
     var r = sec.getBoundingClientRect();
-    var s = -r.top, vis = r.bottom > 0 && r.top < H;
+    var s = -r.top - A0 * H, vis = r.bottom > 0 && r.top < H && !R.couvre;
     S.vis = vis; api.s = s;
     var u0 = (s / H - T_B0) / L_B;      /* en longueurs de besoin : 0 = début du besoin 01 ; i = début du besoin i+1 */
     S.u0 = u0;
@@ -432,6 +435,8 @@ export function demarrerOuverture(P: any, T: any): () => void {
     var rp = clamp((u0 - N_B) * L_B / L_R), pp = clamp(((u0 - N_B) * L_B - L_R) / L_P);
     var u = idx < 0 ? 0 : clamp(u0 - idx);
     if (jumping) { idx = lastIdx == null ? idx : lastIdx; }
+    /* le premier site se charge dès que l'arrivée défile */
+    if (glReady && s > -(A0 - .2) * H) loadPhoto(IDLE[0]);
     /* les captures des besoins se chargent à l'approche : dès le premier défilement, jusqu'à trois besoins plus loin */
     if (glReady && (s > 8 || idx >= 0)) for (var j = 0; j < N_B; j++) if (BE[j].tex && j <= idx + 3) loadPhoto(BE[j].tex);
 
@@ -496,8 +501,6 @@ export function demarrerOuverture(P: any, T: any): () => void {
     put(lede, 'opacity', lo.toFixed(3)); put(lede, 'visibility', lo < .02 ? 'hidden' : 'visible');
     var vo = phone ? 0 : 1 - sm(-.3, -.06, u0);
     put(veille, 'opacity', vo.toFixed(3)); put(veille, 'visibility', vo < .02 ? 'hidden' : 'visible');
-    var co2 = 1 - sm(0, .25, s / H);
-    put(cue, 'opacity', co2.toFixed(3));
     var chipo = idx < 0 ? 1 - sm(-.3, -.05, u0) : 0;
     put(chip, 'opacity', chipo.toFixed(3));
 
@@ -560,7 +563,7 @@ export function demarrerOuverture(P: any, T: any): () => void {
   }
 
   /* ---------------------------------------------------------------- dessin et boucle */
-  function canRun() { return glReady && inView && !doc.hidden; }
+  function canRun() { return glReady && inView && !doc.hidden && !R.couvre; }
   function kick() { if (!raf && canRun()) { api.running = true; raf = requestAnimationFrame(tick); } }
   function tick(now) {
     raf = 0;
@@ -584,17 +587,6 @@ export function demarrerOuverture(P: any, T: any): () => void {
       }
       if (t >= 1) { if (anim.kind === 'on') { E.lit = 1; E.boot = 1; E.bloom = 1; } else E.lit = 0; anim = null; }
     }
-    if (intro) {
-      if (S.idx >= 0 || jumping) endIntro();
-      else if (!intro.t0) { introK = 0; E.boot = 0; idleT0 = now; }
-      else {
-        var ti = (now - intro.t0) / 1000;
-        if (ti < 0) { introK = 0; E.boot = 0; }
-        else { introK = flick(ti) * sm(0, .12, ti); E.boot = clamp(ti / .9); }
-        idleT0 = now;
-        if (ti > 3.2) { E.boot = 1; endIntro(); }
-      }
-    }
     /* cycle de veille */
     if (S.idx < 0 && !jumping) {
       var T = (now - idleT0) / 1000, nxt = IDLE[(idleIdx + 1) % IDLE.length];
@@ -617,9 +609,9 @@ export function demarrerOuverture(P: any, T: any): () => void {
     gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, b);
     var r = S.rect, asp = r[2] / Math.max(1, r[3]);
     var crop = asp >= 1.6 ? [1, 1.6 / asp] : [asp / 1.6, 1];
-    var veilleF = S.idx < 0 ? introK : 0;
+    var veilleF = S.idx < 0 ? 1 : 0;
     var lit = jumping ? 0 : E.lit;
-    var br = jumping ? .03 : S.idx < 0 ? lerp(.76, 1, E.lit) * lerp(.04, 1, introK) : lerp(.1, 1, E.lit);
+    var br = jumping ? .03 : S.idx < 0 ? lerp(.76, 1, E.lit) : lerp(.1, 1, E.lit);
     var matA = jumping ? 0 : sm(0, .1, S.mat);
     var pix = lerp(2, phone ? 20 : 30, Math.pow(S.mat, 1.15));
     gl.uniform2f(U.uRes, GW, GH); gl.uniform2f(U.uCrop, crop[0], crop[1]);
@@ -647,7 +639,7 @@ export function demarrerOuverture(P: any, T: any): () => void {
 
   /* ---------------------------------------------------------------- défilement piloté (repère) */
   var jumpRaf = 0, jumpSt = null, lastWrite = -1;
-  function targetY(i) { return sec.getBoundingClientRect().top + window.pageYOffset + (T_B0 + (i + .7) * L_B) * H; }
+  function targetY(i) { return sec.getBoundingClientRect().top + window.pageYOffset + (A0 + T_B0 + (i + .7) * L_B) * H; }
   function cancelJump() { if (!jumpSt) return; cancelAnimationFrame(jumpRaf); finishJump(false); }
   function finishJump(arrived) {
     if (!jumpSt) return;
@@ -690,12 +682,8 @@ export function demarrerOuverture(P: any, T: any): () => void {
   api.gl = glReady;
   if (!glReady) root.classList.add('sc-nogl'); 
   measure();
-  if (root.classList.contains('sc-intro')) {
-    if (window.pageYOffset > 30 || /^#/.test(location.hash) || (window.TRANSITION && window.TRANSITION.retour)) root.classList.remove('sc-intro');
-    else if (glReady) { intro = { t0: 0 }; introK = 0; E.boot = 0; later(function () { if (intro) { E.boot = 1; endIntro(); kick(); } else root.classList.remove('sc-intro'); }, 6000); }
-    else later(function () { root.classList.remove('sc-intro'); }, 3400);
-  }
-  if (glReady) loadPhoto(IDLE[0]);
+  /* l'arrivée vient de laisser voir la pièce : elle repart du premier site, sans attendre le prochain défilement */
+  R.decouvre = function () { idleT0 = performance.now(); idleIdx = 0; if (S.idx < 0) { setContent(-1); } inView = true; update(); draw(performance.now()); kick(); };
   idleT0 = performance.now();
   stops.push(P.on(function () {
     update();

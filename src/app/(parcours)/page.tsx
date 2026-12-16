@@ -1,7 +1,9 @@
+import type { Viewport } from 'next';
 import { getTranslations } from 'next-intl/server';
 import { Barre } from '@/parcours/composants/barre';
 import FinDePage from '@/parcours/composants/fin-de-page';
 import { metadonnees } from '@/parcours/metadata';
+import { Porte } from '@/parcours/accueil/arrivee';
 import Lancement from '@/parcours/accueil/lancement';
 import Ouverture from '@/parcours/accueil/ouverture';
 import Realisations from '@/parcours/accueil/realisations';
@@ -12,6 +14,9 @@ import Engagements from '@/parcours/accueil/engagements';
 import Contact from '@/parcours/accueil/contact';
 import { BESOINS, CONTACT, SITES } from '@/parcours/accueil/donnees';
 import { siteUrl } from '@/lib/site';
+
+// The page opens on the orange poster of the arrival (the other fields come from the layout).
+export const viewport: Viewport = { themeColor: '#ff5b1f' };
 
 export async function generateMetadata() {
   const t = await getTranslations('accueil');
@@ -43,7 +48,8 @@ export default async function Accueil() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personne).replace(/</g, '\\u003c') }} />
-      <Barre avecLangue={false} />
+      <Porte />
+      <Barre avecLangue={false} theme="affiche" />
       <main id="contenu">
         <Ouverture />
         <SavoirFaire />

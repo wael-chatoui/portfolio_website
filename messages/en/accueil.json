@@ -6,6 +6,41 @@
     "titre": "Wael Chatoui, freelance developer: business tools, CRM, SaaS and AI",
     "description": "Wael Chatoui, freelance developer: business tools, CRM, SaaS and AI automation. Every need has its tool: scroll to see the project that answers it."
   },
+  "arrivee": {
+    "metier": [
+      "Freelance developer:",
+      "business tools, CRM and AI"
+    ],
+    "portrait": "Portrait of Wael Chatoui",
+    "cue": "Scroll",
+    "temps": [
+      "I save you",
+      "time."
+    ],
+    "argent": [
+      "And time",
+      "is",
+      "money."
+    ],
+    "question": [
+      "Already",
+      "running an AI?"
+    ],
+    "reponse": [
+      "I cut",
+      "its bill."
+    ],
+    "passer": "Skip the intro",
+    "ordinateur": {
+      "titre": [
+        "Even better",
+        "on a computer."
+      ],
+      "continuer": "Continue anyway",
+      "lien": "Send me the link",
+      "copie": "Link copied"
+    }
+  },
   "ouverture": {
     "label": "Opening and four needs",
     "titre": [
@@ -21,7 +56,6 @@
     },
     "enLigne": "live",
     "veille": "Standby · 4 live sites",
-    "cue": "Scroll",
     "annonce": "Need {n}: {besoin}. Project: {projet}.",
     "plafonnier": {
       "titre": [

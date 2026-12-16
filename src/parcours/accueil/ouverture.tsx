@@ -2,10 +2,11 @@ import Image from 'next/image';
 import './ouverture.css';
 import { getTranslations } from 'next-intl/server';
 import { BESOINS, SITES, type Besoin as BesoinDonnee } from './donnees';
+import Arrivee from './arrivee';
 import { icones } from './svg';
 import { Mots } from './mots';
 
-// Pinned opening scene: WebGL room, the four needs, the curtain and the ceiling light.
+// The arrival (arrivee.tsx), then the pinned opening scene: WebGL room, the four needs, the curtain and the ceiling light.
 // Layout and timing are computed by effets/ouverture.ts from the scroll position inside #ouverture.
 
 async function Besoin({ b }: { b: BesoinDonnee }) {
@@ -88,11 +89,13 @@ export default async function Ouverture() {
   const titre = t.raw('ouverture.titre') as string[];
   return (
     <section id="ouverture" className="sc" data-theme="sombre" aria-label={t('ouverture.label')}>
+      <a className="skip" href="#besoins">{t('arrivee.passer')}</a>
+      <Arrivee />
       <div className="sc-pin" id="sc-pin">
         <canvas className="sc-gl" id="sc-gl" aria-hidden="true" />
 
         <div className="sc-open">
-          <h1 className="sc-h1" id="sc-h1"><Mots mots={titre} /></h1>
+          <h2 className="sc-h1" id="sc-h1"><Mots mots={titre} /></h2>
           <p className="sc-lede" id="sc-lede"><span>{t('ouverture.lede')}</span></p>
         </div>
 
@@ -108,7 +111,6 @@ export default async function Ouverture() {
         <div className="sc-veille" id="sc-veille">
           <p className="sc-veille-k etiquette">{t('ouverture.veille')}</p>
         </div>
-        <p className="sc-cue" id="sc-cue" aria-hidden="true"><span>{t('ouverture.cue')}</span><i /></p>
 
         <div className="sc-needs" id="sc-needs">
           {BESOINS.map((b) => <Besoin key={b.cle} b={b} />)}
