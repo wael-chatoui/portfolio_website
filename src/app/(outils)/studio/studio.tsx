@@ -8,7 +8,9 @@ import InvoiceEditor from './invoice-editor';
 import InvoiceRevisionHistory from './invoice-revision-history';
 import InvoiceSendHistory from './invoice-send-history';
 import BillingProfileForm from './billing-profile';
+import ProjectData from './project-data';
 import SiteTraffic from './site-traffic';
+import { cleanFigures, parseFigures } from '@/lib/studio-project-data';
 import { invoiceLanguage } from '@/lib/studio-invoice-i18n';
 import { deletableInvoiceId, dueDateIn30Days, invoiceIssueProblem, invoicePdfFilename, invoiceRectificationProblem, parisDate, type InvoiceFieldError } from '@/lib/studio-invoice-policy';
 import { collectionState, collectionSummary, daysLate, declarableRevenue, potentialRevenue, revenuePeriods, type CollectionState, type RevenuePeriod } from '@/lib/studio-collection';
@@ -42,6 +44,8 @@ function invoiceRevisionPairs(id: string, records: RecordItem[], replacements: M
 
 type EditorInput = { kind: Kind; id?: string; data: Record<string, string> };
 type Editor = EditorInput & { initialData: Record<string, string>; customDueDate?: string };
+type ProjectTab = 'sheet' | 'data';
+const projectTabs: { key: ProjectTab; label: string }[] = [{ key: 'sheet', label: 'Fiche' }, { key: 'data', label: 'Data' }];
 type Section = 'overview' | 'backup' | Kind;
 type Field = { key: string; label: string; type?: string; options?: string[]; placeholder?: string };
 const sections: { key: Section; label: string; icon: typeof LayoutDashboard }[] = [
@@ -82,6 +86,7 @@ export default function Studio({ initiallyAuthenticated }: { initiallyAuthentica
   const [backupNotice, setBackupNotice] = useState('');
   const [query, setQuery] = useState('');
   const [editing, setEditing] = useState<Editor | null>(null);
+  const [projectTab, setProjectTab] = useState<ProjectTab>('sheet');
   const [confirmClose, setConfirmClose] = useState(false);
   const [confirmUnpaid, setConfirmUnpaid] = useState(false);
   const [formError, setFormError] = useState<InvoiceFieldError | null>(null);
@@ -104,6 +109,7 @@ export default function Studio({ initiallyAuthenticated }: { initiallyAuthentica
     setConfirmClose(false);
     setConfirmUnpaid(false);
     setFormError(null);
+    setProjectTab('sheet');
     setEditing({ ...editor, initialData: editor.data });
     if (editing) requestAnimationFrame(() => {
       const dialog = dialogRef.current;
@@ -239,6 +245,20 @@ export default function Studio({ initiallyAuthenticated }: { initiallyAuthentica
     if (startingCorrection && !confirmUnpaid) {
       setFormError({ field: '', message: 'Confirme que tu n’as reçu aucun règlement pour la facture d’origine.' });
       return;
+    }
+
+    if (editing.kind === 'project') {
+      // Only the open tab is in the page, so the browser cannot check the other one.
+      if (!editing.data.name?.trim()) {
+        setProjectTab('sheet');
+        setFormError({ field: '', message: 'Renseigne le nom du projet.' });
+        return;
+      }
+      if (cleanFigures(editing.data.figures) === null) {
+        setProjectTab('data');
+        setFormError({ field: '', message: 'Complète chaque chiffre de l’onglet Data : ce qui est mesuré et une valeur, par exemple 1 500 ou 12,5.' });
+        return;
+      }
     }
 
     if (issuing || editingUnsent) {
@@ -480,6 +500,7 @@ export default function Studio({ initiallyAuthenticated }: { initiallyAuthentica
     ? records.find(item => item.id === editing.data.replacesInvoiceId) : undefined;
   const correctionProblem = editing?.kind === 'invoice' && editing.data.issuedAt && editing.initialData.unsent !== 'yes'
     ? invoiceRectificationProblem(editing.initialData) : null;
+  const projectFigures = editing?.kind === 'project' ? parseFigures(editing.data.figures)?.length || 0 : 0;
   const settledInvoice = editing?.kind === 'invoice' && (paymentStatus(editing.initialData.status) === 'Payé' || !!editing.initialData.paidAt);
   const matched = useMemo(() => {
     const states = section === 'invoice' ? invoiceFilters.find(filter => filter.key === invoiceFilter)?.states : undefined;
@@ -529,6 +550,17 @@ export default function Studio({ initiallyAuthenticated }: { initiallyAuthentica
             : forms[editing.kind].singular}</h2>
           <button type="button" className="studio-modal-close" aria-label="Fermer" onClick={closeEditor}><X size={20}/></button>
         </div>
+        {editing.kind === 'project' && <div className="studio-tabs" role="tablist" aria-label="Contenu du projet">
+          {projectTabs.map(({ key, label }) => <button key={key} type="button" role="tab" id={`studio-tab-${key}`} aria-controls="studio-tab-panel"
+            aria-selected={projectTab === key} tabIndex={projectTab === key ? 0 : -1} disabled={busy || confirmClose} onClick={() => setProjectTab(key)}
+            onKeyDown={event => {
+              if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+              event.preventDefault();
+              const other = projectTab === 'sheet' ? 'data' : 'sheet';
+              setProjectTab(other);
+              document.getElementById(`studio-tab-${other}`)?.focus();
+            }}>{label}{key === 'data' && projectFigures > 0 && <span>{projectFigures}</span>}</button>)}
+        </div>}
         <form onSubmit={save}>
           <fieldset className="studio-modal-fields" disabled={busy || confirmClose}>
             {editing.kind === 'invoice' && editing.data.issuedAt && <>
@@ -566,7 +598,9 @@ export default function Studio({ initiallyAuthenticated }: { initiallyAuthentica
                   }}
                   suggestedNumber={nextInvoiceNumber(profile?.invoiceLastNumber || profile?.invoiceSequence)}
                   editable={editableInvoiceOpen} replaced={!!successor} contacts={contacts} onChange={updateField} onSelectClient={selectInvoiceClient} onLinesChange={updateInvoiceLines} />
-              : <div className="studio-form-grid">{forms[editing.kind].fields.map(field => <label key={field.key} className={field.type === 'textarea' ? 'wide' : ''}>
+              : editing.kind === 'project' && projectTab === 'data'
+              ? <div id="studio-tab-panel" role="tabpanel" aria-labelledby="studio-tab-data"><ProjectData value={editing.data.figures} onChange={value => updateField('figures', value)}/></div>
+              : <div className="studio-form-grid" {...(editing.kind === 'project' ? { id: 'studio-tab-panel', role: 'tabpanel', 'aria-labelledby': 'studio-tab-sheet' } : {})}>{forms[editing.kind].fields.map(field => <label key={field.key} className={field.type === 'textarea' ? 'wide' : ''}>
                   {field.label}{field.key === 'name' && ' *'}
                   {field.options
                     ? <select value={editing.data[field.key] || ''} onChange={e => updateField(field.key, e.target.value)}>
