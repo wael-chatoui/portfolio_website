@@ -209,7 +209,10 @@ export function saveRecord(store: StudioStore, rawBody: unknown, options: Servic
     if ((sendOnly || metaOnly) && (kind !== 'invoice' || !body.id)) return reject(400, 'Choisis une facture déjà créée.');
     if (paymentOnly && (kind !== 'invoice' || !body.id || !['Payé', 'Non payé'].includes(data.status))) return reject(400, 'Choisis un état de paiement valide.');
     if (body.id !== undefined && body.id !== null && body.id !== '' && typeof body.id !== 'string') return reject(400, 'Identifiant invalide.');
-    const id = typeof body.id === 'string' && body.id ? body.id.toLowerCase() : randomUUID();
+    // The page chooses the id of what it creates: a creation sent twice, because its answer was lost, gives back the first file.
+    if (body.newId !== undefined && (body.id || typeof body.newId !== 'string' || !uuid.test(body.newId))) return reject(400, 'Identifiant invalide.');
+    const newId = typeof body.newId === 'string' ? body.newId.toLowerCase() : '';
+    const id = typeof body.id === 'string' && body.id ? body.id.toLowerCase() : newId || randomUUID();
     if (id === billingProfileId || data.role === 'billing-profile') return reject(400, 'Élément réservé.');
     if (!uuid.test(id)) return reject(400, 'Identifiant invalide.');
     const base = typeof body.base === 'string' ? body.base : '';
@@ -222,6 +225,8 @@ export function saveRecord(store: StudioStore, rawBody: unknown, options: Servic
       if (base !== existing.token) throw new ConflictError();
       if (existing.problem) return reject(422, readOnlyMessage);
     }
+    const twin = newId ? entries.find(entry => entry.id === newId) : undefined;
+    if (twin) return twin.kind === kind ? saved(twin, options) : reject(400, 'Identifiant invalide.');
     const projects = entries.filter(entry => entry.kind === 'project');
     if (kind === 'invoice' && data.projectId && data.projectId !== (existing?.data.projectId || '') && !projects.some(entry => entry.id === data.projectId)) return reject(400, 'Projet introuvable.', 'projectId');
 

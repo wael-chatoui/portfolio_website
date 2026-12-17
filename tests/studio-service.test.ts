@@ -43,6 +43,17 @@ describe('studio service: profile', () => {
 });
 
 describe('studio service: issuing', () => {
+  test('a creation sent twice with the same id gives back the first record', async () => {
+    const store = await setup(); const newId = '3b9f0c1e-0000-4000-8000-0000000000bb';
+    const first = await issue(store, {}, { newId }); const again = await issue(store, {}, { newId });
+    assert.equal(first.status, 200, JSON.stringify(first.body)); assert.equal(again.status, 200);
+    assert.equal(record(first).id, newId);
+    assert.equal(record(again).data.invoiceNumber, record(first).data.invoiceNumber);
+    assert.equal(((await listRecords(store)).body.records as unknown[]).length, 1);
+    assert.equal((await saveRecord(store, { kind: 'project', newId, data: { name: 'Site' } }, options)).status, 400);
+    assert.equal((await saveRecord(store, { kind: 'project', newId: 'x', data: { name: 'Site' } }, options)).status, 400);
+  });
+
   test('numbers from the highest of profile, records and PDFs; the PDFs of other names do not count', async () => {
     const store = await setup();
     await store.savePdf('Client Test', 'INV030.pdf', pdf('a'));

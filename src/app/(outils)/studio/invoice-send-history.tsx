@@ -8,7 +8,8 @@ type Props = {
   data: Record<string, string>;
   latestDate: string;
   disabled: boolean;
-  onSend: (date: string) => Promise<boolean>;
+  /** False when the date is refused. The saving itself goes on in the background. */
+  onSend: (date: string) => boolean;
 };
 
 export default function InvoiceSendHistory({ data, latestDate, disabled, onSend }: Props) {
@@ -25,11 +26,11 @@ export default function InvoiceSendHistory({ data, latestDate, disabled, onSend 
     </li>)}</ul> : <p>{unsent ? 'Après l’envoi, le contenu de cette facture sera verrouillé.' : 'Aucune date d’envoi enregistrée.'}</p>}
     <div className="studio-send-controls">
       <label>Date d’envoi <input type="date" min={data.issueDate || undefined} max={latestDate} value={sendDate} onChange={event => setSendDate(event.target.value)} /></label>
-      <button type="button" className="studio-secondary" disabled={disabled || !valid} onClick={async () => {
-        if (await onSend(sendDate)) setRecordedDate(sendDate);
+      <button type="button" className="studio-secondary" disabled={disabled || !valid} onClick={() => {
+        if (onSend(sendDate)) setRecordedDate(sendDate);
       }}>{unsent ? 'Confirmer l’envoi' : 'Noter cet envoi'}</button>
     </div>
     <p>{disabled ? 'Enregistre tes modifications avant de noter un envoi.' : 'Note ici un envoi que tu as déjà fait.'}</p>
-    {recordedDate && <p role="status">Envoi du {invoiceDate(recordedDate, 'fr')} enregistré.</p>}
+    {dates.includes(recordedDate) && <p role="status">Envoi du {invoiceDate(recordedDate, 'fr')} noté.</p>}
   </details>;
 }
