@@ -43,9 +43,11 @@ pnpm start -- --port 3195
 
 Pour vérifier l’accueil : `/?flat` (version sans animation), `/?nogl` (sans WebGL), `/?porte` (écran « Encore mieux sur ordinateur », sinon affiché une seule fois, sur téléphone), `/?plafond=0` (sans la limite de défilement).
 
-En haut de l’accueil, un geste de défilement trop fort s’arrête à la phrase ou au besoin suivant, en descendant comme en remontant. La vitesse maximale est la constante `PLAFOND` de `src/parcours/accueil/effets/frein.ts`, en hauteurs d’écran par seconde ; `/?plafond=1.5` en essaie une autre.
+En haut de l’accueil, un geste de défilement trop fort s’arrête à l’étape suivante (phrase, besoin, savoir-faire ou titre de section), en descendant comme en remontant. Chaque module donne ses étapes à `relais.etapes`. La vitesse maximale est la constante `PLAFOND` de `src/parcours/accueil/effets/frein.ts`, en hauteurs d’écran par seconde ; `/?plafond=1.5` en essaie une autre.
 
 Les écrans des besoins 01 et 04 sont des interfaces dessinées en HTML, avec des données fictives : `src/parcours/accueil/ecrans.tsx`, styles et durées dans `ecrans.css`, déclenchement dans `effets/ecrans.ts`. L’action se joue une seule fois, puis le résultat reste affiché ; recharger la page pour la revoir.
+
+Le titre « Cinq savoir-faire » a sa propre page entre le besoin 04 et l’établi. Son plafonnier (`.sc-tube`, `src/parcours/styles/style.css`) s’allume en temps réel, pas au défilement : il ne peut pas rester à moitié allumé.
 
 Le fichier `.env.example` contient uniquement les noms et valeurs publiques. Le site n’a plus de formulaire de contact ni d’envoi d’e-mail : le contact passe par Calendly, un lien e-mail et un numéro de téléphone.
 

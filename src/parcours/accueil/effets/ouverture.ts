@@ -41,7 +41,7 @@ export function demarrerOuverture(P: any, T: any, R: any): () => void {
   var arts = [].slice.call(sec.querySelectorAll('.sc-b'));
   var AR = arts.map(function (a) { return { txt: a.querySelector('.sc-b-txt'), rel: a.querySelector('.sc-b-rel'), num: a.querySelector('.sc-b-num'), fig: a.querySelector('.sc-b-fig-ec') }; });
   var EC = [];   /* interfaces des besoins 01 et 04, sur l'écran épinglé (effets/ecrans.ts) ; rien pour les deux sites */
-  var plaf = doc.getElementById('sc-plaf'), plafDark = doc.getElementById('sc-plaf-dark'), plafLight = doc.getElementById('sc-plaf-light'), tube = doc.getElementById('sc-tube');
+  var plaf = doc.getElementById('sc-plaf'), tubeOn = false;   /* page du titre « Cinq savoir-faire » ; son plafonnier est allumé */
   var live = doc.getElementById('sc-live'), chipT = doc.getElementById('sc-chip-t'), chip = doc.getElementById('sc-chip'), img = doc.getElementById('sc-scr-img');
     var qs = location.search;
   /* fenêtre trop basse (zoom à 200 %, téléphone à l'horizontale) : mise en page à plat, comme le script d'en-tête */
@@ -70,12 +70,11 @@ export function demarrerOuverture(P: any, T: any, R: any): () => void {
   var TUNG = [255, 179, 107];
 
   /* chronologie, en hauteurs d'écran, depuis le haut de la piste */
-  var T_B0 = .2, N_B = 4, L_B = .62, L_R = .2, L_P = .03;   /* ouverture ; nombre de besoins ; longueur d'un besoin ; rideau ; plafonnier */
+  var T_B0 = .2, N_B = 4, L_B = .62, L_R = .6, L_P = .44, A_P = .1;   /* ouverture ; nombre de besoins ; longueur d'un besoin ; rideau ; page du titre « Cinq savoir-faire », et son arrêt depuis son début */
   var TOTAL = T_B0 + N_B * L_B + L_R + L_P;               /* distance défilée ; la piste mesure TOTAL + 1 écran */
 
   if (!pinned) { root.classList.remove('sc-pin'); flatMode(); return stop; }
   root.classList.add('sc-pin');
-  plaf.setAttribute('data-theme', 'sombre');
   EC = AR.map(function (r, i) { var ec = r.fig && r.fig.querySelector('.ec'); return ec ? ecranOutil(ec, function () { if (alive) perime(i); }) : null; });
 
   /* ---------------------------------------------------------------- géométrie */
@@ -99,6 +98,7 @@ export function demarrerOuverture(P: any, T: any, R: any): () => void {
     PAD = Math.max(20, Math.min(56, W * .034));
     /* au doigt, un balayage va d'un besoin au suivant (effets/frein.ts) : l'écart reste plus long que la course du doigt, et l'ouverture garde la même proportion */
     L_B = phone ? .7 : .62; T_B0 = phone ? .3 : .2;
+    L_P = phone ? .48 : .44;   /* à son arrêt, le titre est seul : la section suivante, qui monte de 30 ou 34 % sous la pièce (style.css), n'est pas encore entrée */
     TOTAL = T_B0 + N_B * L_B + L_R + L_P;
     sec.style.height = Math.round((A0 + TOTAL + 1) * H) + 'px';
     var natW = 1, i, sp = h1.children, tsave = h1.style.transform;
@@ -367,7 +367,7 @@ export function demarrerOuverture(P: any, T: any, R: any): () => void {
 
   /* ---------------------------------------------------------------- état */
   var E = { cur: 'notifai', prev: 'notifai', mix: 1, lit: 0, boot: 1, bloom: 1, col: TUNG.slice(), colT: TUNG.slice(), tint: 0 };
-  var S = { idx: -1, u: 0, u0: 0, mat: 0, ep: 0, scan: 2, vi: 0, rect: [0, 0, 1, 1], fade: 0, spill: 1, vis: false };
+  var S = { idx: -1, u: 0, u0: 0, mat: 0, ep: 0, scan: 2, vi: 0, rp: 0, rect: [0, 0, 1, 1], fade: 0, spill: 1, vis: false };
   var dirty = true, anim = null, raf = 0, lastT = 0, lastDraw = 0, inView = true, idleT0 = 0, idleIdx = 0, lastIdx = null, jumping = false, transit = false;
   var FLICK = [[0, 0], [.07, .75], [.12, .1], [.22, .9], [.29, .25], [.37, 1], [.46, .55], [.58, 1]];
   function flick(t) {
@@ -401,8 +401,6 @@ export function demarrerOuverture(P: any, T: any, R: any): () => void {
   }
 
   /* ---------------------------------------------------------------- mise à jour depuis le défilement */
-  var TUBEK = [[0, 0], [.1, 0], [.12, .9], [.15, .08], [.2, 1], [.23, .15], [.3, 1], [.33, .45], [.4, 1], [1, 1]];
-  function tubeAt(p) { for (var i = 1; i < TUBEK.length; i++) if (p <= TUBEK[i][0]) { var a = TUBEK[i - 1], b = TUBEK[i]; return a[1] + (b[1] - a[1]) * (p - a[0]) / (b[0] - a[0]); } return 1; }
 
   function update() {
     var r = sec.getBoundingClientRect();
@@ -411,7 +409,7 @@ export function demarrerOuverture(P: any, T: any, R: any): () => void {
     var u0 = (s / H - T_B0) / L_B;      /* en longueurs de besoin : 0 = début du besoin 01 ; i = début du besoin i+1 */
     S.u0 = u0;
     var idx = u0 < 0 ? -1 : Math.min(N_B - 1, Math.floor(u0));
-    var rp = clamp((u0 - N_B) * L_B / L_R), pp = clamp(((u0 - N_B) * L_B - L_R) / L_P);
+    var rp = clamp((u0 - N_B) * L_B / L_R);
     var u = idx < 0 ? 0 : clamp(u0 - idx);
     if (jumping) { idx = lastIdx == null ? idx : lastIdx; }
     /* le premier site se charge dès que l'arrivée défile */
@@ -421,8 +419,8 @@ export function demarrerOuverture(P: any, T: any, R: any): () => void {
 
     /* repère */
     if (!jumping) {
-      if (idx < 0 || r.bottom < (P.barre ? P.barre.offsetHeight : 60) + 4) P.repere.set(-1, 0);
-      else P.repere.set(idx, idx === N_B - 1 && u0 >= N_B ? 1 : seg(.12, .7, u));
+      if (idx < 0 || rp >= .88) P.repere.set(-1, 0);   /* avant les besoins, et dès la page du titre « Cinq savoir-faire » */
+      else P.repere.set(idx, u0 >= N_B ? 1 : seg(.12, .7, u));
     }
 
     /* changement de besoin : contenu, allumage, couleur, annonce */
@@ -515,20 +513,15 @@ export function demarrerOuverture(P: any, T: any, R: any): () => void {
     put(scr, '--stand', (1 - sm(0, .25, rp)).toFixed(3));
     put(pin, '--tx', (rx - G.x).toFixed(2) + 'px'); put(pin, '--ty', (ry - G.y).toFixed(2) + 'px'); put(pin, '--k', k.toFixed(4));
 
-    /* plafonnier */
+    /* page du titre « Cinq savoir-faire » : la pièce devient noire, et dès que le titre se voit le plafonnier s'allume en temps réel (.on, style.css).
+       Il ne suit pas le défilement : où qu'on s'arrête, il ne reste pas à moitié allumé. Il s'éteint une fois la page cachée, en remontant. */
     var dk = sm(.8, .94, rp);
-    var flood = 0;   /* le plafonnier n'inonde plus de papier : la scène du savoir-faire prend le relais, dans la même pièce sombre */
-    put(plafDark, 'opacity', dk.toFixed(3));
-    put(plafDark, 'visibility', dk < .01 ? 'hidden' : 'visible');
-    put(plafDark, '--to', sm(.82, .95, rp).toFixed(3));
-    put(plafDark, '--ty2', ((1 - sm(.8, .95, rp)) * 24).toFixed(1) + 'px');
-    put(tube, '--tube', (rp >= 1 ? tubeAt(pp) * (1 - sm(.6, .95, pp)) : 0).toFixed(3));
-    put(tube, 'display', flood > .95 ? 'none' : '');
-    put(plafLight, 'clipPath', 'inset(' + (50 - 50 * flood).toFixed(2) + '% 0)');
-    put(plafLight, 'visibility', flood > 0 ? 'visible' : 'hidden');
-    var th = flood >= .94 ? 'papier' : 'sombre';
-    if (plaf.getAttribute('data-theme') !== th) plaf.setAttribute('data-theme', th);
-    S.rp = rp; S.pp = pp;
+    put(plaf, 'opacity', dk.toFixed(3));
+    put(plaf, 'visibility', dk < .01 ? 'hidden' : 'visible');
+    put(plaf, '--to', sm(.82, .95, rp).toFixed(3));
+    put(plaf, '--ty2', ((1 - sm(.8, .95, rp)) * 24).toFixed(1) + 'px');
+    if (tubeOn ? dk < .01 : rp >= .88) { tubeOn = !tubeOn; plaf.classList.toggle('on', tubeOn); }
+    S.rp = rp;
     joue();
     api.rp = rp;
 
@@ -547,7 +540,7 @@ export function demarrerOuverture(P: any, T: any, R: any): () => void {
     if (now - lastDraw < 28) { raf = requestAnimationFrame(tick); return; }
     lastDraw = now;
     advance(now, dt);
-    draw(now);
+    if (S.rp < 1) draw(now);   /* derrière la page du titre, la pièce ne se voit plus */
     raf = requestAnimationFrame(tick);
   }
   function advance(now, dt) {
@@ -613,7 +606,8 @@ export function demarrerOuverture(P: any, T: any, R: any): () => void {
   /* ---------------------------------------------------------------- défilement piloté (repère) */
   var jumpRaf = 0, jumpSt = null, lastWrite = -1;
   function targetY(i) { return sec.getBoundingClientRect().top + window.pageYOffset + (A0 + T_B0 + (i + .7) * L_B) * H; }
-  R.etapes.push(function () { return BE.map(function (b, i) { return targetY(i); }); });
+  /* arrêts du défilement (effets/frein.ts) : chaque besoin, puis le titre « Cinq savoir-faire » */
+  R.etapes.push(function () { return BE.map(function (b, i) { return targetY(i); }).concat(targetY(N_B - .7) + (L_R + A_P) * H); });
   function cancelJump() { if (!jumpSt) return; cancelAnimationFrame(jumpRaf); finishJump(false); }
   function finishJump(arrived) {
     if (!jumpSt) return;

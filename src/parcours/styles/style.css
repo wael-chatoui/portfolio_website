@@ -218,26 +218,22 @@ ol,ul{padding:0;list-style:none}
   .sc-b-num,.sc-b-txt,.sc-b-fig,.sc-b-rel{grid-column:1;grid-row:auto}
 }
 
-/* ---------- à plat : plafonnier ---------- */
-.sc-plaf{position:relative;color:var(--ink)}
-.sc-plaf-dark{background:var(--room);color:#f4f4f0;padding:clamp(70px,10vw,150px) var(--pad) clamp(28px,5vw,60px)}
+/* ---------- page du titre « Cinq savoir-faire » ---------- */
 .sc-plaf-t{margin:0;color:inherit}
 .sc-plaf-t span{display:block}
-.sc-plaf-light,.sc-tube{display:none}
-/* À plat (?flat, mouvement réduit) : le titre « Cinq savoir-faire » est celui de la section, pas besoin de le doubler par l'annonce du plafonnier. */
+/* À plat (?flat, mouvement réduit) : c'est le titre de la section, pas besoin de le doubler par cette page. */
 html:not(.sc-pin) .sc-plaf{display:none}
 .sc-plaf-leg{display:block;margin-top:clamp(22px,4vh,44px);color:inherit;opacity:.78}
 .sc-pl-line{display:flex;align-items:center;gap:12px;margin-bottom:12px}
 .sc-pl-line i{font-style:normal;font-weight:700}
 .sc-pl-line b{flex:1;height:0;border-top:1px dashed currentColor;opacity:.6}
 .sc-pl-row{display:flex;justify-content:space-between;gap:8px 24px;flex-wrap:wrap}
-html.sc-pin .sc-plaf-dark,html.sc-pin .sc-plaf-light{flex-direction:column;justify-content:center;align-items:stretch}
 html.sc-pin .sc-plaf-leg{width:100%;opacity:calc(.78*var(--to,1))}
 
 /* ==========================================================================
    MODE ÉPINGLÉ
    ========================================================================== */
-html.sc-pin .sc{height:423vh}
+html.sc-pin .sc{height:472vh}
 html.sc-pin .sc-pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;isolation:isolate;
   --scr-x:0px;--scr-y:0px;--scr-w:600px;--scr-h:375px;--tx:0px;--ty:0px;--k:1;--col-w:480px;--h1-y:90px;--h1-s:1;--lede-y:300px;--txt-y:260px;--rel-y:600px}
 html.sc-pin .sc-gl{display:block;position:absolute;inset:0;width:100%;height:100%;z-index:0}
@@ -309,15 +305,20 @@ html.sc-pin .sc-b-fig-img{display:none}
 /* veille */
 html.sc-pin .sc-veille{position:absolute;z-index:3;left:var(--scr-x);top:var(--rel-y);width:var(--scr-w);max-width:none;margin:0;padding:0}
 
-/* plafonnier */
-html.sc-pin .sc-plaf{position:absolute;inset:0;z-index:6;pointer-events:none;color:inherit}
-html.sc-pin .sc-plaf-dark{position:absolute;inset:0;display:flex;align-items:center;padding:0 var(--pad);background:var(--room);color:#f4f4f0;opacity:0;visibility:hidden}
-html.sc-pin .sc-plaf-t{color:inherit;width:100%;transform:translateY(var(--ty2,0px));opacity:var(--to,1)}
-html.sc-pin .sc-plaf-light{display:block;position:absolute;inset:0;display:flex;align-items:center;padding:0 var(--pad);color:var(--ink);clip-path:inset(50% 0);visibility:hidden;
-  background:var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
-html.sc-pin .sc-plaf-light .sc-plaf-t{color:var(--ink)}
-html.sc-pin .sc-tube{display:block;position:absolute;left:0;right:0;top:50%;height:4px;margin-top:-2px;background:#fff;opacity:var(--tube,0);
-  box-shadow:0 0 18px 5px rgba(255,255,255,.85),0 0 140px 50px rgba(255,255,255,.22),0 0 240px 80px rgba(var(--lit-rgb),.25)}
+/* page du titre « Cinq savoir-faire » : la pièce noire, le titre dans l'ombre (::after), puis le plafonnier au-dessus de lui.
+   .on (effets/ouverture.ts) l'allume en 1,1 s : deux éclats brefs, et la lumière tient. Rien ici ne dépend du défilement. */
+html.sc-pin .sc-plaf{position:absolute;inset:0;z-index:6;display:flex;flex-direction:column;justify-content:center;padding:var(--barre-h) var(--pad) 0;overflow:hidden;pointer-events:none;background:var(--room);color:#f4f4f0;opacity:0;visibility:hidden}
+html.sc-pin .sc-plaf::after{content:"";position:absolute;inset:0;background:var(--room);opacity:.72}
+html.sc-pin .sc-plaf-t{transform:translateY(var(--ty2,0px));opacity:var(--to,1)}
+.sc-tube{position:relative;z-index:1;flex:none;height:5px;margin-bottom:clamp(30px,8.4vh,84px);border-radius:3px;background:#262b30}
+.sc-tube::before,.sc-tube::after{content:"";position:absolute;opacity:0}
+.sc-tube::before{inset:0;border-radius:inherit;background:#fff5e6;box-shadow:0 0 9px 1px rgba(255,232,200,.8),0 0 46px 9px rgba(255,196,134,.3)}
+.sc-tube::after{left:calc(var(--pad)*-1);right:calc(var(--pad)*-1);top:2px;height:92vh;background:radial-gradient(78% 100% at 50% 0,rgba(255,196,134,.15),rgba(255,196,134,.07) 42%,transparent);
+  -webkit-mask:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent);mask:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent)}
+.sc-plaf.on .sc-tube::before,.sc-plaf.on .sc-tube::after{opacity:1;animation:sc-tube 1.1s both}
+html.sc-pin .sc-plaf.on::after{opacity:0;animation:sc-ombre 1.1s both}
+@keyframes sc-tube{0%{opacity:0}7%{opacity:.9}14%,29%{opacity:.06}35%{opacity:.8}42%{opacity:.34;animation-timing-function:cubic-bezier(.16,1,.3,1)}100%{opacity:1}}
+@keyframes sc-ombre{0%{opacity:.72}7%{opacity:.16}14%,29%{opacity:.68}35%{opacity:.2}42%{opacity:.48;animation-timing-function:cubic-bezier(.16,1,.3,1)}100%{opacity:0}}
 
 /* ---------- téléphone, épinglé ---------- */
 @media (max-width:899px){
@@ -341,7 +342,7 @@ html.sc-pin .sc-tube{display:block;position:absolute;left:0;right:0;top:50%;heig
   html.sc-pin .sc-veille-d{font-size:14px}
 }
 @media (max-width:599px){
-  html.sc-pin .sc-plaf-dark,html.sc-pin .sc-plaf-light{justify-content:flex-start;padding-top:33%}
+  html.sc-pin .sc-plaf-t{font-size:min(16.6vw,76px)}
   .sc-pl-row span:nth-child(n+2){display:none}
 }
 
@@ -729,6 +730,7 @@ html:not(.js) .fn-step .texte{color:#d0d4d8}
 .sf-cpt b{color:var(--tung);font-weight:500}
 .sf-gros{margin-top:clamp(14px,3.4vw,26px);font-size:min(17vw,76px);line-height:.9;color:#f4f1ea}
 .sf-gros span{display:block}
+html.sc-pin .sf-gros{display:none} /* épinglé, ce titre a déjà eu sa page, juste avant (.sc-plaf) */
 .sf-texte{order:3;margin-top:clamp(20px,3vw,34px)}
 .sf-pas{display:none}
 .sf-pas h3{font:800 clamp(26px,5.4vw,46px)/.95 var(--disp);text-transform:uppercase;color:#f4f1ea}
@@ -779,12 +781,12 @@ html:not(.js) .fn-step .texte{color:#d0d4d8}
   html.sc-pin .sf-piece{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;padding:calc(var(--barre-h) + clamp(12px,2.4vh,26px)) var(--pad) 0;
     background:radial-gradient(ellipse 52% 46% at var(--lx,50%) 62%,rgba(255,179,107,calc(.14*var(--e,0))),transparent 70%),radial-gradient(120% 90% at 50% 0,rgba(255,179,107,.05),transparent 60%),var(--room)}
   html.sc-pin .sf-l{display:inline}
-  html.sc-pin .sf-gros,html.sc-pin .sf-banc::before,html.sc-pin .sf-banc::after{display:none}
+  html.sc-pin .sf-banc::before,html.sc-pin .sf-banc::after{display:none}
   html.sc-pin .sf-cpt{display:block}
   html.sc-pin .sf-texte{order:0;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:4vw;align-items:start;margin-top:clamp(10px,2.2vh,22px)}
   html.sc-pin .sf-pile{display:grid}
-  html.sc-pin .sf-pas{display:block;grid-area:1/1;opacity:0;transform:translateY(14px);transition:opacity .35s,transform .45s cubic-bezier(.2,.7,.2,1);pointer-events:none}
-  html.sc-pin .sf-pas.on{opacity:1;transform:none;pointer-events:auto}
+  html.sc-pin .sf-pas{display:block;grid-area:1/1;opacity:0;transform:translateY(14px);transition:opacity .12s,transform 0s .12s;pointer-events:none} /* l'ancien texte s'efface avant que le nouveau arrive */
+  html.sc-pin .sf-pas.on{opacity:1;transform:none;transition:opacity .3s .1s,transform .5s .1s cubic-bezier(.2,.7,.2,1);pointer-events:auto}
   html.sc-pin .sf-pas h3{font:800 min(6.2vw,11.5vh,78px)/.92 var(--disp);letter-spacing:-.004em}
   html.sc-pin .sf-pas p{margin-top:clamp(8px,1.8vh,18px);max-width:34em;font:400 clamp(15px,1.3vw,19px)/1.5 var(--sans)}
   html.sc-pin .sf-chiffre{display:block;font:900 min(19vw,31vh,230px)/.8 var(--disp);color:transparent;-webkit-text-stroke:2px var(--signal);padding-top:.06em;margin-top:-.08em;letter-spacing:.02em;font-variant-numeric:tabular-nums;

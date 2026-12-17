@@ -48,26 +48,17 @@ async function Besoin({ b }: { b: BesoinDonnee }) {
 async function Plafonnier() {
   const t = await getTranslations('accueil');
   const titre = t.raw('ouverture.plafonnier.titre') as string[];
-  const legende = (
-    <div className="sc-plaf-leg etiquette" aria-hidden="true">
-      <span className="sc-pl-line"><i>A</i><b /><i>A</i></span>
-      <span className="sc-pl-row">
-        <span>{t('ouverture.plafonnier.planche')}</span>
-        <span>{t('ouverture.plafonnier.compte')}</span>
-        <span>{t('ouverture.plafonnier.echelle')}</span>
-      </span>
-    </div>
-  );
   return (
-    <div className="sc-plaf" id="sc-plaf" data-theme="papier">
-      <div className="sc-plaf-dark" id="sc-plaf-dark">
-        <i className="sc-tube" id="sc-tube" aria-hidden="true" />
-        <h2 className="sc-plaf-t t-geant" id="sc-plaf-t"><Mots mots={titre} /></h2>
-        {legende}
-      </div>
-      <div className="sc-plaf-light" id="sc-plaf-light" aria-hidden="true">
-        <p className="sc-plaf-t t-geant"><Mots mots={titre} /></p>
-        {legende}
+    <div className="sc-plaf" id="sc-plaf" data-theme="sombre">
+      <i className="sc-tube" aria-hidden="true" />
+      <h2 className="sc-plaf-t t-geant" id="sc-plaf-t"><Mots mots={titre} /></h2>
+      <div className="sc-plaf-leg etiquette" aria-hidden="true">
+        <span className="sc-pl-line"><i>A</i><b /><i>A</i></span>
+        <span className="sc-pl-row">
+          <span>{t('ouverture.plafonnier.planche')}</span>
+          <span>{t('ouverture.plafonnier.compte')}</span>
+          <span>{t('ouverture.plafonnier.echelle')}</span>
+        </span>
       </div>
     </div>
   );

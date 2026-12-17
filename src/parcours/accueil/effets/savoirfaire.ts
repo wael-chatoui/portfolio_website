@@ -3,9 +3,10 @@
    Épinglée sur ordinateur (html.sc-pin et fenêtre > 760 px) : tout est calculé depuis la position de défilement dans #savoir-faire.
    Sinon (téléphone, ?flat, mouvement réduit) : une liste, où la ligne qui passe au milieu de l'écran s'allume (téléphone seulement).
    Variables CSS écrites : --e (pièce allumée), --lx (lampe), sur chaque outil --l (0 à 1) et data-lit, sur le chiffre --fill.
-   demarrerSavoirFaire(P) renvoie stop(). */
+   Épinglée, elle donne ses arrêts au défilement (relais.etapes, effets/frein.ts) : un par savoir-faire, puis la page « Huit réalisations ».
+   demarrerSavoirFaire(P, relais) renvoie stop(). */
 
-export function demarrerSavoirFaire(P: any): () => void {
+export function demarrerSavoirFaire(P: any, relais: any): () => void {
   var doc = document, root = doc.documentElement;
   var sec = doc.getElementById('savoir-faire');
   if (!P || !sec) return function () {};
@@ -24,6 +25,7 @@ export function demarrerSavoirFaire(P: any): () => void {
   var mq = matchMedia('(min-width:761px)');
   var clamp = P.clamp, lerp = P.lerp, sm = P.smooth;
   var actif = -1, mode = '';   /* '' | 'pin' | 'liste' */
+  var U0 = .02, UL = .78;      /* les cinq savoir-faire, dans la course épinglée (0 à 1) : leur début, leur longueur */
 
   function put(el, k, v) { var c = el.__c || (el.__c = {}); if (c[k] === v) return; c[k] = v; el.style.setProperty(k, v); }
   function reset() {
@@ -71,7 +73,7 @@ export function demarrerSavoirFaire(P: any): () => void {
     var extra = sec.offsetHeight - vh;
     var p = clamp(-r.top / extra);
     var e = sm((vh - r.top) / (vh * .7));
-    var u = clamp((p - .02) / .78) * 4;
+    var u = clamp((p - U0) / UL) * 4;
     var k = Math.floor(Math.min(u, 3.9999)), f = u - k;
     var ue = u >= 4 ? 4 : k + sm((f - .42) / .16);
     var fi = sm((p - .82) / .05);          /* la ligne de conclusion : les cinq outils se rangent ensemble */
@@ -100,6 +102,11 @@ export function demarrerSavoirFaire(P: any): () => void {
     if (flood.getAttribute('data-theme') !== th) flood.setAttribute('data-theme', th);
   }
 
+  relais.etapes.push(function () {
+    if (!root.classList.contains('sc-pin') || !mq.matches) return [];
+    var haut = sec.getBoundingClientRect().top + window.pageYOffset, extra = sec.offsetHeight - window.innerHeight;
+    return outils.map(function (o, i) { return haut + (i ? U0 + UL * i / 4 : 0) * extra; }).concat(haut + extra);
+  });
   if (P.on) stops.push(P.on(frame));
   var onMq = function () { P.refresh(); };
   if (mq.addEventListener) { mq.addEventListener('change', onMq); stops.push(function () { mq.removeEventListener('change', onMq); }); }
