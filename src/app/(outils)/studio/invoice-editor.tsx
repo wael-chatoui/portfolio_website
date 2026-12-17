@@ -8,12 +8,14 @@ import { parisDate } from '@/lib/studio-invoice-policy';
 import { displayCents, emptyLine, invoiceBillingMode, lineTotal, linesForDraft, linesTotal, type InvoiceLine } from '@/lib/studio-invoice-lines';
 
 type Contact = { id: string; data: Record<string, string> };
+type Project = { id: string; data: Record<string, string> };
 type Props = {
   data: Record<string, string>;
   fieldError?: { field: string; message: string };
   onOriginal: (data: Record<string,string>) => void;
   suggestedNumber: string | null;
   contacts: Contact[];
+  projects: Project[];
   onChange: (key: string, value: string) => void;
   onSelectClient: (id: string) => void;
   onLinesChange: (lines: InvoiceLine[]) => void;
@@ -22,7 +24,7 @@ type Props = {
   replaced?: boolean;
 };
 
-export default function InvoiceEditor({ data, contacts, onChange, onSelectClient, onLinesChange, suggestedNumber, onOriginal, fieldError, editable = false, replaced = false }: Props) {
+export default function InvoiceEditor({ data, contacts, projects, onChange, onSelectClient, onLinesChange, suggestedNumber, onOriginal, fieldError, editable = false, replaced = false }: Props) {
   const errorId = useId();
   const errorProps = (field: string) => ({
     'data-invoice-field': field,
@@ -55,6 +57,7 @@ export default function InvoiceEditor({ data, contacts, onChange, onSelectClient
     <header className="invoice-document-head"><div>{replacementText && <p className="invoice-correction-reference"><strong>{replacementText}</strong></p>}{!replaced && <p>{locked ? (historical ? t.importSaved : t.saved) : issued ? t.unsentPrompt : historical ? t.importPrompt : t.editPrompt}</p>}</div><label className="invoice-field invoice-number"><span>{t.number}</span><input {...errorProps('invoiceNumber')} disabled={issued || !!data.replacesInvoiceId} maxLength={40} value={data.invoiceNumber !== undefined ? data.invoiceNumber : suggestedNumber || ''} placeholder={suggestedNumber || 'Ex. INV013'} onChange={e=>onChange('invoiceNumber',e.target.value)}/>{fieldMessage('invoiceNumber')}{!issued && !data.replacesInvoiceId && <small>{historical ? t.importNumberHelp : t.numberHelp}</small>}</label></header>
     {historical && !locked && <><InvoiceOriginalUpload name={data.sourceName} onFile={onOriginal} language={language} fieldError={fieldError?.field === 'sourcePdf' ? fieldError.message : undefined}/><label className="invoice-conflict-option"><input type="checkbox" checked={data.numberConflict === 'yes'} onChange={e=>onChange('numberConflict',e.target.checked ? 'yes' : '')}/><span>Ce PDF porte un numéro déjà utilisé : conserver le numéro d’origine et signaler le conflit.</span></label></>}
     {locked && data.numberConflict === 'yes' && <p className="invoice-warning" role="status">Numéro en doublon sur les documents d’origine. Vérifie les deux factures concernées ; leurs PDF sont conservés.</p>}
+    <label className="invoice-field invoice-project"><span>Projet</span><select data-invoice-field="projectId" value={data.projectId || ''} onChange={event => onChange('projectId', event.target.value)}><option value="">Aucun projet</option>{data.projectId && !projects.some(project => project.id === data.projectId) && <option value={data.projectId}>Projet introuvable</option>}{projects.map(project => <option key={project.id} value={project.id}>{project.data.name}</option>)}</select><small>Sert à calculer ce que chaque projet t’a rapporté. Modifiable même après l’envoi.</small></label>
     <fieldset className="invoice-editable-content" disabled={locked}>
     <div className="invoice-parties">
       <section className="invoice-client-section" aria-labelledby="invoice-client-title"><h4 id="invoice-client-title">{t.to}</h4>

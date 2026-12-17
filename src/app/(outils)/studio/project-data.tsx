@@ -10,7 +10,8 @@ export default function ProjectData({ value, onChange }: { value?: string; onCha
   const update = (next: ProjectFigure[]) => onChange(next.length ? JSON.stringify(next) : '');
   const change = (index: number, key: keyof ProjectFigure, text: string) =>
     update(figures.map((figure, i) => i === index ? { ...figure, [key]: text } : figure));
-  return <div className="studio-figures">
+  return <section className="studio-figures studio-gains-part" aria-labelledby={`${suggestionsId}-title`}>
+    <h3 id={`${suggestionsId}-title`}>Ce que le client a gagné</h3>
     <p>Note ce que le projet a rapporté au client : argent gagné ou économisé, temps gagné, nouveaux clients.</p>
     <datalist id={suggestionsId}>{figureSuggestions.map(label => <option key={label} value={label}/>)}</datalist>
     {figures.map((figure, index) => <fieldset className="studio-figure" key={index}>
@@ -23,9 +24,10 @@ export default function ProjectData({ value, onChange }: { value?: string; onCha
           <label>Période<select value={figure.period} onChange={event => change(index, 'period', event.target.value)}>{figurePeriods.map(period => <option key={period}>{period}</option>)}</select></label>
         </div>
         <label className="wide">Source ou calcul<input maxLength={500} value={figure.source} placeholder="Ex. donné par le client en novembre" onChange={event => change(index, 'source', event.target.value)}/></label>
+        <label className="studio-check wide"><input type="checkbox" checked={figure.portfolio === 'yes'} onChange={event => change(index, 'portfolio', event.target.checked ? 'yes' : '')}/> Affichable sur le portfolio</label>
       </div>
       <button type="button" className="studio-figure-remove" aria-label={`Retirer le chiffre ${index + 1}`} onClick={() => update(figures.filter((_, i) => i !== index))}>Retirer</button>
     </fieldset>)}
     {figures.length < maxFigures && <button type="button" className="studio-secondary studio-figure-add" onClick={() => update([...figures, emptyFigure()])}><Plus size={16}/> Ajouter un chiffre</button>}
-  </div>;
+  </section>;
 }

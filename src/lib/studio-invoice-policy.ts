@@ -1,4 +1,7 @@
 import { linesForDraft, linesTotal } from './studio-invoice-lines';
+
+/** The problem of a sent invoice whose content no longer matches its fingerprint (shared with the studio page). */
+export const modifiedAfterSendProblem = 'Facture modifiée après son envoi';
 export const invoiceTerms = {
   taxRegime: 'franchise',
   discountTerms: 'Aucun escompte pour paiement anticipé.',
