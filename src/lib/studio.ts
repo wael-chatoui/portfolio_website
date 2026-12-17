@@ -1,27 +1,27 @@
-import { Pool } from 'pg';
 import { validInvoiceDate } from './studio-invoice-policy';
 import { formatCents, linesTotal, parseLines } from './studio-invoice-lines';
-import { cleanFigures } from './studio-project-data';
+import { cleanAchievements, cleanFigures } from './studio-project-data';
 import { createHmac, randomBytes, timingSafeEqual } from 'node:crypto';
 
-declare global { var studioPool: Pool | undefined }
-export function databaseUrl() { return process.env.STUDIO_DATABASE_DATABASE_URL || process.env.STUDIO_DATABASE_URL || ''; }
-export function db() {
-  if (!databaseUrl()) throw new Error('Base de données non configurée');
-  return globalThis.studioPool ??= new Pool({ connectionString: databaseUrl(), max: 3, idleTimeoutMillis: 10000, connectionTimeoutMillis: 5000 });
-}
+// Server only (node:crypto). Client code imports the helpers of studio-project-data and the other studio-* modules instead.
 
 export const cookieName = 'studio_session';
 const key = () => process.env.STUDIO_SESSION_SECRET || '';
-export function configured() { return (process.env.STUDIO_PASSWORD || '').length >= 16 && key().length >= 32 && !!databaseUrl(); }
-const ownerEmail = () => (process.env.STUDIO_EMAIL || 'chatoui.wael40@gmail.com').trim().toLowerCase();
-function sign(value: string) { return createHmac('sha256', key()).update(ownerEmail()).update(':').update(process.env.STUDIO_PASSWORD || '').update(':').update(value).digest('hex'); }
+/** The owner address comes from STUDIO_EMAIL only: nothing is hard-coded. */
+export const ownerEmail = () => (process.env.STUDIO_EMAIL || '').trim().toLowerCase();
+/** Local mode only: the HMAC cookie below stands in for the Google login, and never works in production or on Vercel. */
+export function devAuthEnabled() { return process.env.STUDIO_DEV_AUTH === '1' && process.env.NODE_ENV !== 'production' && !process.env.VERCEL; }
+export function configured() { return key().length >= 32; }
+function sign(value: string) { return createHmac('sha256', key()).update('studio-dev-session:').update(ownerEmail()).update(':').update(value).digest('hex'); }
 function same(a: string, b: string) { const x = Buffer.from(a); const y = Buffer.from(b); return x.length === y.length && timingSafeEqual(x, y); }
-export function passwordMatches(password: string) { return same(createHmac('sha256', key()).update(password).digest('hex'), createHmac('sha256', key()).update(process.env.STUDIO_PASSWORD || '').digest('hex')); }
-export function emailMatches(email: string) { return same(createHmac('sha256', key()).update(email.trim().toLowerCase()).digest('hex'), createHmac('sha256', key()).update(ownerEmail()).digest('hex')); }
-export function makeSession() { const value = `${Date.now() + 12 * 60 * 60 * 1000}.${randomBytes(24).toString('hex')}`; return `${value}.${sign(value)}`; }
+export function emailMatches(email: string) { const owner = ownerEmail(); return !!owner && same(createHmac('sha256', key()).update(email.trim().toLowerCase()).digest('hex'), createHmac('sha256', key()).update(owner).digest('hex')); }
+export function makeSession() {
+  if (!devAuthEnabled() || !configured()) throw new Error('Session locale indisponible');
+  const value = `${Date.now() + 12 * 60 * 60 * 1000}.${randomBytes(24).toString('hex')}`;
+  return `${value}.${sign(value)}`;
+}
 export function validSession(token?: string) {
-  if (!configured() || !token) return false;
+  if (!devAuthEnabled() || !configured() || !token) return false;
   const parts = token.split('.');
   if (parts.length !== 3 || !/^\d+$/.test(parts[0]) || !/^[a-f0-9]{48}$/.test(parts[1])) return false;
   return Number(parts[0]) > Date.now() && same(sign(`${parts[0]}.${parts[1]}`), parts[2]);
@@ -34,17 +34,25 @@ export function sameOrigin(request: Request) {
 export const kinds = ['project', 'contact', 'invoice', 'expense'] as const;
 export type Kind = typeof kinds[number];
 export const fields: Record<Kind, string[]> = {
-  project: ['name', 'category', 'status', 'priority', 'next', 'url', 'notes', 'figures'],
-  contact: ['name', 'company', 'email', 'phone', 'status', 'next', 'notes', 'legalName', 'registeredAddress', 'billingAddress', 'billingEmail', 'billingWarning', 'siren', 'siret', 'vatNumber', 'role', 'iban', 'invoiceSequence', 'invoiceLastNumber'],
-  invoice: ['name', 'language', 'billingMode', 'declared', 'issueDate', 'issuedAt', 'historical', 'numberConflict', 'sourceName', 'sourceSha256', 'sourcePdf', 'paymentUnconfirmed', 'taxRegime', 'discountTerms', 'latePenalty', 'recoveryTerms', 'purchaseOrder', 'invoiceNumber', 'items', 'clientId', 'client', 'clientAddress', 'clientAddressSource', 'clientEmail', 'clientWarning', 'clientSiren', 'clientSiret', 'clientVatNumber', 'seller', 'sellerAddress', 'siren', 'sellerSiret', 'iban', 'serviceDate', 'dueDate', 'amountBeforeTax', 'vat', 'amount', 'date', 'status', 'paidAt', 'unsent', 'sentAt', 'sendHistory', 'replacesInvoiceId', 'replacesInvoiceNumber', 'replacesInvoiceDate', 'replacesInvoiceDueDate', 'paymentTerms', 'notes'],
+  project: ['name', 'category', 'status', 'priority', 'next', 'url', 'notes', 'figures', 'achievements', 'workedDays'],
+  contact: ['name', 'company', 'email', 'phone', 'status', 'next', 'notes', 'legalName', 'registeredAddress', 'billingAddress', 'billingEmail', 'billingWarning', 'siren', 'siret', 'vatNumber', 'role', 'iban', 'invoiceSequence', 'invoiceLastNumber', 'driveFolder'],
+  invoice: ['name', 'invoiceNumber', 'issueDate', 'issuedAt', 'dueDate', 'serviceDate', 'billingMode', 'language', 'declared', 'historical', 'numberConflict', 'clientId', 'client', 'clientAddress', 'clientAddressSource', 'clientEmail', 'clientWarning', 'clientSiren', 'clientSiret', 'clientVatNumber', 'projectId', 'items', 'amountBeforeTax', 'vat', 'amount', 'date', 'status', 'paidAt', 'paymentUnconfirmed', 'unsent', 'sentAt', 'sendHistory', 'issuedDigest', 'sourceName', 'sourceSha256', 'sourcePdf', 'pdfFileId', 'pdfSha256', 'pdfDigest', 'taxRegime', 'discountTerms', 'latePenalty', 'recoveryTerms', 'purchaseOrder', 'seller', 'sellerAddress', 'siren', 'sellerSiret', 'iban', 'replacesInvoiceId', 'replacesInvoiceNumber', 'replacesInvoiceDate', 'replacesInvoiceDueDate', 'paymentTerms', 'notes'],
   expense: ['name', 'category', 'amount', 'date', 'status', 'notes'],
 };
+/** Largest accepted length of each field; everything not listed is capped at 300 characters. */
+export function fieldLimit(field: string): number {
+  if (field === 'sourcePdf') return 2800000;
+  if (['items', 'sendHistory', 'figures', 'achievements'].includes(field)) return 30000;
+  if (field === 'notes') return 4000;
+  if (field === 'workedDays') return 30;
+  return 300;
+}
 export function clean(kind: Kind, value: unknown): Record<string, string> | null {
   if (!value || typeof value !== 'object' || Array.isArray(value)) return null;
   const input = value as Record<string, unknown>; const result: Record<string, string> = {};
   for (const field of fields[kind]) {
     const v = input[field] ?? '';
-    if (typeof v !== 'string' || v.length > (field === 'sourcePdf' ? 2800000 : ['items', 'sendHistory', 'figures'].includes(field) ? 30000 : field === 'notes' ? 4000 : 300)) return null;
+    if (typeof v !== 'string' || v.length > fieldLimit(field)) return null;
     result[field] = v.trim();
   }
   if (!result.name) return null;
@@ -52,6 +60,13 @@ export function clean(kind: Kind, value: unknown): Record<string, string> | null
     const figures = cleanFigures(result.figures);
     if (figures === null) return null;
     result.figures = figures;
+    const achievements = cleanAchievements(result.achievements);
+    if (achievements === null) return null;
+    result.achievements = achievements;
+    if (result.workedDays) {
+      if (!/^\d{1,6}(?:[.,]\d{1,2})?$/.test(result.workedDays)) return null;
+      result.workedDays = result.workedDays.replace(',', '.');
+    }
   }
   if (kind === 'invoice' && result.language && !['fr','en'].includes(result.language)) return null;
   if (kind === 'invoice' && result.billingMode && !['services','daily'].includes(result.billingMode)) return null;

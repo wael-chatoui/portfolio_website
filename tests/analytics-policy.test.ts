@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { analyticsExcluded, analyticsExclusionCookie, filterAnalyticsEvent, privateAnalyticsPath } from '../src/lib/analytics-policy';
+import { analyticsDashboardUrl, analyticsExcluded, analyticsExclusionCookie, filterAnalyticsEvent, privateAnalyticsPath } from '../src/lib/analytics-policy';
 
 test('owner exclusion survives logout, defaults on after sign-in, and honors an explicit browser preference', () => {
   assert.equal(analyticsExcluded('', true), true);
@@ -26,4 +26,8 @@ test('only public visits without exclusion pass and their query strings and frag
   assert.equal(filterAnalyticsEvent(event, true), null);
   assert.deepEqual(filterAnalyticsEvent(event, false), { type:'pageview', url:'https://example.com/projets/notifai' });
   assert.equal(event.url.includes('?email='), true, 'the input event is not mutated');
+});
+
+test('the dashboard link points at the team scope and the portfolio project', () => {
+  assert.equal(analyticsDashboardUrl, 'https://vercel.com/wael-s-team/wael-chatoui/analytics');
 });

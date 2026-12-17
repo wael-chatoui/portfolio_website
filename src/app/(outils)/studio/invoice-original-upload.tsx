@@ -51,7 +51,7 @@ export default function InvoiceOriginalUpload({ name, onFile, fieldError, langua
     <label className="invoice-field"><span>{en ? 'Original PDF' : 'PDF original'} *</span>
       <input type="file" accept="application/pdf,.pdf" data-invoice-field="sourcePdf" data-invoice-start="" aria-invalid={!!message} aria-describedby={`${id}-help${message ? ` ${id}-error` : ''}`} onChange={event => void select(event.target.files?.[0])} />
     </label>
-    <p id={`${id}-help`}>{en ? 'PDF, maximum 2 MB. Copy the client, invoice number, dates and amounts below. They are not extracted automatically.' : 'PDF, 2 Mo maximum. Recopie ci-dessous le client, le numéro, les dates et les montants. Ils ne sont pas extraits automatiquement.'}</p>
+    <p id={`${id}-help`}>{en ? 'PDF, maximum 2 MB. Copy the client, invoice number, dates and amounts below. They are not extracted automatically. The PDF is saved in Google Drive.' : 'PDF, 2 Mo maximum. Recopie ci-dessous le client, le numéro, les dates et les montants. Ils ne sont pas extraits automatiquement. Le PDF est enregistré dans Google Drive.'}</p>
     {reading && <p role="status">{en ? 'Checking the PDF…' : 'Vérification du PDF…'}</p>}
     {!reading && name && <p role="status">{en ? 'Saved PDF: ' : 'PDF validé : '}{name}</p>}
     {message && <p id={`${id}-error`} className="invoice-field-error" role="alert">{message}</p>}

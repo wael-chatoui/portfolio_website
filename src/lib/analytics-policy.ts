@@ -1,4 +1,4 @@
-export const analyticsDashboardUrl = 'https://vercel.com/fraawdrinns-projects/wael-chatoui/analytics';
+export const analyticsDashboardUrl = 'https://vercel.com/wael-s-team/wael-chatoui/analytics';
 export const analyticsExclusionCookie = 'portfolio_analytics_excluded';
 export const analyticsPreferenceEvent = 'portfolio-analytics-preference';
 export const analyticsPreferenceMaxAge = 365 * 24 * 60 * 60;
