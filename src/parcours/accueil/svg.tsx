@@ -1,27 +1,6 @@
 import type { ReactElement } from 'react';
 
-// Inline SVG of the schematic icons and of the tool thumbnails (copied from the prototype markup).
-
-export const icones: Record<string, ReactElement> = {
-  leads1: (
-    <svg className="sc-ico" viewBox="0 0 120 56" aria-hidden="true" focusable="false"><path d="M60 4c-10 0-18 8-18 18 0 14 18 30 18 30s18-16 18-30C78 12 70 4 60 4z"/><circle cx="60" cy="22" r="6"/><path d="M36 52h48"/></svg>
-  ),
-  leads2: (
-    <svg className="sc-ico" viewBox="0 0 120 56" aria-hidden="true" focusable="false"><path d="M30 12h24l6 8h32v32H30z"/><path d="M30 26h62"/><rect className="hi" x="40" y="34" width="22" height="6"/></svg>
-  ),
-  leads3: (
-    <svg className="sc-ico" viewBox="0 0 120 56" aria-hidden="true" focusable="false"><path d="M34 14l5 5 9-10"/><path d="M56 14h34"/><path d="M34 30l5 5 9-10"/><path d="M56 30h34"/><rect className="hi" x="34" y="42" width="10" height="9"/><path d="M56 47h26"/></svg>
-  ),
-  attio1: (
-    <svg className="sc-ico" viewBox="0 0 120 56" aria-hidden="true" focusable="false"><rect x="22" y="6" width="76" height="44" rx="3"/><path d="M22 17h76"/><circle className="hi" cx="40" cy="33" r="7"/><path d="M54 28h30M54 38h20"/></svg>
-  ),
-  attio2: (
-    <svg className="sc-ico" viewBox="0 0 120 56" aria-hidden="true" focusable="false"><rect x="44" y="14" width="32" height="28" rx="2"/><path d="M52 14V6M60 14V6M68 14V6M52 42v8M60 42v8M68 42v8M44 22h-8M44 34h-8M76 22h8M76 34h8"/><rect className="hi" x="54" y="24" width="12" height="8"/></svg>
-  ),
-  attio3: (
-    <svg className="sc-ico" viewBox="0 0 120 56" aria-hidden="true" focusable="false"><rect x="22" y="8" width="76" height="40" rx="3"/><path d="M22 20h76M22 32h76M52 8v40"/><rect className="hi" x="55" y="22" width="40" height="9"/></svg>
-  ),
-};
+// Inline SVG of the tool thumbnails (copied from the prototype markup).
 
 export const apercus: Record<string, ReactElement> = {
   leads: (

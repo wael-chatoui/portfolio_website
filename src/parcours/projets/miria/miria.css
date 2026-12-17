@@ -39,7 +39,7 @@ html.pj-pin .mi-live{display:block}
 .mi-led.mi-vert{background:#58e08a;box-shadow:0 0 0 3px rgba(88,224,138,.2),0 0 10px rgba(88,224,138,.8)}
 .mi-k{display:flex;align-items:center;gap:10px;margin:0;color:var(--mi-ciel);font-size:11px}
 .mi-k::before{content:"";width:22px;height:1px;background:currentColor}
-.mi-num{margin:0;line-height:.8;pointer-events:none}
+.mi-num{line-height:.8;pointer-events:none}
 
 /* ---------- scène 1 : ouverture ---------- */
 .mi-s1 .pj-calque::before{content:"";position:absolute;z-index:1;left:0;right:0;bottom:0;height:78%;pointer-events:none;

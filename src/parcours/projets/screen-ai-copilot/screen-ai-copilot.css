@@ -185,7 +185,7 @@ html.pj-pin .bb-s2-v{position:absolute;left:var(--pad);right:var(--pad);bottom:c
 
 /* ---------- scène 3 : l'outil fonctionne ---------- */
 .bb-s3 .pj-calque{display:block}
-.bb-num{margin:0;font-family:var(--disp);font-weight:900;line-height:.8;text-transform:uppercase;color:transparent;-webkit-text-stroke:2px rgb(var(--c));
+.bb-num{font-family:var(--disp);font-weight:900;line-height:.8;text-transform:uppercase;color:transparent;-webkit-text-stroke:2px rgb(var(--c));
   background:linear-gradient(0deg,rgb(var(--c)) calc(var(--fill,0)*100%),transparent 0) 0 0/100% 100% no-repeat;-webkit-background-clip:text;background-clip:text;pointer-events:none}
 .bb-s3-tete{position:absolute;z-index:3;left:var(--pad);top:calc(var(--barre-h) + 16px);display:flex;flex-direction:column;align-items:flex-start;gap:10px;opacity:var(--tete,1)}
 .bb-num3{position:relative;font-size:min(7.4vw,11svh)}

@@ -121,8 +121,8 @@ export function demarrerProduits(P: any): () => void {
       if (sec.getAttribute('data-theme') !== th) sec.setAttribute('data-theme', th);
     }
     if (tete) tete.style.setProperty('--h', h.toFixed(3));
-    /* une ligne ne s'ouvre que posée : le retour d'une présentation retrouve alors la ligne lisible, pas une scène à mi-course */
-    rows.forEach(function (row, i) { var pret = m !== 'pin' || (rr[i] > .995 && rt[i] > .995 && ob[i] > .995); if (pret !== row.hasAttribute('data-pret')) row.toggleAttribute('data-pret', pret); });
+    /* une ligne s'ouvre dès qu'elle est en place, sans attendre la fin de son dessin : le retour d'une présentation la retrouve lisible */
+    rows.forEach(function (row, i) { var pret = m !== 'pin' || (rr[i] > .9 && rt[i] > .6); if (pret !== row.hasAttribute('data-pret')) row.toggleAttribute('data-pret', pret); });
     rows.forEach(function (row, i) { row.style.setProperty('--r', rr[i].toFixed(3)); row.style.setProperty('--rt', rt[i].toFixed(3)); row.style.setProperty('--o', ob[i].toFixed(3)); });
     if (m === 'pin' && lampe) {
       /* la lampe glisse sur son rail jusqu'à la colonne des objets, son faisceau descend jusqu'au produit éclairé */

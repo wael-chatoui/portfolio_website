@@ -52,7 +52,7 @@
     "ecran": {
       "veille": "Screen in the room. On standby, it cycles through live sites.",
       "site": "Screen on: screenshot of the {projet} website.",
-      "outil": "Screen on: schematic of {projet}, an internal tool, in three steps: what comes in, what the tool does, what you get."
+      "outil": "Screen on: illustration of {projet}, an internal tool."
     },
     "enLigne": "live",
     "veille": "Standby · 4 live sites",
@@ -70,31 +70,16 @@
   "besoins": {
     "commun": {
       "etiquette": "Need {n}",
-      "voir": "View the presentation",
-      "flux": "Three-step schematic: {projet}"
+      "voir": "View the presentation"
     },
     "01": {
       "titre": "Business tools and CRM",
       "description": "Your contacts, cases and operations in one place, in an interface built for your team.",
       "pitch": "My in-house tool that finds companies, scores them and tracks opportunities.",
       "etat": "Internal tool, private source code",
-      "flux": [
-        {
-          "cap": "What comes in",
-          "titre": "A new lead",
-          "detail": "Companies found automatically"
-        },
-        {
-          "cap": "What the tool does",
-          "titre": "A shared record",
-          "detail": "Each company scored and filed"
-        },
-        {
-          "cap": "What you get",
-          "titre": "A clear next step",
-          "detail": "An opportunity tracking board"
-        }
-      ],
+      "ecran": {
+        "description": "Illustration, fictional data: a city map and a tracking board with four companies scored out of 100. The first one moves from New to Contacted."
+      },
       "voirSr": " of Lead Generation CRM"
     },
     "02": {
@@ -118,23 +103,14 @@
       "description": "Your tools connected to each other: collection, qualification and CRM sync, without retyping.",
       "pitch": "One click sends the company you’re viewing to your CRM, without duplicates.",
       "etat": "Internal tool, private source code",
-      "flux": [
-        {
-          "cap": "What comes in",
-          "titre": "An identified source",
-          "detail": "Company viewed in the browser"
-        },
-        {
-          "cap": "What the tool does",
-          "titre": "A controlled transformation",
-          "detail": "Duplicate check"
-        },
-        {
-          "cap": "What you get",
-          "titre": "An update in your tool",
-          "detail": "Record created in your CRM, with a direct link"
-        }
-      ],
+      "ecran": {
+        "description": "Illustration, fictional data: a company’s LinkedIn page and the company list in Attio. One click on “Add to Attio”, and its row appears in the list, already filled in.",
+        "absente": "Not in Attio yet",
+        "creee": "Record created",
+        "ajouter": "Add to Attio",
+        "ajoute": "Added to Attio",
+        "liste": "Attio · Companies"
+      },
       "voirSr": " of Attio Bridge"
     }
   },
@@ -317,7 +293,7 @@
   "produits": {
     "kicker": "Products",
     "titre": "Out of the workshop.",
-    "sous": "Two products of my own, with no client behind them.",
+    "sous": "Two products of my own, used by individual customers.",
     "compteur": "in service",
     "entrer": "Enter",
     "ouvre": "View the presentation",
