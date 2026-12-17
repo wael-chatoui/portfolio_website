@@ -1,0 +1,244 @@
+{
+  "meta": {
+    "titre": "Attio Bridge: from company page to CRM record | Wael Chatoui",
+    "description": "Attio Bridge: a Chrome extension that sends a company viewed on LinkedIn to the Attio CRM, without duplicates. Internal tool, private code."
+  },
+  "ouverture": {
+    "kicker": "Need 04 · Automation and AI workflows",
+    "lede": "A Chrome extension sends the company viewed on LinkedIn to its Attio record.",
+    "enLigne": "Internal tool · private code",
+    "illustration": "Illustration: fictional company",
+    "titre": [
+      "Attio",
+      "Bridge"
+    ],
+    "portsLegende": "IN · OUT",
+    "defiler": "Scroll down",
+    "plaque": {
+      "alt": "Diagram: a company page in the browser, the bridge, then the record in the CRM.",
+      "navigateur": "BROWSER",
+      "pont": "BRIDGE",
+      "crm": "CRM",
+      "schema": "DIAGRAM"
+    }
+  },
+  "besoin": {
+    "kicker": "02 · The need",
+    "titre": "Found in the browser, copied into the CRM.",
+    "lede": "Copying by hand risks the same record twice.",
+    "numero": "02",
+    "ecranA": {
+      "url": "Viewed companies"
+    },
+    "ecranB": {
+      "url": "CRM · Companies"
+    },
+    "entetes": [
+      "Name",
+      "Domain"
+    ],
+    "doublon": "duplicate",
+    "illustration": "Illustration · fictional data",
+    "entreprises": [
+      {
+        "sigle": "SK",
+        "nom": "Studio Kelvin",
+        "detail": "studio-kelvin.example"
+      },
+      {
+        "sigle": "AC",
+        "nom": "Atelier Cobalt",
+        "detail": "atelier-cobalt.example"
+      },
+      {
+        "sigle": "MA",
+        "nom": "Maison Ardoise",
+        "detail": "maison-ardoise.example"
+      },
+      {
+        "sigle": "AC",
+        "nom": "Atelier Cobalt",
+        "detail": "seen before"
+      }
+    ]
+  },
+  "outil": {
+    "description": "One click sends the company to the CRM, without a duplicate.",
+    "numero": "03",
+    "etiquette": "The tool at work",
+    "suiteSr": " : from page to record",
+    "illustrationLongue": "Illustration · fictional data",
+    "illustrationMobile": "Illustration · fictional data",
+    "illustrationCourte": "Illustration · fictional data",
+    "navigateur": {
+      "url": "linkedin.com/company/atelier-cobalt",
+      "sigle": "AC",
+      "nom": "Atelier Cobalt",
+      "sousTitre": "Joinery",
+      "site": "atelier-cobalt.example",
+      "statutA": "Not in Attio",
+      "statutC": "Synced with Attio",
+      "boutonA": "Add to Attio",
+      "boutonB": "Syncing...",
+      "texteA": "Sync to CRM.",
+      "texteC": "Already in Attio.",
+      "lien": "View in Attio →"
+    },
+    "pont": {
+      "titre": "BRIDGE",
+      "sousTitre": "Check",
+      "controles": [
+        {
+          "q": "Known?",
+          "r": "no"
+        },
+        {
+          "q": "Same domain?",
+          "r": "yes"
+        },
+        {
+          "q": "Record",
+          "r": "updated"
+        }
+      ],
+      "bac": "Duplicates",
+      "bacEtat": "1 aside"
+    },
+    "crm": {
+      "url": "CRM · Companies",
+      "entetes": [
+        "Name",
+        "Domain"
+      ],
+      "maj": "updated",
+      "fiche": "Record",
+      "champs": [
+        "Name",
+        "Domain"
+      ],
+      "unique": "One single record",
+      "lignes": [
+        {
+          "nom": "Studio Kelvin",
+          "domaine": "studio-kelvin.example"
+        },
+        {
+          "nom": "Atelier Cobalt",
+          "domaine": "atelier-cobalt.example"
+        },
+        {
+          "nom": "Maison Ardoise",
+          "domaine": "maison-ardoise.example"
+        },
+        {
+          "nom": "Brasserie Orme",
+          "domaine": "brasserie-orme.example"
+        },
+        {
+          "nom": "Électro Sillon",
+          "domaine": "electro-sillon.example"
+        },
+        {
+          "nom": "Librairie Sextant",
+          "domaine": "librairie-sextant.example"
+        }
+      ]
+    },
+    "jetons": {
+      "doublon": "same domain: duplicate"
+    },
+    "legendes": [
+      {
+        "k": "1 · BROWSER",
+        "t": "You open a company.",
+        "d": "It is not in Attio yet."
+      },
+      {
+        "k": "2 · EXTENSION",
+        "t": "One click is enough.",
+        "d": "Name and website go to the bridge."
+      },
+      {
+        "k": "3 · BRIDGE",
+        "t": "It goes through the check.",
+        "d": "It searches Attio by domain."
+      },
+      {
+        "k": "4 · DUPLICATE",
+        "t": "The duplicate is set aside.",
+        "d": "The existing record is updated."
+      },
+      {
+        "k": "5 · CRM",
+        "t": "The record is up to date.",
+        "d": "Attio sends back the ID."
+      },
+      {
+        "k": "RESULT",
+        "t": "The record opens.",
+        "d": "A direct link, on later visits too."
+      }
+    ]
+  },
+  "livre": {
+    "coupe": {
+      "nom": "Contents",
+      "reperes": "03 → 04"
+    },
+    "kicker": "04 · Delivered",
+    "titre": "What was delivered.",
+    "liste": [
+      "A Chrome extension: a panel on LinkedIn company pages",
+      "A bridge that checks sign-in and syncs",
+      "Memory of linked companies",
+      "Duplicate handling and a record link"
+    ],
+    "feuille": {
+      "titre": "What the bridge checks",
+      "lignes": [
+        {
+          "code": "Sign-in",
+          "sens": "bridge",
+          "detail": "Checks the Attio key."
+        },
+        {
+          "code": "Status",
+          "sens": "bridge",
+          "detail": "Signed in?"
+        },
+        {
+          "code": "Check",
+          "sens": "bridge",
+          "detail": "Already linked?"
+        },
+        {
+          "code": "Sync",
+          "sens": "bridge",
+          "detail": "Writes the record."
+        },
+        {
+          "code": "Matching",
+          "sens": "Attio",
+          "detail": "One record per domain."
+        }
+      ],
+      "legende": "No real data."
+    }
+  },
+  "suite": {
+    "kicker": "05 · What’s next",
+    "titre": [
+      "A bridge between",
+      "two of your",
+      "tools?"
+    ],
+    "description": "30 minutes by video.",
+    "reserver": "Book a call",
+    "nouvelOnglet": " (new tab)",
+    "anneau": "30 MINUTES · VIDEO CALL · NO COMMITMENT ·",
+    "suivant": {
+      "label": "Next project",
+      "nom": "Niko’ Life Rent"
+    }
+  }
+}

@@ -5,7 +5,7 @@ import { getTrafficReport, parisDay, parsePageview, visitorKey } from '../src/li
 const eventId = '10000000-0000-4000-8000-000000000001';
 const secret = 'fictitious-daily-visitor-key-not-a-real-secret';
 test('collection accepts public paths and hostname sources while rejecting private or personal URL data', () => {
-  assert.deepEqual(parsePageview({ eventId, path:'/produits', source:'Google.COM' }), { eventId, path:'/produits', source:'google.com' });
+  assert.deepEqual(parsePageview({ eventId, path:'/projets/notifai', source:'Google.COM' }), { eventId, path:'/projets/notifai', source:'google.com' });
   assert(parsePageview({ eventId, path:'/', source:'' }));
   for (const source of ['203.0.113.1','[2001:db8::1]']) assert.equal(parsePageview({ eventId, path:'/', source })?.source, '');
   for (const path of ['/studio', '/studio/invoices', '/api/studio/records', '/?email=private@example.test', '/unknown', 'https://example.com/']) assert.equal(parsePageview({ eventId, path, source:'' }), null);

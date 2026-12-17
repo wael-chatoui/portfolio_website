@@ -1,0 +1,44 @@
+{
+  "skip": "Skip to content",
+  "marque": "Wael Chatoui",
+  "marqueCourt": "Wael",
+  "marqueHaut": "Wael Chatoui, top of page",
+  "marqueAccueil": "Wael Chatoui, back to home",
+  "besoins": {
+    "1": "Business tools and CRM",
+    "2": "SaaS and AI applications",
+    "3": "Multilingual websites and platforms",
+    "4": "Automation and AI workflows"
+  },
+  "repereBesoins": "The four needs",
+  "liensSections": "Sections",
+  "liens": {
+    "realisations": "Projects",
+    "deroule": "Process",
+    "contact": "Contact",
+    "savoirFaire": "Skills",
+    "produits": "Products"
+  },
+  "cta": "Book",
+  "ctaSuite": "a call",
+  "nouvelOnglet": "(new tab)",
+  "retour": "Projects",
+  "scenes": {
+    "repere": "The five scenes of this presentation",
+    "ouverture": "Opening",
+    "besoin": "The need",
+    "outil": "The tool at work",
+    "livre": "What was delivered",
+    "suite": "What’s next"
+  },
+  "langue": {
+    "groupe": "Language",
+    "fr": "Français",
+    "en": "English"
+  },
+  "introuvable": {
+    "titre": "Page not found",
+    "texte": "The page you asked for does not exist or has moved.",
+    "retour": "Back to the home page"
+  }
+}

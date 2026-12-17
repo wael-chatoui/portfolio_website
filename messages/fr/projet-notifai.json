@@ -1,0 +1,173 @@
+{
+  "meta": {
+    "titre": "Notifai : une assistante pour salons de beauté | Wael Chatoui",
+    "description": "Notifai : Nora répond aux clientes d’un salon de beauté sur Instagram et WhatsApp et les fait réserver. Application web et mobile."
+  },
+  "ouverture": {
+    "kicker": "Besoin 02 · SaaS et applications IA",
+    "titre": "Notifai",
+    "lede": "Nora répond aux clientes d’un salon de beauté sur Instagram et WhatsApp et les fait réserver.",
+    "enLigne": "notifai.fr · en ligne",
+    "illustration": "Illustration : salon fictif",
+    "defiler": "Faites défiler"
+  },
+  "besoin": {
+    "kicker": "02 · Le besoin",
+    "titre": "Les messages n’attendent pas la fin de la prestation.",
+    "lede": "Une gérante de salon ne peut pas répondre pendant qu’elle travaille, et des réservations se perdent.",
+    "numero": "02"
+  },
+  "outil": {
+    "etiquette": "L’outil fonctionne",
+    "numero": "03",
+    "suiteSr": " : du message au rendez-vous",
+    "description": "Scène illustrée, personnes et messages fictifs : un message Instagram arrive après la fermeture du salon, Nora propose deux créneaux, la cliente choisit 15 h 00 et le rendez-vous apparaît dans l’agenda.",
+    "cabine": "En cabine",
+    "illustrationTel": "Illustration · cliente et messages fictifs",
+    "illustrationPlat": "Illustration : cliente et messages fictifs",
+    "legendes": [
+      {
+        "k": "22 H 47 · SALON FERMÉ",
+        "t": "Un message arrive.",
+        "d": "Une cliente écrit sur Instagram."
+      },
+      {
+        "k": "ÉTAPE 1",
+        "t": "Elle demande une place.",
+        "d": "Samedi, pour un vernis semi-permanent."
+      },
+      {
+        "k": "ÉTAPE 2",
+        "t": "Nora répond.",
+        "d": "Elle propose deux créneaux."
+      },
+      {
+        "k": "ÉTAPE 3",
+        "t": "Elle choisit 15 h 00.",
+        "d": "Un message suffit, sans appeler le salon."
+      },
+      {
+        "k": "ÉTAPE 4",
+        "t": "Le rendez-vous est posé.",
+        "d": "Il apparaît dans l’agenda du salon."
+      },
+      {
+        "k": "RÉSULTAT",
+        "t": "La cliente a son rendez-vous.",
+        "d": "Le salon n’a pas eu à décrocher."
+      }
+    ],
+    "vignettes": [
+      "Écran verrouillé : une notification Instagram arrive à 22 h 47.",
+      "Conversation Instagram : Maëlle demande une place samedi.",
+      "Nora propose 10 h 30 ou 15 h 00 samedi.",
+      "La cliente choisit 15 h 00.",
+      "Agenda du salon : le rendez-vous de Maëlle est posé à 15 h 00.",
+      "Le même agenda, pièce éclairée."
+    ],
+    "transcript": {
+      "titre": "Conversation illustrée (fictive)",
+      "lignes": [
+        "Maëlle D., sur Instagram : Bonjour, avez-vous de la place samedi pour un vernis semi-permanent ?",
+        "Nora : Bonjour Maëlle, il reste deux créneaux samedi. Lequel vous convient ?",
+        "Maëlle D. : 15 h 00",
+        "Nora : C’est noté pour samedi à 15 h 00. À samedi !"
+      ]
+    }
+  },
+  "telephone": {
+    "heure": "22:47",
+    "jour": "Vendredi",
+    "banniere": {
+      "app": "Instagram",
+      "texte": "Nouveau message de Maëlle D."
+    },
+    "notifs": [
+      {
+        "nom": "Maëlle",
+        "texte": "Une place samedi ?"
+      },
+      {
+        "nom": "Louise",
+        "texte": "Décaler mon rendez-vous ?"
+      },
+      {
+        "nom": "Yasmine",
+        "texte": "Prix des cils ?"
+      },
+      {
+        "nom": "Chloé",
+        "texte": "Horaires jeudi ?"
+      }
+    ],
+    "contact": {
+      "nom": "Maëlle D.",
+      "initiale": "M"
+    },
+    "messages": {
+      "c1": "Bonjour, avez-vous de la place samedi pour un vernis semi-permanent ?",
+      "n1": "Bonjour Maëlle, il reste deux créneaux samedi. Lequel vous convient ?",
+      "c2": "15 h 00",
+      "n2": "C’est noté pour samedi à 15 h 00. À samedi !"
+    },
+    "nora": "Nora",
+    "creneaux": [
+      "10 h 30",
+      "15 h 00"
+    ],
+    "agenda": {
+      "jour": "Samedi",
+      "heures": [
+        "10:00",
+        "",
+        "12:00",
+        "",
+        "14:00",
+        "",
+        "16:00"
+      ],
+      "carte": {
+        "nom": "Maëlle D.",
+        "soin": "Vernis semi-permanent",
+        "ok": "posé"
+      }
+    }
+  },
+  "livre": {
+    "kicker": "04 · Le projet",
+    "titre": "Ce qui a été livré.",
+    "liste": [
+      "Application web et mobile",
+      "Réponses sur Instagram et WhatsApp",
+      "Agendas synchronisés",
+      "Administration des salons"
+    ],
+    "coupe": {
+      "nom": "Coupe A-A",
+      "reperes": "03 → 04"
+    },
+    "legende": "Le site public notifai.fr",
+    "captures": {
+      "accueil": "Le site public notifai.fr sur ordinateur : le titre de l’accueil et le bouton Réserver un appel.",
+      "mobile": "Le site public notifai.fr sur mobile : la section Comment ça marche."
+    }
+  },
+  "suite": {
+    "kicker": "05 · La suite",
+    "titre": [
+      "Un outil",
+      "comme celui-ci",
+      "pour votre métier ?"
+    ],
+    "description": "Racontez-moi votre besoin.",
+    "reserver": "Réserver un appel",
+    "nouvelOnglet": " (nouvel onglet)",
+    "voir": "Voir notifai.fr",
+    "fine": "Code source privé.",
+    "anneau": "30 MINUTES · EN VISIO · SANS ENGAGEMENT ·",
+    "suivant": {
+      "label": "Projet suivant",
+      "nom": "Phoenix Oasis"
+    }
+  }
+}

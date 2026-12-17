@@ -1,0 +1,34 @@
+/* First paint of the pinned opening, before the effect modules have run (html.sc-pin, set by the head script). It shows when the
+   page opens further down (the arrival covers it at the top, see arrivee.css).
+   Without it the title is small and the room's frame sits at the top-left until the JavaScript bundle measures
+   the page, and the first LCP candidate is the wrong layout. These are the formulas of measure() in
+   effets/ouverture.ts, written in CSS (bar 62px high, wrapper of the screen 1.6 wide, readout 54px high).
+   The JavaScript then writes the same custom properties inline, which wins over everything here, and adds
+   html.sc-mesure, which gives the title its real font-size back (it is scaled by transform from then on). */
+html.sc-pin #sc-pin {
+  --h1-y: 96px;
+  --nat: 3.873; /* widest title line, in em, times .97: "son outil." (see measure()) */
+  --scr-w: max(220px, min(53vw, calc((100svh - 238px) * 1.6)));
+  --scr-h: calc(var(--scr-w) / 1.6);
+  --libre: calc(100svh - 174px - var(--scr-h));
+  --scr-x: calc(100vw - var(--pad) - 16px - var(--scr-w));
+  --scr-y: calc(62px + max(28px, min(var(--libre) - 22px, var(--libre) / 2 + 18px)));
+  --col-w: calc(var(--scr-x) - var(--pad) - 36px);
+  --h1-fs: clamp(min(6.2vw, 11vh), calc(var(--col-w) / var(--nat)), min(11.78vw, 20.9vh));
+  --lede-y: calc(122px + 2.643 * var(--h1-fs));
+}
+html:lang(en).sc-pin #sc-pin { --nat: 3.367; /* "need has" */ }
+/* width: the lines are 3% wider than the column (the .97 above), they must not wrap */
+html.sc-pin:not(.sc-mesure) .sc-h1 { font-size: var(--h1-fs); width: max-content; }
+
+@media (max-width: 899px) {
+  html.sc-pin #sc-pin {
+    --h1-y: 78px;
+    --col-w: calc(100vw - 2 * var(--pad));
+    --h1-fs: min(18.5vw, 9.4vh);
+    --lede-y: calc(90px + 2.633 * var(--h1-fs));
+  }
+  /* the phone's screen is placed by a transform the script computes: nothing to show before it */
+  html.sc-pin:not(.sc-mesure) .sc-scr,
+  html.sc-pin:not(.sc-mesure) .sc-veille { visibility: hidden; }
+}

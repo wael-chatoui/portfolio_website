@@ -1,0 +1,75 @@
+/* ==========================================================================
+   PROJET : structure commune aux présentations (barre, retour, scènes épinglées, fin, projet suivant)
+   --------------------------------------------------------------------------
+   Chargé après ../style.css (jetons, matières, .barre) et transition.css, avant le CSS du projet.
+   BARRE      .pj-barre : « Réalisations » (.pj-retour, data-vers="gauche") à gauche, marque, repère des
+              scènes (.repere, une barre par scène, --c du projet), bouton Réserver un appel.
+   SCÈNES     .pj-piste (la piste, hauteur propre à chaque projet) > .pj-calque (la scène collante, 100svh).
+              html.pj-pin (posé dans le <head>, absent en mouvement réduit ou ?flat) : les scènes épinglent.
+              Sans lui, tout est en flux et lisible : .pj-calque devient un bloc ordinaire.
+   FIN        .pj-fin (fond --fin-bg, texte encre), .pj-suivant (bande du projet suivant qui dépasse à droite).
+   DÉTAILS    .pj-coin (coins de cadre), .pj-regle (règle graduée à curseur), .pj-led.
+   Variables du projet à poser sur <html> ou le monde : --c (triplet rgb), --fin-bg, --suivant (triplet rgb).
+   ========================================================================== */
+
+/* ---------- barre ---------- */
+.pj-barre .barre-in{gap:clamp(10px,1.8vw,26px)}
+.pj-retour{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 6px 0 0;font:500 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;text-decoration:none;white-space:nowrap;color:inherit}
+.pj-retour svg{width:18px;height:18px;flex:none;transition:transform .3s}
+.pj-retour:hover svg,.pj-retour:focus-visible svg{transform:translateX(-5px)}
+.pj-retour span{position:relative}
+.pj-retour span::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.pj-retour:hover span::after{transform:scaleX(1)}
+.pj-barre .marque{font-size:20px;opacity:.9}
+.pj-barre .repere{max-width:460px}
+@media (max-width:899px){
+  .pj-barre .marque{display:none}
+  .pj-barre .repere{margin:0 4px}
+  .pj-retour{font-size:11px;gap:7px}
+  .pj-retour svg{width:16px;height:16px}
+}
+@media (max-width:420px){
+  .pj-retour span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .pj-retour{padding:0 10px 0 0}
+}
+
+/* ---------- scènes : à plat par défaut, épinglées sous html.pj-pin ---------- */
+.pj-piste{position:relative}
+.pj-calque{position:relative;padding:calc(var(--barre-h) + clamp(24px,5vw,64px)) var(--pad) clamp(28px,5vw,64px)}
+html.pj-pin .pj-calque{position:sticky;top:0;height:100vh;height:100svh;padding:0;overflow:hidden}
+
+/* ---------- détails réutilisables ---------- */
+.pj-led{display:inline-block;width:8px;height:8px;border-radius:50%;background:rgb(var(--c,190,176,242));box-shadow:0 0 0 3px rgba(var(--c,190,176,242),.22),0 0 12px rgba(var(--c,190,176,242),.8)}
+.pj-coin{position:absolute;width:14px;height:14px;pointer-events:none;border:0 solid currentColor}
+.pj-coin.c1{left:-7px;top:-7px;border-width:2px 0 0 2px}
+.pj-coin.c2{right:-7px;top:-7px;border-width:2px 2px 0 0}
+.pj-coin.c3{left:-7px;bottom:-7px;border-width:0 0 2px 2px}
+.pj-coin.c4{right:-7px;bottom:-7px;border-width:0 2px 2px 0}
+
+/* ---------- fin ---------- */
+.pj-fin{position:relative;overflow:hidden;min-height:100vh;min-height:100svh;background:var(--fin-bg,#beb0f2);color:var(--ink)}
+.pj-suivant{position:absolute;z-index:6;right:0;top:0;bottom:0;width:168px;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;
+  padding:calc(var(--barre-h) + 22px) 22px 28px 22px;background:rgb(var(--suivant,255,194,26));color:var(--ink);text-decoration:none;
+  transform:translateX(48px);transition:transform .45s cubic-bezier(.2,.8,.2,1),background-color .3s;box-shadow:-18px 0 40px -18px rgba(11,12,14,.35)}
+.pj-suivant:hover,.pj-suivant:focus-visible{transform:translateX(24px)}
+.pj-suivant:focus-visible{outline-offset:-6px;outline-color:var(--ink)}
+.pj-suivant-t{display:flex;flex-direction:column;gap:12px;writing-mode:vertical-rl;transform:rotate(180deg);align-self:flex-start;margin-top:auto;margin-bottom:auto}
+.pj-suivant strong{font:900 clamp(34px,4.2vw,56px)/.9 var(--disp);letter-spacing:-.003em;text-transform:uppercase}
+.pj-suivant svg{width:34px;height:34px;flex:none;margin-top:auto;align-self:flex-start;transition:transform .4s}
+.pj-suivant:hover svg{transform:translateX(8px)}
+@media (max-width:699px){
+  .pj-suivant{width:44px;padding:calc(var(--barre-h) + 14px) 0 16px;align-items:center;transform:none}
+  .pj-suivant:hover,.pj-suivant:focus-visible{transform:translateX(-6px)}
+  .pj-suivant-t{flex-direction:row;align-items:center;gap:10px;margin:0 auto}
+  .pj-suivant strong{font-size:22px;line-height:1}
+  .pj-suivant svg{width:22px;height:22px;margin-top:0;align-self:center;transform:rotate(90deg)}
+  .pj-suivant:hover svg{transform:rotate(90deg) translateX(4px)}
+  .pj-suivant .etiquette{font-size:11px}
+}
+
+/* ---------- règle graduée à curseur (progression d'une scène) ---------- */
+.pj-regle{position:relative;height:30px;--p:0}
+.pj-regle::before{content:"";position:absolute;left:0;right:0;top:14px;height:1px;background:currentColor;opacity:.5}
+.pj-regle::after{content:"";position:absolute;left:0;top:13px;height:3px;width:calc(var(--p)*100%);background:rgb(var(--c,190,176,242))}
+
+@media print{.pj-calque{position:relative!important;height:auto!important}}

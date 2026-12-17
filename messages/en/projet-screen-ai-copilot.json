@@ -1,0 +1,169 @@
+{
+  "meta": {
+    "titre": "Screen AI Copilot: a voice assistant that reads the screen | Wael Chatoui",
+    "description": "Screen AI Copilot: a voice assistant. You ask a question out loud, it looks at your screen and answers out loud. Prototype on hold, public code."
+  },
+  "ouverture": {
+    "kicker": "Open-source project",
+    "pre": "Screen AI",
+    "nom": "Copilot",
+    "lede": "An assistant that listens to your question, looks at your screen and answers out loud.",
+    "puces": [
+      "Prototype, on hold",
+      "Public code"
+    ],
+    "defiler": "Scroll down"
+  },
+  "besoin": {
+    "kicker": "02 · The need",
+    "titre": "Ask about what is on the screen.",
+    "lede": "You ask out loud and the assistant reads the screen for you.",
+    "questionsTitre": "Sample questions",
+    "questions": [
+      "Which app is open?",
+      "Can you read this?",
+      "What error is this?",
+      "What’s on screen?"
+    ]
+  },
+  "outil": {
+    "etiquette": "The tool at work",
+    "numero": "03",
+    "suiteSr": " : from question to spoken answer",
+    "description": "Fictional illustration: someone asks out loud which error is showing. The assistant captures the screen, sends it to an AI, then reads the answer out loud.",
+    "illustrationBureau": "Illustration · fictional question and screen",
+    "illustrationPlat": "Illustration: fictional question and screen",
+    "legendes": [
+      {
+        "k": "Step 1 · The voice",
+        "t": "You ask the question.",
+        "d": "The microphone records and transcribes it."
+      },
+      {
+        "k": "Step 2 · The screen",
+        "t": "The screen is captured.",
+        "d": "The assistant takes a picture of the screen."
+      },
+      {
+        "k": "Step 3 · The analysis",
+        "t": "The AI reads the image.",
+        "d": "Both are sent together."
+      },
+      {
+        "k": "Step 4 · The answer",
+        "t": "The answer is spoken.",
+        "d": "The text comes back and a voice reads it out."
+      },
+      {
+        "k": "And then",
+        "t": "It starts over.",
+        "d": "The assistant listens again, until you say “exit”."
+      }
+    ],
+    "vignettes": [
+      {
+        "label": "The terminal shows the transcribed question, above a fictional error window."
+      },
+      {
+        "label": "A sweep of light crosses the screen: the capture is in progress."
+      },
+      {
+        "label": "The message sent to the AI: a picture and the question."
+      },
+      {
+        "label": "The terminal shows the answer, read out loud.",
+        "d": "A voice reads the answer. Then the loop starts again."
+      }
+    ]
+  },
+  "ecran": {
+    "editeur": "Editor",
+    "heure": "23:12",
+    "fichier": "report.md",
+    "erreurTitre": "Error",
+    "erreurMessage": "Disk full.",
+    "ok": "OK",
+    "capture": "Capture",
+    "commande": "Terminal",
+    "terminal": [
+      "Ready.",
+      "Listening...",
+      "Processing...",
+      "You: What error?",
+      "Capturing...",
+      "Asking AI...",
+      "AI: The file",
+      "can’t be saved:",
+      "disk is full."
+    ],
+    "requete": {
+      "url": "To the AI",
+      "cleImage": "screen",
+      "valeurImage": "[screenshot]",
+      "cleTexte": "question",
+      "valeurTexte": "What error?"
+    }
+  },
+  "livre": {
+    "kicker": "04 · What was delivered",
+    "titre": "A repository of six files.",
+    "description": "Public, 393 lines, one file per task.",
+    "sortie": {
+      "label": "Program output at startup, with a fictional question",
+      "lignes": [
+        "Screen AI Assistant",
+        "Microphone ready.",
+        "Ready! Speak your question.",
+        "Listening...",
+        "Processing...",
+        "You: What error?",
+        "Capturing...",
+        "Asking AI..."
+      ],
+      "tampon": {
+        "label": "Status: prototype, on hold",
+        "a": "Prototype",
+        "b": "On hold"
+      },
+      "legende": "Fictional question"
+    },
+    "chaine": {
+      "label": "The path of a question",
+      "etapes": [
+        {
+          "t": "The voice",
+          "d": "Listens for 10 seconds."
+        },
+        {
+          "t": "The screen",
+          "d": "Captures the main screen."
+        },
+        {
+          "t": "The analysis",
+          "d": "Sends the picture and the question to the AI."
+        },
+        {
+          "t": "The answer",
+          "d": "Reads the text out loud. The access key stays outside the repository."
+        }
+      ]
+    }
+  },
+  "suite": {
+    "kicker": "05 · What’s next",
+    "titre": [
+      "An idea",
+      "to test as a",
+      "prototype?"
+    ],
+    "description": "30 minutes, by video, no commitment.",
+    "reserver": "Book a call",
+    "nouvelOnglet": " (new tab)",
+    "voir": "View the code",
+    "anneau": "VOICE · SCREEN · ANSWER · VOICE · SCREEN · ANSWER ·",
+    "suivant": {
+      "label": "Next project",
+      "nom": "Notifai"
+    }
+  }
+}

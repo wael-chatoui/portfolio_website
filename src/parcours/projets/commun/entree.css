@@ -1,0 +1,41 @@
+/* Opening text of the pinned presentations, painted by CSS alone.
+   Until now each page hid its opening text (html.<xx>-attente, set by an inline script before first paint) until the
+   effect module had loaded, started and finished its room set-up: on a slow link the <h1> showed 3 to 4 s late.
+   Here the text enters through a CSS animation that starts with the first style recalculation, and the -attente class
+   no longer hides it (the same class still holds back the visuals the script draws: phone, cards, lights, LEDs).
+   The animation matches the transition main.ts used to trigger (0.9 s, 26 px, the same stagger), so the look is kept;
+   it runs once and the script's later add/remove of the class changes nothing. Pinned mode only: html.pj-pin is absent
+   under prefers-reduced-motion and ?flat, where nothing was hidden. */
+@keyframes pj-entree { from { opacity: 0; translate: 0 26px; } to { opacity: 1; translate: 0 0; } }
+@keyframes pj-apparait { from { opacity: 0; } to { opacity: 1; } }
+@keyframes pj-monte { from { transform: translateY(108%); } to { transform: none; } }
+
+html.pj-pin .nf-s1-txt > *,
+html.pj-pin .lg-s1-txt > *,
+html.pj-pin .mi-s1-txt > *,
+html.pj-pin .nk-s1-txt > *,
+html.pj-pin .ab-s1-txt > *,
+html.pj-pin .fl-s1-txt > * { opacity: 1; translate: 0 0; animation: pj-entree .9s cubic-bezier(.2, .8, .2, 1) backwards; }
+html.pj-pin .nf-s1-txt > :nth-child(2),
+html.pj-pin .lg-s1-txt > :nth-child(2),
+html.pj-pin .mi-s1-txt > :nth-child(2),
+html.pj-pin .nk-s1-txt > :nth-child(2),
+html.pj-pin .fl-s1-txt > :nth-child(2) { animation-delay: .12s; }
+html.pj-pin .nf-s1-txt > :nth-child(3),
+html.pj-pin .lg-s1-txt > :nth-child(3),
+html.pj-pin .mi-s1-txt > :nth-child(3),
+html.pj-pin .nk-s1-txt > :nth-child(3),
+html.pj-pin .fl-s1-txt > :nth-child(3) { animation-delay: .3s; }
+html.pj-pin .nf-s1-txt > :nth-child(n + 4),
+html.pj-pin .lg-s1-txt > :nth-child(n + 4),
+html.pj-pin .mi-s1-txt > :nth-child(n + 4),
+html.pj-pin .nk-s1-txt > :nth-child(n + 4),
+html.pj-pin .fl-s1-txt > :nth-child(n + 4) { animation-delay: .5s; }
+html.pj-pin .ab-s1-txt > :nth-child(2) { animation-delay: .14s; }
+html.pj-pin .ab-s1-txt > :nth-child(n + 3) { animation-delay: .3s; }
+html.pj-pin.ab-attente .ab-titre { opacity: 1; animation: pj-apparait .9s .1s ease backwards; }
+html.pj-pin .ph-mot > span { animation: pj-monte 1.1s cubic-bezier(.2, .8, .2, 1) backwards; }
+html.pj-pin .ph-mot:nth-child(2) > span { animation-delay: .12s; }
+html.pj-pin.ph-attente .ph-mot > span { transform: none; transition: transform 1.1s cubic-bezier(.2, .8, .2, 1); }
+/* the outlined "380" is placed by the script: keep it out of sight until then (it sat at the top-left corner) */
+html.pj-pin.fl-attente .fl-num { opacity: 0; }
