@@ -6,7 +6,7 @@ import './studio.css';
 
 export const dynamic = 'force-dynamic';
 export const metadata: Metadata = { title: 'Studio | Wael Chatoui', robots: { index: false, follow: false } };
-const loginErrors = ['refuse', 'jeton', 'echec', 'config'] as const;
+const loginErrors = ['refuse', 'jeton', 'drive', 'echec', 'config'] as const;
 
 export default async function StudioPage({ searchParams }: { searchParams: Promise<{ erreur?: string | string[] }> }) {
   const authenticated = (await getOwner()) !== null;

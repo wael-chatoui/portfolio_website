@@ -100,6 +100,7 @@ function saveBlob(blob: Blob, filename: string) {
 const loginMessages: Record<string, string> = {
   refuse: 'Ce compte Google n’est pas autorisé à ouvrir le studio.',
   jeton: 'Google n’a pas donné l’accès à ton Drive. Réessaie en acceptant toutes les autorisations.',
+  drive: 'Compte reconnu, mais Google Drive ne répond pas. Vérifie que l’API Google Drive est activée dans le projet Google, attends quelques minutes, puis réessaie.',
   echec: 'La connexion a échoué. Réessaie.',
   config: 'La connexion n’est pas encore configurée.',
 };

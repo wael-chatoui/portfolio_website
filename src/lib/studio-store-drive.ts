@@ -30,7 +30,19 @@ export type DriveStoreOptions = {
   /** The Google access token; `force` asks for a fresh one after a 401. */
   getToken: (force?: boolean) => Promise<string>;
   fetch?: FetchLike;
+  /** Test hook: the pause before a retry. */
+  wait?: (ms: number) => Promise<void>;
 };
+
+const retryDelays = [500, 1500, 3000];
+const wait = (ms: number) => new Promise<void>(resolve => { setTimeout(resolve, ms); });
+/** The machine-readable reason of a Drive error (letters only: it goes to the server log). */
+function refusalReason(body: string): string {
+  try {
+    const error = (JSON.parse(body) as { error?: { errors?: { reason?: unknown }[]; status?: unknown } }).error;
+    return String(error?.errors?.[0]?.reason || error?.status || '').replace(/[^A-Za-z_]/g, '').slice(0, 60);
+  } catch { return ''; }
+}
 
 /** Contents already downloaded, by file id and md5: a file whose md5 did not change is not downloaded again. */
 const contentCache = new Map<string, string>();
@@ -65,23 +77,40 @@ class DriveBackend implements FileBackend {
 
   // ----- HTTP -----
 
+  /**
+   * One request to Drive. Refusals for load (403 rate limit, 429) are retried for every method: nothing was written.
+   * Server errors, network failures and a Drive API that was just turned on are retried for reads only.
+   */
   private async send(method: string, url: string, init: { body?: BodyInit; headers?: Record<string, string> } = {}, allowMissing = false): Promise<Response | null> {
-    for (let attempt = 0; attempt < 2; attempt += 1) {
-      const token = await this.options.getToken(attempt > 0);
+    let renewed = false;
+    for (let attempt = 0; ; attempt += 1) {
+      const token = await this.options.getToken(renewed);
+      const pause = async (): Promise<boolean> => {
+        if (attempt >= retryDelays.length) return false;
+        await (this.options.wait || wait)(retryDelays[attempt]);
+        return true;
+      };
       let response: Response;
       try {
         response = await this.doFetch(url, { method, headers: { Authorization: `Bearer ${token}`, ...init.headers }, body: init.body, signal: AbortSignal.timeout(25000) });
-      } catch { throw new StoreError('Google Drive est injoignable, réessaie.', 502); }
-      if (response.status === 401) { if (attempt === 0) continue; throw new AuthError(); }
+      } catch {
+        if (method === 'GET' && await pause()) continue;
+        throw new StoreError('Google Drive est injoignable, réessaie.', 502);
+      }
+      if (response.status === 401) { if (!renewed) { renewed = true; continue; } throw new AuthError(); }
       if (response.ok) return response;
       if (response.status === 404 && allowMissing) return null;
       if (response.status === 404) throw new StoreError('Fichier introuvable dans Google Drive.', 404);
-      if (response.status === 403 && /rateLimit|userRateLimit|quota/i.test(await response.text().catch(() => ''))) throw new StoreError('Google Drive est occupé, réessaie dans un instant.', 503);
+      const reason = refusalReason(await response.text().catch(() => ''));
+      const busy = response.status === 429 || (response.status === 403 && /rateLimit|quota/i.test(reason));
+      const starting = response.status === 403 && reason === 'accessNotConfigured';
+      if ((busy || (method === 'GET' && (starting || response.status >= 500))) && await pause()) continue;
+      console.warn(`[studio] Google Drive : ${method} refusé, ${response.status} ${reason || 'sans raison'}`);
+      if (busy) throw new StoreError('Google Drive est occupé, réessaie dans un instant.', 503);
+      if (starting) throw new StoreError('L’API Google Drive n’est pas active dans le projet Google. Si tu viens de l’activer, attends quelques minutes.', 503);
       if (response.status === 403) throw new StoreError('Google Drive a refusé l’accès à ce fichier.', 403);
-      if (response.status === 429) throw new StoreError('Google Drive est occupé, réessaie dans un instant.', 503);
       throw new StoreError('Google Drive a répondu par une erreur, réessaie.', 502);
     }
-    throw new AuthError();
   }
   private async json<T>(method: string, url: string, body?: unknown): Promise<T> {
     const response = await this.send(method, url, body === undefined ? {} : { body: JSON.stringify(body), headers: { 'Content-Type': 'application/json' } });

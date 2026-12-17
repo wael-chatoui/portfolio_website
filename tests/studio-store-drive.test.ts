@@ -291,3 +291,44 @@ describe('Drive tokens', () => {
     assert.throws(() => new DriveStore({ rootId: '', getToken: async () => 'x' }), StoreError);
   });
 });
+
+describe('Drive refusals', () => {
+  const refusal = (status: number, reason: string) => new Response(JSON.stringify({ error: { errors: [{ reason }], code: status } }), { status });
+  /** A store whose first answers are the given ones (null: the network fails), then the fake Drive. */
+  const flaky = (answers: (Response | null)[], only?: string) => {
+    const waits: number[] = []; let sent = 0;
+    const store = new DriveStore({
+      rootId: drive.rootId, getToken: async () => 'good', wait: async ms => { waits.push(ms); },
+      fetch: (async (url: string, init?: RequestInit) => {
+        if ((!only || (init?.method || 'GET') === only) && answers.length) { sent += 1; const answer = answers.shift(); if (!answer) throw new Error('down'); return answer; }
+        return drive.fetch(url, init);
+      }) as typeof fetch,
+    });
+    return { store, waits, sent: () => sent };
+  };
+
+  test('a read waits and tries again when Drive is busy, starting or failing', async () => {
+    drive.add('A.md', projets, 'text/markdown', text(record('A')));
+    const { store, waits } = flaky([refusal(403, 'userRateLimitExceeded'), refusal(403, 'accessNotConfigured'), null]);
+    assert.equal((await store.list()).length, 1);
+    assert.deepEqual(waits, [500, 1500, 3000]);
+  });
+
+  test('it gives up after three retries, and a real refusal is not retried', async () => {
+    const busy = flaky(Array.from({ length: 4 }, () => refusal(429, 'rateLimitExceeded')));
+    await assert.rejects(busy.store.list(), (error: unknown) => error instanceof StoreError && error.status === 503);
+    assert.equal(busy.waits.length, 3);
+    const closed = flaky([refusal(403, 'insufficientFilePermissions')]);
+    await assert.rejects(closed.store.list(), refused);
+    assert.equal(closed.waits.length, 0);
+  });
+
+  test('a creation is sent again only when Drive refused it for load, never after a server error', async () => {
+    const limited = flaky([refusal(403, 'rateLimitExceeded')], 'POST');
+    await limited.store.create('project', { name: 'Un' });
+    assert.equal((await newStore().list()).length, 1);
+    const broken = flaky([refusal(500, 'backendError')], 'POST');
+    await assert.rejects(broken.store.create('project', { name: 'Deux' }), (error: unknown) => error instanceof StoreError && error.status === 502);
+    assert.equal(broken.sent(), 1);
+  });
+});

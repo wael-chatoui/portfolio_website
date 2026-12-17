@@ -25,8 +25,9 @@ export async function GET(request: NextRequest) {
   }
   const { refreshToken, userId, email } = result;
   const refuse = async (reason: string) => { await revokeRefreshToken(refreshToken); return finish(reason); };
-  let account = '';
+  let account: string | null;
   try { account = await driveAccountEmail(await accessTokenFor(refreshToken)); } catch { return refuse('jeton'); }
+  if (account === null) return refuse('drive');
   if (!emailMatches(account)) return refuse('refuse');
   const response = finish(null);
   response.cookies.set(driveCookieName, sealDriveSession({ refreshToken, expiresAt: Date.now() + driveSessionMaxAge * 1000, userId, email }), { httpOnly: true, secure, sameSite: 'lax', path: '/', maxAge: driveSessionMaxAge });

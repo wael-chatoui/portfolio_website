@@ -151,8 +151,8 @@ describe('Google account and revoke', () => {
     const calls: Call[] = [];
     assert.equal(await driveAccountEmail('at', googleFetch([{ body: { user: { emailAddress: 'Owner@Example.test' } } }], calls)), owner);
     assert.match(calls[0].url, /drive\/v3\/about\?fields=user\(emailAddress\)/);
-    assert.equal(await driveAccountEmail('at', googleFetch([{ status: 403, body: {} }])), '');
-    assert.equal(await driveAccountEmail('at', googleFetch([{ body: {} }])), '');
+    assert.equal(await driveAccountEmail('at', googleFetch([{ status: 403, body: {} }])), null);
+    assert.equal(await driveAccountEmail('at', googleFetch([{ body: {} }])), null);
   });
 
   test('revoke posts the token and never throws', async () => {

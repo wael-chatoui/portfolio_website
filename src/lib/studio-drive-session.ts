@@ -107,14 +107,18 @@ export async function accessTokenFor(refreshToken: string, options: { force?: bo
   try { return await run; } finally { if (pending.get(key) === run) pending.delete(key); }
 }
 
-/** The Google account behind an access token (Drive about.get), lowercased; '' when it cannot be read. */
-export async function driveAccountEmail(accessToken: string, fetchFn: FetchLike = fetch): Promise<string> {
+/** The Google account behind an access token (Drive about.get), lowercased; null when Drive does not answer (its API may be off in the Google project). */
+export async function driveAccountEmail(accessToken: string, fetchFn: FetchLike = fetch): Promise<string | null> {
   try {
     const response = await fetchFn(aboutUrl, { headers: { Authorization: `Bearer ${accessToken}` }, signal: AbortSignal.timeout(15000) });
-    if (!response.ok) return '';
-    const body = await response.json() as { user?: { emailAddress?: unknown } };
-    return typeof body.user?.emailAddress === 'string' ? body.user.emailAddress.trim().toLowerCase() : '';
-  } catch { return ''; }
+    const body = await response.json().catch(() => null) as { user?: { emailAddress?: unknown }; error?: { errors?: { reason?: unknown }[] } } | null;
+    if (!response.ok) {
+      const reason = String(body?.error?.errors?.[0]?.reason || '').replace(/[^A-Za-z]/g, '').slice(0, 60);
+      console.warn(`[studio] Google Drive a refusé la lecture du compte : ${response.status} ${reason}`);
+      return null;
+    }
+    return typeof body?.user?.emailAddress === 'string' && body.user.emailAddress ? body.user.emailAddress.trim().toLowerCase() : null;
+  } catch { return null; }
 }
 
 /** Best effort: the refresh token stops working at Google. */
