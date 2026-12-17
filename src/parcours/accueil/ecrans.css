@@ -1,0 +1,165 @@
+/* Interfaces of the needs 01 and 04, laid on the room's screen (ecrans.tsx).
+   Every size is measured on the screen itself (cqw, cqh), so the drawing is the same whatever the window.
+   The plain rules are the final state. data-etat (effets/ecrans.ts): "debut" rewinds it, "joue" plays it, "fin" leaves it still. */
+
+/* in the flow (?flat, reduced motion, no JavaScript) */
+.sc-b-fig-ec{aspect-ratio:16/10;background:#08090b;border:1px solid rgba(238,240,238,.2)}
+@media (max-width:599px){.sc-b-fig-ec{aspect-ratio:2/1}}
+/* pinned: on the screen, under its coloured outline and its four handles */
+html.sc-pin .sc-b-fig-ec{position:absolute;z-index:1;left:var(--scr-x);top:var(--scr-y);width:var(--scr-w);height:var(--scr-h);aspect-ratio:auto;border:0;background:none;
+  transform:translate(var(--tx),var(--ty)) scale(var(--k));transform-origin:0 0;pointer-events:none;opacity:var(--fo,1)}
+html.sc-pin .ec{inset:2px;opacity:var(--glow);
+  clip-path:polygon(4px 0,calc(100% - 4px) 0,calc(100% - 4px) 4px,100% 4px,100% calc(100% - 4px),calc(100% - 4px) calc(100% - 4px),calc(100% - 4px) 100%,4px 100%,4px calc(100% - 4px),0 calc(100% - 4px),0 4px,4px 4px)}
+
+.ec{position:absolute;inset:0;overflow:hidden;container:ecran/size;font-family:var(--sans);-webkit-user-select:none;user-select:none;
+  --sortie:cubic-bezier(.16,1,.3,1)}
+.ec p,.ec ol{margin:0;padding:0;list-style:none}
+.ec i{font-style:normal}
+.ec-vitre{position:absolute;inset:0;z-index:9;background:linear-gradient(112deg,rgba(255,255,255,.06) 0,rgba(255,255,255,.02) 24%,rgba(255,255,255,0) 24.3%)}
+.ec-mention{position:absolute;z-index:4;font-weight:500;font-size:clamp(11px,1.5cqw,15px);line-height:1.3;white-space:nowrap}
+
+/* ---------- 01: city map and tracking board ---------- */
+.ec-01{background:#0a1429;color:#e8eefc}
+.ec-plan,.ec-plan>*{position:absolute;inset:0;width:100%;height:100%}
+.ec-ville{object-fit:cover}
+.ec-pt circle,.ec-note{transform-box:fill-box;transform-origin:50% 50%}
+.ec-pt .coeur{fill:#dbe7ff}
+.ec-pt .anneau{fill:none;stroke:#dbe7ff;stroke-opacity:.6;stroke-width:2}
+.ec-pt.haut .coeur{fill:#ff80b2}
+.ec-pt.haut .anneau{stroke:#ff80b2;stroke-opacity:1;stroke-width:2.6}
+.ec-pt .lueur{fill:url(#ec-lueur)}
+.ec-note{transform-origin:50% 100%}
+.ec-note path{fill:#0a1222;stroke:#ff80b2;stroke-width:1.6}
+.ec-note text{font:800 25px/1 var(--disp);letter-spacing:.02em;fill:#ff9cc4;text-anchor:middle}
+.ec-pt.une .ec-note path{fill:#ff80b2}
+.ec-pt.une .ec-note text{fill:#0b0c0e}
+.ec-01 .ec-mention{left:2.4cqw;bottom:2.4cqw;padding:.55em .8em;background:rgba(5,9,18,.86);color:#d3dcf1}
+.ec-suivi{position:absolute;z-index:3;right:2.4cqw;top:2.4cqw;bottom:2.4cqw;width:50.5cqw;display:flex;flex-direction:column;padding:1.9cqw;background:#081022;box-shadow:inset 0 0 0 1px rgba(143,180,255,.34),0 2.6cqw 4cqw -2cqw rgba(0,0,0,.9)}
+.ec-titre{font-weight:700;font-size:clamp(14px,2.5cqw,25px);line-height:1.2;color:#fff}
+.ec-cols,.ec-fiche{display:grid;grid-template-columns:7.4cqw minmax(0,1fr) auto;align-items:center;column-gap:1.2cqw;padding:0 1.5cqw}
+.ec-cols{margin-top:1.5cqw;font-weight:500;font-size:clamp(11px,1.6cqw,16px);line-height:1.2;color:#b4c2de}
+.ec .ec-fiches{flex:1;min-height:0;display:grid;grid-auto-rows:minmax(0,1fr);gap:1cqw;margin-top:1cqw}
+.ec-fiche{background-color:#101e3a;box-shadow:inset 0 0 0 1.5px rgba(143,180,255,.2)}
+.ec-fiche.une{--r:1.6s;background-color:#3a1c38;box-shadow:inset 0 0 0 1.5px #ff80b2}
+.ec-score{font:900 clamp(22px,4.9cqw,50px)/1 var(--disp);color:#ff80b2;letter-spacing:.01em;white-space:nowrap}
+.ec-score small{display:none;margin-left:2px;font:500 11px/1 var(--sans);letter-spacing:0;color:#b4c2de}
+.ec-nom{font-weight:600;font-size:clamp(13px,2.35cqw,23px);line-height:1.15;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ec-statut{display:grid;justify-items:end;font-weight:700;font-size:clamp(11px,1.75cqw,17px);line-height:1}
+.ec-statut i{grid-area:1/1;padding:.5em .8em;border-radius:99px;white-space:nowrap}
+.ec-statut .avant{color:#e8eefc;box-shadow:inset 0 0 0 1px rgba(232,238,252,.5)}
+.ec-statut .apres{background-color:#ff80b2;color:#0b0c0e;transform-origin:100% 50%}
+
+/* ---------- 04: the company's page, then the CRM ---------- */
+.ec-04{background:#0f2120 linear-gradient(160deg,#173533,#0b1717 62%);color:#17201f}
+.ec-fen{position:absolute;z-index:2;top:3cqw;bottom:6.6cqw;display:flex;flex-direction:column;overflow:hidden;border-radius:1.2cqw;background-color:#f8faf9;box-shadow:0 0 0 1px rgba(4,12,12,.5),0 3cqw 4cqw -2cqw rgba(0,0,0,.75)}
+.ec-page{left:2.6cqw;width:44cqw}
+.ec-crm{right:2.6cqw;width:48.4cqw}
+.ec-barre{flex:none;display:flex;align-items:center;gap:.75cqw;height:4.6cqw;padding:0 1.5cqw;background-color:#dbe3e2;font-weight:600;font-size:clamp(11px,1.62cqw,16px);line-height:1;color:#25322f;white-space:nowrap}
+.ec-barre i{flex:none;width:1.15cqw;height:1.15cqw;border-radius:50%;background-color:#93a3a1}
+.ec-barre span{margin-left:.9cqw;min-width:0;overflow:hidden;text-overflow:ellipsis;line-height:1.3}
+.ec-ban{flex:none;height:9.4cqw;background:#274844 linear-gradient(112deg,#24504b,#173a36 58%,#b86d40 135%)}
+.ec-id{flex:none;display:flex;gap:1.7cqw;padding:0 2cqw;margin-top:-3.6cqw}
+.ec-logo{flex:none;display:grid;place-items:center;width:9cqw;height:9cqw;border-radius:1.2cqw;background-color:#17302d;box-shadow:0 0 0 .5cqw #f8faf9;color:#eafaf6;font:800 4cqw/1 var(--disp);letter-spacing:.04em}
+.ec-id-t{min-width:0;padding-top:4.3cqw}
+.ec-id-t strong{display:block;font-weight:700;font-size:clamp(14px,2.7cqw,27px);line-height:1.15;white-space:nowrap}
+.ec-id-t span{display:block;margin-top:.35cqw;font-weight:500;font-size:clamp(11px,1.75cqw,17px);line-height:1.3;color:#465450;white-space:nowrap}
+.ec-gris{flex:1;min-height:0;overflow:hidden;display:grid;align-content:start;gap:1.35cqw;padding:3cqw 2cqw 0}
+.ec-gris i{display:block;width:94%;height:1.1cqw;border-radius:1cqw;background-color:#e1e8e6}
+.ec-gris i:nth-child(2){width:88%}.ec-gris i:nth-child(3){width:91%}.ec-gris i:nth-child(4){width:52%}
+.ec-ext{flex:none;display:flex;align-items:center;justify-content:space-between;gap:1cqw;margin:0 1.6cqw 1.6cqw;padding:1.5cqw 1.6cqw;border-radius:1cqw;background-color:#eef3fa;box-shadow:0 0 0 1px #d3deec}
+.ec-ext-t{display:grid;font-weight:600;font-size:clamp(11px,1.75cqw,17px);line-height:1.2;color:#34465c;white-space:nowrap}
+.ec-ext-t i,.ec-btn i{grid-area:1/1}
+.ec-btn{flex:none;display:grid;justify-items:center;align-items:center;padding:.75em 1.15em;border-radius:99px;background-color:#0b6b5e;color:#fff;font-weight:700;font-size:clamp(11px,1.8cqw,18px);line-height:1;white-space:nowrap}
+.ec-btn .apres{display:flex;align-items:center;gap:.45em}
+.ec-btn svg{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.ec-tete,.ec-ligne{display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1fr);align-items:center;column-gap:1.4cqw;padding:0 1.9cqw}
+.ec-tete{flex:none;height:4.5cqw;background-color:#edf2f1;font-weight:600;font-size:clamp(11px,1.55cqw,15px);color:#465450}
+/* six rows on a computer, three on a phone (the others are cut by the window) */
+.ec .ec-lignes{--n:6;position:relative;flex:1;min-height:0;overflow:hidden;display:grid;grid-auto-rows:calc(100%/var(--n))}
+.ec-ligne{position:relative;background-color:#f8faf9;border-top:1px solid #dfe6e4;font-size:clamp(11px,1.8cqw,18px);line-height:1.2;white-space:nowrap}
+.ec-ligne b{font-weight:600;font-size:clamp(12px,1.98cqw,20px);overflow:hidden;text-overflow:ellipsis}
+.ec-ligne span{color:#465450;overflow:hidden;text-overflow:ellipsis}
+.ec-ligne.neuve{z-index:0;background-color:#b9f3e8;border-top-color:#0b6b5e;box-shadow:inset 0 -1px 0 #0b6b5e}
+.ec-ligne.neuve span{color:#123f39}
+.ec-curseur{position:absolute;z-index:6;left:39.6cqw;top:51.4cqw;width:3.7cqw;height:4.9cqw;fill:#0b0c0e;stroke:#fff;stroke-width:2;stroke-linejoin:round;transform-origin:12% 6%;filter:drop-shadow(0 .3cqw .4cqw rgba(0,0,0,.4));--de-x:-9.6cqw;--de-y:-18.4cqw}
+.ec-04 .ec-mention{left:2.6cqw;bottom:1.9cqw;color:#b9d2cd}
+
+/* ---------- phone: the board alone; the two windows one above the other ---------- */
+@container ecran (max-width:560px){
+  .ec-plan{display:none}
+  .ec-suivi{inset:0;width:auto;padding:4.4cqh 3cqw 4.2cqh;box-shadow:none;background:none}
+  .ec-titre{font-size:14px;line-height:1.15}
+  .ec-cols{display:none}
+  .ec-01 .ec-mention{left:auto;right:3cqw;top:4.9cqh;bottom:auto;padding:0;background:none;color:#b4c2de}
+  .ec .ec-fiches{gap:2.6cqh;margin-top:4.2cqh}
+  .ec-fiche{grid-template-columns:52px minmax(0,1fr) auto;column-gap:8px;padding:0 10px}
+  .ec-fiche:nth-child(n+4){display:none}
+  .ec-fiche.une{--r:.4s}
+  .ec-score{font-size:min(27px,15cqh)}
+  .ec-score small{display:inline}
+  .ec-nom{font-size:14px}
+  .ec-statut{font-size:12px}
+  .ec-fen{left:2.4cqw;right:2.4cqw;width:auto;border-radius:6px}
+  .ec-page{top:3.4cqh;bottom:auto;height:36cqh}
+  .ec-crm{top:42.6cqh;bottom:max(11.2cqh,17px)}
+  .ec-barre{height:10cqh;padding:0 8px;gap:4px}
+  .ec-barre i{width:5px;height:5px}
+  .ec-barre span{margin-left:5px}
+  .ec-ban,.ec-gris,.ec-ext-t,.ec-tete,.ec-id-t .site{display:none}
+  .ec-id{flex:1;min-height:0;align-items:center;gap:8px;margin:0;padding:0 8px}
+  .ec-logo{width:17cqh;height:17cqh;border-radius:4px;box-shadow:none;font-size:9cqh}
+  .ec-id-t{padding:0}
+  .ec-id-t strong{font-size:13px}
+  .ec-id-t span{margin:0;font-size:11px;line-height:1.2}
+  .ec-ext{position:absolute;right:8px;bottom:0;top:10cqh;margin:0;padding:0;background:none;box-shadow:none}
+  .ec-btn{font-size:12px;padding:.62em 1em}
+  .ec .ec-lignes{--n:3}
+  .ec-ligne{padding:0 8px;font-size:11px}
+  .ec-ligne b{font-size:12px}
+  .ec-04 .ec-mention{left:2.4cqw;bottom:1.8cqh;font-size:11px;line-height:1.2}
+  /* it starts just left of the button, whose width is fixed in px */
+  .ec-curseur{width:15px;height:20px;left:91.5cqw;top:28cqh;--de-x:calc(6.1cqw - 150px);--de-y:-2cqh}
+}
+/* smallest phones: the note loses its first word, the rows tighten */
+@container ecran (max-width:300px){
+  .ec-titre{font-size:13px}
+  .ec-mention span{display:none}
+  .ec-mention::first-letter{text-transform:uppercase}
+  .ec-fiche{grid-template-columns:48px minmax(0,1fr) auto;column-gap:6px;padding:0 7px}
+  .ec-nom{font-size:13px}
+  .ec-statut{font-size:11px}
+  .ec-btn{font-size:11px;padding:.65em .85em}
+  .ec-curseur{--de-x:calc(6.1cqw - 134px)}
+}
+
+/* ---------- the action ---------- */
+/* where it starts */
+.ec:not([data-etat="debut"]) .une .avant,.ec-04:not([data-etat="debut"]) .avant,.ec[data-etat="debut"] .apres{opacity:0}
+.ec[data-etat="debut"] .ec-pt .coeur{fill:#86a6e6}
+.ec[data-etat="debut"] .ec-pt .anneau{opacity:0;transform:scale(.3)}
+.ec[data-etat="debut"] .ec-pt .lueur{opacity:0;transform:scale(.4)}
+.ec[data-etat="debut"] .ec-note{opacity:0;transform:scale(.5)}
+.ec[data-etat="debut"] .ec-pt.une .ec-note path{fill:#0a1222}
+.ec[data-etat="debut"] .ec-pt.une .ec-note text{fill:#ff9cc4}
+.ec[data-etat="debut"] .ec-fiche.une{background-color:#101e3a;box-shadow:inset 0 0 0 1.5px rgba(143,180,255,.2)}
+.ec[data-etat="debut"] .ec-statut .apres{transform:scale(.6)}
+.ec[data-etat="debut"] .ec-btn{background-color:#0a5db3}
+.ec[data-etat="debut"] .ec-ligne:not(.neuve){transform:translateY(-100%)}
+.ec[data-etat="debut"] .ec-ligne.neuve{background-color:#62ead2}
+.ec[data-etat="debut"] .ec-curseur{transform:translate(var(--de-x),var(--de-y))}
+/* 01: the points light up, the four best get their score, then the first row moves to « Contacté » (2.2 s).
+   --r: when that row changes; sooner on a phone, where there is no map to watch first. */
+.ec[data-etat="joue"] .coeur{transition:fill .25s var(--d) ease-out}
+.ec[data-etat="joue"] :is(.anneau,.lueur,.ec-note){transition:transform .6s var(--d) var(--sortie),opacity .25s var(--d) ease-out}
+.ec[data-etat="joue"] .une .ec-note :is(path,text){transition:fill .3s 1.65s ease-out}
+.ec[data-etat="joue"] .ec-fiche.une{transition:background-color .45s var(--r) ease-out,box-shadow .45s var(--r) ease-out}
+.ec[data-etat="joue"] .une .avant{transition:opacity .16s var(--r) linear}
+.ec[data-etat="joue"] .une .apres{transition:opacity .16s calc(var(--r) + .1s) linear,transform .5s calc(var(--r) + .1s) var(--sortie)}
+/* 04: the cursor reaches the button, clicks, the label changes, the rows make room for the new one (2.4 s) */
+.ec[data-etat="joue"] .ec-curseur{transition:transform .95s .3s cubic-bezier(.5,.05,.15,1)}
+.ec[data-etat="joue"] .ec-btn{animation:ec-clic .3s 1.25s ease-in-out;transition:background-color .2s 1.45s linear}
+.ec[data-etat="joue"] :is(.ec-btn,.ec-ext-t) .avant{transition:opacity .12s 1.4s linear}
+.ec[data-etat="joue"] :is(.ec-btn,.ec-ext-t) .apres{transition:opacity .18s 1.5s linear}
+.ec[data-etat="joue"] .ec-ligne:not(.neuve){transition:transform .65s 1.75s var(--sortie)}
+.ec[data-etat="joue"] .ec-ligne.neuve{transition:background-color .9s 2.1s ease-out}
+@keyframes ec-clic{50%{transform:scale(.93)}}

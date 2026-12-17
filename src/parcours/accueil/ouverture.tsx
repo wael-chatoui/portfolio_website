@@ -3,7 +3,7 @@ import './ouverture.css';
 import { getTranslations } from 'next-intl/server';
 import { BESOINS, SITES, type Besoin as BesoinDonnee } from './donnees';
 import Arrivee from './arrivee';
-import { icones } from './svg';
+import EcranOutil from './ecrans';
 import { Mots } from './mots';
 
 // The arrival (arrivee.tsx), then the pinned opening scene: WebGL room, the four needs, the curtain and the ceiling light.
@@ -14,7 +14,6 @@ async function Besoin({ b }: { b: BesoinDonnee }) {
   const k = `besoins.${b.cle}` as const;
   const c = (cle: string, valeurs?: Record<string, string>) => t(`besoins.commun.${cle}` as never, valeurs as never);
   const projet = t(`realisations.projets.${b.slug}.nom` as never);
-  const flux = b.type === 'outil' ? (t.raw(`${k}.flux`) as { cap: string; titre: string; detail: string }[]) : null;
   return (
     <article className="sc-b" id={`besoin-${b.cle}`} data-besoin={b.n} aria-labelledby={`sc-b${b.n}-t`}>
       <p className="sc-b-num t-chiffre" aria-hidden="true">{b.cle}</p>
@@ -23,18 +22,8 @@ async function Besoin({ b }: { b: BesoinDonnee }) {
         <h2 className="sc-b-t" id={`sc-b${b.n}-t`}>{t(`${k}.titre` as never)}</h2>
         <p className="sc-b-d">{t(`${k}.description` as never)}</p>
       </div>
-      {flux ? (
-        <div className="sc-b-fig sc-b-fig-flow">
-          <ol className="sc-flow" aria-label={c('flux', { projet })}>
-            {flux.map((e, i) => (
-              <li className="sc-node" key={e.titre}>
-                <span className="sc-node-cap">{e.cap}</span>
-                {icones[`${b.slug}${i + 1}`]}
-                <strong className="sc-node-t">{e.titre}</strong>
-              </li>
-            ))}
-          </ol>
-        </div>
+      {b.type === 'outil' ? (
+        <EcranOutil cle={b.cle as '01' | '04'} />
       ) : (
         <figure className="sc-b-fig sc-b-fig-img">
           <Image

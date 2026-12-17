@@ -25,7 +25,7 @@ Décision de Wael du 14 décembre 2026. Aucun texte, donnée, traduction ou mét
 - « Glint » : projet à ne pas reprendre.
 - « AI Call / Blackbox » comme nom de projet : il s’appelle Screen AI Copilot. Son bouton GitHub mène au dépôt `AI-CALL-Blackbox`, qui contient le code.
 
-Les produits présentés sont Motapli et Fluide. Les noms de technologies n’apparaissent que dans la section savoir-faire de l’accueil.
+Les produits présentés sont Motapli et Fluide. Les noms de technologies n’apparaissent que dans la section savoir-faire de l’accueil. Exception décidée par Wael le 17 décembre 2026 : l’écran du besoin 04 montre LinkedIn et Attio, comme la présentation d’Attio Bridge.
 
 ## Développer et vérifier
 
@@ -44,6 +44,8 @@ pnpm start -- --port 3195
 Pour vérifier l’accueil : `/?flat` (version sans animation), `/?nogl` (sans WebGL), `/?porte` (écran « Encore mieux sur ordinateur », sinon affiché une seule fois, sur téléphone), `/?plafond=0` (sans la limite de défilement).
 
 En haut de l’accueil, un geste de défilement trop fort s’arrête à la phrase ou au besoin suivant, en descendant comme en remontant. La vitesse maximale est la constante `PLAFOND` de `src/parcours/accueil/effets/frein.ts`, en hauteurs d’écran par seconde ; `/?plafond=1.5` en essaie une autre.
+
+Les écrans des besoins 01 et 04 sont des interfaces dessinées en HTML, avec des données fictives : `src/parcours/accueil/ecrans.tsx`, styles et durées dans `ecrans.css`, déclenchement dans `effets/ecrans.ts`. L’action se joue une seule fois, puis le résultat reste affiché ; recharger la page pour la revoir.
 
 Le fichier `.env.example` contient uniquement les noms et valeurs publiques. Le site n’a plus de formulaire de contact ni d’envoi d’e-mail : le contact passe par Calendly, un lien e-mail et un numéro de téléphone.
 

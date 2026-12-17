@@ -53,7 +53,7 @@
     "ecran": {
       "veille": "Écran de la pièce. En veille, il fait défiler les sites en production.",
       "site": "Écran allumé : capture du site {projet}.",
-      "outil": "Écran allumé : schéma de principe de {projet}, outil interne, en trois étapes : ce qui arrive, ce que fait l’outil, ce que vous obtenez."
+      "outil": "Écran allumé : illustration de {projet}, outil interne."
     },
     "enLigne": "en ligne",
     "veille": "En veille · 4 sites en production",
@@ -71,31 +71,16 @@
   "besoins": {
     "commun": {
       "etiquette": "Besoin {n}",
-      "voir": "Voir la présentation",
-      "flux": "Schéma en trois étapes : {projet}"
+      "voir": "Voir la présentation"
     },
     "01": {
       "titre": "Outils métier et CRM",
       "description": "Vos contacts, vos dossiers et vos opérations au même endroit, dans une interface faite pour votre équipe.",
       "pitch": "Mon outil interne qui cherche des entreprises, les note et suit les opportunités.",
       "etat": "Outil interne, code source privé",
-      "flux": [
-        {
-          "cap": "Ce qui arrive",
-          "titre": "Une nouvelle demande",
-          "detail": "Des entreprises repérées automatiquement"
-        },
-        {
-          "cap": "Ce que fait l’outil",
-          "titre": "Un dossier partagé",
-          "detail": "Chaque entreprise est notée et rangée"
-        },
-        {
-          "cap": "Ce que vous obtenez",
-          "titre": "Une prochaine action claire",
-          "detail": "Un tableau de suivi des opportunités"
-        }
-      ],
+      "ecran": {
+        "description": "Illustration, données fictives : un plan de ville et un tableau de suivi de quatre entreprises, notées sur 100. La première passe de Nouveau à Contacté."
+      },
       "voirSr": " de Lead Generation CRM"
     },
     "02": {
@@ -119,23 +104,14 @@
       "description": "Vos outils reliés entre eux : collecte, qualification et synchronisation avec votre CRM, sans ressaisie.",
       "pitch": "Un clic envoie l’entreprise que vous consultez vers votre CRM, sans doublon.",
       "etat": "Outil interne, code source privé",
-      "flux": [
-        {
-          "cap": "Ce qui arrive",
-          "titre": "Une source identifiée",
-          "detail": "Entreprise consultée dans le navigateur"
-        },
-        {
-          "cap": "Ce que fait l’outil",
-          "titre": "Une transformation contrôlée",
-          "detail": "Vérification des doublons"
-        },
-        {
-          "cap": "Ce que vous obtenez",
-          "titre": "Une mise à jour dans votre outil",
-          "detail": "Fiche créée dans votre CRM, avec lien direct"
-        }
-      ],
+      "ecran": {
+        "description": "Illustration, données fictives : la page LinkedIn d’une entreprise et la liste des entreprises dans Attio. Un clic sur « Ajouter à Attio », et sa ligne apparaît dans la liste, déjà remplie.",
+        "absente": "Pas encore dans Attio",
+        "creee": "Fiche créée",
+        "ajouter": "Ajouter à Attio",
+        "ajoute": "Ajouté à Attio",
+        "liste": "Attio · Entreprises"
+      },
       "voirSr": " d’Attio Bridge"
     }
   },

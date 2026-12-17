@@ -3,12 +3,13 @@
    SCÈNE : ouverture, quatre besoins, rideau, plafonnier
    Tout est calculé depuis la position de défilement dans la piste #ouverture.
    Elle commence DUREE écrans sous le haut de la section, après l'arrivée (effets/arrivee.ts), qui se termine dans l'écran de la pièce.
-   Seuls sont minutés : l'allumage (1,5 s), le fondu des sites au repos, le lissage de la couleur.
+   Seuls sont minutés : l'allumage (1,5 s), l'action des deux outils (effets/ecrans.ts), le fondu des sites au repos, le lissage de la couleur.
    Une boucle rAF propre au GL, arrêtée hors écran. API : window.__scene (debug).
    demarrerOuverture(P, T, R) renvoie stop() ; T = textes (voir effets/index.ts), R = relais avec l'arrivée.
    ========================================================================== */
 
 import { DUREE } from './arrivee';
+import { ecranOutil } from './ecrans';
 
 export function demarrerOuverture(P: any, T: any, R: any): () => void {
   var doc = document, root = doc.documentElement;
@@ -23,6 +24,7 @@ export function demarrerOuverture(P: any, T: any, R: any): () => void {
     alive = false;
     stops.forEach(function (f) { f(); }); stops = [];
     timers.forEach(clearTimeout); timers = [];
+    EC.forEach(function (ec) { if (ec) ec.arreter(); });
     clearTimeout(rz);
     cancelAnimationFrame(raf); raf = 0; cancelAnimationFrame(jumpRaf); jumpRaf = 0;
     if (gl) {
@@ -37,7 +39,8 @@ export function demarrerOuverture(P: any, T: any, R: any): () => void {
   var pin = doc.getElementById('sc-pin'), canvas = doc.getElementById('sc-gl'), scr = doc.getElementById('sc-scr');
   var h1 = doc.getElementById('sc-h1'), lede = doc.getElementById('sc-lede'), veille = doc.getElementById('sc-veille');
   var arts = [].slice.call(sec.querySelectorAll('.sc-b'));
-  var AR = arts.map(function (a) { var fl = a.querySelector('.sc-b-fig-flow'); return { txt: a.querySelector('.sc-b-txt'), rel: a.querySelector('.sc-b-rel'), num: a.querySelector('.sc-b-num'), fl: fl, nodes: fl ? [].slice.call(fl.querySelectorAll('.sc-node')) : [] }; });
+  var AR = arts.map(function (a) { return { txt: a.querySelector('.sc-b-txt'), rel: a.querySelector('.sc-b-rel'), num: a.querySelector('.sc-b-num'), fig: a.querySelector('.sc-b-fig-ec') }; });
+  var EC = [];   /* interfaces des besoins 01 et 04, sur l'écran épinglé (effets/ecrans.ts) ; rien pour les deux sites */
   var plaf = doc.getElementById('sc-plaf'), plafDark = doc.getElementById('sc-plaf-dark'), plafLight = doc.getElementById('sc-plaf-light'), tube = doc.getElementById('sc-tube');
   var live = doc.getElementById('sc-live'), chipT = doc.getElementById('sc-chip-t'), chip = doc.getElementById('sc-chip'), img = doc.getElementById('sc-scr-img');
     var qs = location.search;
@@ -73,6 +76,7 @@ export function demarrerOuverture(P: any, T: any, R: any): () => void {
   if (!pinned) { root.classList.remove('sc-pin'); flatMode(); return stop; }
   root.classList.add('sc-pin');
   plaf.setAttribute('data-theme', 'sombre');
+  EC = AR.map(function (r, i) { var ec = r.fig && r.fig.querySelector('.ec'); return ec ? ecranOutil(ec, function () { if (alive) perime(i); }) : null; });
 
   /* ---------------------------------------------------------------- géométrie */
   var W = 1, H = 1, B = 60, PAD = 40, phone = false, vert = false, G = {}, sOpen = 1.6, sNeed = .6, h1H = 200;
@@ -163,36 +167,19 @@ export function demarrerOuverture(P: any, T: any, R: any): () => void {
     st.setProperty('--lede-y', ledeY.toFixed(1) + 'px'); st.setProperty('--txt-y', txtY.toFixed(1) + 'px'); st.setProperty('--rel-y', relY.toFixed(1) + 'px');
     if (phone) arts.forEach(function (a) { var t = a.querySelector('.sc-b-txt'); a.style.setProperty('--rel-y', (txtY + t.offsetHeight + 14).toFixed(1) + 'px'); });
     else arts.forEach(function (a) { a.style.removeProperty('--rel-y'); });
-    fitNodes();
+    EC.forEach(function (ec, i) { if (ec) perime(i); });
     sizeGL();
     dirty = true;
     R.ecran = { x: x, y: phone ? yO : y, w: w, h: h };
     if (R.mesure) R.mesure();
   }
-  /* cartes du schéma : le texte réduit jusqu'à tenir dans son cadre (fenêtres basses) */
-  function fitNodes() {
-    AR.forEach(function (r) {
-      if (!r.fl) return;
-      var k = 1, n = 0;
-      var over = function () { return r.nodes.some(function (nd) { return nd.scrollHeight > nd.clientHeight + 1 || nd.scrollWidth > nd.clientWidth + 1; }); };
-      r.fl.style.setProperty('--nk', '1');
-      r.fl.classList.remove('sc-serre');
-      /* téléphone : tailles fixes ; écran trop bas pour deux lignes par carte, on garde le titre seul */
-      if (vert) { r.fl.classList.toggle('sc-serre', G.h * .27 < 42); return; }
-      if (!over()) return;
-      /* d'abord retirer l'étiquette « Ce qui arrive… », puis réduire le texte */
-      r.fl.classList.add('sc-serre');
-      while (n++ < 8 && over()) { k -= .05; r.fl.style.setProperty('--nk', k.toFixed(2)); }
-    });
-  }
-
   /* ---------------------------------------------------------------- WebGL */
   var VS = '#version 300 es\nin vec2 a; void main(){ gl_Position = vec4(a,0.,1.); }';
   var FS = '#version 300 es\nprecision highp float;\n' +
   'uniform sampler2D uA; uniform sampler2D uB;\n' +
   'uniform vec2 uRes; uniform vec2 uCrop; uniform vec4 uRect;\n' +
-  'uniform float uT, uMix, uLit, uDpr, uBloom, uBoot, uBr, uTint, uSpill, uFade, uSch, uVert, uEp, uScan, uMat, uPix, uVeille;\n' +
-  'uniform vec3 uCol, uN, uEdgeP;\n' +
+  'uniform float uT, uMix, uLit, uDpr, uBloom, uBoot, uBr, uTint, uSpill, uFade, uEp, uScan, uMat, uPix, uVeille;\n' +
+  'uniform vec3 uCol, uEdgeP;\n' +
   'out vec4 o;\n' +
   'float hash(vec2 p){ p = fract(p*vec2(123.34,456.21)); p += dot(p,p+45.32); return fract(p.x*p.y); }\n' +
   'float dustLayer(vec2 p, float scale, float seed){\n' +
@@ -205,38 +192,13 @@ export function demarrerOuverture(P: any, T: any, R: any): () => void {
   '  return step(.5,r)*tw*smoothstep(1.7,.2,d);\n' +
   '}\n' +
   'float lumf(vec3 c){ return dot(c, vec3(.2126,.7152,.0722)); }\n' +
-  /* contenu : capture (A/B) ou schéma procédural */
+  /* contenu : la capture d'un site (A/B), ou les formes de l'interface d'un outil */
   'vec3 tex2(vec2 uv, float lod){ uv = (uv-.5)*uCrop+.5; return mix(textureLod(uB,uv,lod).rgb, textureLod(uA,uv,lod).rgb, uMix); }\n' +
   'float gridL(vec2 uv, float lod){\n' +
   '  vec2 cells = vec2(24., 24.*uRect.w/uRect.z); vec2 g = uv*cells; vec2 gf = fract(g); vec2 fw = fwidth(g);\n' +
   '  float l = max(1.-smoothstep(0.,max(fw.x,.001)*1.1,gf.x), 1.-smoothstep(0.,max(fw.y,.001)*1.1,gf.y));\n' +
   '  return l*(1.-smoothstep(1.,3.5,lod));\n' +
   '}\n' +
-  'vec3 schema(vec2 uv, float lod){\n' +
-  '  float soft = .002 + lod*.008; vec3 a = vec3(1.,1.,1.); float ar = uRect.z/uRect.w;\n' +
-  '  vec3 c = vec3(.028,.031,.038) + vec3(.05)*gridL(uv,lod);\n' +
-  '  for(int k=0;k<3;k++){\n' +
-  '    float fk = float(k); float u = k==0?uN.x:(k==1?uN.y:uN.z);\n' +
-  '    vec2 cen, hs;\n' +
-  '    if(uVert>.5){ cen = vec2(.5, .18+.32*fk); hs = vec2(.46,.135); } else { cen = vec2(.175+.325*fk,.52); hs = vec2(.135,.36); }\n' +
-  '    vec2 d = abs((uv-cen)*vec2(ar,1.)) - hs*vec2(ar,1.);\n' +
-  '    float sd = length(max(d,0.)) + min(max(d.x,d.y),0.);\n' +
-  '    float fill = 1.-smoothstep(-soft,soft,sd);\n' +
-  '    float w = .0028 + soft*.5; float ring = exp(-sd*sd/(2.*w*w));\n' +
-  '    float glow = exp(-max(sd,0.)/.05);\n' +
-  '    c += uCol*((fill*.13 + ring*.95)*(.16+.84*u) + glow*.2*u);\n' +
-  '    if(k<2){\n' +
-  '      float nu = k==0?uN.y:uN.z;\n' +
-  '      float lx = uVert>.5 ? abs(uv.x-.5)*ar : abs(uv.y-cen.y);\n' +
-  '      float sx = uVert>.5 ? (uv.y-(cen.y+hs.y)) : ((uv.x-(cen.x+hs.x))*ar);\n' +
-  '      float gap = uVert>.5 ? (.32-2.*hs.y) : ((.325-2.*hs.x)*ar);\n' +
-  '      float on = step(0.,sx)*step(sx,gap);\n' +
-  '      c += uCol*on*exp(-lx*lx/(2.*.0026*.0026))*(.18+.82*nu)*.9;\n' +
-  '    }\n' +
-  '  }\n' +
-  '  return c;\n' +
-  '}\n' +
-  'vec3 content(vec2 uv, float lod){ return uSch>.5 ? schema(uv,lod) : tex2(uv,lod); }\n' +
   /* trait fin (Sobel sur la luminance floutée) */
   'float lum2(vec2 uv, float lod){ return lumf(tex2(uv,lod)); }\n' +
   'vec2 grad(vec2 uv, float lod){\n' +
@@ -255,8 +217,8 @@ export function demarrerOuverture(P: any, T: any, R: any): () => void {
   '}\n' +
   /* l'écran composé : épure puis capture */
   'vec3 scr(vec2 uv, float lod){\n' +
-  '  vec3 real = content(uv, lod);\n' +
-  '  if(uSch>.5 || uScan>=1.) return real;\n' +
+  '  vec3 real = tex2(uv, lod);\n' +
+  '  if(uScan>=1.) return real;\n' +
   '  vec3 bg = vec3(.028,.031,.038) + vec3(.05)*gridL(uv,0.);\n' +
   '  float e = 0.;\n' +
   '  if(uEp>.001){ float g = edge(uv, lod+uEdgeP.x); e = smoothstep(uEdgeP.y,uEdgeP.z,g); }\n' +
@@ -292,7 +254,7 @@ export function demarrerOuverture(P: any, T: any, R: any): () => void {
   '  float beam = exp(-across*across*38.)*smoothstep(-100.,200.,along)*smoothstep(uRes.y*1.5,uRes.y*.3,along);\n' +
   '  col += tung*beam*.05*breath*idle;\n' +
   '  float lod = clamp(lodBase+3.+log2(1.+d/(26.*uDpr)), 3., 9.);\n' +
-  '  vec3 sp = content((q-uRect.xy)/uRect.zw, lod);\n' +
+  '  vec3 sp = tex2((q-uRect.xy)/uRect.zw, lod);\n' +
   '  float k = exp(-d/(.44*uRes.y))*.62;\n' +
   '  float eff = uLit*(.45+.55*uBloom) + .34*idle*uVeille;\n' +
   '  vec3 spill = sp*k*eff*uSpill;\n' +
@@ -304,7 +266,7 @@ export function demarrerOuverture(P: any, T: any, R: any): () => void {
   '    float k2 = (p.y-bot-gap)/(uRect.w*.3);\n' +
   '    if(k2<1.){\n' +
   '      float ux = (p.x-uRect.x)/uRect.z;\n' +
-  '      vec3 rf = content(vec2(ux, 1.-(p.y-bot)/uRect.w), lodBase+1.6);\n' +
+  '      vec3 rf = tex2(vec2(ux, 1.-(p.y-bot)/uRect.w), lodBase+1.6);\n' +
   '      col += rf*(1.-k2)*(1.-k2)*mix(.2,.34,uLit)*uSpill*smoothstep(0.,.1,ux)*smoothstep(1.,.9,ux)*step(700.*uDpr,uRes.x);\n' +
   '    }\n' +
   '  }\n' +
@@ -357,7 +319,7 @@ export function demarrerOuverture(P: any, T: any, R: any): () => void {
     var buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
     var loc = gl.getAttribLocation(prog, 'a'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-    ['uA', 'uB', 'uRes', 'uCrop', 'uRect', 'uT', 'uMix', 'uLit', 'uDpr', 'uBloom', 'uBoot', 'uBr', 'uTint', 'uSpill', 'uFade', 'uSch', 'uVert', 'uEp', 'uScan', 'uMat', 'uPix', 'uVeille', 'uCol', 'uN', 'uEdgeP'].forEach(function (n) { U[n] = gl.getUniformLocation(prog, n); });
+    ['uA', 'uB', 'uRes', 'uCrop', 'uRect', 'uT', 'uMix', 'uLit', 'uDpr', 'uBloom', 'uBoot', 'uBr', 'uTint', 'uSpill', 'uFade', 'uEp', 'uScan', 'uMat', 'uPix', 'uVeille', 'uCol', 'uEdgeP'].forEach(function (n) { U[n] = gl.getUniformLocation(prog, n); });
     gl.uniform1i(U.uA, 0); gl.uniform1i(U.uB, 1);
     dummy = makeTex(null);
     on(canvas, 'webglcontextlost', function (e) { e.preventDefault(); glReady = false; });
@@ -384,6 +346,17 @@ export function demarrerOuverture(P: any, T: any, R: any): () => void {
     im.onerror = function () { if (alive) delete asked[k]; };
     im.src = PHOTOS[k];
   }
+  /* l'interface d'un outil éclaire la pièce comme une capture : ses formes sont redessinées quand elle a changé (taille, fin de l'action) */
+  var aJour = {};
+  function perime(i) { delete aJour[i]; if (S.idx === i) eclaire(i); }   /* les autres attendent l'approche de leur besoin : prepare() */
+  function prepare(i) { if (glReady && !aJour[i] && !asked['outil' + i]) { asked['outil' + i] = 1; later(function () { delete asked['outil' + i]; eclaire(i); }, 60); } }
+  function eclaire(i) {
+    if (!gl || !glReady || aJour[i]) return;
+    var k = 'outil' + i, vieille = tex[k];
+    tex[k] = makeTex(EC[i].formes()); aJour[i] = 1;
+    if (vieille) gl.deleteTexture(vieille);
+    kick();
+  }
   function sizeGL() {
     if (!gl) return;
     DPR = Math.min(window.devicePixelRatio || 1, phone ? 1.5 : 1.5);
@@ -393,8 +366,8 @@ export function demarrerOuverture(P: any, T: any, R: any): () => void {
   }
 
   /* ---------------------------------------------------------------- état */
-  var E = { cur: 'notifai', prev: 'notifai', mix: 1, lit: 0, boot: 1, bloom: 1, col: TUNG.slice(), colT: TUNG.slice(), tint: 0, sch: 0 };
-  var S = { idx: -1, u: 0, u0: 0, mat: 0, ep: 0, scan: 2, n: [0, 0, 0], rect: [0, 0, 1, 1], fade: 0, spill: 1, vis: false };
+  var E = { cur: 'notifai', prev: 'notifai', mix: 1, lit: 0, boot: 1, bloom: 1, col: TUNG.slice(), colT: TUNG.slice(), tint: 0 };
+  var S = { idx: -1, u: 0, u0: 0, mat: 0, ep: 0, scan: 2, vi: 0, rect: [0, 0, 1, 1], fade: 0, spill: 1, vis: false };
   var dirty = true, anim = null, raf = 0, lastT = 0, lastDraw = 0, inView = true, idleT0 = 0, idleIdx = 0, lastIdx = null, jumping = false, transit = false;
   var FLICK = [[0, 0], [.07, .75], [.12, .1], [.22, .9], [.29, .25], [.37, 1], [.46, .55], [.58, 1]];
   function flick(t) {
@@ -402,13 +375,18 @@ export function demarrerOuverture(P: any, T: any, R: any): () => void {
     for (var i = 1; i < FLICK.length; i++) if (t <= FLICK[i][0]) { var a = FLICK[i - 1], b = FLICK[i]; return a[1] + (b[1] - a[1]) * (t - a[0]) / (b[0] - a[0]); }
     return 1;
   }
-  function startOn() { anim = { kind: 'on', t0: performance.now(), dur: 1500 }; E.lit = 0; E.boot = 0; E.bloom = 0; kick(); }
+  function startOn() { allume = performance.now(); later(joue, PAUSE + 20); anim = { kind: 'on', t0: performance.now(), dur: 1500 }; E.lit = 0; E.boot = 0; E.bloom = 0; kick(); }
   function startOff() { anim = { kind: 'off', t0: performance.now(), dur: 260, from: E.lit }; kick(); }
 
+  /* l'action d'un outil part une fois l'écran bien allumé et l'article visible */
+  var PAUSE = 950, allume = 0;
+  function joue() { var ec = EC[S.idx]; if (ec && S.vis && !jumping && S.vi > .9 && performance.now() - allume > PAUSE) ec.jouer(); }
+
   function setContent(idx) {
-    if (idx < 0) { E.sch = 0; E.cur = E.prev = IDLE[idleIdx]; E.mix = 1; setChip(E.cur); }
-    else if (BE[idx].kind === 'tool') { E.sch = 1; }
-    else { E.sch = 0; E.cur = E.prev = BE[idx].tex; E.mix = 1; }
+    E.mix = 1;
+    if (idx < 0) { E.cur = E.prev = IDLE[idleIdx]; setChip(E.cur); }
+    else if (EC[idx]) { eclaire(idx); E.cur = E.prev = 'outil' + idx; }
+    else { E.cur = E.prev = BE[idx].tex; }
     if (!gl) fallbackImg();
   }
   function setChip(k) { if (chipT && SITES[k]) chipT.textContent = SITES[k]; }
@@ -439,7 +417,7 @@ export function demarrerOuverture(P: any, T: any, R: any): () => void {
     /* le premier site se charge dès que l'arrivée défile */
     if (glReady && s > -(A0 - .2) * H) loadPhoto(IDLE[0]);
     /* les captures des besoins se chargent à l'approche : dès le premier défilement, jusqu'à trois besoins plus loin */
-    if (glReady && (s > 8 || idx >= 0)) for (var j = 0; j < N_B; j++) if (BE[j].tex && j <= idx + 3) loadPhoto(BE[j].tex);
+    if (glReady && (s > 8 || idx >= 0)) for (var j = 0; j < N_B; j++) if (j <= idx + 3) { if (EC[j]) prepare(j); else loadPhoto(BE[j].tex); }
 
     /* repère */
     if (!jumping) {
@@ -451,6 +429,7 @@ export function demarrerOuverture(P: any, T: any, R: any): () => void {
     if (!jumping && idx !== lastIdx) {
       var prevI = lastIdx;
       lastIdx = idx; S.idx = idx; api.idx = idx;
+      EC.forEach(function (ec, n) { if (ec && n !== idx) ec.finir(); });
       setContent(idx);
       var c = idx < 0 ? TUNG : BE[idx].rgb;
       E.colT = c.slice();
@@ -477,8 +456,6 @@ export function demarrerOuverture(P: any, T: any, R: any): () => void {
     if (idx === N_B - 1) fade = 1 - sm(0, .1, rp);
     S.ep = site ? sm(.04, .22, u) : 0;
     S.scan = idx < 0 ? 2 : site ? (u > .54 ? 2 : easeOut(seg(.24, .52, u))) : 2;
-    S.n = [sm(.14, .24, u), sm(.24, .34, u), sm(.34, .44, u)];
-    if (idx < 0) S.n = [0, 0, 0];
     S.spill = site ? .16 + .84 * clamp(S.scan > 1 ? 1 : S.scan) : 1;
     S.fade = sm(.74, .94, rp);
     if (!glReady) { put(img, 'visibility', idx < 0 || site ? 'visible' : 'hidden'); put(img, 'clipPath', 'inset(0 0 ' + (site ? (1 - Math.min(1, S.scan)) * 100 : 0).toFixed(1) + '% 0)'); }
@@ -514,7 +491,7 @@ export function demarrerOuverture(P: any, T: any, R: any): () => void {
       put(a, 'opacity', vi.toFixed(3));
       put(a, 'visibility', vi < .02 ? 'hidden' : 'visible');
       var inert = vi < .35; if (a.inert !== inert) a.inert = inert;
-      var uu = clamp(ui);
+      if (i === idx) S.vi = vi;
       if (vi > .01) {
         var tt = AR[i].txt, rr = AR[i].rel;
         put(tt, 'transform', 'translateY(' + ((1 - sm(.03, .11, ui)) * 18).toFixed(1) + 'px)');
@@ -523,11 +500,7 @@ export function demarrerOuverture(P: any, T: any, R: any): () => void {
         put(rr, 'opacity', (ro * rd).toFixed(3)); put(rr, 'transform', 'translateY(' + ((1 - ro) * 14).toFixed(1) + 'px)');
         var nm = AR[i].num;
         put(nm, '--fill', seg(.08, .5, ui).toFixed(3)); put(nm, '--rd', rd.toFixed(3));
-        var fl = AR[i].fl;
-        if (fl) {
-          for (var q = 0; q < 3; q++) put(AR[i].nodes[q], '--l', S.n[q].toFixed(3));
-          put(fl, '--fo', (1 - sm(.66, .86, rp)).toFixed(3));
-        }
+        if (AR[i].fig) put(AR[i].fig, '--fo', (1 - sm(.66, .86, rp)).toFixed(3));
       }
     }
 
@@ -556,6 +529,7 @@ export function demarrerOuverture(P: any, T: any, R: any): () => void {
     var th = flood >= .94 ? 'papier' : 'sombre';
     if (plaf.getAttribute('data-theme') !== th) plaf.setAttribute('data-theme', th);
     S.rp = rp; S.pp = pp;
+    joue();
     api.rp = rp;
 
     S.stand = 1;
@@ -609,7 +583,7 @@ export function demarrerOuverture(P: any, T: any, R: any): () => void {
     gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, a);
     gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, b);
     var r = S.rect, asp = r[2] / Math.max(1, r[3]);
-    var crop = asp >= 1.6 ? [1, 1.6 / asp] : [asp / 1.6, 1];
+    var crop = /^outil/.test(E.cur) ? [1, 1] : asp >= 1.6 ? [1, 1.6 / asp] : [asp / 1.6, 1];   /* l'interface d'un outil a déjà les proportions de l'écran */
     var veilleF = S.idx < 0 ? 1 : 0;
     var lit = jumping ? 0 : E.lit;
     var br = jumping ? .03 : S.idx < 0 ? lerp(.76, 1, E.lit) : lerp(.1, 1, E.lit);
@@ -620,11 +594,9 @@ export function demarrerOuverture(P: any, T: any, R: any): () => void {
     gl.uniform1f(U.uT, now / 1000); gl.uniform1f(U.uMix, E.mix); gl.uniform1f(U.uLit, lit); gl.uniform1f(U.uDpr, DPR);
     gl.uniform1f(U.uBloom, E.bloom); gl.uniform1f(U.uBoot, E.boot); gl.uniform1f(U.uBr, br);
     gl.uniform1f(U.uTint, E.tint * lit); gl.uniform1f(U.uSpill, S.spill); gl.uniform1f(U.uFade, S.fade);
-    gl.uniform1f(U.uSch, E.sch); gl.uniform1f(U.uVert, vert ? 1 : 0);
     gl.uniform1f(U.uEp, S.ep); gl.uniform1f(U.uScan, S.scan); gl.uniform1f(U.uMat, matA); gl.uniform1f(U.uPix, pix);
     gl.uniform1f(U.uVeille, veilleF);
     gl.uniform3f(U.uCol, E.col[0] / 255, E.col[1] / 255, E.col[2] / 255);
-    gl.uniform3f(U.uN, S.n[0], S.n[1], S.n[2]);
     var ep = EDGEP[E.cur] || EDGEP.notifai;
     if (phone && E.cur === 'phoenix') ep = [2.3, .25, .47];
     gl.uniform3f(U.uEdgeP, ep[0], ep[1], ep[2]);
