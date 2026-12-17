@@ -35,7 +35,7 @@ export const kinds = ['project', 'contact', 'invoice', 'expense'] as const;
 export type Kind = typeof kinds[number];
 export const fields: Record<Kind, string[]> = {
   project: ['name', 'category', 'status', 'priority', 'next', 'url', 'notes', 'figures', 'achievements', 'workedDays'],
-  contact: ['name', 'company', 'email', 'phone', 'status', 'next', 'notes', 'legalName', 'registeredAddress', 'billingAddress', 'billingEmail', 'billingWarning', 'siren', 'siret', 'vatNumber', 'role', 'iban', 'invoiceSequence', 'invoiceLastNumber', 'driveFolder'],
+  contact: ['name', 'company', 'email', 'phone', 'status', 'next', 'notes', 'legalName', 'registeredAddress', 'billingAddress', 'billingEmail', 'billingWarning', 'siren', 'siret', 'vatNumber', 'role', 'iban', 'invoiceSequence', 'invoiceLastNumber', 'driveFolder', 'urssafActivity', 'activityStart', 'acre', 'incomeTaxOption'],
   invoice: ['name', 'invoiceNumber', 'issueDate', 'issuedAt', 'dueDate', 'serviceDate', 'billingMode', 'language', 'declared', 'historical', 'numberConflict', 'clientId', 'client', 'clientAddress', 'clientAddressSource', 'clientEmail', 'clientWarning', 'clientSiren', 'clientSiret', 'clientVatNumber', 'projectId', 'items', 'amountBeforeTax', 'vat', 'amount', 'date', 'status', 'paidAt', 'paymentUnconfirmed', 'unsent', 'sentAt', 'sendHistory', 'issuedDigest', 'sourceName', 'sourceSha256', 'sourcePdf', 'pdfFileId', 'pdfSha256', 'pdfDigest', 'taxRegime', 'discountTerms', 'latePenalty', 'recoveryTerms', 'purchaseOrder', 'seller', 'sellerAddress', 'siren', 'sellerSiret', 'iban', 'replacesInvoiceId', 'replacesInvoiceNumber', 'replacesInvoiceDate', 'replacesInvoiceDueDate', 'paymentTerms', 'notes'],
   expense: ['name', 'category', 'amount', 'date', 'status', 'notes'],
 };
@@ -67,6 +67,10 @@ export function clean(kind: Kind, value: unknown): Record<string, string> | null
       if (!/^\d{1,6}(?:[.,]\d{1,2})?$/.test(result.workedDays)) return null;
       result.workedDays = result.workedDays.replace(',', '.');
     }
+  }
+  if (kind === 'contact') {
+    if (!['', 'bic', 'bnc'].includes(result.urssafActivity) || !['', 'yes'].includes(result.acre) || !['', 'yes'].includes(result.incomeTaxOption)) return null;
+    if (result.activityStart && !validInvoiceDate(result.activityStart)) return null;
   }
   if (kind === 'invoice' && result.language && !['fr','en'].includes(result.language)) return null;
   if (kind === 'invoice' && result.billingMode && !['services','daily'].includes(result.billingMode)) return null;

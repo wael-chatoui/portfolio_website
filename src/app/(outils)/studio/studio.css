@@ -421,3 +421,17 @@
 .studio-shell .studio-list-main:disabled { opacity:1; cursor:progress; }
 @media(max-width:650px) { .studio-toasts { left:50%; bottom:16px; } }
 @media print { .studio-toasts { display:none; } }
+
+/* URSSAF estimate */
+.studio-urssaf { margin-top:16px; padding-top:14px; border-top:1px solid var(--s-line); display:grid; gap:4px; }
+.studio-urssaf > span { color:var(--s-muted); font-size:12px; }
+.studio-urssaf > strong { font-family:var(--font-syne),sans-serif; font-size:22px; font-variant-numeric:tabular-nums; }
+.studio-urssaf > small { color:var(--s-muted); font-size:12px; line-height:1.5; }
+.studio-urssaf > .studio-revenue-warning { color:#e7c98f; }
+.studio-urssaf-settings { margin-top:8px; }
+.studio-urssaf-settings summary { width:fit-content; padding:6px 0; cursor:pointer; color:#d2e1c4; font-size:12px; font-weight:600; }
+.studio-urssaf-settings form { max-width:640px; padding-top:10px; }
+.studio-urssaf-check { display:flex; align-items:flex-start; gap:10px; padding:10px 0 0; color:#d7d9d6; font-size:13px; line-height:1.4; cursor:pointer; }
+.studio-urssaf-check input { flex:none; width:18px; height:18px; margin:0; accent-color:#c9d9b4; }
+.studio-urssaf-settings form > button { margin-top:14px; }
+@media(max-width:650px) { .studio-urssaf-settings .studio-form-grid { grid-template-columns:1fr; } }

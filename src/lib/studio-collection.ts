@@ -84,23 +84,29 @@ export function periodBounds(period: RevenuePeriod, today: string): { from: stri
 }
 
 /**
- * Revenue to declare: real invoices paid within the period, dated by the payment day.
- * Paid invoices recorded before payment dates existed fall back to their invoice date and are counted apart.
+ * Real invoices paid between two ISO days, dated by the payment day.
+ * Paid invoices recorded before payment dates existed fall back to their invoice date and are marked undated.
  */
-export function declarableRevenue(records: CollectionRecord[], period: RevenuePeriod, today: string) {
-  const { from, to } = periodBounds(period, today);
-  const result = { total: 0, count: 0, withoutPaymentDate: 0, from, to };
+export function declaredPayments(records: CollectionRecord[], from: string, to: string) {
+  const payments: { day: string; cents: number; undated: boolean }[] = [];
   const superseded = supersededInvoiceIds(records);
   for (const { id, kind, data } of records) {
     if (id && superseded.has(id)) continue;
     if (kind !== 'invoice' || !data.issuedAt || data.declared !== 'yes' || !invoicePaid(data)) continue;
-    const day = isoDate.test(data.paidAt || '') ? data.paidAt : data.issueDate || data.date || '';
+    const undated = !isoDate.test(data.paidAt || '');
+    const day = undated ? data.issueDate || data.date || '' : data.paidAt;
     const cents = invoiceCents(data.amount);
     if (!isoDate.test(day) || day < from || day > to || cents === null) continue;
-    result.total += cents; result.count += 1;
-    if (!isoDate.test(data.paidAt || '')) result.withoutPaymentDate += 1;
+    payments.push({ day, cents, undated });
   }
-  return result;
+  return payments;
+}
+
+/** Revenue to declare for a period; payments without their own date are counted apart. */
+export function declarableRevenue(records: CollectionRecord[], period: RevenuePeriod, today: string) {
+  const { from, to } = periodBounds(period, today);
+  const payments = declaredPayments(records, from, to);
+  return { total: payments.reduce((sum, payment) => sum + payment.cents, 0), count: payments.length, withoutPaymentDate: payments.filter(payment => payment.undated).length, from, to };
 }
 
 /**
