@@ -70,7 +70,8 @@ ol,ul{padding:0;list-style:none}
 .t-titre{font-weight:800;line-height:.92;letter-spacing:-.004em;font-size:clamp(38px,6.6vw,96px)}
 .t-nom{font-weight:800;line-height:.95;letter-spacing:-.005em;font-size:clamp(40px,5.8vw,84px)}
 .t-chiffre{font-weight:900;line-height:.8;font-size:clamp(120px,22vw,320px);color:transparent;-webkit-text-stroke:2px rgb(var(--c,255,91,31));
-  background:linear-gradient(0deg,rgb(var(--c,255,91,31)) calc(var(--fill,0)*100%),transparent 0) 0 0/100% 100% no-repeat;-webkit-background-clip:text;background-clip:text}
+  background:linear-gradient(0deg,rgb(var(--c,255,91,31)) calc(var(--fill,0)*100%),transparent 0) 0 0/100% 100% no-repeat;-webkit-background-clip:text;background-clip:text;
+  padding-top:.06em;margin-top:-.06em} /* les lettres dépassent leur ligne : sans cette marge, le haut du chiffre reste vide à --fill 1 */
 .etiquette{font:500 11px/1.5 var(--mono);letter-spacing:.14em;text-transform:uppercase}
 .texte{font:400 clamp(16px,1.25vw,19px)/1.55 var(--sans)}
 .texte-fin{font:400 15px/1.55 var(--sans)}
@@ -193,7 +194,7 @@ ol,ul{padding:0;list-style:none}
 /* ---------- à plat : besoins ---------- */
 .sc-needs{padding:0 var(--pad);max-width:1800px;margin:0 auto}
 .sc-b{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:20px clamp(24px,4vw,64px);align-items:start;padding:clamp(36px,5vw,72px) 0;border-top:1px solid rgba(238,240,238,.16);--lit-rgb:var(--c)}
-.sc-b-num{position:relative;grid-column:1;grid-row:1;z-index:0;margin:0 0 -6px;font-size:clamp(90px,11vw,150px);line-height:.85;--fill:1;pointer-events:none;-webkit-text-stroke-width:2px}
+.sc-b-num{position:relative;grid-column:1;grid-row:1;z-index:0;margin-bottom:-6px;font-size:clamp(90px,11vw,150px);line-height:.85;--fill:1;pointer-events:none;-webkit-text-stroke-width:2px}
 .sc-b-txt{position:relative;z-index:1;grid-column:1;grid-row:2}
 .sc-b-fig{position:relative;z-index:1;grid-column:2;grid-row:1/4;margin:0;min-width:0;align-self:center}
 .sc-b-rel{position:relative;z-index:1;grid-column:1;grid-row:3}
@@ -586,7 +587,7 @@ html.sc-pin.sc-nogl .sc-node{border:1.5px solid rgba(var(--lit-rgb),calc(.2 + va
 
 /* ---------- iris ---------- */
 .fn-deroule{position:relative;background-color:var(--room);color:#eef0ee}
-.fn-iris{height:102vh;position:relative}
+.fn-iris{height:150vh;position:relative}
 .fn-iris-stick{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 .fn-layer{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:var(--barre-h) var(--pad) 0}
 .fn-light{color:var(--ink)}
@@ -824,7 +825,7 @@ html:not(.js) .fn-step .texte{color:#d0d4d8}
   html.sc-pin .sf-pas.on{opacity:1;transform:none;pointer-events:auto}
   html.sc-pin .sf-pas h3{font:800 min(6.2vw,11.5vh,78px)/.92 var(--disp);letter-spacing:-.004em}
   html.sc-pin .sf-pas p{margin-top:clamp(8px,1.8vh,18px);max-width:34em;font:400 clamp(15px,1.3vw,19px)/1.5 var(--sans)}
-  html.sc-pin .sf-chiffre{display:block;font:900 min(19vw,31vh,230px)/.8 var(--disp);color:transparent;-webkit-text-stroke:2px var(--signal);margin-top:-.02em;letter-spacing:.02em;font-variant-numeric:tabular-nums;
+  html.sc-pin .sf-chiffre{display:block;font:900 min(19vw,31vh,230px)/.8 var(--disp);color:transparent;-webkit-text-stroke:2px var(--signal);padding-top:.06em;margin-top:-.08em;letter-spacing:.02em;font-variant-numeric:tabular-nums;
     background:linear-gradient(0deg,var(--signal) calc(var(--fill,0)*100%),transparent 0) 0 0/100% 100% no-repeat;-webkit-background-clip:text;background-clip:text}
   html.sc-pin .sf-scene{flex:1;min-height:0;margin:0 calc(var(--pad)*-1)}
   html.sc-pin .sf-rail{display:block;position:absolute;left:var(--pad);right:var(--pad);top:6px;height:1px;background:linear-gradient(90deg,transparent,rgba(238,240,238,.22) 8%,rgba(238,240,238,.22) 92%,transparent);opacity:var(--e,0)}

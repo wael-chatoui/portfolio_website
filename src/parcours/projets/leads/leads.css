@@ -88,7 +88,7 @@ html.pj-pin .lg-s2-txt{position:absolute;left:var(--pad);top:calc(var(--barre-h)
 html.pj-pin .lg-s2 .pj-calque::before{content:"";position:absolute;z-index:0;left:0;top:0;bottom:0;width:60%;pointer-events:none;background:linear-gradient(90deg,rgba(5,9,18,.86),rgba(5,9,18,.5) 66%,rgba(5,9,18,0))}
 .lg-titre2{margin:12px 0 0;font:800 min(5.4vw,9vh)/.94 var(--disp);text-transform:uppercase;letter-spacing:-.003em;color:#fff}
 .lg-s2 .lg-lede{max-width:34ch;color:#d6dff4}
-.lg-num{margin:0;font-family:var(--disp);font-weight:900;line-height:.8;text-transform:uppercase;color:transparent;-webkit-text-stroke:2px rgb(var(--c));
+.lg-num{font-family:var(--disp);font-weight:900;line-height:.8;text-transform:uppercase;color:transparent;-webkit-text-stroke:2px rgb(var(--c));
   background:linear-gradient(0deg,rgb(var(--c)) calc(var(--fill,0)*100%),transparent 0) 0 0/100% 100% no-repeat;-webkit-background-clip:text;background-clip:text;pointer-events:none}
 .lg-num2{position:absolute;z-index:1;left:var(--pad);bottom:.01em;font-size:min(20vw,33vh);opacity:var(--no,1)}
 html:not(.pj-pin) .lg-num2{display:none}
@@ -112,7 +112,7 @@ html.pj-pin .lg-feuilles-l{position:absolute;right:0;bottom:0;white-space:nowrap
 
 /* ---------- scène 3 : l'outil fonctionne ---------- */
 .lg-s3-tete{position:absolute;z-index:3;left:var(--pad);top:calc(var(--barre-h) + 18px);display:flex;align-items:flex-end;gap:18px}
-.lg-num3{position:relative;font-size:min(14vw,20vh);margin:0}
+.lg-num3{position:relative;font-size:min(14vw,20vh)}
 .lg-h3{margin:0 0 .6em;font-weight:400}
 .lg-legs{position:absolute;z-index:3;left:var(--pad);top:calc(var(--barre-h) + min(14vw,20vh)*.8 + 46px);width:min(360px,32vw);display:grid}
 .lg-leg{grid-area:1/1;opacity:var(--lo,0);transform:translateY(var(--ly,14px));pointer-events:none}

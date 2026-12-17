@@ -1,19 +1,21 @@
 // @ts-nocheck -- imperative DOM code in the style of the other effect modules of the home
 /* FREIN : un geste de défilement trop fort ne saute plus les phrases.
-   Zone : tout ce qui est épinglé en haut de l'accueil, de l'arrivée à la fin du savoir-faire. Plus bas, le défilement du navigateur est intact.
+   Zone : tout ce qui est épinglé en haut de l'accueil, de l'arrivée à la fin du savoir-faire. Plus bas, la vitesse est libre.
    Étapes : les positions où une phrase ou un besoin est entier (relais.etapes : des fonctions qui rendent des px depuis le haut de la page).
-     molette, pavé tactile   le geste est repris ici. En descendant, la vitesse ne dépasse pas PLAFOND. Un geste plus fort que ce plafond se pose sur
-                             l'étape suivante, même s'il est très bref, et il en faut un nouveau pour repartir. Un geste plus doux passe tel quel.
-                             En remontant, aucune limite.
+     molette, pavé tactile   le geste est repris ici, et la règle est la même dans les deux sens. La vitesse ne dépasse pas PLAFOND. Un geste plus fort
+                             que ce plafond se pose sur l'étape suivante, même s'il est très bref, et il en faut un nouveau pour repartir. Un geste plus
+                             doux passe tel quel.
                              Le savoir-faire n'a pas d'étapes : ses cinq outils se suivent de près, la vitesse y est seulement plus basse (OUTILS),
                              et le geste qui en sort se pose sur le haut de la section suivante.
+                             Sous la zone, un geste qui descend est laissé au navigateur. Un geste qui remonte est repris dès son départ, sans limite de
+                             vitesse : le navigateur ne rend plus la main en cours de geste, et un grand élan traverserait la zone. Il se pose à son entrée.
      doigt                   le navigateur s'en charge (html.sc-crans et .sc-cran, arrivee.css) : un balayage s'arrête à l'étape suivante, dans les
                              deux sens. La zone s'arrête au début du savoir-faire.
      clavier                 Page suivante et Espace vont d'une étape à l'autre.
    Barre de défilement, liens et autres touches : jamais limités.
    demarrerFrein(P, relais) renvoie stop(). ?plafond=1.5 essaie une autre vitesse, ?plafond=0 retire la limite. window.__frein.etat() : réglages. */
 
-/** Vitesse maximale en descendant, en hauteurs d'écran par seconde ; part de cette vitesse dans le savoir-faire. */
+/** Vitesse maximale, en hauteurs d'écran par seconde ; part de cette vitesse dans le savoir-faire. */
 const PLAFOND = 1.3, OUTILS = .7;
 /* temps minimal d'une étape à l'écran quand on la traverse en forçant, silence qui sépare deux gestes (ms) ; lissage (s) */
 const POSE = 450, SILENCE = 180, LISSAGE = .1;
@@ -28,17 +30,18 @@ export function demarrerFrein(P: any, relais: any): () => void {
   function on(cible, ev, fn, opts) { cible.addEventListener(ev, fn, opts); stops.push(function () { cible.removeEventListener(ev, fn, opts); }); }
   var essai = /[?&]plafond=([\d.]+)/.exec(location.search), plafond = essai ? Math.min(20, +essai[1] || 0) : PLAFOND;
   var large = matchMedia('(min-width:761px)');   /* en dessous, le savoir-faire est une liste : la zone s'arrête à son titre */
-  var H = 1, etapes = [], outils = 0, fin = 0, suite = 0, bord = 0;   /* hauteur d'écran, étapes, début du savoir-faire, fin de la zone, début de la section d'après, dernier départ d'un geste repris */
+  var H = 1, etapes = [], outils = 0, fin = 0, bout = 0, bord = 0;   /* hauteur d'écran, étapes, début du savoir-faire, sa fin, entrée de la zone par le bas, dernier départ d'un geste repris en descendant */
 
   function mesure() {
     var r = sf.getBoundingClientRect();
     H = pin.clientHeight; etapes = [];
     relais.etapes.forEach(function (f) { etapes = etapes.concat(f()); });
     etapes.sort(function (a, b) { return a - b; });
-    outils = r.top + window.pageYOffset; suite = sf.nextElementSibling.getBoundingClientRect().top + window.pageYOffset;
+    outils = r.top + window.pageYOffset;
     if (!large.matches) outils = Math.min(outils, titre.getBoundingClientRect().top + window.pageYOffset - P.barre.offsetHeight - 20);   /* son étiquette reste visible sous la barre */
     fin = outils + (large.matches ? Math.max(0, r.height - window.innerHeight) : 0);
-    bord = large.matches ? Math.max(fin, suite - .1 * H) : fin;   /* tant que la section d'après n'est pas arrivée en haut, un geste fort s'y arrête */
+    bout = large.matches ? sf.nextElementSibling.getBoundingClientRect().top + window.pageYOffset : fin;   /* le haut de la section d'après ; quand le savoir-faire est une liste, son titre */
+    bord = large.matches ? Math.max(fin, bout - .1 * H) : fin;   /* tant que la section d'après n'est pas arrivée en haut, un geste fort s'y arrête */
   }
 
   /* ---------------------------------------------------------------- clavier : une pression, une étape */
@@ -56,7 +59,7 @@ export function demarrerFrein(P: any, relais: any): () => void {
 
   mesure();
   if (plafond) { if (matchMedia('(pointer: coarse)').matches) doigt(); else molette(); }
-  var api = window.__frein = { etat: function () { mesure(); return { H: H, etapes: etapes, fin: fin, plafond: plafond, crans: root.classList.contains('sc-crans') }; } };
+  var api = window.__frein = { etat: function () { mesure(); return { H: H, etapes: etapes, fin: fin, bout: bout, plafond: plafond, crans: root.classList.contains('sc-crans') }; } };
   return function () {
     stops.forEach(function (f) { f(); }); stops = [];
     if (window.__frein === api) delete window.__frein;
@@ -66,24 +69,24 @@ export function demarrerFrein(P: any, relais: any): () => void {
   function molette() {
     var y = 0, lu = 0, reste = 0, recu = 0, allure = 0;   /* position voulue, position relue, distance demandée pas encore parcourue, distance reçue depuis la dernière image, vitesse de la page */
     var raf = 0, avant = 0, attente = 0;                  /* image demandée, heure de la dernière, premier événement reçu depuis elle */
-    var dernier = -1e9, qui = 0, coupure = 0;             /* dernier événement ; le geste est au navigateur (0), à nous (1), coupé (2) depuis coupure */
-    var v = 0, cime = 0, creux = -1;                      /* vitesse demandée, son sommet, son creux (-1 : pas encore retombée) */
+    var dernier = -1e9, qui = 0, coupure = 0;             /* dernier événement ; le geste est au navigateur (0), à nous (1), coupé (2) ; heure de la dernière coupure */
+    var sens = 1, v = 0, cime = 0, creux = -1;            /* le geste descend (1) ou remonte (-1) ; vitesse demandée, son sommet, son creux (-1 : pas encore retombée) */
     var fort = false, neuf = false, seuil = 0;            /* geste plus fort que le plafond ; un autre geste a suivi ; on vise la première étape après seuil */
-    var pose = 0, vPose = 0, arme = false;                /* arrivée sur l'étape (0 : en chemin), vitesse demandée à ce moment ; écouteur en place */
+    var pose = 0, vPose = 0;                              /* arrivée sur l'étape (0 : en chemin), vitesse demandée à ce moment */
 
-    function depart() { fort = neuf = false; pose = 0; seuil = window.pageYOffset + .1 * H; }   /* une phrase déjà presque entière est lue : on va à la suivante */
+    function depart() { fort = neuf = false; pose = 0; seuil = window.pageYOffset + sens * .1 * H; }   /* une phrase déjà presque entière est lue : on va à la suivante */
 
     function roue(e) {
       var d = e.deltaY, now = performance.now();   /* deltaY lu avant deltaMode : Firefox le donne alors en px */
       if (e.deltaMode) d *= e.deltaMode === 1 ? 18 : window.innerHeight;
       if (!d || Math.abs(e.deltaX) > Math.abs(d) || e.ctrlKey || e.shiftKey || e.defaultPrevented || root.classList.contains('arr-porte')) return;
       var repos = now - dernier > SILENCE; dernier = now;
-      if (repos) {
-        mesure(); qui = window.pageYOffset < bord - 2 ? 1 : 0;   /* un geste commencé plus bas reste au navigateur */
+      if (repos || (!qui && d < 0 && e.cancelable && now - coupure > 2000)) {
+        mesure(); qui = d < 0 || window.pageYOffset < bord - 2 ? 1 : 0;   /* sous la zone, un geste qui descend reste au navigateur */
         cime = 0; creux = -1;
         if (fort && (raf || (pose && now - pose < POSE))) neuf = true; else depart();   /* le précédent n'a pas fini sur son étape : celui-ci compte pour la suivante */
       }
-      if (raf && attente && now - attente > 400) { cancelAnimationFrame(raf); raf = 0; reste = recu = 0; qui = 0; }   /* la page ne dessine plus : le navigateur reprend la main */
+      if (raf && attente && now - attente > 400) { cancelAnimationFrame(raf); raf = 0; reste = recu = 0; qui = 0; coupure = now; }   /* la page ne dessine plus : le navigateur reprend la main */
       if (!e.cancelable) qui = 0;
       if (!qui) return;
       e.preventDefault();
@@ -94,34 +97,35 @@ export function demarrerFrein(P: any, relais: any): () => void {
 
     function image(now) {
       raf = attente = 0;
-      var dt = Math.min(.05, Math.max(.008, (now - avant) / 1000)), d = recu, libre = 1e9, pas, max;
+      var dt = Math.min(.05, Math.max(.008, (now - avant) / 1000)), d = recu * sens, zone = y < bout + 1, libre = 1e9, pas, max;
       avant = now; recu = 0;
       if (Math.abs(window.pageYOffset - lu) > 2) { coupe(); return; }   /* autre chose a déplacé la page */
-      v += (Math.max(0, d) / dt - v) * (1 - Math.exp(-dt / .06));
+      if (d < 0) { sens = -sens; d = -d; reste = v = allure = cime = 0; creux = -1; depart(); }   /* demi-tour : c'est un nouveau geste */
+      v += (d / dt - v) * (1 - Math.exp(-dt / .06));
       /* la vitesse retombe, puis remonte : c'est un nouveau geste, même si l'élan du précédent dure encore */
       if (creux < 0) { cime = Math.max(cime, v); if (v < .6 * cime) creux = v; }
       else if (v > creux * 1.6 + .45 * H) { neuf = true; cime = v; creux = -1; }
       else creux = Math.min(creux, v);
-      if (d * reste < 0) reste = 0;
-      reste = Math.min(reste + d, (y < outils ? AVANCE : AVANCE_OUTILS) * H);
-      if (reste < 0) depart(); else if (reste > Math.max(120, .15 * H) + 50) fort = true;
+      reste += d;
+      if (zone) reste = Math.min(reste, (y < outils ? AVANCE : AVANCE_OUTILS) * H);
+      if (reste > Math.max(120, .15 * H) + 50) fort = true;
       if (fort) { libre = jusquEtape(now); if (libre < 1.5 && !neuf) reste = Math.min(reste, libre); }   /* posé : la fin du même geste ne compte plus */
       pas = Math.min(reste, libre);
-      if (Math.abs(pas) > .4) pas *= 1 - Math.exp(-dt / LISSAGE);
-      if (pas > 0) {
+      if (pas > .4) pas *= 1 - Math.exp(-dt / LISSAGE);
+      if (zone) {
         max = plafond * H * (y > outils ? Math.min(1, OUTILS + Math.max(0, y - fin) / H) : 1);
         if (fort) max = Math.min(max, allure + plafond * H * dt / .1);              /* départ en douceur : pleine vitesse en 0,1 s */
         pas = Math.min(pas, max * dt);
       }
       allure = pas / dt;
-      reste -= pas; y = P.clamp(y + pas, 0, root.scrollHeight - window.innerHeight);
+      reste -= pas; y = P.clamp(y + sens * pas, 0, root.scrollHeight - window.innerHeight);
       window.scrollTo(0, y); lu = window.pageYOffset;
-      if (Math.abs(reste) > 0 || now - dernier < SILENCE) raf = requestAnimationFrame(image);
+      if (reste > 0 || now - dernier < SILENCE) raf = requestAnimationFrame(image);
     }
 
     /* distance permise à un geste fort : jusqu'à l'étape suivante ; on en repart après POSE, pour un nouveau geste ou si la poussée ne faiblit pas */
     function jusquEtape(now) {
-      var a = etapes.concat(suite).filter(function (e) { return e > seuil && e > y - 1; })[0], d = a - y;
+      var l = etapes.concat(bout).filter(function (e) { return (e - seuil) * sens > 0 && (e - y) * sens > -1; }), a = sens > 0 ? l[0] : l.pop(), d = (a - y) * sens;
       if (a === undefined) return 1e9;
       if (d < .03 * H && !pose) { pose = now; vPose = v; }
       if (d < 1.5 && now - pose > POSE && (neuf || (v > .4 * H && v > .75 * vPose))) { seuil = a; pose = 0; neuf = false; return jusquEtape(now); }
@@ -132,15 +136,8 @@ export function demarrerFrein(P: any, relais: any): () => void {
     function coupe() { if (!raf && qui !== 1) return; cancelAnimationFrame(raf); raf = 0; reste = recu = 0; depart(); qui = 2; coupure = performance.now(); }
     ['pointerdown', 'click', 'keydown'].forEach(function (ev) { on(window, ev, coupe, true); });
 
-    /* l'écouteur bloquant n'existe que dans la zone : ailleurs, le navigateur défile seul */
-    function surveille() {
-      var oui = raf || sf.getBoundingClientRect().bottom > -.5 * window.innerHeight;
-      if (!!oui === arme) return;
-      arme = !!oui;
-      if (arme) window.addEventListener('wheel', roue, { passive: false }); else window.removeEventListener('wheel', roue, { passive: false });
-    }
-    surveille();
-    stops.push(P.on(surveille), function () { window.removeEventListener('wheel', roue, { passive: false }); cancelAnimationFrame(raf); });
+    on(window, 'wheel', roue, { passive: false });
+    stops.push(function () { cancelAnimationFrame(raf); });
   }
 
   /* ---------------------------------------------------------------- doigt : des crans que le navigateur ne peut pas sauter */
