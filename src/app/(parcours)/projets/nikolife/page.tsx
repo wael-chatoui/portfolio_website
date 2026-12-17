@@ -10,12 +10,12 @@ import Livre from '@/parcours/projets/nikolife/scenes/livre';
 import Suite from '@/parcours/projets/nikolife/scenes/suite';
 
 export const generateMetadata = () => metadonneesProjet('nikolife');
-export const viewport = viewportProjet('#070b14');
+export const viewport = viewportProjet('#16233f');
 
 export default function Nikolife() {
   return (
     <PageProjet slug="nikolife" besoin={3} Effets={Effets} attendre="nk-ecran">
-      {/* World: scenes 1 to 3 share one garage (canvas and cards pinned behind the texts). */}
+      {/* World: scenes 1 to 3 share one garage (cars and cards pinned behind the texts). */}
       <div className="nk-monde" id="nk-monde">
         <Fixe />
         <Ouverture />

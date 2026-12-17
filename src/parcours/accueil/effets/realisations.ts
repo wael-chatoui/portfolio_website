@@ -1,8 +1,6 @@
 // @ts-nocheck -- near-verbatim port of the "30-REGISTRE" block of refonte/parcours/main.js (imperative DOM code, kept as is)
-/* REGISTRE : lignes-liens vers les présentations, ancres #project-<id>, apparition au défilement, remplissage du compteur.
+/* RÉALISATIONS : lignes-liens vers les présentations, ancres #project-<id>, apparition au défilement.
    demarrerRealisations(P) renvoie stop(). */
-
-/* 30-REGISTRE : lignes-liens vers les présentations, ancres #project-<id>, apparition au défilement, remplissage du « 08 » */
 export function demarrerRealisations(P: any): () => void {
   var sec = document.getElementById('realisations');
   if (!sec) return function () {};
@@ -37,7 +35,6 @@ export function demarrerRealisations(P: any): () => void {
   if (/^#project-/.test(location.hash) && !(window.TRANSITION && window.TRANSITION.restaure)) fromHash();
 
   /* apparition : filet qui se trace puis glissement, délais échelonnés */
-  var head = sec.querySelector('.rg-head');
   if (!reduced && !(window.TRANSITION && (window.TRANSITION.retour || window.TRANSITION.restaure)) && 'IntersectionObserver' in window && list) {
     io = new IntersectionObserver(function(es){
       es.forEach(function(e){
@@ -47,20 +44,7 @@ export function demarrerRealisations(P: any): () => void {
       });
     }, { rootMargin: '0px 0px 18% 0px', threshold: 0 });
     rows.forEach(function(r, i){ r.style.setProperty('--rd', ((i % 3) * 0.08).toFixed(2) + 's'); io.observe(r); });
-    if (head) { head.classList.add('armed'); io.observe(head); }
     list.classList.add('armed');
-  }
-
-  /* gros « 08 » en contour qui se remplit à mesure que la tête de planche monte */
-  var gros = sec.querySelector('#rg-gros');
-  if (gros) {
-    if (reduced) gros.style.setProperty('--fill', '1');
-    else if (P.on) stops.push(P.on(function(s){
-      var r = gros.getBoundingClientRect();
-      if (r.bottom < -50 || r.top > s.vh + 50) return;
-      var f = P.clamp((s.vh * 0.95 - r.top) / (s.vh * 0.55));
-      gros.style.setProperty('--fill', f.toFixed(3));
-    }));
   }
   return stop;
 }

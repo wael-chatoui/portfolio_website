@@ -8,7 +8,7 @@
    ========================================================================== */
 
 var DUREE = 3100;   /* ms : un peu plus que la plus longue des deux actions (ecrans.css) */
-var PIECES = '.ec-suivi,.ec-fiche,.ec-statut .apres,.ec-fen,.ec-barre,.ec-barre i,.ec-ban,.ec-logo,.ec-gris i,.ec-ext,.ec-btn,.ec-tete,.ec-ligne,.lueur,.coeur';
+var PIECES = '.ec-suivi,.ec-fiche,.ec-statut .apres,.ec-fen,.ec-barre,.ec-barre i,.ec-ban,.ec-logo,.ec-gris i,.ec-ext,.ec-btn,.ec-tete,.ec-ligne,.rayon,.coeur';
 
 /** change() est appelé quand formes() ne correspond plus à ce qui est affiché. */
 export function ecranOutil(ec: any, change: () => void) {
@@ -47,10 +47,8 @@ export function ecranOutil(ec: any, change: () => void) {
         var X = (b.left - R.left) * k, Y = (b.top - R.top) * k, l = b.width * k, H = b.height * k;
         x.beginPath();
         if (n.tagName === 'circle') {
-          var cx = X + l / 2, cy = Y + H / 2, d = x.createRadialGradient(cx, cy, 0, cx, cy, l / 2);
-          d.addColorStop(0, 'rgba(255,128,178,.55)'); d.addColorStop(1, 'rgba(255,128,178,0)');
-          x.arc(cx, cy, l / 2, 0, 7);
-          x.fillStyle = n.matches('.lueur') ? d : s.fill;
+          x.arc(X + l / 2, Y + H / 2, l / 2, 0, 7);
+          x.fillStyle = s.fill;
         } else {
           var rayon = Math.min(parseFloat(s.borderTopLeftRadius) * k || 0, l / 2, H / 2);
           if (rayon && x.roundRect) x.roundRect(X, Y, l, H, rayon); else x.rect(X, Y, l, H);

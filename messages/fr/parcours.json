@@ -22,13 +22,15 @@
   "cta": "Réserver",
   "ctaSuite": "un appel",
   "nouvelOnglet": "(nouvel onglet)",
+  "appel": "30 minutes en visio, sans engagement.",
+  "projetSuivant": "Projet suivant",
   "retour": "Réalisations",
   "scenes": {
     "repere": "Les cinq scènes de la présentation",
     "ouverture": "Ouverture",
     "besoin": "Le besoin",
-    "outil": "L’outil fonctionne",
-    "livre": "Ce qui a été livré",
+    "outil": "L’outil",
+    "livre": "Le résultat",
     "suite": "La suite"
   },
   "langue": {

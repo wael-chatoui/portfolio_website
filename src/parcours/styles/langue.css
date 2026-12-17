@@ -1,10 +1,10 @@
 /* Sélecteur de langue FR / EN dans la barre fixe (.barre). Même langage que .barre-liens :
-   mono, petites capitales espacées, soulignement qui se trace au survol. Suit le thème de la barre (--b-fg). */
+   police du site, soulignement qui se trace au survol. Suit le thème de la barre (--b-fg). */
 .barre-langue{display:inline-flex;align-items:center;flex:none}
 .barre-langue-i{display:inline-flex;align-items:center}
-.barre-langue-sep{font:500 11px/1 var(--mono);letter-spacing:.12em;opacity:.6}
+.barre-langue-sep{font:500 14px/1 var(--sans);opacity:.6}
 .barre-langue-b{position:relative;display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:32px;padding:0 6px;
-  background:none;border:0;border-radius:0;cursor:pointer;font:500 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:inherit;opacity:.7;transition:opacity .25s}
+  background:none;border:0;border-radius:0;cursor:pointer;font:500 14px/1 var(--sans);color:inherit;opacity:.7;transition:opacity .25s}
 .barre:where([data-theme="orange"]) .barre-langue-b{opacity:.85}
 .barre:where([data-theme="orange"]) .barre-langue-sep{opacity:.75}
 .barre-langue-b::after{content:"";position:absolute;left:6px;right:6px;bottom:11px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .3s}

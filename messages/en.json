@@ -1,10 +1,5 @@
 {
   "nav": {
-    "skip": "Skip to content",
-    "switchLocale": "Read this site in French"
-  },
-  "meta": {
-    "title": "Wael Chatoui | Freelance developer, CRM, SaaS and AI",
-    "description": "Business tools, CRM, SaaS and AI automation with Next.js, TypeScript and Python. Explore Wael Chatoui’s work and discuss a fixed-scope project."
+    "skip": "Skip to content"
   }
 }

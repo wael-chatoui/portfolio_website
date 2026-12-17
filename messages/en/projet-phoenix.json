@@ -1,203 +1,260 @@
 {
   "meta": {
-    "titre": "Phoenix Oasis: a multilingual website for a retreat centre | Wael Chatoui",
-    "description": "Phoenix Oasis: a website in French, English and Spanish for a women-only sports retreat centre in Colombia. Retreats, pre-booking, journal and blog, team dashboard."
+    "titre": "Phoenix Oasis: a website in three languages | Wael Chatoui",
+    "description": "Phoenix Oasis: the website, in three languages, of a women-only sports retreat centre in Colombia, with pre-booking and a dashboard for the team."
   },
   "ouverture": {
-    "k": "Need 03 · Multilingual websites and platforms",
-    "lede": "The website of a women-only sports retreat centre in Rivera, Colombia, in three languages.",
-    "puce": "becomephoenix.com · live",
-    "ill": "Illustration: drawn scenery",
-    "mot": "Phoenix",
-    "mot_2": "Oasis",
-    "carte_alt": "Home page of becomephoenix.com in French, with the retreat picker and the pre-booking button.",
-    "cue": "Scroll down"
+    "titre": [
+      "Phoenix",
+      "Oasis"
+    ],
+    "lede": "A website in three languages for a women-only sports retreat centre in Rivera, Colombia.",
+    "besoin": "Need 03 · Multilingual websites and platforms",
+    "enLigne": "Online: becomephoenix.com",
+    "illustration": "Illustration: drawn pavilion and hills",
+    "capture": "The home page of becomephoenix.com in French: visitors choose a retreat, an occupancy and a departure window, then pre-book their place."
   },
   "besoin": {
-    "lan": "Français",
-    "lan_2": "English",
-    "lan_3": "Español",
-    "k": "02 · The need",
-    "titre2": "A centre opening in 2028 has to welcome people now.",
+    "titre": "A centre opening in 2028 has to welcome people now.",
     "lede": "Take pre-bookings before opening, in each visitor’s own language."
   },
   "outil": {
-    "s3": "Fictional illustration: a visitor picks a retreat, switches language and sends her pre-booking, which the team receives.",
-    "k": "03 · The tool at work",
-    "ill3": "Illustration · fictional data",
-    "barrefen": "becomephoenix.com",
-    "u-logo": "Phoenix",
-    "u-logo_2": "Oasis",
-    "u-lg_fr": "FR",
-    "u-lg_en": "EN",
-    "u-lg_es": "ES",
-    "u-pop": "FR",
-    "u-pop_2": "EN",
-    "u-pop_3": "ES",
-    "u-cta_fr": "Pré-réserver",
-    "u-cta_en": "Pre-book",
-    "u-cta_es": "Prerreservar",
-    "u-h_fr": "Pré-réserver mon séjour",
-    "u-h_en": "Pre-book my retreat",
-    "u-h_es": "Prerreservar mi estancia",
-    "e1_fr": "Séjour & dates",
-    "e1_en": "Retreat & dates",
-    "e1_es": "Estancia y fechas",
-    "e2_fr": "Occupation",
-    "e2_en": "Occupancy",
-    "e2_es": "Ocupación",
-    "e3_fr": "Options",
-    "e3_en": "Options",
-    "e3_es": "Opciones",
-    "e4_fr": "Récapitulatif",
-    "e4_en": "Summary",
-    "e4_es": "Resumen",
-    "u-t_fr": "1. Choisis ton séjour",
-    "u-t_en": "1. Choose your retreat",
-    "u-t_es": "1. Elige tu estancia",
-    "u-cn_fr": "Le Déclic",
-    "u-cn_en": "Wake-Up Call",
-    "u-cn_es": "El Despertar",
-    "u-jours_fr": "7 jours",
-    "u-jours_en": "7 days",
-    "u-jours_es": "7 días",
-    "u-cn_fr_2": "Le Reboot",
-    "u-cn_en_2": "The Reboot",
-    "u-cn_es_2": "El Reinicio",
-    "u-jours_fr_2": "14 jours",
-    "u-jours_en_2": "14 days",
-    "u-jours_es_2": "14 días",
-    "u-cn_fr_3": "La Bascule",
-    "u-cn_en_3": "The Shift",
-    "u-cn_es_3": "La Transformación",
-    "u-jours_fr_3": "21 jours",
-    "u-jours_en_3": "21 days",
-    "u-jours_es_3": "21 días",
-    "u-cn_fr_4": "La Mue",
-    "u-cn_en_4": "The Molting",
-    "u-cn_es_4": "La Metamorfosis",
-    "u-jours_fr_4": "28 jours",
-    "u-jours_en_4": "28 days",
-    "u-jours_es_4": "28 días",
-    "u-t_fr_2": "2. Choisis ta date d’arrivée",
-    "u-t_en_2": "2. Choose your arrival date",
-    "u-t_es_2": "2. Elige tu fecha de llegada",
-    "on_fr": "Dates à définir ensemble",
-    "on_en": "Dates to agree together",
-    "on_es": "Fechas por acordar",
-    "u-radios_fr": "Choisir un départ indicatif",
-    "u-radios_en": "Choose a provisional departure",
-    "u-radios_es": "Elegir una salida orientativa",
-    "u-t_fr_3": "Comment veux-tu occuper ton bungalow ?",
-    "u-t_en_3": "How do you want to live in your bungalow?",
-    "u-t_es_3": "¿Cómo quieres ocupar tu bungaló?",
-    "u-cn_fr_5": "En sororité",
-    "u-cn_en_5": "In sisterhood",
-    "u-cn_es_5": "En sororidad",
-    "u-cn_fr_6": "Mon cocon",
-    "u-cn_en_6": "My cocoon",
-    "u-cn_es_6": "Mi capullo",
-    "u-cn_fr_7": "À deux",
-    "u-cn_en_7": "Together",
-    "u-cn_es_7": "De a dos",
-    "u-t_fr_4": "Ton séjour",
-    "u-t_en_4": "Your retreat",
-    "u-t_es_4": "Tu estancia",
-    "u-liste_fr": "Séjour",
-    "u-liste_en": "Retreat",
-    "u-liste_es": "Estancia",
-    "u-liste_fr_2": "Le Reboot",
-    "u-liste_en_2": "The Reboot",
-    "u-liste_es_2": "El Reinicio",
-    "u-liste_fr_3": "14 jours",
-    "u-liste_en_3": "14 days",
-    "u-liste_es_3": "14 días",
-    "u-liste_fr_4": "Occupation",
-    "u-liste_en_4": "Occupancy",
-    "u-liste_es_4": "Ocupación",
-    "u-liste_fr_5": "En sororité",
-    "u-liste_en_5": "In sisterhood",
-    "u-liste_es_5": "En sororidad",
-    "u-liste_fr_6": "Nom complet",
-    "u-liste_en_6": "Full name",
-    "u-liste_es_6": "Nombre completo",
-    "u-nom": "Inés R.",
-    "u-bouton_fr": "Confirmer ma pré-réservation",
-    "u-bouton_en": "Confirm my pre-booking",
-    "u-bouton_es": "Confirmar mi prerreserva",
-    "u-sans_fr": "Sans engagement ni paiement.",
-    "u-sans_en": "No commitment, no payment.",
-    "u-sans_es": "Sin compromiso ni pago.",
-    "u-t_fr_5": "Pré-réservation enregistrée !",
-    "u-t_en_5": "Pre-booking saved!",
-    "u-t_es_5": "¡Prerreserva registrada!",
-    "u-codep": "PHX-2026-4M7QT2",
-    "barrefen_2": "Administration",
-    "d-h": "Bookings",
-    "d-l": "Code",
-    "d-l_2": "Participant",
-    "d-l_3": "Retreat",
-    "d-l_4": "Status",
-    "d-c": "PHX-2026-4M7QT2",
-    "d-l_5": "Inés R.",
-    "d-l_6": "The Reboot",
-    "d-s": "Pending",
-    "d-c_2": "PHX-2026-8TQ4WD",
-    "d-l_7": "Margaux T.",
-    "d-l_8": "The Shift",
-    "d-s_2": "Confirmed",
-    "d-c_4": "PHX-2026-C9R5HK",
-    "d-l_11": "Hannah K.",
-    "d-l_12": "The Molting",
-    "d-s_4": "Pending",
-    "envoi": "PHX",
-    "leg-k": "STEP 1",
-    "leg-t": "She picks a retreat.",
-    "leg-k_2": "STEP 2",
-    "leg-t_2": "She shares a bungalow, or not.",
-    "leg-k_3": "STEP 3",
-    "leg-t_3": "The page switches language.",
-    "leg-k_4": "STEP 4",
-    "leg-t_4": "She sends a pre-booking.",
-    "leg-k_5": "STEP 5",
-    "leg-t_5": "The team receives it.",
-    "leg-k_6": "RESULT",
-    "leg-t_6": "The centre is not open yet."
+    "titre": "How a visitor pre-books.",
+    "illustration": "Illustration: redrawn screens, fictional data",
+    "legendes": [
+      "She picks a retreat.",
+      "She shares a bungalow, or not.",
+      "She reads the site in English, French or Spanish.",
+      "She sends her pre-booking, with nothing to pay.",
+      "The team gets it on their dashboard."
+    ],
+    "transcript": "Redrawn screens, fictional data. Inés R. picks The Reboot, a 14-day retreat, in a shared bungalow. The page appears in French, in Spanish, then in English again. Inés R. confirms, with no commitment and no payment, and gets the code PHX-2026-4M7QT2. On the dashboard, the team sees her pre-booking on the first line, pending.",
+    "adresse": "becomephoenix.com",
+    "marque": [
+      "Phoenix",
+      "Oasis"
+    ],
+    "nom": "Inés R.",
+    "code": "PHX-2026-4M7QT2",
+    "site": {
+      "fr": {
+        "langue": "FR",
+        "reserver": "Pré-réserver",
+        "titre": "Pré-réserver mon séjour",
+        "etapes": [
+          "Séjour & dates",
+          "Occupation",
+          "Options",
+          "Récapitulatif"
+        ],
+        "choisir": "1. Choisis ton séjour",
+        "sejours": [
+          [
+            "Le Déclic",
+            "7 jours"
+          ],
+          [
+            "Le Reboot",
+            "14 jours"
+          ],
+          [
+            "La Bascule",
+            "21 jours"
+          ],
+          [
+            "La Mue",
+            "28 jours"
+          ]
+        ],
+        "arriver": "2. Choisis ta date d’arrivée",
+        "dates": [
+          "Dates à définir ensemble",
+          "Choisir un départ indicatif"
+        ],
+        "occuper": "Comment veux-tu occuper ton bungalow ?",
+        "occupations": [
+          "En sororité",
+          "Mon cocon",
+          "À deux"
+        ],
+        "resume": "Ton séjour",
+        "lignes": [
+          "Séjour",
+          "Occupation",
+          "Nom complet"
+        ],
+        "continuer": "Continuer",
+        "confirmer": "Confirmer ma pré-réservation",
+        "sans": "Sans engagement ni paiement.",
+        "enregistree": "Pré-réservation enregistrée !"
+      },
+      "en": {
+        "langue": "EN",
+        "reserver": "Pre-book",
+        "titre": "Pre-book my retreat",
+        "etapes": [
+          "Retreat & dates",
+          "Occupancy",
+          "Options",
+          "Summary"
+        ],
+        "choisir": "1. Choose your retreat",
+        "sejours": [
+          [
+            "Wake-Up Call",
+            "7 days"
+          ],
+          [
+            "The Reboot",
+            "14 days"
+          ],
+          [
+            "The Shift",
+            "21 days"
+          ],
+          [
+            "The Molting",
+            "28 days"
+          ]
+        ],
+        "arriver": "2. Choose your arrival date",
+        "dates": [
+          "Dates to agree together",
+          "Choose a provisional departure"
+        ],
+        "occuper": "How do you want to live in your bungalow?",
+        "occupations": [
+          "In sisterhood",
+          "My cocoon",
+          "Together"
+        ],
+        "resume": "Your retreat",
+        "lignes": [
+          "Retreat",
+          "Occupancy",
+          "Full name"
+        ],
+        "continuer": "Continue",
+        "confirmer": "Confirm my pre-booking",
+        "sans": "No commitment, no payment.",
+        "enregistree": "Pre-booking saved!"
+      },
+      "es": {
+        "langue": "ES",
+        "reserver": "Prerreservar",
+        "titre": "Prerreservar mi estancia",
+        "etapes": [
+          "Estancia y fechas",
+          "Ocupación",
+          "Opciones",
+          "Resumen"
+        ],
+        "choisir": "1. Elige tu estancia",
+        "sejours": [
+          [
+            "El Despertar",
+            "7 días"
+          ],
+          [
+            "El Reinicio",
+            "14 días"
+          ],
+          [
+            "La Transformación",
+            "21 días"
+          ],
+          [
+            "La Metamorfosis",
+            "28 días"
+          ]
+        ],
+        "arriver": "2. Elige tu fecha de llegada",
+        "dates": [
+          "Fechas por acordar",
+          "Elegir una salida orientativa"
+        ],
+        "occuper": "¿Cómo quieres ocupar tu bungaló?",
+        "occupations": [
+          "En sororidad",
+          "Mi capullo",
+          "De a dos"
+        ],
+        "resume": "Tu estancia",
+        "lignes": [
+          "Estancia",
+          "Ocupación",
+          "Nombre completo"
+        ],
+        "continuer": "Continuar",
+        "confirmer": "Confirmar mi prerreserva",
+        "sans": "Sin compromiso ni pago.",
+        "enregistree": "¡Prerreserva registrada!"
+      }
+    },
+    "bord": {
+      "adresse": "Administration",
+      "titre": "Bookings",
+      "colonnes": [
+        "Code",
+        "Participant",
+        "Retreat",
+        "Status"
+      ],
+      "lignes": [
+        {
+          "code": "PHX-2026-4M7QT2",
+          "nom": "Inés R.",
+          "sejour": "The Reboot",
+          "statut": "Pending"
+        },
+        {
+          "code": "PHX-2026-8TQ4WD",
+          "nom": "Margaux T.",
+          "sejour": "The Shift",
+          "statut": "Confirmed"
+        },
+        {
+          "code": "PHX-2026-C9R5HK",
+          "nom": "Hannah K.",
+          "sejour": "The Molting",
+          "statut": "Pending"
+        }
+      ]
+    }
   },
   "livre": {
-    "coupe": "Section A-A",
-    "k4": "04 · Delivered",
-    "t4": "What was delivered.",
-    "tr-lg": "FR",
-    "tr_alt": "Home page of becomephoenix.com in French.",
-    "tr-lg_2": "EN",
-    "tr_alt_2": "The same home page in English.",
-    "tr-lg_3": "ES",
-    "tr_alt_3": "The same home page in Spanish.",
-    "legende": "Screenshots of becomephoenix.com",
-    "lt": "Site in three languages",
-    "lt_2": "Retreat pre-booking",
-    "lt_3": "Journal and blog",
-    "lt_4": "Dashboard for the team",
-    "duo-bur_alt": "Pre-booking page of becomephoenix.com: choosing the arrival date.",
-    "duo-mob_alt": "Home page of becomephoenix.com on mobile.",
-    "legende2": "Desktop and mobile"
+    "titre": "A website in three languages, with pre-booking.",
+    "langues": [
+      "Français",
+      "English",
+      "Español"
+    ],
+    "accueils": [
+      "The home page in French: “Oasis fitness aux portes de l’Amazonie colombienne”.",
+      "The same page in English: “At the gateway to the Colombian Amazon”.",
+      "The same page in Spanish: “A las puertas de la Amazonía colombiana”."
+    ],
+    "liste": [
+      "Website in French, English and Spanish",
+      "Retreat pre-booking",
+      "Journal and blog",
+      "Dashboard for the team"
+    ],
+    "reservation": "The pre-booking page in French: four retreats from 7 to 28 days on the left, the choice of arrival date on the right.",
+    "mobile": "The home page on a phone, in French, with the button to pre-book a place.",
+    "reservationMobile": "The pre-booking page on a phone, in French: Le Déclic, Le Reboot and La Bascule, retreats of 7, 14 and 21 days."
   },
   "suite": {
-    "kicker": "05 · What’s next",
     "titre": [
       "A multilingual",
       "website",
       "for your project?"
     ],
-    "description": "Pick a slot that suits you.",
     "reserver": "Book a call",
     "nouvelOnglet": " (new tab)",
     "voir": "Visit becomephoenix.com",
     "fine": "Private source code.",
-    "anneau": "30 MINUTES · VIDEO CALL · NO COMMITMENT ·",
     "suivant": {
-      "label": "Next project",
       "nom": "Miria.ai"
     }
   }

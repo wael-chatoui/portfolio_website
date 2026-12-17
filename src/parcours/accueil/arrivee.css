@@ -84,12 +84,8 @@ html.sc-pin.arr-tard .arr { visibility: hidden; }
 /* le pied de l'écran et la mention de veille attendent le premier site */
 html.sc-pin .sc-chip, html.sc-pin .sc-veille { filter: opacity(var(--arr-fin, 1)); }
 
-/* doigt : un balayage s'arrête à l'étape suivante, même très fort (effets/frein.ts pose les crans et la classe) */
-.sc-cran { position: absolute; left: 0; width: 1px; height: 1px; pointer-events: none; scroll-snap-align: start; scroll-snap-stop: always; }
-html.sc-crans { scroll-snap-type: y mandatory; }
-
 /* invitation à défiler */
-html.sc-pin .arr-cue { display: flex; position: absolute; z-index: 1; left: var(--ap); bottom: calc(var(--u) * 3); align-items: center; gap: 14px; font: 500 11px/1 var(--mono); letter-spacing: .16em; text-transform: uppercase; }
+html.sc-pin .arr-cue { display: flex; position: absolute; z-index: 1; left: var(--ap); bottom: calc(var(--u) * 3); align-items: center; gap: 12px; font: 500 14px/1 var(--sans); }
 html.sc-pin .arr-cue span { padding: 4px 6px 4px 0; background: var(--signal); animation: arr-v .5s ease-out .9s backwards; }
 html.sc-pin .arr-cue i { display: block; width: 1px; height: 42px; background: linear-gradient(currentColor, transparent); transform-origin: 0 0; animation: arr-cue 2.2s ease-in-out 1.4s infinite backwards; }
 @container (max-aspect-ratio: 1/1) { html.sc-pin .arr-cue { display: none; } }
@@ -107,7 +103,7 @@ html.sc-pin.arr-ouvre .arr-metier span { animation: arr-v .5s ease-out .25s back
 }
 
 /* ---------- la barre du site sur les affiches : transparente, sans repère, le nom n'y entre qu'en défilant ---------- */
-html.js .barre[data-theme="affiche"] { --b-bg: transparent; --b-fg: var(--ink); --b-rule: transparent; --b-dot: var(--ink); --cta-bg: var(--ink); --cta-fg: #fff; --b-focus: var(--ink); -webkit-backdrop-filter: none; backdrop-filter: none; }
+html.js .barre[data-theme="affiche"] { --b-bg: transparent; --b-fg: var(--ink); --b-rule: transparent; --cta-bg: var(--ink); --cta-fg: #fff; --b-focus: var(--ink); -webkit-backdrop-filter: none; backdrop-filter: none; }
 html.js .barre[data-theme="affiche"] .repere { visibility: hidden; }
 html.js .barre[data-theme="affiche"] .barre-cta:hover { background: #2a2d33; }
 html.sc-pin .barre[data-theme="affiche"]:not([data-nom]) .marque:not(:focus-visible) { opacity: 0; }

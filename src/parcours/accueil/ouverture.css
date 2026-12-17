@@ -15,7 +15,6 @@ html.sc-pin #sc-pin {
   --scr-y: calc(62px + max(28px, min(var(--libre) - 22px, var(--libre) / 2 + 18px)));
   --col-w: calc(var(--scr-x) - var(--pad) - 36px);
   --h1-fs: clamp(min(6.2vw, 11vh), calc(var(--col-w) / var(--nat)), min(11.78vw, 20.9vh));
-  --lede-y: calc(122px + 2.643 * var(--h1-fs));
 }
 html:lang(en).sc-pin #sc-pin { --nat: 3.367; /* "need has" */ }
 /* width: the lines are 3% wider than the column (the .97 above), they must not wrap */
@@ -26,7 +25,6 @@ html.sc-pin:not(.sc-mesure) .sc-h1 { font-size: var(--h1-fs); width: max-content
     --h1-y: 78px;
     --col-w: calc(100vw - 2 * var(--pad));
     --h1-fs: min(18.5vw, 9.4vh);
-    --lede-y: calc(90px + 2.633 * var(--h1-fs));
   }
   /* the phone's screen is placed by a transform the script computes: nothing to show before it */
   html.sc-pin:not(.sc-mesure) .sc-scr,

@@ -1,10 +1,5 @@
 {
   "nav": {
-    "skip": "Aller au contenu",
-    "switchLocale": "Lire ce site en anglais"
-  },
-  "meta": {
-    "title": "Wael Chatoui | Développeur freelance, CRM, SaaS et IA",
-    "description": "Outils métier, CRM, SaaS et automatisation IA avec Next.js, TypeScript et Python. Découvrez les réalisations de Wael Chatoui et présentez votre projet au forfait."
+    "skip": "Aller au contenu"
   }
 }

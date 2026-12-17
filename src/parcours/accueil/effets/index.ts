@@ -20,13 +20,12 @@ export type TextesOuverture = {
   sites: Record<string, string>;
 };
 
-/** What the modules tell each other: the arrival and the dark room (see effets/arrivee.ts), and the stops of the pinned scenes (effets/frein.ts). */
+/** What the arrival and the dark room tell each other (see effets/arrivee.ts). */
 type Relais = {
   couvre: boolean;
   ecran: { x: number; y: number; w: number; h: number } | null;
   mesure: (() => void) | null;
   decouvre: (() => void) | null;
-  etapes: (() => number[])[];
 };
 
 let courant: (() => void) | null = null;
@@ -37,9 +36,9 @@ let courant: (() => void) | null = null;
  */
 export function demarrer(P: Parcours, textes: TextesOuverture): () => void {
   if (courant) courant();
-  const relais: Relais = { couvre: false, ecran: null, mesure: null, decouvre: null, etapes: [] };
+  const relais: Relais = { couvre: false, ecran: null, mesure: null, decouvre: null };
   // The room first: the arrival ends in its screen, so it needs the room's measurements.
-  const arrets = [demarrerOuverture(P, textes, relais), demarrerArrivee(P, relais), demarrerPorte(), demarrerSavoirFaire(P, relais), demarrerRealisations(P), demarrerProduits(P), demarrerFin(P), demarrerFrein(P, relais)];
+  const arrets = [demarrerOuverture(P, textes, relais), demarrerArrivee(P, relais), demarrerPorte(), demarrerSavoirFaire(P), demarrerRealisations(P), demarrerProduits(P), demarrerFin(P), demarrerFrein(P)];
   const stop = () => {
     arrets.forEach((f) => f());
     if (courant === stop) courant = null;

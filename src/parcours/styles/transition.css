@@ -46,9 +46,9 @@
   100% { transform: translateX(-100%) scale(.92);    filter: brightness(.4) blur(0); }
 }
 @keyframes tr-arrive-droite {
-  0%   { transform: translateX(100%) scale(.92);     filter: brightness(.55) blur(0); box-shadow: -90px 0 120px -30px rgba(183,156,255,.38); }
+  0%   { transform: translateX(100%) scale(.92);     filter: brightness(.55) blur(0); }
   55%  { filter: brightness(.88) blur(3px); }
-  100% { transform: translateX(0) scale(1);          filter: brightness(1) blur(0); box-shadow: -90px 0 120px -30px rgba(183,156,255,0); }
+  100% { transform: translateX(0) scale(1);          filter: brightness(1) blur(0); }
 }
 @keyframes tr-quitte-droite {
   0%   { transform: translateX(0) scale(1);          filter: brightness(1) blur(0); }
@@ -56,9 +56,9 @@
   100% { transform: translateX(100%) scale(.92);     filter: brightness(.4) blur(0); }
 }
 @keyframes tr-arrive-gauche {
-  0%   { transform: translateX(-100%) scale(.92);    filter: brightness(.55) blur(0); box-shadow: 90px 0 120px -30px rgba(183,156,255,.38); }
+  0%   { transform: translateX(-100%) scale(.92);    filter: brightness(.55) blur(0); }
   55%  { filter: brightness(.88) blur(3px); }
-  100% { transform: translateX(0) scale(1);          filter: brightness(1) blur(0); box-shadow: 90px 0 120px -30px rgba(183,156,255,0); }
+  100% { transform: translateX(0) scale(1);          filter: brightness(1) blur(0); }
 }
 
 /* élément partagé : la vignette devient l'écran d'ouverture (et inversement) */
@@ -94,19 +94,9 @@ html.tr-entre::after {
   position: fixed;
   inset: 0;
   z-index: 2147483000;
+  background: #07080a;
   pointer-events: none;
   will-change: transform;
-}
-/* bord d'attaque lilas : à gauche quand le rideau avance vers la droite du trajet, à droite sinon */
-html.tr-sortie-droite::after,
-html.tr-entre-droite::after {
-  background: linear-gradient(270deg, #1b1838 0, #0d0b1c 14%, #07080a 100%);
-  box-shadow: inset 3px 0 0 rgba(183,156,255,.9), -60px 0 110px rgba(183,156,255,.25);
-}
-html.tr-sortie-gauche::after,
-html.tr-entre-gauche::after {
-  background: linear-gradient(90deg, #1b1838 0, #0d0b1c 14%, #07080a 100%);
-  box-shadow: inset -3px 0 0 rgba(183,156,255,.9), 60px 0 110px rgba(183,156,255,.25);
 }
 html.tr-sortie-droite::after { animation: tr-rideau-couvre-d 430ms var(--tr-courbe) both; }
 html.tr-sortie-gauche::after { animation: tr-rideau-couvre-g 430ms var(--tr-courbe) both; }

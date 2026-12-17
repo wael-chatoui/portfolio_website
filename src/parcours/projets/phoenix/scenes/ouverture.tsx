@@ -1,42 +1,23 @@
 import Image from 'next/image';
 import { getTranslations } from 'next-intl/server';
+import { entier } from './entier';
 
+/** Scene 1: name, one sentence, facts, and the home page of the site. The pavilion below belongs to the pinned valley. */
 export default async function Ouverture() {
   const t = await getTranslations('projet-phoenix');
+  const titre = t.raw('ouverture.titre') as string[];
   return (
     <section id="ouverture" className="pj-piste ph-s1" data-scene data-theme="sombre" aria-labelledby="ph-h1">
       <div className="pj-calque">
-        <div className="ph-s1-haut">
-          <p className="etiquette ph-k">{t('ouverture.k')}</p>
-          <p className="ph-lede">{t('ouverture.lede')}</p>
-          <ul className="ph-puces">
-            <li className="ph-puce">
-              <i className="ph-led" aria-hidden="true" />
-              {t('ouverture.puce')}
-            </li>
-          </ul>
-          <p className="ph-ill etiquette">{t('ouverture.ill')}</p>
+        <div className="ph-s1-txt">
+          <h1 className="ph-titre" id="ph-h1">{titre[0]} <span>{titre[1]}</span></h1>
+          <p className="ph-lede">{entier(t('ouverture.lede'))}</p>
+          <p className="pj-infos"><span>{t('ouverture.besoin')}</span><span>{t('ouverture.enLigne')}</span><span>{t('ouverture.illustration')}</span></p>
         </div>
-        <h1 className="ph-titre" id="ph-h1">
-          <span className="ph-mot">
-            <span>{t('ouverture.mot')}</span>
-          </span>
-          {' '}
-          <span className="ph-mot">
-            <span>{t('ouverture.mot_2')}</span>
-          </span>
-        </h1>
-        <figure className="ph-carte" id="ph-ecran" data-ecran suppressHydrationWarning>
-          <Image src="/parcours/projects/phoenix/hero-accueil.jpg" width={960} height={600} alt={t('ouverture.carte_alt')} loading="eager" sizes="(max-width: 700px) 90vw, 960px" />
-          <i className="pj-coin c1" aria-hidden="true" />
-          <i className="pj-coin c2" aria-hidden="true" />
-          <i className="pj-coin c3" aria-hidden="true" />
-          <i className="pj-coin c4" aria-hidden="true" />
-        </figure>
-        <p className="ph-cue" aria-hidden="true">
-          <span>{t('ouverture.cue')}</span>
-          <i />
-        </p>
+        {/* suppressHydrationWarning: transition.js sets view-transition-name on [data-ecran] before hydration */}
+        <div className="ph-ecran" id="ph-ecran" data-ecran suppressHydrationWarning>
+          <Image src="/parcours/projects/phoenix/hero-accueil.jpg" width={1800} height={1125} alt={t('ouverture.capture')} sizes="(max-width: 899px) 92vw, 54vw" loading="eager" fetchPriority="high" decoding="async" />
+        </div>
       </div>
     </section>
   );

@@ -1,19 +1,19 @@
 {
   "meta": {
-    "titre": "Miria.ai : chat, voix et abonnements pour une plateforme d’experts IA | Wael Chatoui",
+    "titre": "Miria.ai : une plateforme d’experts IA | Wael Chatoui",
     "description": "Miria.ai : ma part du travail sur une plateforme d’experts IA. Chat, voix, abonnements et backoffice."
   },
   "ouverture": {
-    "kicker": "Rep. 3 · Plateforme d’experts IA",
     "titre": "Miria.ai",
-    "lede": "On y écrit ou on y parle à des experts IA, puis on s’abonne.",
-    "enLigne": "miria.ai · en ligne",
-    "moniteur": "Le site public, en ligne",
+    "lede": "Une plateforme où l’on parle à des experts IA, à l’écrit ou à la voix, et où l’on s’abonne.",
+    "infos": [
+      "Besoin 03 · Sites et plateformes multilingues",
+      "En ligne : miria.ai"
+    ],
+    "image": "Une conversation avec l’experte Inès : Léo lui demande à quel prix vendre son abonnement et elle lui répond. Un bouton micro permet de parler. À côté, l’abonnement mensuel de Léo, actif.",
     "defiler": "Faites défiler"
   },
   "besoin": {
-    "numero": "02",
-    "kicker": "02 · Le besoin",
     "titre": "Tout au même endroit.",
     "lede": "Le savoir des experts, les conversations et les abonnements.",
     "ilots": {
@@ -58,97 +58,50 @@
             "statut": "En attente"
           }
         ]
-      },
-      "pont": "Ensemble"
+      }
     }
   },
   "outil": {
-    "description": "Illustration fictive : un abonné écrit à une experte puis lui parle, elle répond d’après sa bibliothèque, le backoffice montre l’abonnement actif.",
-    "etiquette": "03 · L’outil fonctionne",
-    "illustration": "Illustration fictive",
+    "titre": "On écrit à l’experte, puis on lui parle.",
+    "description": "Un abonné écrit à une experte puis lui parle. Elle répond d’après sa bibliothèque, et le backoffice montre l’abonnement actif. Tout est fictif.",
+    "illustration": "Illustration : experte et abonnés fictifs",
     "legendes": [
-      {
-        "k": "ÉTAPE 1",
-        "t": "Un abonné écrit à l’expert."
-      },
-      {
-        "k": "ÉTAPE 2",
-        "t": "La conversation passe à la voix."
-      },
-      {
-        "k": "ÉTAPE 3",
-        "t": "L’expert répond à voix haute."
-      },
-      {
-        "k": "ÉTAPE 4",
-        "t": "La réponse puise dans son savoir."
-      },
-      {
-        "k": "ÉTAPE 5",
-        "t": "L’abonnement est créé, payé et actif."
-      }
+      "Un abonné écrit à l’experte.",
+      "La conversation passe à la voix.",
+      "L’experte répond à voix haute.",
+      "La réponse s’appuie sur ses documents.",
+      "L’abonnement est créé, payé et actif."
     ],
     "vignettes": [
-      {
-        "label": "Conversation écrite : Léo demande comment fixer son prix.",
-        "k": "Étape 1"
-      },
-      {
-        "label": "Appel : Léo pose sa question à la voix.",
-        "k": "Étape 2"
-      },
-      {
-        "label": "Appel : Inès répond à voix haute.",
-        "k": "Étape 3"
-      },
-      {
-        "label": "Bibliothèque d’Inès : trois documents servent à la réponse.",
-        "k": "Étape 4"
-      },
-      {
-        "label": "Backoffice : l’abonnement de Léo est actif, avec trois événements dans sa fiche.",
-        "k": "Étape 5"
-      }
+      "Conversation écrite : Léo demande comment fixer son prix.",
+      "Appel : Léo pose sa question à la voix.",
+      "Appel : Inès répond à voix haute.",
+      "Bibliothèque d’Inès : trois documents servent à la réponse.",
+      "Backoffice : l’abonnement de Léo est actif, avec trois événements dans sa fiche."
     ],
     "transcript": {
       "titre": "Conversation fictive",
       "lignes": [
-        "Léo, par écrit puis à la voix : Quel prix pour mon abonnement ?",
-        "Inès, à la voix : Partez de la valeur client. Testez deux formules pendant un mois."
+        "Léo, par écrit puis à la voix : À quel prix vendre mon abonnement ?",
+        "Inès, à la voix : Partez de ce que le service apporte au client. Testez deux formules pendant un mois."
       ]
     },
     "plateau": {
-      "etiquettes": [
-        "L’application",
-        "Les connaissances",
-        "Le backoffice"
+      "noms": [
+        "Léo",
+        "Inès"
       ],
-      "expert": {
-        "initiale": "I",
-        "nom": "Inès"
-      },
       "onglets": {
         "chat": "Chat",
         "voix": "Voix"
       },
-      "question": "Quel prix pour mon abonnement ?",
+      "question": "À quel prix vendre mon abonnement ?",
       "saisie": "Écrire…",
       "appel": {
         "titre": "Appel",
         "duree": "00:07"
       },
-      "questionVoix": {
-        "auteur": "Léo"
-      },
-      "reponse": {
-        "auteur": "Inès",
-        "texte": "Partez de la valeur client. Testez deux formules pendant un mois."
-      },
-      "puces": [
-        "Guide",
-        "Épisode",
-        "Note"
-      ],
+      "reponse": "Partez de ce que le service apporte au client. Testez deux formules pendant un mois.",
       "connaissances": {
         "titre": "Bibliothèque d’Inès",
         "items": [
@@ -180,6 +133,7 @@
       },
       "backoffice": {
         "titre": "Abonnements",
+        "lieu": "Backoffice",
         "colonnes": [
           "Abonné",
           "Offre",
@@ -187,7 +141,6 @@
         ],
         "lignes": [
           {
-            "initiale": "L.",
             "nom": "Léo",
             "offre": "Mensuel",
             "statut": [
@@ -196,7 +149,6 @@
             ]
           },
           {
-            "initiale": "A.",
             "nom": "A. M.",
             "offre": "Annuel",
             "statut": [
@@ -204,7 +156,6 @@
             ]
           },
           {
-            "initiale": "R.",
             "nom": "R. B.",
             "offre": "Mensuel",
             "statut": [
@@ -221,50 +172,35 @@
           ]
         }
       }
-    },
-    "numero": "03"
+    }
   },
   "livre": {
-    "kicker": "04 · Ce qui a été livré",
     "titre": "Ma part du travail.",
     "note": "Miria s’est construit à plusieurs. Voici ce que j’ai fait.",
-    "fiches": [
-      {
-        "t": "Parcours de chat"
-      },
-      {
-        "t": "Voix"
-      },
-      {
-        "t": "Abonnements"
-      },
-      {
-        "t": "Backoffice et workflows CRM"
-      }
+    "liste": [
+      "Parcours de chat",
+      "Voix",
+      "Abonnements",
+      "Backoffice et workflows CRM"
     ],
     "fine": "Le site public s’adresse aujourd’hui aux entreprises industrielles.",
-    "domaine": "miria.ai",
-    "legende": "Le site public",
+    "legende": "Le site public miria.ai",
     "captures": {
-      "cerveau": "Capture du site public miria.ai sur ordinateur : la section sur les agents branchés sur votre savoir-faire, avec le schéma du second cerveau.",
-      "accueil": "Capture du site public miria.ai sur ordinateur : le titre de l’accueil, sur des agents IA pour l’industrie, et le bouton Réserver une démo.",
-      "mobile": "Capture du site public miria.ai sur mobile : le titre de l’accueil et le bouton Réserver une démo."
+      "cerveau": "La section « Des agents branchés sur votre savoir-faire » : un schéma relie le second cerveau aux sources, aux outils, aux agents et aux garde-fous de l’entreprise.",
+      "mobile": "La page d’accueil sur téléphone : le même titre, un champ pour l’e-mail, et les boutons Réserver une démo et WhatsApp."
     }
   },
   "suite": {
-    "kicker": "05 · La suite",
     "titre": [
       "Du chat, de la voix,",
       "des abonnements",
       "pour votre produit ?"
     ],
-    "description": "30 minutes en visio, sans engagement.",
     "reserver": "Réserver un appel",
     "nouvelOnglet": " (nouvel onglet)",
     "voir": "Voir miria.ai",
     "fine": "Code source privé.",
     "suivant": {
-      "label": "Projet suivant",
       "nom": "Lead Generation CRM"
     }
   }

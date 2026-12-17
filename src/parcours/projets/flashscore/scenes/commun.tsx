@@ -1,40 +1,11 @@
 import type { CSSProperties } from 'react';
 
-/** Inline custom property (--i, --k, --v, --w). */
+/** Inline custom property (--i, --k, --v). */
 export const vars = (o: Record<string, string | number>) => o as CSSProperties;
 
 /** One flap letter of the scoreboard; i is its index in the cascade of the opening. */
-export function Tuile({ c, i, p }: { c: string; i: number; p?: boolean }) {
-  return (
-    <span className={p ? 'fs-tu fs-tu-p' : 'fs-tu'} style={vars({ '--i': i })}>
-      <span>{c}</span>
-    </span>
-  );
-}
-
-function Mat({ cls, lampes }: { cls: string; lampes: number }) {
-  return (
-    <div className={`fs-mat ${cls}`}>
-      <div className="fs-lampes">{Array.from({ length: lampes }, (_, i) => <i key={i} />)}</div>
-      <i className="fs-mast" />
-    </div>
-  );
-}
-
-/** The stadium in the dark (sky, grass, beams, floodlight masts, stands). Full: scene 1 (four masts); light: scenes 2 and 3. */
-export function Monde({ complet }: { complet?: boolean }) {
-  return (
-    <div className={complet ? 'fs-monde' : 'fs-monde fs-monde-v'} aria-hidden="true">
-      <div className="fs-ciel" />
-      <div className="fs-gazon" />
-      <i className="fs-fx fs-fx-g" /><i className="fs-fx fs-fx-d" />
-      {complet ? <><i className="fs-fx fs-fx-gl" /><i className="fs-fx fs-fx-dl" /></> : null}
-      <Mat cls="fs-mat-g" lampes={12} />
-      <Mat cls="fs-mat-d" lampes={12} />
-      {complet ? <><Mat cls="fs-mat-gl" lampes={6} /><Mat cls="fs-mat-dl" lampes={6} /></> : null}
-      <div className="fs-gradins"><i className="fs-gr-g" /><i className="fs-gr-d" /></div>
-    </div>
-  );
+export function Tuile({ c, i }: { c: string; i: number }) {
+  return <span className="fs-tu" style={vars({ '--i': i })}><span>{c}</span></span>;
 }
 
 export type Match = { heure: string; a: string; b: string; ca: string; cb: string };
@@ -48,3 +19,14 @@ export const CHIFFRES = [
   [4, 2, 3, 3, 4, 1, 2, 1, 0],
   [3, 3, 2, 5, 2, 1, 1, 0, 2],
 ];
+
+/** The nine bars of one fixture, in three groups: team A, team B, head-to-head. */
+export function Barres({ k }: { k: number }) {
+  return (
+    <span className="fs-grs">
+      {[0, 3, 6].map((g) => (
+        <span className="fs-gr" key={g}>{CHIFFRES[k].slice(g, g + 3).map((v, i) => <i key={i} style={vars({ '--v': v })} />)}</span>
+      ))}
+    </span>
+  );
+}

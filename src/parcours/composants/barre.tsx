@@ -60,6 +60,23 @@ export async function Barre({ avecLangue = true, theme = 'sombre' }: { avecLangu
   );
 }
 
+/** Bar of a page outside the home and the presentations: brand, language switch, booking button. It opens in the ink of the light pages. */
+export async function BarrePage() {
+  const t = await getTranslations('parcours');
+  return (
+    <header className="barre" id="barre" data-theme="papier">
+      <div className="barre-in">
+        <a className="marque" href="/" data-vers="gauche" aria-label={t('marqueAccueil')} data-court={t('marqueCourt')}>
+          <span className="marque-nom">{t('marque')}</span>
+        </a>
+        <span className="barre-vide" />
+        {await selecteurLangue()}
+        <Reserver />
+      </div>
+    </header>
+  );
+}
+
 const SCENES = ['ouverture', 'besoin', 'outil', 'livre', 'suite'] as const;
 
 /**

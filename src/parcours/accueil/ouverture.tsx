@@ -52,14 +52,6 @@ async function Plafonnier() {
     <div className="sc-plaf" id="sc-plaf" data-theme="sombre">
       <i className="sc-tube" aria-hidden="true" />
       <h2 className="sc-plaf-t t-geant" id="sc-plaf-t"><Mots mots={titre} /></h2>
-      <div className="sc-plaf-leg etiquette" aria-hidden="true">
-        <span className="sc-pl-line"><i>A</i><b /><i>A</i></span>
-        <span className="sc-pl-row">
-          <span>{t('ouverture.plafonnier.planche')}</span>
-          <span>{t('ouverture.plafonnier.compte')}</span>
-          <span>{t('ouverture.plafonnier.echelle')}</span>
-        </span>
-      </div>
     </div>
   );
 }
@@ -76,7 +68,6 @@ export default async function Ouverture() {
 
         <div className="sc-open">
           <h2 className="sc-h1" id="sc-h1"><Mots mots={titre} /></h2>
-          <p className="sc-lede" id="sc-lede"><span>{t('ouverture.lede')}</span></p>
         </div>
 
         <div className="sc-scr" id="sc-scr" role="img" aria-label={t('ouverture.ecran.veille')}>
@@ -85,7 +76,7 @@ export default async function Ouverture() {
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img className="sc-scr-img" id="sc-scr-img" src="/parcours/ecran/notifai.webp" width={1440} height={900} alt="" loading="lazy" decoding="async" />
           <div className="sc-frame" aria-hidden="true"><i className="e1" /><i className="e2" /><i className="e3" /><i className="e4" /><s className="h1" /><s className="h2" /><s className="h3" /><s className="h4" /></div>
-          <p className="sc-chip" id="sc-chip" aria-hidden="true"><i /><span id="sc-chip-t">{SITES.notifai}</span><span className="sc-chip-s">{t('ouverture.enLigne')}</span></p>
+          <p className="sc-chip" id="sc-chip" aria-hidden="true"><span id="sc-chip-t">{SITES.notifai}</span>, {t('ouverture.enLigne')}</p>
         </div>
 
         <div className="sc-veille" id="sc-veille">

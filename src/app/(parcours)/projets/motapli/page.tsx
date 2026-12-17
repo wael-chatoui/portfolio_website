@@ -10,13 +10,13 @@ import Livre from '@/parcours/projets/motapli/scenes/livre';
 import Suite from '@/parcours/projets/motapli/scenes/suite';
 
 export const generateMetadata = () => metadonneesProjet('motapli');
-export const viewport = viewportProjet('#f4f5fa');
+export const viewport = viewportProjet('#dceffb');
 
 export default async function Motapli() {
   const t = await getTranslations('projet-motapli');
   return (
     <PageProjet slug="motapli" besoin={2} Effets={Effets} attendre="mp-feuille" retour={t('retour')} scenes={{ livre: t('barre.livre'), suite: t('barre.suite') }}>
-      {/* Five places in a row: the desk, the wall, the teacher's evening desk, the café table, then the notebook page. */}
+      {/* One plain table from the first scene to the last: the corrected sheet, the planner, the laptop, the phone, the prices. */}
       <div className="mp-cahier" id="mp-cahier">
         <Ouverture />
         <Besoin />

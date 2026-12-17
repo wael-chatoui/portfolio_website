@@ -21,17 +21,16 @@ function Mention({ texte }: { texte: string }) {
 }
 
 /** Need 01, Lead Generation CRM: the companies light up on the map, the first one moves from « Nouveau » to « Contacté ». */
-async function Suivi() {
+async function Suivi({ premier }: { premier?: boolean }) {
   const t = await getTranslations('projet-leads');
   const colonnes = t.raw('tableau.colonnes') as string[];
   const fiches = t.raw('tableau.fiches') as { nom: string }[];
   return (
     <div className="ec ec-01">
       <div className="ec-plan">
-        <Image className="ec-ville" src="/parcours/ecran/plan.svg" width={1000} height={625} alt="" />
+        <Image className="ec-ville" src="/parcours/ecran/plan.svg" width={1000} height={625} alt="" loading={premier ? 'eager' : 'lazy'} />
         <svg viewBox="0 0 1000 625" preserveAspectRatio="xMidYMid slice" focusable="false">
           <defs>
-            <radialGradient id="ec-lueur"><stop offset="0" stopColor="#ff80b2" stopOpacity=".55" /><stop offset="1" stopColor="#ff80b2" stopOpacity="0" /></radialGradient>
             <linearGradient id="ec-ombre"><stop offset=".2" stopColor="#050912" stopOpacity="0" /><stop offset=".47" stopColor="#050912" stopOpacity=".42" /></linearGradient>
           </defs>
           <path fill="url(#ec-ombre)" d="M0 0h1000v625H0z" />
@@ -40,7 +39,7 @@ async function Suivi() {
           ))}
           {NOTES.map(([x, y, note], i) => (
             <g className={`ec-pt haut${i ? '' : ' une'}`} key={`${x}-${y}`} transform={`translate(${x} ${y})`} style={retard(820 + ORDRE[i] * 110)}>
-              <circle className="lueur" r="62" /><circle className="anneau" r="17" /><circle className="coeur" r="7.5" />
+              <circle className="rayon" r="34" /><circle className="anneau" r="17" /><circle className="coeur" r="7.5" />
               <g transform="translate(0 -43)"><g className="ec-note"><path d="M-23-17h46v32h-18l-5 6-5-6h-18z" /><text y="8.5">{note}</text></g></g>
             </g>
           ))}
@@ -60,7 +59,6 @@ async function Suivi() {
         </ol>
       </div>
       <Mention texte={t('tableau.illustration')} />
-      <div className="ec-vitre" />
     </div>
   );
 }
@@ -100,16 +98,16 @@ async function Pont() {
       </div>
       <svg className="ec-curseur" viewBox="0 0 24 32" focusable="false"><path d="M3 2v22.5l5.6-5.1 3.7 8.8 4.2-1.8-3.7-8.6h7.9z" /></svg>
       <Mention texte={t('outil.illustrationLongue')} />
-      <div className="ec-vitre" />
     </div>
   );
 }
 
-export default async function EcranOutil({ cle }: { cle: '01' | '04' }) {
+/** premier: the tool is in the first screen of the page, its map must not wait. */
+export default async function EcranOutil({ cle, premier }: { cle: '01' | '04'; premier?: boolean }) {
   const t = await getTranslations('accueil');
   return (
     <div className="sc-b-fig sc-b-fig-ec" role="img" aria-label={t(`besoins.${cle}.ecran.description`)}>
-      {cle === '01' ? <Suivi /> : <Pont />}
+      {cle === '01' ? <Suivi premier={premier} /> : <Pont />}
     </div>
   );
 }

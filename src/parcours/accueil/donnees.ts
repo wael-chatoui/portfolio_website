@@ -2,20 +2,21 @@
 
 export type Projet = {
   slug: string;
-  /** Preview in the list: a screenshot, or the tool drawing of svg.tsx (apercus[slug]). */
-  vignette: { image: string; largeur: number; hauteur: number } | 'outil';
+  /** Preview in the list: the website, or the tool as its presentation opens on it ({langue} = fr or en: these carry text). */
+  vignette: { image: string; largeur: number; hauteur: number };
 };
 
-/** Order of the list: its position gives the item number of the parts list. */
+const outil = (slug: string): Projet => ({ slug, vignette: { image: `/parcours/projects/${slug}/apercu-{langue}.webp`, largeur: 704, hauteur: 440 } });
+
 export const PROJETS: Projet[] = [
   { slug: 'notifai', vignette: { image: '/parcours/projects/notifai.jpg', largeur: 1440, hauteur: 900 } },
-  { slug: 'phoenix', vignette: { image: '/parcours/projects/phoenix/hero-accueil.jpg', largeur: 960, hauteur: 600 } },
-  { slug: 'miria', vignette: { image: '/parcours/projects/miria.jpg', largeur: 1440, hauteur: 900 } },
-  { slug: 'leads', vignette: 'outil' },
-  { slug: 'attio', vignette: 'outil' },
+  { slug: 'phoenix', vignette: { image: '/parcours/projects/phoenix/hero-accueil.jpg', largeur: 1800, hauteur: 1125 } },
+  outil('miria'),
+  outil('leads'),
+  outil('attio'),
   { slug: 'nikolife', vignette: { image: '/parcours/projects/nikolife.jpg', largeur: 1440, hauteur: 900 } },
-  { slug: 'flashscore', vignette: 'outil' },
-  { slug: 'screen-ai-copilot', vignette: 'outil' },
+  outil('flashscore'),
+  outil('screen-ai-copilot'),
 ];
 
 /** The four needs, in scene order: project shown by each, and whether its screen is a site (screenshot) or a tool (interface drawn by ecrans.tsx). */
@@ -30,7 +31,7 @@ export type Besoin = {
 export const BESOINS: Besoin[] = [
   { n: 1, cle: '01', slug: 'leads', type: 'outil' },
   { n: 2, cle: '02', slug: 'notifai', type: 'site', image: { src: '/parcours/projects/notifai.jpg', largeur: 1440, hauteur: 900 } },
-  { n: 3, cle: '03', slug: 'phoenix', type: 'site', image: { src: '/parcours/projects/phoenix/hero-accueil.jpg', largeur: 960, hauteur: 600 } },
+  { n: 3, cle: '03', slug: 'phoenix', type: 'site', image: { src: '/parcours/projects/phoenix/hero-accueil.jpg', largeur: 1800, hauteur: 1125 } },
   { n: 4, cle: '04', slug: 'attio', type: 'outil' },
 ];
 

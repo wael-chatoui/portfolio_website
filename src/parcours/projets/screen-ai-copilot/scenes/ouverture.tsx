@@ -1,29 +1,24 @@
 import { getTranslations } from 'next-intl/server';
-import Ecran from '../ecran';
+import Ecran, { ETATS } from '../ecran';
+import { Micro, Onde } from '../poste';
 
-const ETAT = { '--vl': '1', '--on': '1', '--q': '0', '--cap': '0', '--ask': '0', '--t': '0', '--dim': '0', '--bur': '0' };
-
-/** Scene 1: opening. Title, lede, two status pills; the flat mode (no pin) shows the screen under the text. */
+/** Scene 1: the name, one sentence, and the tool at work on the desk: the question went in by the microphone, the answer is on the screen. */
 export default async function Ouverture() {
   const t = await getTranslations('projet-screen-ai-copilot');
-  const puces = t.raw('ouverture.puces') as string[];
+  const titre = t.raw('ouverture.titre') as string[];
   return (
-    <section id="ouverture" className="pj-piste bb-s1" data-scene data-theme="sombre" aria-labelledby="bb-h1">
-      <div className="pj-calque">
-        <p className="etiquette bb-k bb-k1">{t('ouverture.kicker')}</p>
-        <div className="bb-s1-pile">
-          <div className="bb-s1-g">
-            <p className="bb-lede">{t('ouverture.lede')}</p>
-          </div>
-          <ul className="bb-s1-d">
-            <li className="bb-puce"><i className="bb-led bb-led-pause" aria-hidden="true" />{puces[0]}</li>
-            <li className="bb-puce"><i className="bb-led" aria-hidden="true" />{puces[1]}</li>
-          </ul>
-          <h1 className="bb-titre" id="bb-h1"><span className="bb-pre">{t('ouverture.pre')}</span> <span className="bb-nom">{t('ouverture.nom')}</span></h1>
-        </div>
-        <p className="bb-cue" aria-hidden="true"><span>{t('ouverture.defiler')}</span><i /></p>
+    <section id="ouverture" className="bb-s1" data-scene data-theme="sombre" aria-labelledby="bb-h1">
+      <div className="bb-s1-txt">
+        <h1 className="bb-titre" id="bb-h1"><span>{titre[0]}</span> <span>{titre[1]}</span></h1>
+        <p className="bb-lede">{t('ouverture.lede')}</p>
+        <p className="pj-infos">{(t.raw('ouverture.infos') as string[]).map((l) => <span key={l}>{l}</span>)}</p>
       </div>
-      <div className="bb-s1-plat" aria-hidden="true"><Ecran etat={ETAT} /></div>
+      <div className="bb-poste" role="img" aria-label={t('ouverture.image')}>
+        <Ecran etat={ETATS.reponse} principal />
+        <i className="bb-pied" />
+        <div className="bb-prise"><Onde qui="vous" de="gauche" /><Micro /></div>
+      </div>
+      <p className="bb-cue" aria-hidden="true">{t('ouverture.defiler')}</p>
     </section>
   );
 }

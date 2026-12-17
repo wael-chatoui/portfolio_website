@@ -10,7 +10,7 @@ import Livre from '@/parcours/projets/phoenix/scenes/livre';
 import Suite from '@/parcours/projets/phoenix/scenes/suite';
 
 export const generateMetadata = () => metadonneesProjet('phoenix');
-export const viewport = viewportProjet('#050818');
+export const viewport = viewportProjet('#12323d');
 
 export default function Phoenix() {
   return (

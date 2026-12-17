@@ -37,7 +37,7 @@ export function demarrerOuverture(P: any, T: any, R: any): () => void {
     if (window.__scene === api) delete window.__scene;
   }
   var pin = doc.getElementById('sc-pin'), canvas = doc.getElementById('sc-gl'), scr = doc.getElementById('sc-scr');
-  var h1 = doc.getElementById('sc-h1'), lede = doc.getElementById('sc-lede'), veille = doc.getElementById('sc-veille');
+  var h1 = doc.getElementById('sc-h1'), veille = doc.getElementById('sc-veille');
   var arts = [].slice.call(sec.querySelectorAll('.sc-b'));
   var AR = arts.map(function (a) { return { txt: a.querySelector('.sc-b-txt'), rel: a.querySelector('.sc-b-rel'), num: a.querySelector('.sc-b-num'), fig: a.querySelector('.sc-b-fig-ec') }; });
   var EC = [];   /* interfaces des besoins 01 et 04, sur l'écran épinglé (effets/ecrans.ts) ; rien pour les deux sites */
@@ -70,7 +70,7 @@ export function demarrerOuverture(P: any, T: any, R: any): () => void {
   var TUNG = [255, 179, 107];
 
   /* chronologie, en hauteurs d'écran, depuis le haut de la piste */
-  var T_B0 = .2, N_B = 4, L_B = .62, L_R = .6, L_P = .44, A_P = .1;   /* ouverture ; nombre de besoins ; longueur d'un besoin ; rideau ; page du titre « Cinq savoir-faire », et son arrêt depuis son début */
+  var T_B0 = .2, N_B = 4, L_B = .62, L_R = .6, L_P = .44;   /* ouverture ; nombre de besoins ; longueur d'un besoin ; rideau ; page du titre « Cinq savoir-faire » */
   var TOTAL = T_B0 + N_B * L_B + L_R + L_P;               /* distance défilée ; la piste mesure TOTAL + 1 écran */
 
   if (!pinned) { root.classList.remove('sc-pin'); flatMode(); return stop; }
@@ -108,7 +108,7 @@ export function demarrerOuverture(P: any, T: any, R: any): () => void {
     for (i = 0; i < sp.length; i++) natW = Math.max(natW, sp[i].offsetWidth * .97);
     h1H = h1.offsetHeight;
     h1.style.transform = tsave;
-    var x, y, w, h, relY, colW, h1y, ledeY, txtY, yO;
+    var x, y, w, h, relY, colW, h1y, txtY, yO, PIED = 54;   /* téléphone : du bas de l'écran dessiné au texte, pied compris */
     if (!phone) {
       /* tout doit tenir dans la fenêtre : écran, pied d'écran, relevé et boutons, avec une marge en bas.
          Fenêtre basse : la phrase de présentation de la réalisation est retirée (elle reste dans la planche). */
@@ -130,7 +130,7 @@ export function demarrerOuverture(P: any, T: any, R: any): () => void {
       x = W - PAD - 16 - w; relY = y + h + 58; colW = x - PAD - 36;
       pin.style.setProperty('--rel-x', (x + w - relW).toFixed(1) + 'px');
       h1y = B + 34; sNeed = .6; sOpen = Math.max(1, Math.min(1.9, colW / natW));
-      ledeY = h1y + h1H * sOpen + 26; txtY = h1y + h1H * sNeed + 30; yO = y;
+      txtY = h1y + h1H * sNeed + 30; yO = y;
       /* chiffre géant : entier dans la fenêtre, entre le texte du besoin et le bas (mesure de l'encre réelle des chiffres) */
       pin.style.setProperty('--col-w', colW.toFixed(1) + 'px');
       var txtMax = 0;
@@ -147,14 +147,13 @@ export function demarrerOuverture(P: any, T: any, R: any): () => void {
     } else {
       w = W - 2 * PAD; h = Math.round(vert ? clamp(w * .5, 150, w * .82) : w / 1.6); x = PAD; y = B + 36; colW = w;
       h1y = B + 18; sOpen = 1; sNeed = 1;
-      ledeY = h1y + h1H + 12;
-      yO = ledeY + Math.max(48, lede.offsetHeight) + 30; relY = y + h + 62; txtY = y + h + 38;
+      yO = h1y + h1H + 44; relY = y + h + 78; txtY = y + h + PIED;
       if (vert) {
         pin.style.setProperty('--col-w', colW.toFixed(1) + 'px');
         var need = 0;
         arts.forEach(function (a) { need = Math.max(need, a.querySelector('.sc-b-txt').offsetHeight + 14 + a.querySelector('.sc-b-rel').offsetHeight); });
-        var hMax = H - 66 - need - (y + 38);
-        h = Math.round(clamp(Math.min(h, hMax), 110, h)); txtY = y + h + 38; relY = y + h + 62;
+        var hMax = H - 66 - need - (y + PIED);
+        h = Math.round(clamp(Math.min(h, hMax), 110, h)); txtY = y + h + PIED; relY = y + h + 78;
       }
       yO = Math.min(yO + Math.max(0, (H - 96 - h - yO) * .42), H - h - 90);
     }
@@ -164,7 +163,7 @@ export function demarrerOuverture(P: any, T: any, R: any): () => void {
     st.setProperty('--scr-x', x.toFixed(1) + 'px'); st.setProperty('--scr-y', y.toFixed(1) + 'px');
     st.setProperty('--scr-w', w.toFixed(1) + 'px'); st.setProperty('--scr-h', h.toFixed(1) + 'px');
     st.setProperty('--col-w', colW.toFixed(1) + 'px'); st.setProperty('--h1-y', h1y.toFixed(1) + 'px');
-    st.setProperty('--lede-y', ledeY.toFixed(1) + 'px'); st.setProperty('--txt-y', txtY.toFixed(1) + 'px'); st.setProperty('--rel-y', relY.toFixed(1) + 'px');
+    st.setProperty('--txt-y', txtY.toFixed(1) + 'px'); st.setProperty('--rel-y', relY.toFixed(1) + 'px');
     if (phone) arts.forEach(function (a) { var t = a.querySelector('.sc-b-txt'); a.style.setProperty('--rel-y', (txtY + t.offsetHeight + 14).toFixed(1) + 'px'); });
     else arts.forEach(function (a) { a.style.removeProperty('--rel-y'); });
     EC.forEach(function (ec, i) { if (ec) perime(i); });
@@ -473,8 +472,6 @@ export function demarrerOuverture(P: any, T: any, R: any): () => void {
     var h1o = phone ? 1 - sm(-.3, -.04, u0) : 1 - sm(0, .3, rp);
     put(h1, 'transform', 'scale(' + sc1.toFixed(4) + ')');
     put(h1, 'opacity', h1o.toFixed(3));
-    var lo = phone ? 1 - sm(-.42, -.26, u0) : 1 - sm(-.34, -.1, u0);
-    put(lede, 'opacity', lo.toFixed(3)); put(lede, 'visibility', lo < .02 ? 'hidden' : 'visible');
     var vo = phone ? 0 : 1 - sm(-.3, -.06, u0);
     put(veille, 'opacity', vo.toFixed(3)); put(veille, 'visibility', vo < .02 ? 'hidden' : 'visible');
     var chipo = idx < 0 ? 1 - sm(-.3, -.05, u0) : 0;
@@ -606,8 +603,6 @@ export function demarrerOuverture(P: any, T: any, R: any): () => void {
   /* ---------------------------------------------------------------- défilement piloté (repère) */
   var jumpRaf = 0, jumpSt = null, lastWrite = -1;
   function targetY(i) { return sec.getBoundingClientRect().top + window.pageYOffset + (A0 + T_B0 + (i + .7) * L_B) * H; }
-  /* arrêts du défilement (effets/frein.ts) : chaque besoin, puis le titre « Cinq savoir-faire » */
-  R.etapes.push(function () { return BE.map(function (b, i) { return targetY(i); }).concat(targetY(N_B - .7) + (L_R + A_P) * H); });
   function cancelJump() { if (!jumpSt) return; cancelAnimationFrame(jumpRaf); finishJump(false); }
   function finishJump(arrived) {
     if (!jumpSt) return;

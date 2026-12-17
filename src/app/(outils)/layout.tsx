@@ -3,23 +3,13 @@ import { Suspense } from 'react';
 import { NextIntlClientProvider } from 'next-intl';
 import { getLocale, getMessages, getTranslations } from 'next-intl/server';
 import { syne, dmSans } from "@/app/font";
-import { siteUrl, isProduction } from '@/lib/site';
+import { isProduction } from '@/lib/site';
 import SiteAnalytics from '@/components/site-analytics';
 import { namespaces } from '@/i18n/request';
 import "./globals.css";
 
-export async function generateMetadata(): Promise<Metadata> {
-  const t = await getTranslations('meta');
-  const locale = await getLocale();
-  return {
-    metadataBase: new URL(siteUrl),
-    title: t('title'), description: t('description'),
-    authors: [{ name: 'Wael Chatoui', url: siteUrl }],
-    openGraph: { type: 'website', siteName: 'Wael Chatoui', title: t('title'), description: t('description'), locale: locale === 'fr' ? 'fr_FR' : 'en_US', images: [{ url: '/opengraph-image', width: 1200, height: 630 }] },
-    twitter: { card: 'summary_large_image', title: t('title'), description: t('description'), images: ['/opengraph-image'] },
-    robots: { index: isProduction, follow: isProduction },
-  };
-}
+// Only the private studio is left under this layout: nothing here is meant for search engines or link previews.
+export const metadata: Metadata = { title: 'Studio | Wael Chatoui', robots: { index: false, follow: false } };
 
 export default async function RootLayout({
   children,
@@ -27,7 +17,7 @@ export default async function RootLayout({
   children: React.ReactNode;
 }>) {
   const locale = await getLocale();
-  // The parcours namespaces belong to the other root layout: do not ship them to the old pages.
+  // The parcours namespaces belong to the other root layout: do not ship them to the studio.
   const messages = Object.fromEntries(Object.entries(await getMessages()).filter(([key]) => !(namespaces as readonly string[]).includes(key)));
   const t = await getTranslations('nav');
 

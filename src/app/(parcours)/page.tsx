@@ -9,7 +9,7 @@ import Ouverture from '@/parcours/accueil/ouverture';
 import Realisations from '@/parcours/accueil/realisations';
 import SavoirFaire from '@/parcours/accueil/savoirfaire';
 import Produits from '@/parcours/accueil/produits';
-import Deroule, { FinDePapier } from '@/parcours/accueil/deroule';
+import Deroule from '@/parcours/accueil/deroule';
 import Engagements from '@/parcours/accueil/engagements';
 import Contact from '@/parcours/accueil/contact';
 import { BESOINS, CONTACT, SITES } from '@/parcours/accueil/donnees';
@@ -20,7 +20,7 @@ export const viewport: Viewport = { themeColor: '#ff5b1f' };
 
 export async function generateMetadata() {
   const t = await getTranslations('accueil');
-  return metadonnees({ titre: t('meta.titre'), description: t('meta.description'), chemin: '/' });
+  return metadonnees({ titre: t('meta.titre'), description: t('meta.description'), chemin: '/', image: 'accueil' });
 }
 
 // Home: section components in src/parcours/accueil/, effects started by <Lancement/> after hydration.
@@ -54,7 +54,6 @@ export default async function Accueil() {
         <Ouverture />
         <SavoirFaire />
         <Realisations />
-        <FinDePapier />
         <Produits />
         <Deroule />
         <Engagements />

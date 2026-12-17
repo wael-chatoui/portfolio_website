@@ -1,103 +1,96 @@
 import { Fragment, type ReactNode } from 'react';
+import { getLocale, getTranslations } from 'next-intl/server';
 import { calendlyUrl } from '@/lib/site';
 
+type Lien = { url: string; label: string };
+
 type Props = {
-  /** Class prefix of the project (nf, ph, mi, lg...): the markup is <prefix>-s5, -k5, -t5, -d5, -btns, -reserver, -cal, -voir-w, -voir, -fine. */
+  /** Class prefix of the project (nf, ph, mi, lg...): the section keeps <prefix>-s5 and the band <prefix>-suivant for its colours. */
   prefixe: string;
-  kicker: string;
-  /** Title lines: each one is a masked line (.ln > span). May contain non-breaking spaces. */
+  /** Title lines. May contain non-breaking spaces. */
   titre: string[];
-  description: string;
+  description?: string;
   reserver: string;
   /** " (new tab)" read by screen readers, leading space included. */
   nouvelOnglet: string;
-  /** Style of the booking button: "btn" (default) or "btn btn-ink". */
-  bouton?: string;
   /** Link to the live product, with the small mention under it. Omit for an internal tool. */
-  voir?: { url: string; label: string };
+  voir?: Lien;
   fine?: string;
-  /** Class of the small mention when it differs from <prefix>-fine. */
-  fineClasse?: string;
   /** When true (and `voir` is set), the product link is the main button and the booking link becomes the secondary one. */
   produitEnPremier?: boolean;
-  suivant: { slug: string; nom: string; label: string };
-  /** Decoration placed before the content (sun, wall...). */
+  suivant: { slug: string; nom: string };
+  /** Pictogram at the centre of the text ring: the whole ring is a link to the main action. Omit for no ring. */
+  rond?: ReactNode;
+  /** Decoration placed before the content. */
   decor?: ReactNode;
-  /** Placed after the buttons inside <prefix>-s5-in (text ring...). */
+  /** Placed after the buttons, inside the content block. */
   children?: ReactNode;
 };
 
 const FLECHE_EXTERNE = (
-  <svg viewBox="0 0 12 12" aria-hidden="true">
+  <svg className="pj-fin-fleche" viewBox="0 0 12 12" aria-hidden="true">
     <path d="M2.5 9.5l7-7M3.5 2.5h6v6" fill="none" stroke="currentColor" strokeWidth="1.3" />
+  </svg>
+);
+
+const CALENDRIER = (
+  <svg className="pj-fin-cal" viewBox="0 0 20 20" aria-hidden="true">
+    <rect x="2.5" y="4" width="15" height="13" rx="2.5" fill="none" stroke="currentColor" strokeWidth="1.6" />
+    <path d="M2.5 8.2h15M6.5 2.5v3M13.5 2.5v3" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
   </svg>
 );
 
 /**
  * Last scene of a presentation (#suite): call to action, optional link to the product, and the "next project" band.
+ * One look for the ten presentations (styles/projet.css, .pj-fin): a project only sets its colours (--fin-bg, --suivant) and, for long titles, --fin-t.
  * The next link is a plain <a> with data-vers="droite" data-projet="<slug>": the slide transition reads both.
  */
-export default function FinProjet({
-  prefixe: p, kicker, titre, description, reserver, nouvelOnglet, bouton = 'btn', voir, fine, fineClasse, produitEnPremier, suivant, decor, children,
+export default async function FinProjet({
+  prefixe: p, titre, description, reserver, nouvelOnglet, voir, fine, produitEnPremier, suivant, rond, decor, children,
 }: Props) {
+  const t = await getTranslations('parcours');
+  const appel: Lien = { url: calendlyUrl, label: reserver };
+  const enPremier = produitEnPremier && voir ? voir : appel;
+  const boutonAppel = (
+    <div className="pj-fin-w" key="appel">
+      <a className={`btn ${enPremier === appel ? 'btn-ink' : 'btn-ligne'}`} href={appel.url} target="_blank" rel="noopener noreferrer">
+        {CALENDRIER}
+        {appel.label}
+        <span className="sr-only">{nouvelOnglet}</span>
+      </a>
+      {/* The length and the terms of the call are said once per page, here. */}
+      {enPremier === appel ? <p className="etiquette">{t('appel')}</p> : null}
+    </div>
+  );
+  const boutonVoir = voir ? (
+    <div className="pj-fin-w" key="voir">
+      <a className={`btn ${enPremier === voir ? 'btn-ink' : 'btn-ligne'}`} href={voir.url} target="_blank" rel="noopener noreferrer">
+        {voir.label} {FLECHE_EXTERNE}
+        <span className="sr-only">{nouvelOnglet}</span>
+      </a>
+      {fine ? <p className="etiquette">{fine}</p> : null}
+    </div>
+  ) : null;
   return (
     <section id="suite" className={`pj-fin ${p}-s5`} data-scene data-theme="papier" aria-labelledby={`${p}-h5`}>
       {decor}
-      <div className={`${p}-s5-in`}>
-        <p className={`etiquette ${p}-k5`}>{kicker}</p>
-        <h2 className={`${p}-t5`} id={`${p}-h5`}>
+      <div className="pj-fin-in">
+        <h2 className="pj-fin-t" id={`${p}-h5`}>
           {titre.map((ligne, i) => (
             <Fragment key={i}>
-              <span className="ln"><span>{ligne}</span></span>
+              <span className="ln">{ligne}</span>
               {i < titre.length - 1 ? ' ' : null}
             </Fragment>
           ))}
         </h2>
-        <p className={`${p}-d5`}>{description}</p>
-        <div className={`${p}-btns`}>
-          {produitEnPremier && voir ? (
-            <>
-              <div className={`${p}-voir-w`}>
-                <a className={`${bouton} ${p}-voir ${p}-principal`} href={voir.url} target="_blank" rel="noopener noreferrer">
-                  {voir.label} {FLECHE_EXTERNE}
-                  <span className="sr-only">{nouvelOnglet}</span>
-                </a>
-                {fine ? <p className={`${fineClasse ?? `${p}-fine`} etiquette`}>{fine}</p> : null}
-              </div>
-              <a className={`btn btn-ligne ${p}-reserver`} href={calendlyUrl} target="_blank" rel="noopener noreferrer">
-                {reserver}
-                <span className="sr-only">{nouvelOnglet}</span>
-              </a>
-            </>
-          ) : (
-            <>
-            <a className={`${bouton} ${p}-reserver`} href={calendlyUrl} target="_blank" rel="noopener noreferrer">
-              <svg className={`${p}-cal`} viewBox="0 0 20 20" aria-hidden="true">
-                <rect x="2.5" y="4" width="15" height="13" rx="2.5" fill="none" stroke="currentColor" strokeWidth="1.6" />
-                <path d="M2.5 8.2h15M6.5 2.5v3M13.5 2.5v3" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
-              </svg>
-              {reserver}
-              <span className="sr-only">{nouvelOnglet}</span>
-            </a>
-            {voir ? (
-              <div className={`${p}-voir-w`}>
-                <a className={`btn btn-ligne ${p}-voir`} href={voir.url} target="_blank" rel="noopener noreferrer">
-                  {voir.label} {FLECHE_EXTERNE}
-                  <span className="sr-only">{nouvelOnglet}</span>
-                </a>
-                {fine ? <p className={`${fineClasse ?? `${p}-fine`} etiquette`}>{fine}</p> : null}
-              </div>
-            ) : fine ? (
-              <p className={`${fineClasse ?? `${p}-fine`} etiquette`}>{fine}</p>
-            ) : null}
-            </>
-          )}
-        </div>
+        {description ? <p className="pj-fin-d">{description}</p> : null}
+        <div className="pj-fin-btns">{enPremier === appel ? [boutonAppel, boutonVoir] : [boutonVoir, boutonAppel]}</div>
+        {rond ? <Rond prefixe={p} lien={enPremier}>{rond}</Rond> : null}
         {children}
       </div>
       <a className={`pj-suivant ${p}-suivant`} href={`/projets/${suivant.slug}`} data-vers="droite" data-projet={suivant.slug}>
         <span className="pj-suivant-t">
-          <span className="etiquette">{suivant.label}</span>
+          <span className="etiquette">{t('projetSuivant')}</span>
           <strong>{suivant.nom}</strong>
         </span>
         <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -108,25 +101,19 @@ export default function FinProjet({
   );
 }
 
-type AnneauProps = {
-  prefixe: string;
-  /** Text written on the ring. */
-  texte: string;
-  /** Centre pictogram (an <svg viewBox="0 0 20 20">). */
-  icone: ReactNode;
-  /** Optional id of the ring svg (the prototype's notifai used #nf-anneau; data-anneau is always set). */
-  id?: string;
-};
-
-/** Rotating text ring of the ending (turns with the scroll, driven by the shared PROJET module). */
-export function Anneau({ prefixe: p, texte, icone, id }: AnneauProps) {
+/**
+ * Text ring of the ending: it turns with the scroll (shared PROJET module, --rot) and opens the page's main action.
+ * The ring repeats the label of the main button just above it, so it is hidden from assistive tech and skipped by the Tab key.
+ */
+async function Rond({ prefixe: p, lien, children }: { prefixe: string; lien: Lien; children: ReactNode }) {
+  const mot = `${lien.label} · `.toLocaleUpperCase(await getLocale());
   return (
-    <div className={`${p}-rond`} aria-hidden="true">
-      <svg className={`${p}-anneau`} id={id} data-anneau viewBox="0 0 200 200" focusable="false">
+    <a className={`pj-rond ${p}-rond`} href={lien.url} target="_blank" rel="noopener noreferrer" aria-hidden="true" tabIndex={-1}>
+      <svg className="pj-anneau" data-anneau viewBox="0 0 200 200" focusable="false">
         <defs><path id={`${p}-cercle`} d="M100 100m-82 0a82 82 0 1 1 164 0a82 82 0 1 1-164 0" /></defs>
-        <text><textPath href={`#${p}-cercle`} startOffset="0" textLength="508" lengthAdjust="spacing">{texte}</textPath></text>
+        <text><textPath href={`#${p}-cercle`} startOffset="0" textLength="508" lengthAdjust="spacing">{mot.repeat(Math.max(2, Math.round(42 / mot.length)))}</textPath></text>
       </svg>
-      <span className={`${p}-rond-c`}>{icone}</span>
-    </div>
+      <span className="pj-rond-c">{children}</span>
+    </a>
   );
 }

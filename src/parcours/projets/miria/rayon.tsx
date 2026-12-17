@@ -1,11 +1,11 @@
 import type { CSSProperties } from 'react';
-import type { Dos } from './donnees';
+import { MUR } from './donnees';
 
-/** A row of book spines (decoration of scenes 4 and 5): each spine is an <i> sized by --h and --w, lit by --lit. */
-export default function Rayon({ id, className, dos }: { id: string; className: string; dos: readonly Dos[] }) {
+/** The row of books at the foot of the last scene: one <i> per spine, sized by --h and --w, lighter when --lit is set. */
+export default function Rayon() {
   return (
-    <div className={className} id={id} aria-hidden="true">
-      {dos.map(([h, w, lit], i) => (
+    <div className="mi-mur" id="mi-mur" aria-hidden="true">
+      {MUR.map(([h, w, lit], i) => (
         <i key={i} style={{ '--h': h, '--w': w, ...(lit ? { '--lit': 1 } : {}) } as CSSProperties} />
       ))}
     </div>

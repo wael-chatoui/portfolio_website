@@ -1,0 +1,54 @@
+{
+  "meta": {
+    "titre": "Custom business tools and CRM | Wael Chatoui",
+    "description": "I build custom CRMs and business tools: contacts, cases, dashboards and links with the tools you already use. The price is set before we start.",
+    "service": "Custom business tools and CRM development"
+  },
+  "ouverture": {
+    "titre": "A CRM built around the way you work.",
+    "texte": "Your contacts, cases and dashboards in one place, connected to the tools you keep. I set the price before we start.",
+    "exemple": "My own CRM: it finds companies, scores them and tracks opportunities.",
+    "voir": "See its presentation"
+  },
+  "besoin": {
+    "titre": "What I need to start.",
+    "lignes": [
+      "The task your team repeats, and where information gets lost.",
+      "Who will use it, and what each person can see or change.",
+      "The data and tools to connect, described without sending any customer records.",
+      "The first useful result, your deadline and your constraints."
+    ]
+  },
+  "livraison": {
+    "titre": "What I deliver.",
+    "lignes": [
+      "Depending on the project: the interface, the database, access rights, links with your tools and a handover.",
+      "The quote says what is included, when you sign off and what is left out.",
+      "Hosting, maintenance and subscriptions to other services are listed separately."
+    ]
+  },
+  "questions": {
+    "titre": "Before we start.",
+    "lignes": [
+      {
+        "question": "Do I have to replace all my tools?",
+        "reponse": "No. We keep what works and connect the rest. Sometimes a single feature or a single link is enough."
+      },
+      {
+        "question": "Can we start from a spreadsheet?",
+        "reponse": "Yes, its structure helps me understand your data. Made-up rows are enough for the first conversation. Access to the real data is agreed separately."
+      },
+      {
+        "question": "How is the price set?",
+        "reponse": "After that first conversation, once I know who will use it, which steps to cover, which tools to connect and what to deliver."
+      }
+    ]
+  },
+  "suite": {
+    "titre": "Start with the task you want to simplify.",
+    "texte": "Tell me how it is done today, the result you expect and your deadline. Do not send passwords or confidential customer data.",
+    "reserver": "Book a call",
+    "ecrire": "Send an email",
+    "accueil": "Back to the home page"
+  }
+}
