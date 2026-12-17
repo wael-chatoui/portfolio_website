@@ -128,7 +128,7 @@ html:not(.pj-pin) .mp-jr-a,html:not(.pj-pin) .mp-jr-b{padding-top:14px;padding-b
 html:not(.pj-pin) .mp-ill2{margin-top:8px}
 .mp-plan-tete{position:relative;display:flex;align-items:center;gap:16px;padding:20px 22px 10px;border-radius:4px 4px 0 0;background:linear-gradient(180deg,#c92a36,#a81f2a);color:#fff}
 .mp-plan-tete::before{content:"";position:absolute;left:14px;right:14px;top:5px;height:12px;background:radial-gradient(circle at 7px 6px,#1b1d2a 0 3px,rgba(0,0,0,0) 3.6px) 0 0/22px 12px repeat-x}
-.mp-n{--c:255,255,255;counter-reset:j var(--n);margin:0;font-size:clamp(46px,9.4vh,76px);--fill:var(--j);line-height:.82;-webkit-text-stroke-width:2px}
+.mp-n{--c:255,255,255;counter-reset:j var(--n);font-size:clamp(46px,9.4vh,76px);--fill:var(--j);line-height:.82;-webkit-text-stroke-width:2px}
 .mp-n::before{content:counter(j)}
 .mp-plan-tete .etiquette{max-width:18ch;color:#fff;line-height:1.35;font-size:10.5px}
 .mp-plan-jours{flex:1;display:flex;flex-direction:column;min-height:0;position:relative;margin:0;background-image:linear-gradient(90deg,transparent 64px,rgba(191,37,48,.28) 64px 66px,transparent 66px)}

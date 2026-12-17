@@ -158,7 +158,7 @@ html.pj-pin .ab-ill2{position:absolute;left:0;top:calc(100% + 12px)}
 /* ---------- scène 3 : l'outil fonctionne ---------- */
 .ab-s3 .pj-calque{display:block}
 .ab-h3{margin:0}
-.ab-num{position:absolute;z-index:4;left:var(--pad);bottom:clamp(16px,3.4svh,34px);margin:0;font-size:min(11vw,17svh);--c:62,224,198;opacity:.95}
+.ab-num{position:absolute;z-index:4;left:var(--pad);bottom:clamp(16px,3.4svh,34px);font-size:min(11vw,17svh);--c:62,224,198;opacity:.95}
 .ab-h3 .ab-k{display:none}
 .ab-ill3{position:absolute;z-index:4;right:var(--pad);bottom:calc(clamp(16px,3.4svh,34px) + 52px);margin:0;display:flex;align-items:center;gap:9px;max-width:min(380px,40vw);padding:8px 12px;border-radius:6px;background:rgba(7,13,14,.82);color:#cfe3e0;font-size:10.5px;letter-spacing:.1em;box-shadow:inset 0 0 0 1px rgba(62,224,198,.35)}
 .ab-ill3 .ab-led{flex:none}

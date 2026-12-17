@@ -36,7 +36,7 @@ html.pj-pin .fl-s1-plat,html.pj-pin .fl-s2-plat,html.pj-pin .fl-story{display:no
 /* ---------- couche collante : lumière, grand total, carte, semaine ---------- */
 .fl-lueur{position:absolute;left:0;top:0;width:900px;height:900px;margin:-450px 0 0 -450px;opacity:.55;will-change:transform;
   background:radial-gradient(closest-side,rgba(236,170,122,.3),rgba(236,170,122,.1) 48%,rgba(236,170,122,0))}
-.fl-num{position:absolute;left:0;top:0;margin:0;font:900 min(20vw,27vh)/.8 var(--disp);letter-spacing:-.01em;color:transparent;-webkit-text-stroke:2px rgba(236,170,122,.8);
+.fl-num{position:absolute;left:0;top:0;margin:-.03em 0 0;padding-top:.06em;font:900 min(20vw,27vh)/.8 var(--disp);letter-spacing:-.01em;color:transparent;-webkit-text-stroke:2px rgba(236,170,122,.8);
   background:linear-gradient(0deg,rgba(236,170,122,.9) calc(var(--fill,1)*100%),transparent 0) 0 0/100% 100% no-repeat;-webkit-background-clip:text;background-clip:text;white-space:nowrap}
 .fl-carte-w{position:absolute;left:0;top:0;width:340px;height:460px;transform-origin:50% 50%;will-change:transform;backface-visibility:hidden}
 .fl-ill1{position:absolute;left:50%;bottom:16px;margin:0;transform:translateX(-50%);display:flex;align-items:center;gap:9px;padding:8px 13px;border-radius:99px;white-space:nowrap;

@@ -18,7 +18,7 @@ export const PROJETS: Projet[] = [
   { slug: 'screen-ai-copilot', vignette: 'outil' },
 ];
 
-/** The four needs, in scene order: project shown by each, and whether its screen is a site (screenshot) or a tool (schematic). */
+/** The four needs, in scene order: project shown by each, and whether its screen is a site (screenshot) or a tool (interface drawn by ecrans.tsx). */
 export type Besoin = {
   n: 1 | 2 | 3 | 4;
   cle: '01' | '02' | '03' | '04';

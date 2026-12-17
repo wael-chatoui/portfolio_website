@@ -26,26 +26,33 @@ export function demarrerFin(P: any): () => void {
   /* ----- iris + circuit ----- */
   var iris = $('#fn-iris'), dark = $('#fn-dark'), ring = $('#fn-ring');
   var circuit = $('#fn-circuit'), wire = $('#fn-wire-fill'), steps = $$('.fn-step');
-  if (iris && dark) {
-    if (reduced) iris.classList.add('fn-plat');
-    var themeOn = 'papier';
+  if (iris && dark && reduced) { iris.classList.add('fn-plat'); iris.setAttribute('data-theme', 'sombre'); }
+  else if (iris && dark) {
+    /* la feuille arrive en clair ; une fois bien entrée, la lumière bascule seule, en DUREE ms, quelle que soit la vitesse du geste.
+       Elle ne reste jamais à moitié ouverte. La feuille redevient claire quand elle est repartie sous l'écran.
+       Téléphone : un fondu au lieu du disque, plus court, car le titre se lit mal au milieu du fondu. */
+    var DUREE = 1500, FONDU = 1100, SEUIL = .4, vue = -1, irisRaf = 0, irisT = 0, ecran = { vh: 1, vw: 1 }, themeOn = 'papier';
+    var peint = function(){
+      var e = smooth(vue), R = Math.hypot(ecran.vw, ecran.vh) / 2 * 1.04 * e;
+      dark.style.setProperty('--r', R.toFixed(1) + 'px');
+      dark.style.setProperty('--io', e.toFixed(3));
+      if (ring) { ring.style.setProperty('--r', R.toFixed(1) + 'px'); ring.style.setProperty('--ro', (e > 0 && e < .98 ? Math.min(1, e * 8) * (1 - smooth((e - .8) / .18)) : 0).toFixed(3)); }
+      var t = (ecran.vw < 900 ? e > .5 : R > ecran.vh * .5 + 20) ? 'sombre' : 'papier';
+      if (t !== themeOn) { themeOn = t; iris.setAttribute('data-theme', t); if (P.refresh) P.refresh(); }
+    };
+    var avance = function(now){
+      vue = Math.min(1, vue + Math.min(50, Math.max(0, now - irisT)) / (ecran.vw < 900 ? FONDU : DUREE)); irisT = now;
+      peint();
+      irisRaf = vue < 1 ? requestAnimationFrame(avance) : 0;
+    };
     sub(function(s){
-      var vh = s.vh, vw = s.vw;
-      if (reduced) {
-        iris.setAttribute('data-theme', 'sombre');
-      } else {
-        var r = iris.getBoundingClientRect(), run = iris.offsetHeight - vh;
-        var ip = run > 0 ? clamp(-r.top / run) : 0;
-        var e = smooth((ip - .04) / .6);
-        var R = Math.hypot(vw, vh) / 2 * 1.04 * e;
-        dark.style.setProperty('--r', R.toFixed(1) + 'px');
-        dark.style.setProperty('--io', smooth((ip - .04) / .5).toFixed(3));
-        if (ring) ring.style.setProperty('--ro', (e > 0 && e < .98 ? Math.min(1, e * 8) * (1 - smooth((e - .8) / .18)) : 0).toFixed(3));
-        var t = (vw < 900 ? ip > .3 : R > vh * .5 + 20) ? 'sombre' : 'papier';
-        if (r.top > 0 || ip < .02) t = 'papier';
-        if (t !== themeOn) { themeOn = t; iris.setAttribute('data-theme', t); }
-      }
+      var r = iris.getBoundingClientRect(), entree = r.top < SEUIL * s.vh;
+      ecran = s;
+      if (r.top > s.vh || r.bottom < 0 || vue < 0) { cancelAnimationFrame(irisRaf); irisRaf = 0; vue = entree ? 1 : 0; }   /* hors de l'écran, ou premier passage : rien à animer */
+      else if (entree && vue < 1 && !irisRaf) { irisT = performance.now(); irisRaf = requestAnimationFrame(avance); }
+      peint();
     });
+    stops.push(function(){ cancelAnimationFrame(irisRaf); });
   }
   if (circuit && wire) {
     sub(function(s){
