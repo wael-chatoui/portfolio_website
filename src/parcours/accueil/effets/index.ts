@@ -39,7 +39,7 @@ export function demarrer(P: Parcours, textes: TextesOuverture): () => void {
   if (courant) courant();
   const relais: Relais = { couvre: false, ecran: null, mesure: null, decouvre: null, etapes: [] };
   // The room first: the arrival ends in its screen, so it needs the room's measurements.
-  const arrets = [demarrerOuverture(P, textes, relais), demarrerArrivee(P, relais), demarrerPorte(), demarrerSavoirFaire(P), demarrerRealisations(P), demarrerProduits(P), demarrerFin(P), demarrerFrein(P, relais)];
+  const arrets = [demarrerOuverture(P, textes, relais), demarrerArrivee(P, relais), demarrerPorte(), demarrerSavoirFaire(P, relais), demarrerRealisations(P), demarrerProduits(P), demarrerFin(P), demarrerFrein(P, relais)];
   const stop = () => {
     arrets.forEach((f) => f());
     if (courant === stop) courant = null;
