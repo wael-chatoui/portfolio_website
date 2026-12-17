@@ -64,28 +64,26 @@ Une suppression envoie le fichier dans la corbeille de Drive. Drive garde aussi 
 
 ### Mise en place
 
-1. **Google Cloud** : créer un projet, activer l’API Google Drive, puis créer un identifiant OAuth de type « Application Web ». Écran de consentement : **mode personnel**, réservé au compte Google qui crée l’application, sans vérification ni expiration à 7 jours ; ce choix est définitif et sa compatibilité avec la redirection Supabase reste à confirmer au premier essai. À défaut : type externe, **état « En production »** (une application « En test » voit ses jetons expirer après 7 jours), avec un écran d’avertissement. L’autorisation demandée est l’accès complet à Drive.
-2. **Supabase** : créer un projet dédié. Authentication > Sign In / Providers : activer **Google** avec l’identifiant et le secret de l’étape 1, désactiver tous les autres fournisseurs et **désactiver l’inscription par e-mail** (« Allow new users to sign up » côté e-mail, « Confirm email » sans objet). Authentication > URL Configuration : ajouter aux URL de redirection `https://<domaine>/api/studio/auth/callback`, `http://localhost:3000/api/studio/auth/callback` et le motif des previews Vercel.
-3. **Google Cloud, retour** : dans l’identifiant OAuth, ajouter l’URI de redirection autorisée `https://<ref>.supabase.co/auth/v1/callback` (`<ref>` : la référence du projet Supabase).
+1. **Google** : avec le compte du propriétaire, ouvrir https://console.cloud.google.com/auth/overview/personal et créer une application en **mode personnel**, type « Application Web ». Ce mode n’accepte que le compte qui crée l’application, sans vérification ni expiration à 7 jours ; le choix est définitif. À défaut : type externe, **état « En production »** (une application « En test » voit ses autorisations expirer après 7 jours), avec un écran d’avertissement.
+2. **URI de redirection autorisés** : `https://<domaine>/api/studio/auth/callback`, au caractère près, pour le domaine public, pour l’adresse fixe de la branche d’aperçu si l’on s’en sert, et `http://localhost:3000/api/studio/auth/callback`.
+3. **API Google Drive** : l’activer dans le même projet Google.
 4. **Drive** : choisir le dossier racine (celui qui contient ou contiendra `Studio` et `Factures`) et copier son identifiant, la fin de son adresse.
-5. **Variables d’environnement** (Vercel, jamais dans Git) : `STUDIO_EMAIL`, `STUDIO_SESSION_SECRET` (32 caractères au moins), `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `STUDIO_DRIVE_ROOT_ID`. Les noms sont dans `.env.example`. Supprimer `STUDIO_DATABASE_URL`, `STUDIO_DATABASE_DATABASE_URL` et `STUDIO_PASSWORD`.
+5. **Variables d’environnement** (Vercel, jamais dans Git) : `STUDIO_EMAIL`, `STUDIO_SESSION_SECRET` (32 caractères au moins), `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `STUDIO_DRIVE_ROOT_ID`. Les noms sont dans `.env.example`. Supprimer `STUDIO_DATABASE_URL`, `STUDIO_DATABASE_DATABASE_URL` et `STUDIO_PASSWORD`.
 6. **Premières données** : dans le studio, Sauvegardes > Importer une sauvegarde. Les fiches déjà présentes sont ignorées et un PDF déjà rangé dans `Factures` est relié sans être copié.
-
-Un projet Supabase gratuit est mis en pause après une semaine sans activité : la connexion ne marche plus tant qu’il n’est pas relancé.
 
 ### Connexion et sécurité
 
-- `/api/studio/auth/login` lance la connexion Google (PKCE) via Supabase. Au retour, `/api/studio/auth/callback` exige que l’adresse soit `STUDIO_EMAIL` et vérifiée, puis interroge Drive (`about.get`) et refuse si le compte Drive n’est pas le même.
-- Le jeton de renouvellement Google est gardé dans le cookie `studio_drive` : chiffré (AES-256-GCM, clé dérivée de `STUDIO_SESSION_SECRET`), `HttpOnly`, `Secure`, `SameSite=Lax`, 12 heures au maximum. Il porte aussi l’expiration et l’identifiant Supabase, vérifiés à chaque requête. Le jeton d’accès Google reste en mémoire du serveur.
-- `src/proxy.ts` renouvelle la session Supabase ; il n’impose rien. Chaque page et chaque route vérifie le propriétaire elle-même (`getOwner()` dans `src/lib/studio-auth.ts`).
+- `/api/studio/auth/login` lance la connexion Google (OpenID Connect, code avec PKCE, `state` et `nonce`, gardés 10 minutes dans le cookie chiffré `studio_login`). Au retour, `/api/studio/auth/callback` exige que l’adresse soit `STUDIO_EMAIL` et vérifiée, que l’accès à Drive ait été accepté, puis interroge Drive (`about.get`) et refuse si le compte Drive n’est pas le même. Un compte refusé voit son jeton révoqué.
+- Le jeton de renouvellement Google est gardé dans le cookie `studio_drive` : chiffré (AES-256-GCM, clé dérivée de `STUDIO_SESSION_SECRET`), `HttpOnly`, `Secure`, `SameSite=Lax`, 12 heures au maximum. Il porte aussi l’expiration et l’adresse du propriétaire, vérifiées à chaque requête. Le jeton d’accès Google reste en mémoire du serveur.
+- Chaque page et chaque route vérifie le propriétaire elle-même (`getOwner()` dans `src/lib/studio-auth.ts`).
 - Le navigateur n’envoie jamais d’identifiant Drive. Le serveur remonte les dossiers parents de chaque fichier et refuse tout ce qui n’est pas dans `Studio/<dossier>` (fiches) ou dans `Factures` (PDF : type PDF, 5 Mo au plus). Raccourcis et fichiers de la corbeille sont refusés.
-- La déconnexion (`DELETE /api/studio/session`) ferme la session Supabase, efface le cookie et révoque le jeton chez Google.
+- La déconnexion (`DELETE /api/studio/session`) efface le cookie et révoque le jeton chez Google, ce qui déconnecte aussi les autres appareils.
 - Si Google refuse le renouvellement (`invalid_grant`), le studio demande de se reconnecter.
 - Limites connues : Drive n’offre pas d’écriture conditionnelle. Une modification faite dans Drive entre la vérification et l’écriture (quelques centaines de millisecondes) serait écrasée.
 
 ### Mode local
 
-Sans Google ni Supabase, les fichiers vont dans un dossier du disque, avec la même disposition :
+Sans Google, les fichiers vont dans un dossier du disque, avec la même disposition :
 
 ```sh
 STUDIO_STORE=folder STUDIO_LOCAL_DIR=./.studio-local STUDIO_DEV_AUTH=1 STUDIO_SESSION_SECRET=<32 caractères ou plus> STUDIO_EMAIL=<adresse> pnpm dev

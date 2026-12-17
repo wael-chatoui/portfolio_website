@@ -2,8 +2,8 @@ import { createCipheriv, createDecipheriv, createHash, hkdfSync, randomBytes } f
 import { configured, emailMatches } from './studio';
 import { StoreError } from './studio-store';
 
-// Google side of the studio sign-in, without Next.js: the encrypted `studio_drive` cookie, the refresh of the Google access token,
-// the owner checks. Server side only. studio-auth.ts binds these pieces to the request cookies.
+// The studio session, without Next.js: the encrypted `studio_drive` cookie, the owner check, the refresh of the Google access token.
+// Server side only. studio-auth.ts binds these pieces to the request cookies.
 
 export const driveCookieName = 'studio_drive';
 export const driveSessionMaxAge = 12 * 60 * 60;
@@ -25,55 +25,49 @@ type FetchLike = typeof fetch;
 export type DriveSession = { refreshToken: string; expiresAt: number; userId: string; email: string };
 
 const secret = () => process.env.STUDIO_SESSION_SECRET || '';
-const cookieKey = () => Buffer.from(hkdfSync('sha256', secret(), Buffer.alloc(0), 'studio-drive', 32));
+const cookieKey = (purpose: string) => Buffer.from(hkdfSync('sha256', secret(), Buffer.alloc(0), purpose, 32));
+const drivePurpose = 'studio-drive';
 const b64 = (bytes: Buffer) => bytes.toString('base64url');
 
-/** AES-256-GCM, key = HKDF-SHA256(STUDIO_SESSION_SECRET, info "studio-drive"). Format v1.<iv>.<tag>.<cipher>. */
-export function sealDriveSession(session: DriveSession): string {
+/** AES-256-GCM, key = HKDF-SHA256(STUDIO_SESSION_SECRET, info = purpose): a cookie made for one use is not accepted for another. Format v1.<iv>.<tag>.<cipher>. */
+export function seal(purpose: string, value: unknown): string {
   if (!configured()) throw new Error('Studio non configuré');
   const iv = randomBytes(12);
-  const cipher = createCipheriv('aes-256-gcm', cookieKey(), iv);
-  const body = Buffer.concat([cipher.update(JSON.stringify({ rt: session.refreshToken, exp: session.expiresAt, sub: session.userId, email: session.email }), 'utf8'), cipher.final()]);
+  const cipher = createCipheriv('aes-256-gcm', cookieKey(purpose), iv);
+  const body = Buffer.concat([cipher.update(JSON.stringify(value), 'utf8'), cipher.final()]);
   return `v1.${b64(iv)}.${b64(cipher.getAuthTag())}.${b64(body)}`;
 }
 
-/** Null for anything wrong: other format, tampering, other key, expired. */
-export function openDriveSession(value: string | undefined, now = Date.now()): DriveSession | null {
+/** The sealed object, or null for anything wrong: other format, tampering, other key, other purpose. */
+export function openSealed(purpose: string, value: string | undefined): Record<string, unknown> | null {
   if (!value || value.length > 4096 || !configured()) return null;
   const parts = value.split('.');
   if (parts.length !== 4 || parts[0] !== 'v1' || !parts.slice(1).every(part => /^[A-Za-z0-9_-]+$/.test(part))) return null;
   try {
     const iv = Buffer.from(parts[1], 'base64url'); const tag = Buffer.from(parts[2], 'base64url');
     if (iv.length !== 12 || tag.length !== 16) return null;
-    const decipher = createDecipheriv('aes-256-gcm', cookieKey(), iv);
+    const decipher = createDecipheriv('aes-256-gcm', cookieKey(purpose), iv);
     decipher.setAuthTag(tag);
     const parsed: unknown = JSON.parse(Buffer.concat([decipher.update(Buffer.from(parts[3], 'base64url')), decipher.final()]).toString('utf8'));
-    if (!parsed || typeof parsed !== 'object') return null;
-    const { rt, exp, sub, email } = parsed as Record<string, unknown>;
-    if (typeof rt !== 'string' || !rt || typeof sub !== 'string' || !sub || typeof email !== 'string' || typeof exp !== 'number' || !Number.isFinite(exp) || exp <= now) return null;
-    return { refreshToken: rt, expiresAt: exp, userId: sub, email };
+    return parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed as Record<string, unknown> : null;
   } catch { return null; }
 }
 
-// ---------- Owner checks ----------
+export const sealDriveSession = (session: DriveSession): string => seal(drivePurpose, { rt: session.refreshToken, exp: session.expiresAt, sub: session.userId, email: session.email });
 
-export type OwnerClaims = { sub?: unknown; email?: unknown; exp?: unknown; user_metadata?: { email_verified?: unknown } | null };
-
-/** Claims already signature-checked by Supabase: the e-mail must be the owner's, not refused as unverified, not expired. */
-export function ownerFromClaims(claims: OwnerClaims | null | undefined, now = Date.now()): { email: string; userId: string } | null {
-  if (!claims || typeof claims.sub !== 'string' || !claims.sub || typeof claims.email !== 'string') return null;
-  if (typeof claims.exp !== 'number' || claims.exp * 1000 <= now) return null;
-  if (claims.user_metadata?.email_verified === false) return null;
-  if (!emailMatches(claims.email)) return null;
-  return { email: claims.email.trim().toLowerCase(), userId: claims.sub };
+/** Null for anything wrong, an expired session included. */
+export function openDriveSession(value: string | undefined, now = Date.now()): DriveSession | null {
+  const parsed = openSealed(drivePurpose, value);
+  if (!parsed) return null;
+  const { rt, exp, sub, email } = parsed;
+  if (typeof rt !== 'string' || !rt || typeof sub !== 'string' || !sub || typeof email !== 'string' || typeof exp !== 'number' || !Number.isFinite(exp) || exp <= now) return null;
+  return { refreshToken: rt, expiresAt: exp, userId: sub, email };
 }
 
-/** A cookie belongs to the current Supabase user and to the owner. */
-export function ownerFromSession(claims: OwnerClaims | null | undefined, cookie: string | undefined, now = Date.now()): (DriveSession & { email: string }) | null {
-  const owner = ownerFromClaims(claims, now);
+/** The session of a cookie that belongs to the current owner (STUDIO_EMAIL may have changed since it was made). */
+export function ownerSession(cookie: string | undefined, now = Date.now()): DriveSession | null {
   const session = openDriveSession(cookie, now);
-  if (!owner || !session || session.userId !== owner.userId || !emailMatches(session.email)) return null;
-  return { ...session, email: owner.email };
+  return session && emailMatches(session.email) ? session : null;
 }
 
 // ---------- Google access token ----------

@@ -1,13 +1,12 @@
 import { test, describe, beforeEach, afterEach } from 'node:test';
 import assert from 'node:assert/strict';
-import { AuthError, accessTokenFor, driveAccountEmail, forgetAccessTokens, openDriveSession, ownerFromClaims, ownerFromSession, revokeRefreshToken, sealDriveSession } from '../src/lib/studio-drive-session';
+import { AuthError, accessTokenFor, driveAccountEmail, forgetAccessTokens, openDriveSession, openSealed, ownerSession, revokeRefreshToken, seal, sealDriveSession } from '../src/lib/studio-drive-session';
 
 // Fictional addresses and tokens only.
 const secretA = 'a'.repeat(40); const secretB = 'b'.repeat(40);
 const owner = 'owner@example.test';
 const now = 1_800_000_000_000;
 const session = (extra: Partial<Parameters<typeof sealDriveSession>[0]> = {}) => ({ refreshToken: 'refresh-token-1', expiresAt: now + 12 * 3600 * 1000, userId: 'user-1', email: owner, ...extra });
-const claims = (extra: Record<string, unknown> = {}) => ({ sub: 'user-1', email: owner, exp: now / 1000 + 600, user_metadata: { email_verified: true }, ...extra });
 const saved = { ...process.env };
 
 beforeEach(() => {
@@ -63,37 +62,24 @@ describe('studio_drive cookie', () => {
   });
 });
 
-describe('owner checks', () => {
-  test('the owner with valid claims is accepted', () => {
-    assert.deepEqual(ownerFromClaims(claims(), now), { email: owner, userId: 'user-1' });
-    assert.deepEqual(ownerFromClaims(claims({ email: 'OWNER@example.test ' }), now)?.email, owner);
-  });
-
-  test('another e-mail is refused', () => {
-    assert.equal(ownerFromClaims(claims({ email: 'someone@example.test' }), now), null);
-    assert.equal(ownerFromClaims(claims({ email: undefined }), now), null);
-  });
-
-  test('without a configured owner nobody is accepted', () => {
-    delete process.env.STUDIO_EMAIL;
-    assert.equal(ownerFromClaims(claims(), now), null);
-  });
-
-  test('expired, missing or unverified claims are refused', () => {
-    assert.equal(ownerFromClaims(claims({ exp: now / 1000 - 1 }), now), null);
-    assert.equal(ownerFromClaims(claims({ exp: undefined }), now), null);
-    assert.equal(ownerFromClaims(claims({ sub: '' }), now), null);
-    assert.equal(ownerFromClaims(claims({ user_metadata: { email_verified: false } }), now), null);
-    assert.equal(ownerFromClaims(null, now), null);
-  });
-
-  test('the cookie must belong to the same Supabase user and to the owner', () => {
+describe('owner check', () => {
+  test('only a cookie made for the current owner opens the studio', () => {
     const sealed = sealDriveSession(session());
-    assert.equal(ownerFromSession(claims(), sealed, now)?.refreshToken, 'refresh-token-1');
-    assert.equal(ownerFromSession(claims({ sub: 'user-2' }), sealed, now), null);
-    assert.equal(ownerFromSession(claims(), sealDriveSession(session({ email: 'someone@example.test' })), now), null);
-    assert.equal(ownerFromSession(claims(), undefined, now), null);
-    assert.equal(ownerFromSession(claims(), sealed, now + 13 * 3600 * 1000), null);
+    assert.equal(ownerSession(sealed, now)?.refreshToken, 'refresh-token-1');
+    assert.equal(ownerSession(sealDriveSession(session({ email: 'someone@example.test' })), now), null);
+    assert.equal(ownerSession(undefined, now), null);
+    assert.equal(ownerSession(sealed, now + 13 * 3600 * 1000), null);
+    process.env.STUDIO_EMAIL = 'new-owner@example.test';
+    assert.equal(ownerSession(sealed, now), null);
+    delete process.env.STUDIO_EMAIL;
+    assert.equal(ownerSession(sealed, now), null);
+  });
+
+  test('a cookie sealed for another use is refused', () => {
+    const payload = { rt: 'refresh-token-1', exp: now + 1000, sub: 'user-1', email: owner };
+    assert.equal(openDriveSession(seal('studio-login', payload), now), null);
+    assert.ok(openDriveSession(seal('studio-drive', payload), now));
+    assert.equal(openSealed('studio-login', sealDriveSession(session())), null);
   });
 });
 
