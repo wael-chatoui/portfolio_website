@@ -35,6 +35,7 @@ export default async function Contact() {
   ] as const;
   return (
     <footer id="contact" className="fn-pied m-piece" data-theme="sombre" aria-labelledby="contact-t">
+      <i className="fn-pied-lueur" aria-hidden="true" />
       <i className="fn-balai fn-balai-t" aria-hidden="true" />
       <i className="fn-balai fn-balai-l" aria-hidden="true" />
       <div className="fn-grille">
