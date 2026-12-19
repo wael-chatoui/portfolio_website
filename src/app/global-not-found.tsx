@@ -6,11 +6,14 @@ import { fontVariables } from '@/parcours/fonts';
 import { siteUrl } from '@/lib/site';
 import '@/parcours/styles/style.css';
 
-export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
-  title: '404',
-  robots: { index: false, follow: false },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations('parcours');
+  return {
+    metadataBase: new URL(siteUrl),
+    title: `${t('introuvable.titre')} | ${t('marque')}`,
+    robots: { index: false, follow: false },
+  };
+}
 
 export const viewport: Viewport = { width: 'device-width', initialScale: 1, themeColor: '#07080a' };
 
@@ -23,7 +26,6 @@ export default async function GlobalNotFound() {
         <main
           className="m-piece"
           style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', alignItems: 'flex-start', justifyContent: 'center', gap: 20, padding: 'var(--pad)' }}>
-          <p className="etiquette" style={{ margin: 0, color: 'var(--tung)' }}>404</p>
           <h1 className="t-grand">{t('introuvable.titre')}</h1>
           <p className="texte" style={{ margin: 0, color: 'var(--mute)' }}>{t('introuvable.texte')}</p>
           {/* A plain anchor: the layouts differ, so this is a full document load anyway. */}

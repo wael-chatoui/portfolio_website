@@ -3,8 +3,8 @@
     "metier": "Développeur freelance"
   },
   "meta": {
-    "titre": "Wael Chatoui, développeur freelance : outils métier, CRM, SaaS et IA",
-    "description": "Wael Chatoui, développeur freelance : outils métier, CRM, SaaS et automatisation IA. Chaque besoin a son outil : faites défiler pour voir la réalisation qui y répond."
+    "titre": "Wael Chatoui, développeur freelance : outils métier et IA",
+    "description": "Je crée des outils et des sites qui font gagner du temps : assistante pour salons de beauté, location de véhicules, prospection. À Paris et à distance."
   },
   "arrivee": {
     "metier": [
@@ -49,11 +49,10 @@
       "besoin a",
       "son outil."
     ],
-    "lede": "Développeur freelance : outils métier, CRM, SaaS et automatisation IA.",
     "ecran": {
       "veille": "Écran de la pièce. En veille, il fait défiler les sites en production.",
       "site": "Écran allumé : capture du site {projet}.",
-      "outil": "Écran allumé : illustration de {projet}, outil interne."
+      "outil": "Écran allumé : illustration de {projet}, outil interne."
     },
     "enLigne": "en ligne",
     "veille": "En veille · 4 sites en production",
@@ -62,10 +61,7 @@
       "titre": [
         "Cinq",
         "savoir-faire."
-      ],
-      "planche": "Planche 01 · Établi",
-      "compte": "5 savoir-faire",
-      "echelle": "Échelle 1:1"
+      ]
     }
   },
   "besoins": {
@@ -76,36 +72,28 @@
     "01": {
       "titre": "Outils métier et CRM",
       "description": "Vos contacts, vos dossiers et vos opérations au même endroit, dans une interface faite pour votre équipe.",
-      "pitch": "Mon outil interne qui cherche des entreprises, les note et suit les opportunités.",
-      "etat": "Outil interne, code source privé",
       "ecran": {
-        "description": "Illustration, données fictives : un plan de ville et un tableau de suivi de quatre entreprises, notées sur 100. La première passe de Nouveau à Contacté."
+        "description": "Illustration, données fictives : un plan de ville et un tableau de suivi de quatre entreprises, notées sur 100. La première passe de Nouveau à Contacté."
       },
       "voirSr": " de Lead Generation CRM"
     },
     "02": {
       "titre": "SaaS et applications IA",
       "description": "Un produit complet, de l’inscription à l’abonnement, avec une application mobile et un assistant IA relié à vos outils.",
-      "pitch": "Nora répond aux clientes d’un salon de beauté, même quand la gérante travaille, et les fait réserver.",
-      "etat": "En production",
       "voirSr": " de Notifai",
-      "capture": "Capture d’écran du site Notifai"
+      "capture": "Page d’accueil de Notifai : une assistante qui répond aux clientes des salons de beauté, avec l’agenda du salon en dessous."
     },
     "03": {
       "titre": "Sites et plateformes multilingues",
       "description": "Un site rapide en plusieurs langues, avec réservation, contenus que vous modifiez vous-même et tableau de bord.",
-      "pitch": "Le site d’un centre de séjours sportifs 100 % féminins, en Colombie, en trois langues, avec pré-réservation avant l’ouverture.",
-      "etat": "En production",
       "voirSr": " de Phoenix Oasis",
-      "capture": "Capture d’écran du site Phoenix Oasis"
+      "capture": "Page d’accueil de Phoenix Oasis : un pavillon au toit de palme face aux montagnes, et le formulaire de pré-réservation."
     },
     "04": {
       "titre": "Automatisation et workflows IA",
       "description": "Vos outils reliés entre eux : collecte, qualification et synchronisation avec votre CRM, sans ressaisie.",
-      "pitch": "Un clic envoie l’entreprise que vous consultez vers votre CRM, sans doublon.",
-      "etat": "Outil interne, code source privé",
       "ecran": {
-        "description": "Illustration, données fictives : la page LinkedIn d’une entreprise et la liste des entreprises dans Attio. Un clic sur « Ajouter à Attio », et sa ligne apparaît dans la liste, déjà remplie.",
+        "description": "Illustration, données fictives : la page LinkedIn d’une entreprise et la liste des entreprises dans Attio. Un clic sur « Ajouter à Attio », et sa ligne apparaît dans la liste, déjà remplie.",
         "absente": "Pas encore dans Attio",
         "creee": "Fiche créée",
         "ajouter": "Ajouter à Attio",
@@ -116,28 +104,12 @@
     }
   },
   "realisations": {
-    "label": "Nomenclature des réalisations",
-    "coupe": "Coupe A–A",
-    "planche": "Nomenclature de la planche",
-    "intro": "Huit réalisations. Une ligne, et sa présentation s’ouvre.",
-    "reperes": "repères sur la planche",
-    "legende": {
-      "aria": "Les quatre besoins et la réalisation liée à chacun",
-      "rep": "Rep. {n} · {projet}"
-    },
-    "colonnes": [
-      "Rep.",
-      "Désignation",
-      "Aperçu",
-      ""
+    "titre": [
+      "Huit",
+      "réalisations."
     ],
     "entrer": "Entrer",
     "ouvre": "Voir la présentation",
-    "cartouche": {
-      "planche": "Planche 1 / 1",
-      "reperes": "{count} repères",
-      "echelle": "Échelle 1:1"
-    },
     "projets": {
       "notifai": {
         "nom": "Notifai",
@@ -174,17 +146,11 @@
     }
   },
   "deroule": {
-    "fin": {
-      "gauche": "Fin de la nomenclature",
-      "droite": "Suite : les produits"
-    },
-    "kick": "[ Déroulé ]",
     "titre": [
       "Du besoin métier",
       "à l’outil livré."
     ],
-    "sous": "Appel → périmètre chiffré → mise en production",
-    "etape": "Étape {n} / 3",
+    "etape": "Étape {n}",
     "etapes": [
       {
         "titre": "Un appel de 30 minutes.",
@@ -201,26 +167,12 @@
     ]
   },
   "engagements": {
-    "kick": "[ Engagements ]",
-    "titre": "Ce que je vous garantis",
-    "cote": "Sans surprise",
+    "titre": "Engagements",
     "faits": [
-      {
-        "etiquette": "Premier appel",
-        "texte": "Un appel de 30 minutes, sans engagement."
-      },
-      {
-        "etiquette": "Forfait",
-        "texte": "Un prix fixé avant de démarrer."
-      },
-      {
-        "etiquette": "Interlocuteur",
-        "texte": "Un seul interlocuteur."
-      },
-      {
-        "etiquette": "Code et accès",
-        "texte": "Votre code et vos accès restent à vous."
-      }
+      "Un premier appel sans engagement.",
+      "Un prix fixé avant de démarrer.",
+      "Un seul interlocuteur.",
+      "Votre code et vos accès restent à vous."
     ]
   },
   "contact": {
@@ -230,14 +182,10 @@
     ],
     "portrait": "Portrait de Wael Chatoui",
     "role": "Développeur freelance",
-    "tag": "[ Contact ]",
-    "texte": "Racontez-moi votre besoin en visio : 30 minutes, sans engagement. Je reviens vers vous avec un périmètre chiffré.",
+    "texte": "Racontez-moi votre besoin. Je reviens vers vous avec un périmètre chiffré.",
     "reserver": "Réserver un appel",
     "ecrire": "Écrire un e-mail",
-    "bas": [
-      "Un seul interlocuteur",
-      "30 minutes en visio, sans engagement"
-    ],
+    "bas": "À Paris et à distance",
     "liens": {
       "instagram": "Instagram",
       "github": "GitHub",
@@ -246,8 +194,6 @@
     "copyright": "© 2026 Wael Chatoui"
   },
   "savoirFaire": {
-    "kicker": "Savoir-faire",
-    "kickerSuite": " · comment je travaille",
     "outils": "Les cinq savoir-faire, avec les outils de chacun",
     "etapes": [
       {
@@ -280,22 +226,11 @@
         "phrase": "Je vais jusqu’à la mise en ligne. Notifai est en service et existe aussi en application mobile.",
         "tech": "Git, Bash, Capacitor pour les applications mobiles"
       }
-    ],
-    "flood": {
-      "titre": [
-        "Huit",
-        "réalisations."
-      ],
-      "planche": "Planche 02 · Nomenclature",
-      "compte": "8 réalisations · 4 besoins",
-      "echelle": "Échelle 1:1"
-    }
+    ]
   },
   "produits": {
-    "kicker": "Produits",
-    "titre": "Sortis de l’établi.",
-    "sous": "Deux produits à moi, avec des particuliers pour clients.",
-    "compteur": "en service",
+    "titre": "Mes deux produits.",
+    "sous": "En ligne, avec des particuliers pour clients.",
     "entrer": "Entrer",
     "ouvre": "Voir la présentation",
     "motapli": {

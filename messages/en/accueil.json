@@ -3,8 +3,8 @@
     "metier": "Freelance developer"
   },
   "meta": {
-    "titre": "Wael Chatoui, freelance developer: business tools, CRM, SaaS and AI",
-    "description": "Wael Chatoui, freelance developer: business tools, CRM, SaaS and AI automation. Every need has its tool: scroll to see the project that answers it."
+    "titre": "Wael Chatoui, freelance developer: business tools and AI",
+    "description": "I build tools and websites that save you time: an assistant for beauty salons, a vehicle rental website, a prospecting CRM. Based in Paris, working remotely."
   },
   "arrivee": {
     "metier": [
@@ -48,7 +48,6 @@
       "need has",
       "its tool."
     ],
-    "lede": "Freelance developer: business tools, CRM, SaaS and AI automation.",
     "ecran": {
       "veille": "Screen in the room. On standby, it cycles through live sites.",
       "site": "Screen on: screenshot of the {projet} website.",
@@ -61,10 +60,7 @@
       "titre": [
         "Five",
         "skills."
-      ],
-      "planche": "Sheet 01 · Workbench",
-      "compte": "5 skills",
-      "echelle": "Scale 1:1"
+      ]
     }
   },
   "besoins": {
@@ -75,8 +71,6 @@
     "01": {
       "titre": "Business tools and CRM",
       "description": "Your contacts, cases and operations in one place, in an interface built for your team.",
-      "pitch": "My in-house tool that finds companies, scores them and tracks opportunities.",
-      "etat": "Internal tool, private source code",
       "ecran": {
         "description": "Illustration, fictional data: a city map and a tracking board with four companies scored out of 100. The first one moves from New to Contacted."
       },
@@ -85,24 +79,18 @@
     "02": {
       "titre": "SaaS and AI applications",
       "description": "A complete product, from sign-up to subscription, with a mobile app and an AI assistant connected to your tools.",
-      "pitch": "Nora answers a beauty salon’s clients, even while the owner is working, and gets them booked.",
-      "etat": "Live",
       "voirSr": " of Notifai",
-      "capture": "Screenshot of the website Notifai"
+      "capture": "Notifai home page: an assistant that answers beauty salon clients, with the salon’s calendar below."
     },
     "03": {
       "titre": "Multilingual websites and platforms",
       "description": "A fast website in several languages, with booking, content you edit yourself and a dashboard.",
-      "pitch": "The website of a women-only sports retreat centre in Colombia, in three languages, with pre-booking before it opens.",
-      "etat": "Live",
       "voirSr": " of Phoenix Oasis",
-      "capture": "Screenshot of the website Phoenix Oasis"
+      "capture": "Phoenix Oasis home page: a palm-thatched pavilion facing the mountains, and the pre-booking form."
     },
     "04": {
       "titre": "Automation and AI workflows",
-      "description": "Your tools connected to each other: collection, qualification and CRM sync, without retyping.",
-      "pitch": "One click sends the company you’re viewing to your CRM, without duplicates.",
-      "etat": "Internal tool, private source code",
+      "description": "Your tools connected to each other: data collected, qualified and synced with your CRM, with nothing to retype.",
       "ecran": {
         "description": "Illustration, fictional data: a company’s LinkedIn page and the company list in Attio. One click on “Add to Attio”, and its row appears in the list, already filled in.",
         "absente": "Not in Attio yet",
@@ -115,28 +103,12 @@
     }
   },
   "realisations": {
-    "label": "Parts list of projects",
-    "coupe": "Section A–A",
-    "planche": "Parts list for this sheet",
-    "intro": "Eight projects. Pick a row and its presentation opens.",
-    "reperes": "items on the sheet",
-    "legende": {
-      "aria": "The four needs and the project linked to each",
-      "rep": "Item {n} · {projet}"
-    },
-    "colonnes": [
-      "Item",
-      "Name",
-      "Preview",
-      ""
+    "titre": [
+      "Eight",
+      "projects."
     ],
     "entrer": "Enter",
     "ouvre": "View the presentation",
-    "cartouche": {
-      "planche": "Sheet 1 / 1",
-      "reperes": "{count} items",
-      "echelle": "Scale 1:1"
-    },
     "projets": {
       "notifai": {
         "nom": "Notifai",
@@ -148,7 +120,7 @@
       },
       "miria": {
         "nom": "Miria.ai",
-        "description": "My share of a platform where you talk to AI experts, in writing or by voice, and subscribe."
+        "description": "My part of a platform where you talk to AI experts, by text or voice, and subscribe."
       },
       "leads": {
         "nom": "Lead Generation CRM",
@@ -164,7 +136,7 @@
       },
       "flashscore": {
         "nom": "Flashscore Scraper",
-        "description": "Collected the day’s matches and their statistics every day and filed them in a spreadsheet."
+        "description": "Collected each day’s matches and their statistics, and filed them in a spreadsheet."
       },
       "screen-ai-copilot": {
         "nom": "Screen AI Copilot",
@@ -173,25 +145,19 @@
     }
   },
   "deroule": {
-    "fin": {
-      "gauche": "End of parts list",
-      "droite": "Next: the products"
-    },
-    "kick": "[ Process ]",
     "titre": [
-      "From business need",
-      "to delivered tool."
+      "From your need",
+      "to your tool."
     ],
-    "sous": "Call → fixed-price scope → go-live",
-    "etape": "Step {n} / 3",
+    "etape": "Step {n}",
     "etapes": [
       {
         "titre": "A 30-minute call.",
         "texte": "We talk about the result you expect and the deadline."
       },
       {
-        "titre": "A fixed-price scope.",
-        "texte": "A fixed price, with what I deliver agreed before we start."
+        "titre": "A fixed quote before we start.",
+        "texte": "It says what I will deliver and what it costs."
       },
       {
         "titre": "Build and launch.",
@@ -200,26 +166,12 @@
     ]
   },
   "engagements": {
-    "kick": "[ Commitments ]",
-    "titre": "What I guarantee",
-    "cote": "No surprises",
+    "titre": "Commitments",
     "faits": [
-      {
-        "etiquette": "First call",
-        "texte": "A 30-minute call, no commitment."
-      },
-      {
-        "etiquette": "Fixed price",
-        "texte": "A price set before we start."
-      },
-      {
-        "etiquette": "One contact",
-        "texte": "A single point of contact."
-      },
-      {
-        "etiquette": "Code and access",
-        "texte": "Your code and your access stay yours."
-      }
+      "A first call with no commitment.",
+      "A price set before we start.",
+      "One person to talk to.",
+      "Your code and your logins stay yours."
     ]
   },
   "contact": {
@@ -229,14 +181,10 @@
     ],
     "portrait": "Portrait of Wael Chatoui",
     "role": "Freelance developer",
-    "tag": "[ Contact ]",
-    "texte": "Tell me what you need on a video call: 30 minutes, no commitment. I come back to you with a fixed-price scope.",
+    "texte": "Tell me what you need. I’ll get back to you with a fixed-price quote.",
     "reserver": "Book a call",
     "ecrire": "Send an email",
-    "bas": [
-      "A single point of contact",
-      "30-minute video call, no commitment"
-    ],
+    "bas": "In Paris and remotely",
     "liens": {
       "instagram": "Instagram",
       "github": "GitHub",
@@ -245,8 +193,6 @@
     "copyright": "© 2026 Wael Chatoui"
   },
   "savoirFaire": {
-    "kicker": "Skills",
-    "kickerSuite": " · how I work",
     "outils": "The five skills, with the tools of each",
     "etapes": [
       {
@@ -264,7 +210,7 @@
       {
         "court": "Integrate AI",
         "titre": "Integrate AI",
-        "phrase": "The model goes where it takes work off someone. With Screen AI Copilot, you ask out loud and the assistant reads the screen to answer.",
+        "phrase": "I put the model where it saves someone work. With Screen AI Copilot, you ask out loud and the assistant reads the screen to answer.",
         "tech": "AI / LLM, Gemini, Claude Code, Python"
       },
       {
@@ -275,39 +221,28 @@
       },
       {
         "court": "Go live",
-        "titre": "Go to production",
+        "titre": "Go live",
         "phrase": "I take the work all the way to launch. Notifai is live and also exists as a mobile app.",
         "tech": "Git, Bash, Capacitor for mobile apps"
       }
-    ],
-    "flood": {
-      "titre": [
-        "Eight",
-        "projects."
-      ],
-      "planche": "Sheet 02 · Parts list",
-      "compte": "8 projects · 4 needs",
-      "echelle": "Scale 1:1"
-    }
+    ]
   },
   "produits": {
-    "kicker": "Products",
-    "titre": "Out of the workshop.",
-    "sous": "Two products of my own, used by individual customers.",
-    "compteur": "in service",
+    "titre": "My two products.",
+    "sous": "Both live, with individual customers.",
     "entrer": "Enter",
     "ouvre": "View the presentation",
     "motapli": {
       "nom": "Motapli",
-      "phrase": "The corrections from a French lesson, kept and redone for five minutes a day.",
+      "phrase": "The corrections from a French lesson, kept and practised again for five minutes a day.",
       "alt": "Motapli correction sheet: “je veux” crossed out, “je voudrais” written above it, a five-minute timer.",
       "avant": "je veux",
       "apres": "je voudrais"
     },
     "fluide": {
       "nom": "Fluide",
-      "phrase": "A strength-training notebook where every set stays readable when the week changes.",
-      "alt": "Fluide training notebook: two weeks side by side, readable sets.",
+      "phrase": "A strength-training log that keeps every set, week after week.",
+      "alt": "Fluide training log: two weeks side by side, with the sets of each one.",
       "sem": "Wk"
     }
   }

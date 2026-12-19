@@ -8,12 +8,12 @@ Site actif : [wael-chatoui.vercel.app](https://wael-chatoui.vercel.app). La bran
 
 - `/` : accueil « parcours » (arrivée en quatre affiches : portrait, temps, argent, IA ; puis quatre besoins, savoir-faire, réalisations, produits, déroulé, contact par Calendly, e-mail et téléphone).
 - `/projets/<slug>` : une présentation par réalisation (notifai, phoenix, miria, leads, attio, nikolife, flashscore, screen-ai-copilot) et par produit (motapli, fluide).
-- `/prestations/outils-metier-crm` : page de prestation, dans l’ancien style.
+- `/prestations/outils-metier-crm` : page de prestation, pour qui arrive d’un moteur de recherche.
 - `/produits` : redirection permanente vers `/#produits`.
 - `/studio` : facturation, privée.
-- `/robots.txt`, `/sitemap.xml`, `/opengraph-image` : découverte et partage.
+- `/robots.txt`, `/sitemap.xml` : découverte.
 
-Le site public vit dans `src/app/(parcours)/` et `src/parcours/` ; les anciennes pages et le studio dans `src/app/(outils)/`, avec leur propre layout racine. Les textes du site public sont dans `messages/<langue>/<espace>.json`, un fichier par page ; `messages/<langue>.json` ne sert plus qu’aux anciennes pages. Le choix de langue est conservé dans un cookie limité à `fr` et `en`. Le prototype statique d’origine reste dans `refonte/parcours/`, hors dépôt.
+Le site public vit dans `src/app/(parcours)/` et `src/parcours/` ; le studio dans `src/app/(outils)/`, avec son propre layout racine. Les textes du site public sont dans `messages/<langue>/<espace>.json`, un fichier par page ; `messages/<langue>.json` ne sert plus qu’au layout du studio. Le choix de langue est conservé dans un cookie limité à `fr` et `en`. Le prototype statique d’origine reste dans `refonte/parcours/`, hors dépôt.
 
 ## Noms à ne jamais citer
 
@@ -43,11 +43,13 @@ pnpm start -- --port 3195
 
 Pour vérifier l’accueil : `/?flat` (version sans animation), `/?nogl` (sans WebGL), `/?porte` (écran « Encore mieux sur ordinateur », sinon affiché une seule fois, sur téléphone), `/?plafond=0` (sans la limite de défilement).
 
-En haut de l’accueil, un geste de défilement trop fort s’arrête à l’étape suivante (phrase, besoin, savoir-faire ou titre de section), en descendant comme en remontant. Chaque module donne ses étapes à `relais.etapes`. La vitesse maximale est la constante `PLAFOND` de `src/parcours/accueil/effets/frein.ts`, en hauteurs d’écran par seconde ; `/?plafond=1.5` en essaie une autre.
+En haut de l’accueil, de l’arrivée à la fin du savoir-faire, la page ne défile jamais plus vite que la constante `PLAFOND` (en hauteurs d’écran par seconde, `src/parcours/accueil/effets/frein.ts`) : molette, pavé tactile, doigt et clavier, en descendant comme en remontant, sans point d’arrêt. La barre de défilement et les liens ne sont pas limités. `/?plafond=1` essaie une autre vitesse, `/?plafond=0` retire la limite.
 
 Les écrans des besoins 01 et 04 sont des interfaces dessinées en HTML, avec des données fictives : `src/parcours/accueil/ecrans.tsx`, styles et durées dans `ecrans.css`, déclenchement dans `effets/ecrans.ts`. L’action se joue une seule fois, puis le résultat reste affiché ; recharger la page pour la revoir.
 
 Le titre « Cinq savoir-faire » a sa propre page entre le besoin 04 et l’établi. Son plafonnier (`.sc-tube`, `src/parcours/styles/style.css`) s’allume en temps réel, pas au défilement : il ne peut pas rester à moitié allumé.
+
+Deux séries d’images sont fabriquées à partir du site lui-même : l’image affichée quand on partage un lien (`public/parcours/partage/`, une par page) et les vignettes des outils sans site public (`public/parcours/projects/<slug>/apercu-<langue>.webp`). Après une retouche de l’arrivée, de la page de prestation ou de l’ouverture d’une présentation, les refaire avec `node scripts/images.mjs http://localhost:3195`, le site étant lancé.
 
 Le fichier `.env.example` contient uniquement les noms et valeurs publiques. Le site n’a plus de formulaire de contact ni d’envoi d’e-mail : le contact passe par Calendly, un lien e-mail et un numéro de téléphone.
 

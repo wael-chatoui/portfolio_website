@@ -22,13 +22,15 @@
   "cta": "Book",
   "ctaSuite": "a call",
   "nouvelOnglet": "(new tab)",
+  "appel": "30 minutes by video, no commitment.",
+  "projetSuivant": "Next project",
   "retour": "Projects",
   "scenes": {
     "repere": "The five scenes of this presentation",
     "ouverture": "Opening",
     "besoin": "The need",
-    "outil": "The tool at work",
-    "livre": "What was delivered",
+    "outil": "The tool",
+    "livre": "The result",
     "suite": "What’s next"
   },
   "langue": {

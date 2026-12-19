@@ -7,14 +7,16 @@
    SCÈNES     .pj-piste (la piste, hauteur propre à chaque projet) > .pj-calque (la scène collante, 100svh).
               html.pj-pin (posé dans le <head>, absent en mouvement réduit ou ?flat) : les scènes épinglent.
               Sans lui, tout est en flux et lisible : .pj-calque devient un bloc ordinaire.
-   FIN        .pj-fin (fond --fin-bg, texte encre), .pj-suivant (bande du projet suivant qui dépasse à droite).
-   DÉTAILS    .pj-coin (coins de cadre), .pj-regle (règle graduée à curseur), .pj-led.
+   FIN        .pj-fin (fond uni --fin-bg, texte encre, titre à --fin-t), .pj-rond (anneau de texte cliquable),
+              .pj-suivant (bande du projet suivant qui dépasse à droite). Même dessin pour les dix présentations.
+   TEXTES     .pj-infos (sous la phrase d'ouverture : besoin, état, mention d'illustration), .pj-mention (« Illustration : ... »).
    Variables du projet à poser sur <html> ou le monde : --c (triplet rgb), --fin-bg, --suivant (triplet rgb).
+   --decale : décalage des aplats posés derrière une capture ou une carte, le même partout.
    ========================================================================== */
 
 /* ---------- barre ---------- */
 .pj-barre .barre-in{gap:clamp(10px,1.8vw,26px)}
-.pj-retour{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 6px 0 0;font:500 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;text-decoration:none;white-space:nowrap;color:inherit}
+.pj-retour{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 6px 0 0;font:500 14px/1 var(--sans);text-decoration:none;white-space:nowrap;color:inherit}
 .pj-retour svg{width:18px;height:18px;flex:none;transition:transform .3s}
 .pj-retour:hover svg,.pj-retour:focus-visible svg{transform:translateX(-5px)}
 .pj-retour span{position:relative}
@@ -25,7 +27,7 @@
 @media (max-width:899px){
   .pj-barre .marque{display:none}
   .pj-barre .repere{margin:0 4px}
-  .pj-retour{font-size:11px;gap:7px}
+  .pj-retour{font-size:13px;gap:7px}
   .pj-retour svg{width:16px;height:16px}
 }
 @media (max-width:420px){
@@ -38,19 +40,55 @@
 .pj-calque{position:relative;padding:calc(var(--barre-h) + clamp(24px,5vw,64px)) var(--pad) clamp(28px,5vw,64px)}
 html.pj-pin .pj-calque{position:sticky;top:0;height:100vh;height:100svh;padding:0;overflow:hidden}
 
-/* ---------- détails réutilisables ---------- */
-.pj-led{display:inline-block;width:8px;height:8px;border-radius:50%;background:rgb(var(--c,190,176,242));box-shadow:0 0 0 3px rgba(var(--c,190,176,242),.22),0 0 12px rgba(var(--c,190,176,242),.8)}
-.pj-coin{position:absolute;width:14px;height:14px;pointer-events:none;border:0 solid currentColor}
-.pj-coin.c1{left:-7px;top:-7px;border-width:2px 0 0 2px}
-.pj-coin.c2{right:-7px;top:-7px;border-width:2px 2px 0 0}
-.pj-coin.c3{left:-7px;bottom:-7px;border-width:0 0 2px 2px}
-.pj-coin.c4{right:-7px;bottom:-7px;border-width:0 2px 2px 0}
+/* ---------- textes communs ---------- */
+:root{--decale:5px}
+.pj-infos{margin:clamp(14px,2.2vh,22px) 0 0;font:400 14px/1.6 var(--sans);color:var(--mute-t)}
+.pj-infos span{display:block}
+.pj-mention{margin:0;font:400 13px/1.45 var(--sans);color:var(--mute-t)}
 
 /* ---------- fin ---------- */
-.pj-fin{position:relative;overflow:hidden;min-height:100vh;min-height:100svh;background:var(--fin-bg,#beb0f2);color:var(--ink)}
+.pj-fin{position:relative;display:flex;align-items:center;overflow:hidden;min-height:100vh;min-height:100svh;background:var(--fin-bg,#beb0f2);color:var(--ink)}
+.pj-fin-in{position:relative;z-index:2;width:100%;padding:calc(var(--barre-h) + 28px) calc(var(--pad) + 124px) 40px var(--pad);max-width:1500px;margin:0 auto}
+.pj-fin-t{max-width:1000px;font:900 var(--fin-t,min(8.6vw,14vh))/1 var(--disp);text-transform:uppercase;letter-spacing:-.006em}
+.pj-fin-t .ln{display:block}
+/* comme à l'accueil : en français, l'accent d'une capitale ne touche pas la ligne du dessus */
+:lang(fr):is([class*="-titre2"],[class*="-titre3"],[class*="-h3"],[class*="-leg-t"],[class*="-t4"],.mi-leg,.nk-leg,.ph-leg h3,.pj-fin-t){line-height:1.06}
+.pj-fin-d{margin:clamp(14px,2.6vh,24px) 0 0;max-width:40ch;font:500 clamp(17px,1.5vw,21px)/1.4 var(--sans)}
+.pj-fin-btns{display:flex;align-items:flex-start;flex-wrap:wrap;gap:16px 20px;margin-top:clamp(20px,3.4vh,34px)}
+.pj-fin-w{display:grid;gap:12px;justify-items:start}
+.pj-fin-w .btn{min-height:62px;padding:0 28px;font-size:18px;gap:12px;white-space:nowrap}
+.pj-fin-w .btn-ink:hover{background:#fff;color:var(--ink)}
+.pj-fin-w .btn-ligne:hover{background:var(--ink);color:var(--fin-bg)}
+.pj-fin-w .etiquette{max-width:36ch;color:rgba(11,12,14,.86)}
+.pj-fin-cal{width:21px;height:21px;flex:none}
+.pj-fin-fleche{width:13px;height:13px;flex:none}
+/* anneau : un lien vers la même action que le bouton principal ; le texte tourne avec le défilement (--rot). Sa taille suit la largeur, comme le titre :
+   ils ne se touchent jamais. Sur un écran étroit, il descend sous le titre. */
+.pj-rond{--d:min(12.8vw,184px);position:absolute;right:calc(var(--pad) + min(10.4vw,150px));top:50%;width:var(--d);height:var(--d);margin-top:calc(var(--d)*-.41);border-radius:50%;display:grid;place-items:center;color:var(--ink);text-decoration:none;transition:scale .3s cubic-bezier(.2,.8,.2,1)}
+.pj-rond:hover{scale:1.05}
+.pj-anneau{position:absolute;inset:0;width:100%;height:100%;transform:rotate(var(--rot,0deg));overflow:visible}
+.pj-anneau text{font:700 14px/1 var(--sans);fill:currentColor}
+.pj-rond-c{display:grid;place-items:center;width:56.5%;height:56.5%;border-radius:50%;background:var(--ink);color:var(--fin-bg);transition:background-color .2s,color .2s}
+.pj-rond:hover .pj-rond-c{background:#fff;color:var(--ink)}
+.pj-rond-c svg{width:44%;height:44%}
+@media (max-height:700px) and (min-width:700px){
+  .pj-fin-in{padding-top:max(calc(var(--barre-h) + 24px),calc(var(--barre-h) + 5vh))}
+  .pj-fin-t{font-size:var(--fin-t-bas,min(8.6vw,13vh))}
+  .pj-fin-btns{margin-top:14px}.pj-fin-d{margin-top:10px}.pj-fin-w .btn{min-height:54px}
+  .pj-rond{--d:min(12.8vw,150px)}
+}
+@media (max-width:1199px){.pj-rond{--d:156px;top:auto;bottom:-24px;margin-top:0}}
+@media (max-width:959px){.pj-rond{display:none}}
+@media (max-width:699px){
+  .pj-fin-in{padding-right:calc(var(--pad) + 52px)}
+  .pj-fin-t{font-size:var(--fin-t-tel,min(9.4vw,60px))}
+  .pj-fin-w{width:100%;justify-items:stretch}
+  .pj-fin-w .btn{padding:0 16px}
+}
+@media (prefers-reduced-motion:reduce){.pj-anneau{transform:none}.pj-rond,.pj-suivant{transition:none}}
 .pj-suivant{position:absolute;z-index:6;right:0;top:0;bottom:0;width:168px;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;
   padding:calc(var(--barre-h) + 22px) 22px 28px 22px;background:rgb(var(--suivant,255,194,26));color:var(--ink);text-decoration:none;
-  transform:translateX(48px);transition:transform .45s cubic-bezier(.2,.8,.2,1),background-color .3s;box-shadow:-18px 0 40px -18px rgba(11,12,14,.35)}
+  transform:translateX(48px);transition:transform .45s cubic-bezier(.2,.8,.2,1),background-color .3s}
 .pj-suivant:hover,.pj-suivant:focus-visible{transform:translateX(24px)}
 .pj-suivant:focus-visible{outline-offset:-6px;outline-color:var(--ink)}
 .pj-suivant-t{display:flex;flex-direction:column;gap:12px;writing-mode:vertical-rl;transform:rotate(180deg);align-self:flex-start;margin-top:auto;margin-bottom:auto}
@@ -64,12 +102,7 @@ html.pj-pin .pj-calque{position:sticky;top:0;height:100vh;height:100svh;padding:
   .pj-suivant strong{font-size:22px;line-height:1}
   .pj-suivant svg{width:22px;height:22px;margin-top:0;align-self:center;transform:rotate(90deg)}
   .pj-suivant:hover svg{transform:rotate(90deg) translateX(4px)}
-  .pj-suivant .etiquette{font-size:11px}
+  .pj-suivant .etiquette{font-size:13px}
 }
-
-/* ---------- règle graduée à curseur (progression d'une scène) ---------- */
-.pj-regle{position:relative;height:30px;--p:0}
-.pj-regle::before{content:"";position:absolute;left:0;right:0;top:14px;height:1px;background:currentColor;opacity:.5}
-.pj-regle::after{content:"";position:absolute;left:0;top:13px;height:3px;width:calc(var(--p)*100%);background:rgb(var(--c,190,176,242))}
 
 @media print{.pj-calque{position:relative!important;height:auto!important}}

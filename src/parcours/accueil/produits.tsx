@@ -1,8 +1,8 @@
 import { getTranslations } from 'next-intl/server';
 
-// "Produits": Wael's two own products, two rows of the same format as the réalisations (number in a circle, name, one line,
-// drawn object, "Enter" circle). The objects slide in from the left as the section scrolls; an orange line comes down and plugs
-// into each row. Each row is wired for the slide transition (id project-<slug> with a [data-ecran]). Effects: effets/produits.ts.
+// "Produits": Wael's two own products, two rows of the same format as the réalisations (name, one line, drawn object, "Enter" circle).
+// The objects slide in from the left as the section scrolls, under a lamp that lights one, then the other.
+// Each row is wired for the slide transition (id project-<slug> with a [data-ecran]). Effects: effets/produits.ts.
 
 async function Fiche() {
   const t = await getTranslations('accueil');
@@ -15,7 +15,7 @@ async function Fiche() {
         <path d="M52 14 V134" stroke="#ff5b1f" strokeWidth="1" opacity=".5" />
         <text className="pd-apres" x="62" y="36" fontSize="10" fill="#ff5b1f" letterSpacing=".02em">{t('produits.motapli.apres')}</text>
         <text x="62" y="62" fontSize="10" fill="#0b0c0e">{t('produits.motapli.avant')}</text>
-        <path className="pd-strike" pathLength={100} d="M58 59 H112" stroke="#ff5b1f" strokeWidth="1.6" />
+        <path className="pd-strike" pathLength={100} d="M58 59 H98" stroke="#ff5b1f" strokeWidth="1.6" />
         <path className="pd-lignes" d="M62 86 H128 M62 110 H150" stroke="#0b0c0e" strokeWidth="1" opacity=".25" />
       </g>
       <g transform="translate(184 112)"><circle r="24" fill="#0b0c0e" stroke="#ff5b1f" strokeWidth="2" /><circle className="pd-anneau" pathLength={100} r="24" transform="rotate(-90)" stroke="#ffb36b" strokeWidth="4" fill="none" /><text y="4" textAnchor="middle" fontSize="11" fontWeight="600" fill="#eef0ee">5:00</text></g>
@@ -55,22 +55,15 @@ export default async function Produits() {
     <section id="produits" className="pd" data-theme="sombre" aria-labelledby="pd-titre">
       <div className="pd-in" id="pd-in">
         <header className="pd-tete">
-          <p className="etiquette pd-k"><i aria-hidden="true" />{t('produits.kicker')}</p>
           <h2 className="pd-t" id="pd-titre">{t('produits.titre')}</h2>
           <p className="pd-sous">{t('produits.sous')}</p>
-          <p className="pd-cpt" aria-hidden="true">
-            <span className="t-chiffre pd-gros" id="pd-gros">02</span>
-            <span className="etiquette pd-gros-l">{t('produits.compteur')}</span>
-          </p>
         </header>
         <div className="pd-cone" id="pd-cone" aria-hidden="true" />
         <div className="pd-lampe" id="pd-lampe" aria-hidden="true">
           <svg viewBox="0 0 60 58"><path d="M14 44 Q16 16 30 12 Q44 16 46 44 Z" fill="#1d2126" stroke="#8b929a" strokeWidth="1.3" /><ellipse cx="30" cy="44" rx="16" ry="3" fill="#ffd9a8" /><ellipse cx="30" cy="44" rx="24" ry="9" fill="rgba(255,200,130,.35)" /></svg>
         </div>
         <ul className="pd-liste" id="pd-liste">
-          <li className="pd-filet" id="pd-filet" aria-hidden="true"><i /></li>
-          <li className="pd-lueur" id="pd-lueur" aria-hidden="true" />
-          {PRODUITS.map((slug, i) => (
+          {PRODUITS.map((slug) => (
             <li className="pd-row" id={`project-${slug}`} key={slug}>
               <a
                 className="pd-lien"
@@ -80,7 +73,6 @@ export default async function Produits() {
                 aria-labelledby={`pn-${slug}`}
                 aria-describedby={`pp-${slug} pl-${slug}`}
               >
-                <span className="pd-n" aria-hidden="true">{i + 1}</span>
                 <span className="pd-txt">
                   <span className="pd-nom" id={`pn-${slug}`}>{t(`produits.${slug}.nom`)}</span>
                   <span className="pd-phrase" id={`pp-${slug}`}>{t(`produits.${slug}.phrase`)}</span>

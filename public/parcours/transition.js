@@ -177,7 +177,7 @@
      qui ouvre la liste par son ancre (#project-xxx) : on la retrouve exactement, pas décalée par l'ancre */
   var KEY_LISTE = 'parcours.liste';
   function gardeListe(projet) {
-    if (GENRE !== 'liste' || !projet) return;
+    if (location.pathname !== '/' || !projet) return;   /* la page de prestation mène aussi à une présentation, mais n'a pas la liste */
     try { sessionStorage.setItem(KEY_LISTE, JSON.stringify({ y: Math.round(window.pageYOffset), projet: projet, t: Date.now() })); } catch (e) {}
   }
   function repriseListe() {

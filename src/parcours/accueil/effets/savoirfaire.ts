@@ -3,10 +3,9 @@
    Épinglée sur ordinateur (html.sc-pin et fenêtre > 760 px) : tout est calculé depuis la position de défilement dans #savoir-faire.
    Sinon (téléphone, ?flat, mouvement réduit) : une liste, où la ligne qui passe au milieu de l'écran s'allume (téléphone seulement).
    Variables CSS écrites : --e (pièce allumée), --lx (lampe), sur chaque outil --l (0 à 1) et data-lit, sur le chiffre --fill.
-   Épinglée, elle donne ses arrêts au défilement (relais.etapes, effets/frein.ts) : un par savoir-faire, puis la page « Huit réalisations ».
-   demarrerSavoirFaire(P, relais) renvoie stop(). */
+   demarrerSavoirFaire(P) renvoie stop(). */
 
-export function demarrerSavoirFaire(P: any, relais: any): () => void {
+export function demarrerSavoirFaire(P: any): () => void {
   var doc = document, root = doc.documentElement;
   var sec = doc.getElementById('savoir-faire');
   if (!P || !sec) return function () {};
@@ -18,7 +17,7 @@ export function demarrerSavoirFaire(P: any, relais: any): () => void {
     reset();
   }
   var piece = doc.getElementById('sf-piece'), scene = doc.getElementById('sf-scene'), flood = doc.getElementById('sf-flood');
-  var nI = doc.getElementById('sf-i'), nC = doc.getElementById('sf-chiffre');
+  var nC = doc.getElementById('sf-chiffre');
   var pas = [].slice.call(sec.querySelectorAll('.sf-pas'));
   var outils = [].slice.call(sec.querySelectorAll('.sf-outil'));
   var banc = sec.querySelector('.sf-banc');
@@ -41,8 +40,7 @@ export function demarrerSavoirFaire(P: any, relais: any): () => void {
     if (i === actif) return;
     actif = i;
     pas.forEach(function (a, j) { a.classList.toggle('on', j === i); a.setAttribute('aria-hidden', j === i ? 'false' : 'true'); });
-    var n = '0' + (Math.min(i, 4) + 1);
-    nI.textContent = n; nC.textContent = n;
+    nC.textContent = '0' + (Math.min(i, 4) + 1);
   }
 
   function frame(s) {
@@ -102,11 +100,6 @@ export function demarrerSavoirFaire(P: any, relais: any): () => void {
     if (flood.getAttribute('data-theme') !== th) flood.setAttribute('data-theme', th);
   }
 
-  relais.etapes.push(function () {
-    if (!root.classList.contains('sc-pin') || !mq.matches) return [];
-    var haut = sec.getBoundingClientRect().top + window.pageYOffset, extra = sec.offsetHeight - window.innerHeight;
-    return outils.map(function (o, i) { return haut + (i ? U0 + UL * i / 4 : 0) * extra; }).concat(haut + extra);
-  });
   if (P.on) stops.push(P.on(frame));
   var onMq = function () { P.refresh(); };
   if (mq.addEventListener) { mq.addEventListener('change', onMq); stops.push(function () { mq.removeEventListener('change', onMq); }); }

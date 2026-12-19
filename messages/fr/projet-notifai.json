@@ -1,60 +1,46 @@
 {
   "meta": {
-    "titre": "Notifai : une assistante pour salons de beauté | Wael Chatoui",
+    "titre": "Notifai : assistante pour salons de beauté | Wael Chatoui",
     "description": "Notifai : Nora répond aux clientes d’un salon de beauté sur Instagram et WhatsApp et les fait réserver. Application web et mobile."
   },
   "ouverture": {
-    "kicker": "Besoin 02 · SaaS et applications IA",
     "titre": "Notifai",
     "lede": "Nora répond aux clientes d’un salon de beauté sur Instagram et WhatsApp et les fait réserver.",
-    "enLigne": "notifai.fr · en ligne",
-    "illustration": "Illustration : salon fictif",
+    "infos": [
+      "Besoin 02 · SaaS et applications IA",
+      "En ligne : notifai.fr",
+      "Illustration : salon fictif"
+    ],
     "defiler": "Faites défiler"
   },
   "besoin": {
-    "kicker": "02 · Le besoin",
     "titre": "Les messages n’attendent pas la fin de la prestation.",
-    "lede": "Une gérante de salon ne peut pas répondre pendant qu’elle travaille, et des réservations se perdent.",
-    "numero": "02"
+    "lede": "Une gérante de salon ne peut pas répondre pendant qu’elle travaille, et des réservations se perdent."
   },
   "outil": {
-    "etiquette": "L’outil fonctionne",
-    "numero": "03",
-    "suiteSr": " : du message au rendez-vous",
+    "titre": "Nora répond, même quand le salon est fermé.",
     "description": "Scène illustrée, personnes et messages fictifs : un message Instagram arrive après la fermeture du salon, Nora propose deux créneaux, la cliente choisit 15 h 00 et le rendez-vous apparaît dans l’agenda.",
-    "cabine": "En cabine",
-    "illustrationTel": "Illustration · cliente et messages fictifs",
-    "illustrationPlat": "Illustration : cliente et messages fictifs",
+    "illustration": "Illustration : cliente et messages fictifs",
     "legendes": [
       {
-        "k": "22 H 47 · SALON FERMÉ",
         "t": "Un message arrive.",
-        "d": "Une cliente écrit sur Instagram."
+        "d": "Il est 22 h 47, le salon est fermé. Une cliente écrit sur Instagram."
       },
       {
-        "k": "ÉTAPE 1",
         "t": "Elle demande une place.",
         "d": "Samedi, pour un vernis semi-permanent."
       },
       {
-        "k": "ÉTAPE 2",
         "t": "Nora répond.",
         "d": "Elle propose deux créneaux."
       },
       {
-        "k": "ÉTAPE 3",
-        "t": "Elle choisit 15 h 00.",
+        "t": "La cliente choisit 15 h 00.",
         "d": "Un message suffit, sans appeler le salon."
       },
       {
-        "k": "ÉTAPE 4",
         "t": "Le rendez-vous est posé.",
-        "d": "Il apparaît dans l’agenda du salon."
-      },
-      {
-        "k": "RÉSULTAT",
-        "t": "La cliente a son rendez-vous.",
-        "d": "Le salon n’a pas eu à décrocher."
+        "d": "Il apparaît dans l’agenda. Le salon n’a pas eu à décrocher."
       }
     ],
     "vignettes": [
@@ -62,8 +48,7 @@
       "Conversation Instagram : Maëlle demande une place samedi.",
       "Nora propose 10 h 30 ou 15 h 00 samedi.",
       "La cliente choisit 15 h 00.",
-      "Agenda du salon : le rendez-vous de Maëlle est posé à 15 h 00.",
-      "Le même agenda, pièce éclairée."
+      "Agenda du salon : le rendez-vous de Maëlle est posé à 15 h 00."
     ],
     "transcript": {
       "titre": "Conversation illustrée (fictive)",
@@ -77,10 +62,11 @@
   },
   "telephone": {
     "heure": "22:47",
+    "heureJour": "11:20",
     "jour": "Vendredi",
     "banniere": {
       "app": "Instagram",
-      "texte": "Nouveau message de Maëlle D."
+      "texte": "Nouveau message de Maëlle D."
     },
     "notifs": [
       {
@@ -134,39 +120,30 @@
     }
   },
   "livre": {
-    "kicker": "04 · Le projet",
-    "titre": "Ce qui a été livré.",
+    "titre": "Une application web et mobile pour le salon.",
     "liste": [
-      "Application web et mobile",
       "Réponses sur Instagram et WhatsApp",
       "Agendas synchronisés",
       "Administration des salons"
     ],
-    "coupe": {
-      "nom": "Coupe A-A",
-      "reperes": "03 → 04"
-    },
     "legende": "Le site public notifai.fr",
     "captures": {
-      "accueil": "Le site public notifai.fr sur ordinateur : le titre de l’accueil et le bouton Réserver un appel.",
-      "mobile": "Le site public notifai.fr sur mobile : la section Comment ça marche."
+      "accueil": "La page d’accueil de notifai.fr : « L’assistante des salons de beauté qui répond à tes clientes 24/7 », et le bouton Réserver un appel.",
+      "produit": "La section « Nora travaille, tu vois tout » : les conversations réunies, l’agenda et l’appel de confirmation la veille.",
+      "mobile": "La section « Comment ça marche » sur téléphone : on branche WhatsApp, Instagram et l’agenda du salon."
     }
   },
   "suite": {
-    "kicker": "05 · La suite",
     "titre": [
       "Un outil",
       "comme celui-ci",
       "pour votre métier ?"
     ],
-    "description": "Racontez-moi votre besoin.",
     "reserver": "Réserver un appel",
     "nouvelOnglet": " (nouvel onglet)",
     "voir": "Voir notifai.fr",
     "fine": "Code source privé.",
-    "anneau": "30 MINUTES · EN VISIO · SANS ENGAGEMENT ·",
     "suivant": {
-      "label": "Projet suivant",
       "nom": "Phoenix Oasis"
     }
   }

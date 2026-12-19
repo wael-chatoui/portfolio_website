@@ -8,7 +8,7 @@ import { metadonnees } from '@/parcours/metadata';
  */
 export async function metadonneesProjet(slug: string) {
   const t = await getTranslations(`projet-${slug}`);
-  return metadonnees({ titre: t('meta.titre'), description: t('meta.description'), chemin: `/projets/${slug}` });
+  return metadonnees({ titre: t('meta.titre'), description: t('meta.description'), chemin: `/projets/${slug}`, image: slug });
 }
 
 /** Per-page theme-color (the browser bar colour), e.g. export const viewport = viewportProjet('#0a0914'). */

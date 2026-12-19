@@ -1,0 +1,54 @@
+{
+  "meta": {
+    "titre": "Outils métier et CRM sur mesure | Wael Chatoui",
+    "description": "Je crée des CRM et des outils métier sur mesure : contacts, dossiers, tableaux de bord et liens avec vos outils. Le prix est fixé avant de démarrer.",
+    "service": "Développement d’outils métier et CRM sur mesure"
+  },
+  "ouverture": {
+    "titre": "Un CRM autour de votre façon de travailler.",
+    "texte": "Vos contacts, vos dossiers et vos tableaux de bord au même endroit, reliés aux outils que vous gardez. Je fixe le prix avant de démarrer.",
+    "exemple": "Mon propre CRM : il cherche des entreprises, les note et suit les opportunités.",
+    "voir": "Voir sa présentation"
+  },
+  "besoin": {
+    "titre": "Ce qu’il me faut pour démarrer.",
+    "lignes": [
+      "La tâche que votre équipe répète, et l’endroit où l’information se perd.",
+      "Qui va s’en servir, et ce que chacun peut voir ou modifier.",
+      "Les données et les outils à relier, décrits sans envoyer de dossier client.",
+      "Le premier résultat utile, votre échéance et vos contraintes."
+    ]
+  },
+  "livraison": {
+    "titre": "Ce que je livre.",
+    "lignes": [
+      "Selon le projet : l’interface, la base de données, les droits d’accès, les liens avec vos outils et la prise en main.",
+      "Le devis dit ce qui est inclus, à quels moments vous validez et ce qui n’en fait pas partie.",
+      "L’hébergement, la maintenance et les abonnements à d’autres services sont précisés à part."
+    ]
+  },
+  "questions": {
+    "titre": "Avant de démarrer.",
+    "lignes": [
+      {
+        "question": "Faut-il remplacer tous mes outils ?",
+        "reponse": "Non. On garde ce qui marche et on relie le reste. Une seule fonction ou un seul lien suffit parfois."
+      },
+      {
+        "question": "Peut-on partir d’un tableur ?",
+        "reponse": "Oui, sa structure m’aide à comprendre vos données. Des lignes fictives suffisent pour le premier échange. L’accès aux vraies données se décide à part."
+      },
+      {
+        "question": "Comment le prix est-il fixé ?",
+        "reponse": "Après ce premier échange, quand je sais qui s’en sert, quelles étapes couvrir, quels outils relier et quoi livrer."
+      }
+    ]
+  },
+  "suite": {
+    "titre": "Commencez par la tâche à simplifier.",
+    "texte": "Dites-moi comment elle se fait aujourd’hui, le résultat attendu et votre échéance. N’envoyez ni mot de passe ni donnée client confidentielle.",
+    "reserver": "Réserver un appel",
+    "ecrire": "Écrire un e-mail",
+    "accueil": "Retour à l’accueil"
+  }
+}

@@ -7,16 +7,19 @@ type Entree = {
   description: string;
   /** Path of the page, e.g. '/' or '/projets/notifai'. */
   chemin: string;
+  /** Picture shown when the link is shared: public/parcours/partage/<image>.jpg, 1200 x 630. In French only: the robots that build these previews have no language cookie. */
+  image: string;
 };
 
 /**
  * Metadata of one parcours page: title, description, canonical, Open Graph and Twitter.
  * Use it from generateMetadata with strings read from messages (never hardcoded):
- *   export async function generateMetadata() { const t = await getTranslations('accueil'); return metadonnees({ titre: t('meta.titre'), description: t('meta.description'), chemin: '/' }); }
+ *   export async function generateMetadata() { const t = await getTranslations('accueil'); return metadonnees({ titre: t('meta.titre'), description: t('meta.description'), chemin: '/', image: 'accueil' }); }
  * metadataBase, authors and robots (index only in production) come from the layout.
  */
-export async function metadonnees({ titre, description, chemin }: Entree): Promise<Metadata> {
+export async function metadonnees({ titre, description, chemin, image }: Entree): Promise<Metadata> {
   const locale = await getLocale();
+  const url = `/parcours/partage/${image}.jpg`;
   return {
     title: titre,
     description,
@@ -28,9 +31,9 @@ export async function metadonnees({ titre, description, chemin }: Entree): Promi
       description,
       url: chemin,
       locale: locale === 'fr' ? 'fr_FR' : 'en_US',
-      images: [{ url: '/opengraph-image', width: 1200, height: 630 }],
+      images: [{ url, width: 1200, height: 630, alt: titre }],
     },
-    twitter: { card: 'summary_large_image', title: titre, description, images: ['/opengraph-image'] },
+    twitter: { card: 'summary_large_image', title: titre, description, images: [url] },
   };
 }
 

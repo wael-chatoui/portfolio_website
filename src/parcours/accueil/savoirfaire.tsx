@@ -4,7 +4,7 @@ import { Mots } from './mots';
 
 // "Savoir-faire": the five transversal know-hows, drawn as five tools on a workbench in the same dark room as the needs.
 // Pinned on desktop (the ceiling light follows the lit tool, the strip below lists the technologies); a plain list elsewhere.
-// Animation: effets/savoirfaire.ts writes --e (room), --l (lit amount, per tool), --lx (lamp), --fill (counter) and the .on class.
+// Animation: effets/savoirfaire.ts writes --e (room), --l (lit amount, per tool), --lx (lamp), --fill (giant digit) and the .on class.
 
 /** The five tool drawings (viewBox 120x110). Classes .tr (line), .ac (accent line) and the animated parts are styled in style.css. */
 const OUTILS: ReactNode[] = [
@@ -22,14 +22,15 @@ const OUTILS: ReactNode[] = [
     <g className="jd"><path className="tr" d="M60 26 L79 98" /><path className="ac" d="M79 98 l1 6" /></g>
     <circle className="tr" cx="60" cy="24" r="6" /><path className="tr" d="M60 18 V6" /><path className="tr" d="M54 6 h12" />
   </>,
+  // the microphone of Screen AI Copilot: you ask out loud
   <>
-    <circle className="halo" cx="60" cy="58" r="44" />
-    <path className="tr flux" d="M6 46 H34 M6 58 H34 M6 70 H34 M86 46 H114 M86 58 H114 M86 70 H114" />
-    <path className="tr" d="M42 24 v10 M54 24 v10 M66 24 v10 M78 24 v10 M42 82 v10 M54 82 v10 M66 82 v10 M78 82 v10" />
-    <rect className="tr" x="34" y="34" width="52" height="48" rx="4" />
-    <rect className="coeur" x="46" y="45" width="28" height="26" rx="2" />
-    <rect className="ac" x="46" y="45" width="28" height="26" rx="2" />
-    <g className="etin"><path className="ac" d="M100 10 v24 M88 22 h24" /><path className="ac" d="M92 14 l16 16 M108 14 l-16 16" /></g>
+    <ellipse cx="60" cy="101" rx="30" ry="4" fill="rgba(0,0,0,.4)" />
+    <path className="onde ac" d="M29 20 a27 27 0 0 0 0 34 M91 20 a27 27 0 0 1 0 34" />
+    <path className="onde loin ac" d="M17 11 a42 42 0 0 0 0 52 M103 11 a42 42 0 0 1 0 52" />
+    <rect className="tr" x="45" y="7" width="30" height="50" rx="15" />
+    <path className="tr" d="M52 20 h16 M52 28 h16 M52 36 h16" />
+    <circle className="voyant" cx="60" cy="47" r="3" />
+    <path className="tr" d="M36 42 a24 24 0 0 0 48 0 M60 66 v30 M42 98 h36" />
   </>,
   <>
     <g className="g">
@@ -43,12 +44,13 @@ const OUTILS: ReactNode[] = [
       <circle className="led" cx="75" cy="48" r="3" /><circle className="tr ledb" cx="75" cy="48" r="3" />
     </g>
   </>,
+  // Notifai on a client's phone: the message, then the answer
   <>
-    <ellipse cx="62" cy="100" rx="36" ry="4" fill="rgba(0,0,0,.4)" />
-    <path className="anse tr" d="M46 56 V40 a16 16 0 0 1 32 0 V56" />
-    <rect className="tr" x="34" y="56" width="56" height="42" rx="6" />
-    <circle className="ac" cx="62" cy="73" r="5" /><path className="ac" d="M62 78 v8" />
-    <g className="cle"><circle className="ac" cx="12" cy="84" r="7" /><path className="ac" d="M19 84 H34 M28 84 v5 M32 84 v4" /></g>
+    <ellipse cx="60" cy="103" rx="27" ry="4" fill="rgba(0,0,0,.4)" />
+    <rect className="tr" x="34" y="5" width="52" height="96" rx="10" />
+    <path className="tr" d="M54 13 h12 M53 93 h14" />
+    <path className="b1 tr" d="M47 26 h22 a4 4 0 0 1 4 4 v8 a4 4 0 0 1 -4 4 h-18 l-8 6 v-18 a4 4 0 0 1 4 -4 z" />
+    <g className="b2"><path className="ac" d="M73 56 h-22 a4 4 0 0 0 -4 4 v8 a4 4 0 0 0 4 4 h18 l8 6 v-18 a4 4 0 0 0 -4 -4 z" /><path className="ac" d="M56 64 l4 4 l7.5 -7.5" /></g>
   </>,
 ];
 
@@ -58,26 +60,11 @@ export default async function SavoirFaire() {
   const t = await getTranslations('accueil');
   const etapes = t.raw('savoirFaire.etapes') as Etape[];
   const titreSection = t.raw('ouverture.plafonnier.titre') as string[];
-  const titreFlood = t.raw('savoirFaire.flood.titre') as string[];
-  const legende = (
-    <div className="sc-plaf-leg etiquette" aria-hidden="true">
-      <span className="sc-pl-line"><i>A</i><b /><i>A</i></span>
-      <span className="sc-pl-row">
-        <span>{t('savoirFaire.flood.planche')}</span>
-        <span>{t('savoirFaire.flood.compte')}</span>
-        <span>{t('savoirFaire.flood.echelle')}</span>
-      </span>
-    </div>
-  );
+  const titreSuite = t.raw('realisations.titre') as string[];
   return (
     <section id="savoir-faire" className="sf" data-theme="sombre" aria-labelledby="sf-titre">
       <div className="sf-piece" id="sf-piece">
-        <div className="sf-tete">
-          <h2 id="sf-titre">{t('savoirFaire.kicker')}<span className="sf-l">{t('savoirFaire.kickerSuite')}</span></h2>
-          <p className="etiquette sf-cpt" aria-hidden="true"><b id="sf-i">01</b> / 05</p>
-        </div>
-
-        <p className="sf-gros t-geant" aria-hidden="true"><Mots mots={titreSection} /></p>
+        <h2 className="sf-gros t-geant" id="sf-titre"><Mots mots={titreSection} /></h2>
 
         <div className="sf-texte">
           <div className="sf-pile" id="sf-pile">
@@ -103,7 +90,6 @@ export default async function SavoirFaire() {
               <li className="sf-outil" data-i={i} key={e.titre}>
                 <svg className={`sf-o sf-t${i + 1}`} viewBox="0 0 120 110" aria-hidden="true">{OUTILS[i]}</svg>
                 <div className="sf-plaque">
-                  <span className="n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
                   <strong>{e.court}</strong>
                   <span className="sf-phrase">{e.phrase}</span>
                   {e.tech && <span className="tech">{e.tech}</span>}
@@ -114,8 +100,7 @@ export default async function SavoirFaire() {
         </div>
 
         <div className="sf-flood" id="sf-flood" data-theme="sombre" aria-hidden="true">
-          <p className="sf-flood-t t-geant"><Mots mots={titreFlood} /></p>
-          {legende}
+          <p className="sf-flood-t t-geant"><Mots mots={titreSuite} /></p>
         </div>
       </div>
     </section>

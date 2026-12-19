@@ -1,8 +1,8 @@
 import { getRequestConfig } from 'next-intl/server';
 import { getUserLocale } from './locale';
 
-// One file per namespace for the parcours pages: messages/<locale>/<namespace>.json.
-// The legacy messages/<locale>.json keeps serving the old pages (outils).
+// One file per namespace for the public pages: messages/<locale>/<namespace>.json.
+// messages/<locale>.json serves the layout of the studio.
 export const namespaces = [
   'parcours',
   'accueil',
@@ -16,6 +16,7 @@ export const namespaces = [
   'projet-flashscore',
   'projet-motapli',
   'projet-fluide',
+  'prestation-crm',
 ] as const;
 
 export default getRequestConfig(async () => {

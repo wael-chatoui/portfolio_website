@@ -1,0 +1,36 @@
+/* Service page « Outils métier et CRM ». Flat colours of the site: the pink of need 01, paper, orange. */
+.crm-in{max-width:1800px;margin:0 auto;padding:0 var(--pad);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(36px,5vw,88px);align-items:center}
+.crm-t{font:900 clamp(50px,6.1vw,112px)/.9 var(--disp);letter-spacing:-.006em;text-transform:uppercase;text-wrap:balance}
+.crm-p{margin-top:clamp(18px,2.4vw,32px);max-width:34em;font:400 clamp(17px,1.4vw,22px)/1.5 var(--sans)}
+.crm-appel{display:flex;flex-direction:column;align-items:flex-start;gap:10px;margin-top:clamp(22px,2.6vw,36px)}
+.crm-appel .etiquette{color:inherit}
+
+/* the pink of need 01, and the tool on the flat monitor of the phone's welcome screen (arrivee.css, .porte-ecran) */
+.crm-tete{display:grid;min-height:min(100svh,920px);padding:calc(var(--barre-h) + clamp(32px,6vh,72px)) 0 clamp(40px,7vh,88px);background:rgb(var(--b1));color:var(--ink)}
+.crm-tete .crm-in{width:100%}
+.crm-exemple{min-width:0}
+.crm-ecran{position:relative;border:clamp(7px,.75vw,12px) solid var(--ink);background:var(--ink)}
+.crm-ecran .sc-b-fig-ec{border:0}
+.crm-legende{margin-top:16px;font:500 16px/1.45 var(--sans)}
+.crm-legende a{text-underline-offset:4px;white-space:nowrap}
+.crm-legende a:hover{text-decoration-thickness:2px}
+
+.crm-partie{max-width:1800px;margin:0 auto;padding:clamp(48px,7vw,104px) var(--pad) 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(20px,4vw,72px);align-items:start}
+.crm-partie:last-child{padding-bottom:clamp(56px,8vw,120px)}
+.crm-h{font:900 clamp(38px,4.4vw,76px)/.92 var(--disp);letter-spacing:-.004em;text-transform:uppercase;text-wrap:balance}
+.crm-lignes{border-top:2px solid var(--ink);font:400 clamp(17px,1.35vw,21px)/1.5 var(--sans)}
+.crm-lignes>*{padding:clamp(14px,1.5vw,22px) 0;border-bottom:1px solid rgba(11,12,14,.28)}
+.crm-lignes>:last-child{border-bottom:2px solid var(--ink)}
+.crm-lignes dt{font-weight:700}
+.crm-lignes dd{margin-top:6px;max-width:44em;color:var(--mute-p)}
+
+.crm-fin{padding:clamp(56px,8vw,120px) 0}
+.crm-fin .crm-p{margin-top:0}
+.crm-btns{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px;margin:clamp(22px,2.6vw,36px) 0 14px}
+.crm-btns .crm-appel{margin-top:0}
+
+@media (max-width:899px){
+  .crm-in,.crm-partie{grid-template-columns:minmax(0,1fr)}
+  .crm-tete{min-height:0}
+  .crm-t{font-size:clamp(46px,13.4vw,84px)}
+}

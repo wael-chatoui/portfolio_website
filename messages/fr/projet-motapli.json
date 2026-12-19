@@ -1,18 +1,20 @@
 {
   "meta": {
-    "titre": "Motapli : garder les corrections d’un cours de français | Wael Chatoui",
-    "description": "Motapli garde les corrections d’un cours de français et fait pratiquer l’élève entre deux leçons. Le professeur colle la leçon, relit le bilan et les exercices, puis publie. Mon propre produit."
+    "titre": "Motapli : le français entre deux cours | Wael Chatoui",
+    "description": "Motapli garde les corrections d’un cours de français et en fait des exercices à pratiquer entre deux leçons. Pour les professeurs et leurs élèves."
   },
   "retour": "Produits",
   "ouverture": {
-    "kicker": "Mon produit · SaaS et applications IA",
     "titre": "Motapli",
-    "lede": "Motapli garde les corrections d’un cours de français et fait pratiquer l’élève entre deux leçons, cinq minutes par jour.",
+    "lede": "Motapli garde les corrections d’un cours de français et en fait des exercices pour l’élève, cinq minutes par jour.",
     "auteur": "Je donne des cours de français et je m’en sers après les miens.",
-    "enLigne": "motapli.com · en ligne, inscriptions ouvertes",
-    "illustration": "Leçon fictive",
-    "defiler": "Faites défiler",
+    "infos": [
+      "Besoin 02 · SaaS et applications IA",
+      "Mon produit, en ligne sur motapli.com, inscriptions ouvertes",
+      "Illustration : leçon fictive"
+    ],
     "feuille": {
+      "lecon": "Cours · Au restaurant à Paris",
       "avant": "Pendant le cours, tu as dit :",
       "phrase": [
         "Je",
@@ -20,22 +22,18 @@
         "un café."
       ],
       "correction": "voudrais",
-      "note": "pour commander poliment, on dit « je voudrais ».",
-      "marge": "conditionnel",
-      "etiquette": "Cours · Au restaurant à Paris",
-      "sr": "Je veux un café, corrigé à la main en « Je voudrais un café »."
+      "note": "Pour commander poliment, on dit « je voudrais ».",
+      "sr": "Fiche de cours : « Je veux un café » corrigé en « Je voudrais un café », puis l’exercice qui en est tiré, avec « voudrais » comme bonne réponse."
     }
   },
   "besoin": {
-    "kicker": "01 · Le besoin",
     "titre": "Une correction faite à voix haute reste dans la leçon.",
-    "lede": [
+    "texte": [
       "Pendant un cours de français, le professeur corrige à l’oral. Une fois la leçon finie, il reste ce que l’élève a retenu ou noté, et rien ne l’oblige à y revenir avant la fois suivante.",
       "Du côté du professeur, un bilan et des exercices tirés de la leçon sont du travail en plus, à faire après le cours."
     ],
-    "feuilleA": "Cours du lundi",
-    "feuilleB": "Cours suivant",
-    "avantA": "Corrigé en classe",
+    "coursA": "Cours du lundi · Corrigé en classe",
+    "coursB": "Cours suivant · La même faute",
     "phraseA": [
       "Je ",
       "veux",
@@ -43,47 +41,40 @@
     ],
     "corrA": "voudrais",
     "phraseB": "Je veux un café.",
-    "noteB": "Le cours suivant, la même faute.",
-    "jours": "jours entre les deux cours",
+    "jours": "7 jours entre les deux cours",
     "semaine": [
-      "lun",
-      "mar",
-      "mer",
-      "jeu",
-      "ven",
-      "sam",
-      "dim",
-      "lun"
+      "Lun",
+      "Mar",
+      "Mer",
+      "Jeu",
+      "Ven",
+      "Sam",
+      "Dim",
+      "Lun"
     ],
     "illustration": "Illustration : exemple fictif",
-    "sr": "Illustration : la correction du lundi s’efface au fil de la semaine et la même erreur revient au cours suivant."
+    "sr": "Calendrier d’une semaine : « veux » est corrigé en « voudrais » le lundi, les jours passent et la même faute revient au cours suivant."
   },
   "outil": {
-    "kicker": "L’outil en marche",
-    "numero": "03",
-    "suiteSr": " : de la leçon à la séance du jour",
+    "titre": "Comment Motapli prépare la séance du jour",
     "description": "Quatre étapes illustrées, avec une leçon fictive : le professeur colle la leçon, l’IA prépare un brouillon, il relit et publie, puis l’élève s’exerce cinq minutes.",
     "illustration": "Illustration : leçon et élève fictifs",
     "etapes": [
       {
-        "k": "Étape 1 · Le professeur",
-        "t": "Il colle la leçon.",
+        "t": "Le professeur colle la leçon.",
         "d": "Transcription, notes ou PDF : ce qu’il a sous la main une fois le cours fini, sans rien à retaper."
       },
       {
-        "k": "Étape 2 · L’IA",
         "t": "L’IA propose un brouillon.",
         "d": "Un bilan avec le résumé, le vocabulaire et les corrections, et des exercices tirés de ce que l’élève a dit. L’élève ne voit rien avant la publication."
       },
       {
-        "k": "Étape 3 · La relecture",
-        "t": "Il relit et il publie.",
-        "d": "Le professeur change un mot, une règle ou un exercice, ou retire ce qui ne convient pas. Quand il publie, l’élève reçoit un e-mail, et rien ne part avant."
+        "t": "Le professeur relit et publie.",
+        "d": "Il change un mot, une règle ou un exercice, ou retire ce qui ne convient pas. Quand il publie, l’élève reçoit un e‑mail ; rien ne part avant."
       },
       {
-        "k": "Étape 4 · L’élève",
-        "t": "Il s’exerce cinq minutes.",
-        "d": "La séance du jour reprend les erreurs de ses leçons, chaque réponse est corrigée. Cinq minutes suffisent, sur un téléphone ou un ordinateur."
+        "t": "L’élève s’exerce cinq minutes.",
+        "d": "La séance du jour reprend les erreurs de ses leçons et corrige chaque réponse. Cinq minutes suffisent, sur un téléphone ou un ordinateur."
       }
     ],
     "colle": {
@@ -95,21 +86,21 @@
       ],
       "lignes": [
         [
-          "Vous.",
+          "Professeur :",
           "Bonjour ! Vous avez réservé ?"
         ],
         [
-          "Élève.",
+          "Élève :",
           "Oui, une table pour deux. ",
           "Je veux un café.",
           " Et le plat du jour, c’est quoi ?"
         ],
         [
-          "Vous.",
+          "Professeur :",
           "Un bœuf bourguignon. Et pour l’addition, comment vous demandez ?"
         ],
         [
-          "Élève.",
+          "Élève :",
           "Vous pourriez m’apporter l’addition ?"
         ]
       ],
@@ -141,8 +132,8 @@
       "exercices": "Exercices préparés",
       "types": [
         "Choix multiple",
-        "Phrase à compléter",
-        "Appariement"
+        "Appariement",
+        "Phrase à compléter"
       ]
     },
     "relit": {
@@ -157,11 +148,10 @@
       "relu": "relu",
       "publier": "Publier",
       "publie": "Publié",
-      "mail": "E-mail envoyé à l’élève"
+      "mail": "E‑mail envoyé à l’élève"
     },
     "joue": {
       "titre": "À toi de jouer",
-      "sur": "sur 5",
       "consigne": "Choisis la bonne forme du verbe « vouloir »",
       "avant": "Je",
       "apres": "un café.",
@@ -172,58 +162,44 @@
       ],
       "bonne": "Bonne réponse",
       "explication": "Pour commander poliment, on dit « je voudrais ».",
-      "serie": "jours de suite",
       "seance": "Séance du jour · 5 minutes"
-    },
-    "puces": [
-      "Coller",
-      "Brouillon",
-      "Relire",
-      "S’exercer"
-    ]
+    }
   },
   "livre": {
-    "kicker": "04 · Ce qui existe aujourd’hui",
     "titre": "Motapli est en ligne.",
     "illustration": "Illustration : exemples fictifs",
-    "legende": "Le bilan vu par l’élève, sur la leçon fictive de la démo.",
-    "capture": "Capture de Motapli : le bilan d’une leçon fictive, « Au restaurant à Paris », avec la phrase corrigée et les mots à garder.",
-    "puces": [
-      "Élève",
-      "Mota",
-      "Professeur",
-      "Entrer",
-      "Tarifs"
-    ],
+    "bilan": {
+      "legende": "Le bilan vu par l’élève, sur la leçon fictive de la démo.",
+      "alt": "Bilan d’une leçon dans Motapli, « Au restaurant à Paris » : « Je veux un café. » barré, « Je voudrais un café. » en dessous, puis trois mots à garder avec leur traduction et le bouton « Essayer les exercices »."
+    },
     "etapes": [
       {
-        "k": "Pour l’élève",
         "t": "Cinq minutes par jour.",
         "d": "La séance du jour reprend les erreurs à revoir et les derniers bilans. L’élève a aussi ses flashcards, des défis et une série de jours qui montre où il en est."
       },
       {
-        "k": "Mota",
         "t": "Une conversation en français.",
-        "d": "Mota est l’assistant de conversation de Motapli. Il parle français au niveau de l’élève, corrige ses phrases au fil de l’échange et envoie les mots nouveaux vers ses flashcards. À partir de 15 ans."
+        "d": "Mota, l’assistant de conversation, parle français au niveau de l’élève, corrige ses phrases au fil de l’échange et envoie les mots nouveaux vers ses flashcards. À partir de 15 ans."
       },
       {
-        "k": "Pour le professeur",
-        "t": "Rien ne part sans son accord.",
-        "d": "Il relit le bilan, change ou retire un exercice, puis publie. Ses notes privées ne sont jamais envoyées à l’IA. Un élève dont le professeur n’utilise pas Motapli peut lui envoyer la page des professeurs."
+        "t": "Rien ne part sans l’accord du professeur.",
+        "d": "Il relit le bilan, change ou retire un exercice, puis publie. Ses notes privées ne sont jamais envoyées à l’IA."
       },
       {
-        "k": "Pour entrer",
-        "t": "La démo, ou un compte.",
-        "d": "Un élève crée son compte seul ou avec le lien de son professeur. La démo, sans compte, propose cinq exercices ; les réponses n’y sont pas enregistrées. L’interface existe en quatre langues, les cours restent en français."
+        "t": "Essayer la démo ou créer un compte.",
+        "d": "La démo propose cinq exercices, sans compte. Un élève s’inscrit seul ou avec le lien de son professeur. L’interface existe en quatre langues, les cours restent en français."
       },
       {
-        "k": "Combien ça coûte",
         "t": "Gratuit pour commencer.",
         "d": "Trois formules figurent sur la page des tarifs de motapli.com."
       }
     ],
     "eleve": {
-      "onglet": "Leçons"
+      "lignes": [
+        "Flashcards",
+        "Défis"
+      ],
+      "serie": "7 jours de suite"
     },
     "mota": {
       "nom": "Mota",
@@ -243,9 +219,9 @@
       "action": "Modifier un exercice",
       "retirer": "Retirer la leçon"
     },
-    "entrer": {
-      "capture": "Capture de la page d’accueil de Motapli : l’exercice « À toi de jouer », 1 sur 5, à compléter avec « sommes », « êtes » ou « sont ».",
-      "legende": "L’exercice de la démo, tel qu’il s’affiche sur motapli.com."
+    "demo": {
+      "legende": "L’exercice de la démo, tel qu’il s’affiche sur motapli.com.",
+      "alt": "Exercice « À toi de jouer » de la page d’accueil de Motapli, 1 sur 5 : « Bonsoir, nous … deux. », à compléter avec « sommes », « êtes » ou « sont »."
     },
     "tarifs": {
       "lignes": [
@@ -271,7 +247,6 @@
     }
   },
   "suite": {
-    "kicker": "05 · À essayer",
     "titre": [
       "Ouvrez Motapli,",
       "sans compte."
@@ -281,10 +256,7 @@
     "nouvelOnglet": " (nouvel onglet)",
     "voir": "Ouvrir Motapli",
     "fine": "Inscription élève gratuite.",
-    "anneau": "CINQ MINUTES PAR JOUR · TES PHRASES, TES ERREURS, TES MOTS ·",
-    "fond": "Je voudrais un café.",
     "suivant": {
-      "label": "Présentation suivante",
       "nom": "Fluide"
     }
   },

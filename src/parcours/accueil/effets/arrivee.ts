@@ -6,15 +6,12 @@
      relais.couvre     l'affiche cache toute la pièce : la pièce ne dessine pas
      relais.ecran      { x, y, w, h } de l'écran de la pièce, écrit par elle
      relais.mesure()   appelé par la pièce quand elle a été mesurée ; relais.decouvre() appelé ici quand elle apparaît
-     relais.etapes     les positions où s'arrêter, ajoutées par chaque module
    demarrerArrivee(P, relais) renvoie stop(). window.__arrivee : réglages (va(p), etat()). */
 
 import { affiche, bandes, cadre, clamp, horloge, mix, part, peint, POSES, secteur, sm, trou, ORANGE, JAUNE, VERT, VIOLET } from './lignes';
 
 /** Longueur de l'arrivée, en hauteurs d'écran défilées avant que la pièce ne prenne la suite. */
 export const DUREE = 3.1;
-/* là où chaque phrase est entière : les étapes du clavier et du frein (effets/frein.ts) */
-var ARRETS = [0, .72, 1.48, 2.3, DUREE];
 /* décalage des étapes 4 et 5 (elles sont écrites comme si l'IA commençait à 1 écran) */
 var D4 = .58, D5 = .52;
 
@@ -45,7 +42,7 @@ export function demarrerArrivee(P: any, relais: any): () => void {
   var pMoi = un('.arr-moi'), pTemps = un('.arr-temps'), pArgent = un('.arr-argent'), pIa = un('.arr-ia');
   var gTemps = un('.arr-temps .arr-gros'), lTemps = [].slice.call(gTemps.children);
   var g2 = un('.arr-argent .g'), c2 = un('.arr-argent .c').firstElementChild, d2 = un('.arr-argent .d'), g3 = un('.arr-ia .g'), d3 = [].slice.call(un('.arr-ia .d').children);
-  var titres = [].slice.call(doc.querySelectorAll('#sc-h1 > span')), lede = doc.querySelector('#sc-lede > span');
+  var titres = [].slice.call(doc.querySelectorAll('#sc-h1 > span'));
   var V = affiche(A0, un('.arr-c')), W = 1, H = 1, Hp = 1, G = {}, cle = '';
 
   /* ---------------------------------------------------------------- mesures, l'affiche au repos */
@@ -128,7 +125,6 @@ export function demarrerArrivee(P: any, relais: any): () => void {
       var c = 1 - arrive(2.06 + .05 * i, 2.22 + .05 * i, p5), d = (c * 106).toFixed(1);
       put(e, 'transform', c ? 'translate3d(0,' + d + '%,0)' : 'none'); put(e, 'clipPath', c ? 'inset(-6% -4% ' + d + '% -4%)' : 'none');
     });
-    if (lede) put(lede, 'opacity', sm(2.18, 2.32, p5).toFixed(3));
     var fin = sm(2.46, 2.56, p5).toFixed(3); if (G.fin !== fin) { G.fin = fin; pin.style.setProperty('--arr-fin', fin); }
 
     /* la pièce ne travaille que quand on la voit ; la barre change de thème quand l'affiche la libère */
@@ -179,7 +175,6 @@ export function demarrerArrivee(P: any, relais: any): () => void {
   if (root.classList.contains('arr-porte')) debut = 1e12; else if (cible > .02) debut = -1e6; else ouvre();
   dessine(s, performance.now() - debut);
   root.classList.remove('arr-tard');
-  relais.etapes.push(function () { var t = sec.getBoundingClientRect().top + window.pageYOffset; return ARRETS.map(function (a) { return t + a * Hp; }); });
   relais.mesure = function () { mesure(false); lire(); dessine(s, performance.now() - debut); relance(); };
   on(doc, 'arr:entre', ouvre);
   on(doc, 'visibilitychange', relance);

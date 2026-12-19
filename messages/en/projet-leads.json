@@ -1,6 +1,6 @@
 {
   "meta": {
-    "titre": "Lead Generation CRM: an internal prospecting tool | Wael Chatoui",
+    "titre": "Lead Generation CRM: a prospecting tool | Wael Chatoui",
     "description": "Lead Generation CRM: my in-house tool for finding companies, scoring them and following up on opportunities."
   },
   "tableau": {
@@ -30,33 +30,23 @@
         "nom": "Gym",
         "details": "4.7 ★ · 2,650 reviews"
       }
-    ],
-    "points": "Points",
-    "scores": "Scored",
-    "prioritaires": "Priority"
+    ]
   },
   "ouverture": {
-    "kicker": "Need 01 · Business tools and CRM",
-    "titre1": "Lead Generation",
-    "titre2": "CRM",
-    "lede": "My in-house prospecting tool: it finds companies, scores them and tracks the opportunities.",
-    "interne": "Internal tool · private code",
-    "illustration": "Illustration: fictional companies",
-    "schema": "Diagram: a map with a point, a score file, a tracking list.",
-    "plan": "From map to tracking",
-    "legendeLabel": "Control table legend",
-    "legende": [
-      "Map",
-      "Score out of 100",
-      "Tracking"
+    "titre": [
+      "Lead",
+      "Generation",
+      "CRM"
     ],
+    "phrase": "My in-house prospecting tool: it finds companies, scores them out of 100 and tracks the opportunities.",
+    "besoin": "Need 01 · Business tools and CRM",
+    "etat": "Internal tool, private code",
     "defiler": "Scroll down"
   },
   "besoin": {
-    "numero": "02",
-    "kicker": "02 · The need",
     "titre": "Lists everywhere, no overview.",
-    "feuillesLabel": "Three lists of companies with different columns. Illustration, fictional data.",
+    "phrase": "Each source has its own columns.",
+    "feuillesLabel": "Three lists of companies with different columns.",
     "feuilles": [
       {
         "source": "Google Maps",
@@ -103,7 +93,7 @@
         ],
         "lignes": [
           [
-            "Showcase site",
+            "Brochure site",
             "remote"
           ],
           [
@@ -112,138 +102,75 @@
           ]
         ]
       }
-    ],
-    "legende": "Each source has its own columns."
+    ]
   },
   "outil": {
-    "numero": "03",
-    "description": "Fictional illustration: from the map to the tracking board.",
-    "etiquette": "The tool at work",
-    "suiteSr": " : from map to tracking",
+    "titre": "The companies in an area, scored and tracked.",
+    "description": "Illustration, fictional data. A city map shows companies scored out of 100. The four best scores go onto a tracking board.",
+    "doublon": "Duplicate",
     "legendes": [
       {
-        "k": "Area explored",
-        "t": "The points light up.",
-        "d": "Each company becomes a point."
+        "t": "The companies in the area.",
+        "d": "Each point is a company."
       },
       {
-        "k": "Step 1 · Score",
-        "t": "Each one gets a score.",
-        "d": "Out of 100, from rating and reviews."
+        "t": "A score out of 100.",
+        "d": "Based on its rating and reviews."
       },
       {
-        "k": "Step 2 · Duplicates",
-        "t": "A duplicate is set aside.",
+        "t": "No duplicates.",
         "d": "A company only goes in once."
       },
       {
-        "k": "Step 3 · Priority",
-        "t": "The top scorers move up.",
-        "d": "From 70 out of 100, a message is sent."
+        "t": "Best scores first.",
+        "d": "At 70 or above, a message is sent."
       },
       {
-        "k": "Step 4 · Records",
-        "t": "The companies become records.",
-        "d": "They join the tracking board."
+        "t": "A tracking board.",
+        "d": "Each company has its own record."
       },
       {
-        "k": "Result",
-        "t": "Tracking begins.",
-        "d": "A record becomes Contacted."
+        "t": "Contact follow-up.",
+        "d": "The status goes from New to Contacted."
       }
-    ],
-    "tableauSr": {
-      "legende": "Tracking board",
-      "colonnes": [
-        "Score",
-        "Company",
-        "Status"
-      ],
-      "lignes": [
-        [
-          "72",
-          "Restaurant",
-          "New"
-        ],
-        [
-          "70",
-          "Dental practice",
-          "Contacted"
-        ],
-        [
-          "70",
-          "Car repair shop",
-          "New"
-        ],
-        [
-          "70",
-          "Gym",
-          "New"
-        ]
-      ]
-    },
-    "illustrationFlat": "Illustration: fictional companies and scores"
+    ]
   },
   "livre": {
-    "kicker": "04 · Delivered",
-    "titre": "From finding to follow-up.",
-    "echelle": {
-      "debut": "Score 0 → 100",
-      "fin": "03 → 04"
-    },
+    "titre": "A tool that finds, scores and tracks companies.",
     "liste": [
-      "Three sources combined",
-      "Listings scored 0 to 100",
+      "Three sources in one place: Google Maps, a public directory and freelance platforms",
+      "A score from 0 to 100 for every company",
       "No duplicates",
-      "Contacts tracked"
-    ],
-    "etapes": [
-      {
-        "nom": "Collection"
-      },
-      {
-        "nom": "Score"
-      },
-      {
-        "nom": "Storage"
-      },
-      {
-        "nom": "Tracking"
-      }
+      "A board to track contacts"
     ],
     "calcul": {
-      "titre": "Score of a Maps listing · fictional example",
-      "exemple": {
-        "note": {
-          "avant": "4.9 × 12 = ",
+      "titre": "How the score is worked out",
+      "lignes": [
+        {
+          "nom": "Rating of 4.9",
+          "detail": "multiplied by 12",
           "valeur": "58.8"
         },
-        "avis": {
-          "avant": "2,311 reviews, damped × 4 = ",
+        {
+          "nom": "2,310 reviews",
+          "detail": "scaled down, then multiplied by 4",
           "valeur": "13.5"
-        },
-        "resultat": "72"
-      }
-    },
-    "legende": "Reconstructed diagram, no screenshot"
+        }
+      ],
+      "total": "Score out of 100",
+      "resultat": "72"
+    }
   },
   "suite": {
-    "kicker": "05 · What’s next",
     "titre": [
       "A tracking tool",
       "for your",
       "business?"
     ],
-    "description": "30 minutes by video, no commitment. Pick a slot.",
     "reserver": "Book a call",
     "nouvelOnglet": " (new tab)",
-    "anneau": "BUSINESS TOOLS · CRM · AUTOMATION ·",
     "suivant": {
-      "label": "Next project",
       "nom": "Attio Bridge"
     }
-  },
-  "jeu": {
-    "vu": "SEEN"
   }
 }

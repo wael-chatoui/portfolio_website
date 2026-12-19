@@ -9,7 +9,7 @@ import Livre from '@/parcours/projets/flashscore/scenes/livre';
 import Suite from '@/parcours/projets/flashscore/scenes/suite';
 
 export const generateMetadata = () => metadonneesProjet('flashscore');
-export const viewport = viewportProjet('#05080c');
+export const viewport = viewportProjet('#0b1722');
 
 export default function Flashscore() {
   return (

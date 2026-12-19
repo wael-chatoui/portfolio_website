@@ -1,22 +1,19 @@
 {
   "meta": {
-    "titre": "Niko’ Life Rent : un site de location de véhicules | Wael Chatoui",
+    "titre": "Niko’ Life Rent : location de véhicules | Wael Chatoui",
     "description": "Niko’ Life Rent : site de location de véhicules. La flotte, les tarifs et un contact direct par WhatsApp."
   },
   "ouverture": {
-    "kicker": "Site en ligne · location de véhicules",
     "titre": [
       "Niko’ Life",
       "Rent"
     ],
-    "lede": "La flotte, les tarifs et le contact avec le loueur, sur un seul site.",
-    "enLigne": "nikolife-rent.com",
+    "lede": "Le site d’un loueur de véhicules : on y voit la flotte et les tarifs, et on réserve par WhatsApp.",
+    "enLigne": "En ligne : nikolife-rent.com",
     "illustration": "Illustration : garage et voitures dessinés",
-    "defiler": "Faites défiler",
-    "capture": "Capture de la page d’accueil du site nikolife-rent.com : titre « Location de véhicules premium » et bouton Voir la flotte."
+    "capture": "La page d’accueil de nikolife-rent.com : « Location de véhicules premium », avec les boutons Voir la flotte et Nous contacter."
   },
   "besoin": {
-    "kicker": "02 · Le besoin",
     "titre": [
       "Voir la flotte.",
       "Lire le tarif.",
@@ -24,37 +21,46 @@
     ]
   },
   "outil": {
-    "etiquette": "03 · L’outil",
-    "illustration": "Illustration · voitures dessinées",
-    "illustrationSuite": ", tarifs relevés sur le site",
+    "titre": "Comment un client réserve.",
+    "illustration": "Illustration : voitures dessinées, tarifs relevés sur le site",
     "legendes": [
-      {
-        "k": "1 · LA FLOTTE",
-        "t": "13 véhicules passent sous la lumière."
-      },
-      {
-        "k": "2 · LE CHOIX",
-        "t": "Chaque véhicule a sa fiche."
-      },
-      {
-        "k": "3 · LE TARIF",
-        "t": "Le tarif apparaît : 250 km inclus par jour."
-      },
-      {
-        "k": "4 · LE CONTACT",
-        "t": "WhatsApp s’ouvre avec le message déjà écrit."
-      },
-      {
-        "k": "RÉSULTAT",
-        "t": "Le garage s’ouvre."
-      }
+      "Les 13 véhicules, avec leurs tarifs.",
+      "On choisit un véhicule, sa fiche s’ouvre.",
+      "On voit le prix, avec 250 km inclus par jour.",
+      "On écrit au loueur sur WhatsApp, avec un message déjà prêt."
     ],
     "vignettes": [
-      "Trois voitures dessinées passent sous un plafonnier : Peugeot 208 grise, Peugeot 208 jaune, Renault Clio 5 blanche.",
-      "La Peugeot 308 verte, boîte automatique, est choisie.",
-      "La fiche de la Peugeot 308 verte : journée 80 euros, week-end 250 euros, semaine 500 euros, caution 800 euros.",
-      "Le message préparé pour la Peugeot 308 verte, avec le bouton Réserver sur WhatsApp.",
-      "La porte du garage s’ouvre sur le jour, la voiture verte sort."
+      "Trois voitures dessinées dans un garage : une Peugeot 208 grise, une Peugeot 208 jaune et une Renault Clio 5 blanche.",
+      "Une Peugeot 308 verte, seule dans le garage.",
+      "La fiche de la Peugeot 308 verte, automatique : 80 € la journée, 250 € le week-end, 500 € la semaine, 800 € de caution.",
+      "Le message préparé pour la Peugeot 308 verte, avec le bouton Réserver sur WhatsApp."
+    ],
+    "transcript": "Des voitures dessinées passent dans un garage, avec leur boîte de vitesses et leur prix par jour. La Peugeot 308 verte, automatique, s’arrête et sa fiche s’ouvre : 80 € la journée, 250 € le week-end, 500 € la semaine, 800 € de caution. Le message « Bonjour, je souhaite réserver la Peugeot 308 Vert boîte automatique » est prêt à partir sur WhatsApp, seul canal de réservation.",
+    "flotte": [
+      {
+        "nom": "Peugeot 208 grise, manuelle",
+        "prix": "60 € par jour"
+      },
+      {
+        "nom": "Peugeot 208 jaune, automatique",
+        "prix": "70 € par jour"
+      },
+      {
+        "nom": "Renault Clio 5 RS Line blanche, automatique",
+        "prix": "70 € par jour"
+      },
+      {
+        "nom": "Renault Clio 5 Alpine E-Tech bleue, automatique",
+        "prix": "80 € par jour"
+      },
+      {
+        "nom": "Peugeot 308 noire, automatique",
+        "prix": "80 € par jour"
+      },
+      {
+        "nom": "Peugeot 308 verte, automatique",
+        "prix": "80 € par jour"
+      }
     ],
     "fiche": {
       "boite": "Automatique",
@@ -64,78 +70,51 @@
       "prix": [
         {
           "nom": "Journée",
-          "montant": "80€"
+          "montant": "80 €"
         },
         {
           "nom": "Week-end",
-          "montant": "250€"
+          "montant": "250 €"
         },
         {
           "nom": "Semaine",
-          "montant": "500€"
+          "montant": "500 €"
         }
       ],
       "caution": {
         "nom": "Caution",
-        "montant": "800€"
+        "montant": "800 €"
       }
     },
     "bulle": {
       "de": "Message préparé",
       "message": "Bonjour, je souhaite réserver la Peugeot 308 Vert boîte automatique",
       "bouton": "Réserver sur WhatsApp"
-    },
-    "transcript": {
-      "titre": "Scène illustrée : de la flotte au contact direct",
-      "lignes": [
-        "La nuit, dans un garage, des voitures dessinées passent sous un plafonnier : Peugeot 208 grise, Peugeot 208 jaune, Renault Clio 5 blanche, Clio 5 Alpine bleue, Peugeot 308 noire.",
-        "La Peugeot 308 verte, boîte automatique, s’arrête sous la lumière et allume ses phares.",
-        "Sa fiche apparaît : journée 80 euros, week-end 250 euros, semaine 500 euros, caution 800 euros, 250 kilomètres inclus par jour.",
-        "Le message « Bonjour, je souhaite réserver la Peugeot 308 Vert boîte automatique » est prêt à partir par WhatsApp, seul canal de réservation.",
-        "La porte du garage s’ouvre sur le jour et la voiture sort."
-      ]
-    },
-    "flotte": [
-      "Peugeot 208 · Gris · Manuelle",
-      "Peugeot 208 · Jaune · Automatique",
-      "Renault Clio 5 RS Line · Blanc · Automatique",
-      "Renault Clio 5 Alpine E-Tech · Bleu · Automatique",
-      "Peugeot 308 · Noir · Automatique",
-      "Peugeot 308 · Vert · Automatique",
-      "Peugeot 408 GT · Gris · Automatique"
-    ],
-    "illustrationPlat": "Illustration : voitures dessinées, tarifs relevés sur le site"
+    }
   },
   "livre": {
-    "kicker": "04 · Livré",
-    "titre": "Ce qui a été livré.",
+    "titre": "Un site avec la flotte, les tarifs et WhatsApp.",
     "liste": [
-      "Catalogue de la flotte avec filtre par marque",
+      "Un catalogue à filtrer par marque",
       "Une fiche par véhicule, avec photos",
-      "Grille des tarifs et caution"
+      "Les tarifs à la journée, au week-end et à la semaine, avec la caution",
+      "La réservation par WhatsApp, avec un message déjà écrit"
     ],
-    "coupe": {
-      "nom": "Parking du matin"
-    },
     "captures": {
-      "bureau": "Capture du site public nikolife-rent.com sur ordinateur : la section Notre flotte, avec le filtre par marque et les premières fiches de véhicules.",
-      "mobile": "Capture du site public nikolife-rent.com sur mobile : la section Tarifs, avec journée, week-end, semaine et caution par véhicule."
+      "bureau": "La flotte sur ordinateur : un filtre par marque et huit voitures, avec leur boîte de vitesses et leur prix par jour.",
+      "mobile": "Les tarifs sur téléphone : journée, week-end, semaine et caution pour chaque véhicule."
     }
   },
   "suite": {
-    "kicker": "05 · La suite",
     "titre": [
       "Un site pour",
       "présenter votre offre",
       "et être contacté ?"
     ],
-    "description": "30 minutes en visio, sans engagement.",
     "reserver": "Réserver un appel",
     "nouvelOnglet": " (nouvel onglet)",
     "voir": "Voir nikolife-rent.com",
-    "anneau": "30 MINUTES · EN VISIO · SANS ENGAGEMENT ·",
     "suivant": {
-      "label": "Projet suivant",
       "nom": "Flashscore Scraper"
     }
   }

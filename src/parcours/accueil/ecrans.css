@@ -15,7 +15,6 @@ html.sc-pin .ec{inset:2px;opacity:var(--glow);
   --sortie:cubic-bezier(.16,1,.3,1)}
 .ec p,.ec ol{margin:0;padding:0;list-style:none}
 .ec i{font-style:normal}
-.ec-vitre{position:absolute;inset:0;z-index:9;background:linear-gradient(112deg,rgba(255,255,255,.06) 0,rgba(255,255,255,.02) 24%,rgba(255,255,255,0) 24.3%)}
 .ec-mention{position:absolute;z-index:4;font-weight:500;font-size:clamp(11px,1.5cqw,15px);line-height:1.3;white-space:nowrap}
 
 /* ---------- 01: city map and tracking board ---------- */
@@ -27,7 +26,7 @@ html.sc-pin .ec{inset:2px;opacity:var(--glow);
 .ec-pt .anneau{fill:none;stroke:#dbe7ff;stroke-opacity:.6;stroke-width:2}
 .ec-pt.haut .coeur{fill:#ff80b2}
 .ec-pt.haut .anneau{stroke:#ff80b2;stroke-opacity:1;stroke-width:2.6}
-.ec-pt .lueur{fill:url(#ec-lueur)}
+.ec-pt .rayon{fill:rgba(255,128,178,.2)}
 .ec-note{transform-origin:50% 100%}
 .ec-note path{fill:#0a1222;stroke:#ff80b2;stroke-width:1.6}
 .ec-note text{font:800 25px/1 var(--disp);letter-spacing:.02em;fill:#ff9cc4;text-anchor:middle}
@@ -50,14 +49,14 @@ html.sc-pin .ec{inset:2px;opacity:var(--glow);
 .ec-statut .apres{background-color:#ff80b2;color:#0b0c0e;transform-origin:100% 50%}
 
 /* ---------- 04: the company's page, then the CRM ---------- */
-.ec-04{background:#0f2120 linear-gradient(160deg,#173533,#0b1717 62%);color:#17201f}
+.ec-04{background:#0f2120;color:#17201f}
 .ec-fen{position:absolute;z-index:2;top:3cqw;bottom:6.6cqw;display:flex;flex-direction:column;overflow:hidden;border-radius:1.2cqw;background-color:#f8faf9;box-shadow:0 0 0 1px rgba(4,12,12,.5),0 3cqw 4cqw -2cqw rgba(0,0,0,.75)}
 .ec-page{left:2.6cqw;width:44cqw}
 .ec-crm{right:2.6cqw;width:48.4cqw}
 .ec-barre{flex:none;display:flex;align-items:center;gap:.75cqw;height:4.6cqw;padding:0 1.5cqw;background-color:#dbe3e2;font-weight:600;font-size:clamp(11px,1.62cqw,16px);line-height:1;color:#25322f;white-space:nowrap}
 .ec-barre i{flex:none;width:1.15cqw;height:1.15cqw;border-radius:50%;background-color:#93a3a1}
 .ec-barre span{margin-left:.9cqw;min-width:0;overflow:hidden;text-overflow:ellipsis;line-height:1.3}
-.ec-ban{flex:none;height:9.4cqw;background:#274844 linear-gradient(112deg,#24504b,#173a36 58%,#b86d40 135%)}
+.ec-ban{flex:none;height:9.4cqw;background:#24504b}
 .ec-id{flex:none;display:flex;gap:1.7cqw;padding:0 2cqw;margin-top:-3.6cqw}
 .ec-logo{flex:none;display:grid;place-items:center;width:9cqw;height:9cqw;border-radius:1.2cqw;background-color:#17302d;box-shadow:0 0 0 .5cqw #f8faf9;color:#eafaf6;font:800 4cqw/1 var(--disp);letter-spacing:.04em}
 .ec-id-t{min-width:0;padding-top:4.3cqw}
@@ -137,7 +136,7 @@ html.sc-pin .ec{inset:2px;opacity:var(--glow);
 .ec:not([data-etat="debut"]) .une .avant,.ec-04:not([data-etat="debut"]) .avant,.ec[data-etat="debut"] .apres{opacity:0}
 .ec[data-etat="debut"] .ec-pt .coeur{fill:#86a6e6}
 .ec[data-etat="debut"] .ec-pt .anneau{opacity:0;transform:scale(.3)}
-.ec[data-etat="debut"] .ec-pt .lueur{opacity:0;transform:scale(.4)}
+.ec[data-etat="debut"] .ec-pt .rayon{opacity:0;transform:scale(.4)}
 .ec[data-etat="debut"] .ec-note{opacity:0;transform:scale(.5)}
 .ec[data-etat="debut"] .ec-pt.une .ec-note path{fill:#0a1222}
 .ec[data-etat="debut"] .ec-pt.une .ec-note text{fill:#ff9cc4}
@@ -150,7 +149,7 @@ html.sc-pin .ec{inset:2px;opacity:var(--glow);
 /* 01: the points light up, the four best get their score, then the first row moves to « Contacté » (2.2 s).
    --r: when that row changes; sooner on a phone, where there is no map to watch first. */
 .ec[data-etat="joue"] .coeur{transition:fill .25s var(--d) ease-out}
-.ec[data-etat="joue"] :is(.anneau,.lueur,.ec-note){transition:transform .6s var(--d) var(--sortie),opacity .25s var(--d) ease-out}
+.ec[data-etat="joue"] :is(.anneau,.rayon,.ec-note){transition:transform .6s var(--d) var(--sortie),opacity .25s var(--d) ease-out}
 .ec[data-etat="joue"] .une .ec-note :is(path,text){transition:fill .3s 1.65s ease-out}
 .ec[data-etat="joue"] .ec-fiche.une{transition:background-color .45s var(--r) ease-out,box-shadow .45s var(--r) ease-out}
 .ec[data-etat="joue"] .une .avant{transition:opacity .16s var(--r) linear}

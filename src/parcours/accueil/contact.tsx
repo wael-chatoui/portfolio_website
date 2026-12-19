@@ -26,7 +26,6 @@ export default async function Contact() {
   const t = await getTranslations('accueil');
   const p = await getTranslations('parcours');
   const titre = t.raw('contact.titre') as string[];
-  const bas = t.raw('contact.bas') as string[];
   const locale = (await getLocale()) === 'en' ? 'en' : 'fr';
   const onglet = <span className="sr-only"> {p('nouvelOnglet')}</span>;
   const social = [
@@ -57,20 +56,24 @@ export default async function Contact() {
           </div>
         </div>
         <div className="fn-droite">
-          <p className="etiquette fn-tag"><Scr>{t('contact.tag')}</Scr></p>
           <p className="fn-texte">{t('contact.texte')}</p>
-          <p className="fn-btns">
-            <a className="fn-btn" href={calendlyUrl} target="_blank" rel="noopener noreferrer"><Scr>{t('contact.reserver')}</Scr>{FLECHE}{onglet}</a>
-            <a className="fn-btn" href={`mailto:${CONTACT.mail}`}><Scr>{t('contact.ecrire')}</Scr>{FLECHE}</a>
-          </p>
-          <p className="etiquette fn-mail"><Scr>{CONTACT.mail}</Scr></p>
+          <ul className="fn-btns">
+            <li>
+              <a className="fn-btn" href={calendlyUrl} target="_blank" rel="noopener noreferrer"><Scr>{t('contact.reserver')}</Scr>{FLECHE}{onglet}</a>
+              <p className="fn-mail"><Scr>{p('appel')}</Scr></p>
+            </li>
+            <li>
+              <a className="fn-btn" href={`mailto:${CONTACT.mail}`}><Scr>{t('contact.ecrire')}</Scr>{FLECHE}</a>
+              <p className="fn-mail"><Scr>{CONTACT.mail}</Scr></p>
+            </li>
+          </ul>
         </div>
       </div>
       <div className="fn-bas" id="fn-bas">
         <i className="fn-filet" id="fn-filet" aria-hidden="true" />
         <i className="fn-pouls" aria-hidden="true" />
         <div className="fn-bas-a">
-          {bas.map((l) => <p key={l}><Scr>{l}</Scr></p>)}
+          <p><Scr>{t('contact.bas')}</Scr></p>
         </div>
         <div className="fn-bas-b">
           <Langue locale={locale} label={p('langue.groupe')} names={{ fr: p('langue.fr'), en: p('langue.en') }} />

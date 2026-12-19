@@ -1,30 +1,44 @@
 import { getTranslations } from 'next-intl/server';
-import Semaine from '../semaine';
+import type { CSSProperties } from 'react';
 
-type Chg = { t: string; d: string };
+type Cas = { t: string; d: string };
 
-/** Scene 2: the need. Three changes, lit one after the other while the week moves (main.ts). */
+const COCHE = (
+  <svg viewBox="0 0 12 12" focusable="false"><path d="m2.4 6.4 2.4 2.4 4.8-5.2" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
+);
+
+/**
+ * Scene 2: the need, on a made-up week. The three cases light up in turn while the week changes (main.ts writes --a, --b and --d on the
+ * section). Without the scroll, the week shows the three changes at once: the swapped exercise, the added session, the shifted days.
+ */
 export default async function Besoin() {
   const t = await getTranslations('projet-fluide');
-  const chg = t.raw('besoin.changements') as Chg[];
+  const cas = t.raw('besoin.cas') as Cas[];
+  const jours = t.raw('besoin.jours') as string[];
+  const [couche, rowing] = [t('maquette.n1'), t('maquette.n2')];
+  const ligne = (row: number) => ({ '--row': row }) as CSSProperties;
   return (
     <section id="besoin" className="pj-piste fl-s2" data-scene data-theme="sombre" aria-labelledby="fl-h2">
       <div className="pj-calque">
-        <div className="fl-s2-txt">
-          <p className="etiquette fl-k">{t('besoin.kicker')}</p>
-          <h2 className="fl-titre2" id="fl-h2">{t('besoin.titre')}</h2>
-          <p className="fl-lede">{t('besoin.lede')}</p>
-          <ol className="fl-chg" id="fl-chg">
-            {chg.map((c, i) => (
-              <li key={i} data-i={i}>
-                <span className="fl-chg-n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-                <div><h3>{c.t}</h3><p>{c.d}</p></div>
-              </li>
-            ))}
-          </ol>
+        <div className="fl-s2-in">
+          <div className="fl-s2-txt">
+            <h2 className="fl-t" id="fl-h2">{t('besoin.titre')}</h2>
+            <ul className="fl-cas">
+              {cas.map((c) => <li key={c.t}><h3>{c.t}</h3><p>{c.d}</p></li>)}
+            </ul>
+            <p className="fl-p">{t('besoin.texte')}</p>
+            <p className="pj-mention">{t('besoin.illustration')}</p>
+          </div>
+          <div className="fl-sem" aria-hidden="true">
+            <ol className="fl-jours">{jours.map((j) => <li key={j}>{j}</li>)}</ol>
+            <i className="fl-prevu" style={ligne(0)} />
+            <i className="fl-prevu" style={ligne(2)} />
+            <p className="fl-tuile" style={ligne(0)}><s>{couche}</s><b>{rowing}</b>{COCHE}</p>
+            <p className="fl-tuile" style={ligne(2)}><span>{couche}, {rowing}</span>{COCHE}</p>
+            <p className="fl-tuile fl-tuile-plus" style={ligne(4)}><span>{couche}</span>{COCHE}</p>
+          </div>
         </div>
       </div>
-      <div className="fl-s2-plat" aria-hidden="true"><Semaine /></div>
     </section>
   );
 }

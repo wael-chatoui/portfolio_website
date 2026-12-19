@@ -1,6 +1,5 @@
 // @ts-nocheck -- imperative DOM code in the style of the other effect modules of the home
-/* PRODUITS : deux lignes, deux objets qui glissent depuis la gauche et se posent, une lueur qui passe de la ligne 1 à la ligne 2,
-   un filet orange qui descend et se branche sur chaque rond, un compteur contour 00 à 02.
+/* PRODUITS : deux lignes, deux objets qui glissent depuis la gauche et se posent, une lampe qui éclaire l'un puis l'autre.
    Sous mouvement réduit ou ?flat : tout est posé. Ancres #project-motapli et #project-fluide gérées ici (retour d'une présentation).
    demarrerProduits(P) renvoie stop(). */
 
@@ -20,7 +19,6 @@ export function demarrerProduits(P: any): () => void {
   var rows = [].slice.call(sec.querySelectorAll('.pd-row'));
   var liste = sec.querySelector('#pd-liste'), tete = sec.querySelector('.pd-tete'), stage = sec.querySelector('#pd-in');
   var lampe = sec.querySelector('#pd-lampe'), cone = sec.querySelector('#pd-cone');
-  var gros = sec.querySelector('#pd-gros'), filet = sec.querySelector('#pd-filet'), lueur = sec.querySelector('#pd-lueur');
   var clamp = P.clamp, sm = P.smooth;
   var mode = '';   /* 'pin' | 'liste' */
 
@@ -68,8 +66,6 @@ export function demarrerProduits(P: any): () => void {
   if (reduced) {
     rows.forEach(function (r) { r.style.setProperty('--r', '1'); });
     if (tete) tete.style.setProperty('--h', '1');
-    if (gros) gros.style.setProperty('--fill', '1');
-    if (liste) liste.style.setProperty('--fh', '0px');
     rows.forEach(function (r) { r.style.setProperty('--rt', '1'); r.style.setProperty('--o', '1'); });
     return stop;
   }
@@ -109,10 +105,7 @@ export function demarrerProduits(P: any): () => void {
       ly = rr[1];
     }
     var lr = liste.getBoundingClientRect();
-    var cs = rows.map(function (row) { var b = row.getBoundingClientRect(); return b.top + b.height / 2 - lr.top; });
-    var c1 = cs[0], c2 = cs[cs.length - 1];
-    var y = rr[0] < 1 ? rr[0] * c1 : c1 + rr[rr.length - 1] * (c2 - c1);
-    var key = [e, h, rr[0], rr[1], rt[0], rt[1], ob[0], ob[1], pp, c2].map(function (v) { return v.toFixed(3); }).join();
+    var key = [e, h, rr[0], rr[1], rt[0], rt[1], ob[0], ob[1], pp, lr.height].map(function (v) { return v.toFixed(3); }).join();
     if (key === last) return;
     last = key;
     if (m === 'pin') {
@@ -134,15 +127,6 @@ export function demarrerProduits(P: any): () => void {
       stage.style.setProperty('--lx', lx.toFixed(1) + 'px');
       stage.style.setProperty('--lb', lb.toFixed(1) + 'px');
       stage.style.setProperty('--ch', Math.max(0, ch).toFixed(1) + 'px');
-    }
-    liste.style.setProperty('--ly', ly.toFixed(3));
-    liste.style.setProperty('--fh', c2.toFixed(1) + 'px');
-    liste.style.setProperty('--fp', (c2 > 0 ? clamp(y / c2) : 0).toFixed(3));
-    var n = (rr[0] > .5 ? 1 : 0) + (rr[1] > .5 ? 1 : 0);
-    var txt = '0' + n;
-    if (gros) {
-      if (gros.textContent !== txt) gros.textContent = txt;
-      gros.style.setProperty('--fill', ((rr[0] + rr[1]) / 2).toFixed(3));
     }
   }
   stops.push(P.on(frame));

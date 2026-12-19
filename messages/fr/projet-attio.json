@@ -1,37 +1,26 @@
 {
   "meta": {
-    "titre": "Attio Bridge : de la page entreprise à la fiche CRM | Wael Chatoui",
+    "titre": "Attio Bridge : de LinkedIn au CRM Attio | Wael Chatoui",
     "description": "Attio Bridge : une extension Chrome qui envoie une entreprise consultée sur LinkedIn vers le CRM Attio, sans doublon. Outil interne, code privé."
   },
   "ouverture": {
-    "kicker": "Besoin 04 · Automatisation et workflows IA",
-    "lede": "Une extension Chrome envoie l’entreprise consultée sur LinkedIn vers sa fiche Attio.",
-    "enLigne": "Outil interne · code privé",
-    "illustration": "Illustration : entreprise fictive",
     "titre": [
       "Attio",
       "Bridge"
     ],
-    "portsLegende": "ENTRÉE · SORTIE",
-    "defiler": "Faites défiler",
-    "plaque": {
-      "alt": "Schéma : une page entreprise dans le navigateur, le pont, puis la fiche dans le CRM.",
-      "navigateur": "NAVIGATEUR",
-      "pont": "PONT",
-      "crm": "CRM",
-      "schema": "SCHÉMA"
-    }
+    "phrase": "Une extension Chrome qui envoie l’entreprise consultée sur LinkedIn vers le CRM Attio, en un clic et sans doublon.",
+    "besoin": "Besoin 04 · Automatisation et workflows IA",
+    "etat": "Outil interne, code privé",
+    "defiler": "Faites défiler"
   },
   "besoin": {
-    "kicker": "02 · Le besoin",
     "titre": "Trouvée dans le navigateur, recopiée dans le CRM.",
     "lede": "Recopier à la main, c’est risquer deux fois la même fiche.",
-    "numero": "02",
     "ecranA": {
       "url": "Entreprises consultées"
     },
     "ecranB": {
-      "url": "CRM · Entreprises"
+      "url": "Attio · Entreprises"
     },
     "entetes": [
       "Nom",
@@ -63,37 +52,32 @@
     ]
   },
   "outil": {
+    "titre": "Un clic, et la fiche est dans Attio.",
     "description": "Un clic envoie l’entreprise vers le CRM, sans doublon.",
-    "numero": "03",
-    "etiquette": "L’outil fonctionne",
-    "suiteSr": " : de la page à la fiche",
     "illustrationLongue": "Illustration · données fictives",
-    "illustrationMobile": "Illustration · données fictives",
-    "illustrationCourte": "Illustration · données fictives",
     "navigateur": {
       "url": "linkedin.com/company/atelier-cobalt",
       "sigle": "AC",
       "nom": "Atelier Cobalt",
       "sousTitre": "Menuiserie",
       "site": "atelier-cobalt.example",
-      "statutA": "Not in Attio",
-      "statutC": "Synced with Attio",
-      "boutonA": "Add to Attio",
-      "boutonB": "Syncing...",
-      "texteA": "Sync to CRM.",
-      "texteC": "Already in Attio.",
-      "lien": "View in Attio →"
+      "statutA": "Pas encore dans Attio",
+      "statutC": "Ajouté à Attio",
+      "boutonA": "Ajouter à Attio",
+      "boutonB": "Envoi en cours",
+      "texteC": "Fiche mise à jour",
+      "lien": "Voir dans Attio"
     },
     "pont": {
-      "titre": "PONT",
-      "sousTitre": "Contrôle",
+      "titre": "Pont",
+      "sousTitre": "Vérifications",
       "controles": [
         {
-          "q": "Connue ?",
+          "q": "Connue ?",
           "r": "non"
         },
         {
-          "q": "Même domaine ?",
+          "q": "Même domaine ?",
           "r": "oui"
         },
         {
@@ -105,7 +89,7 @@
       "bacEtat": "1 écarté"
     },
     "crm": {
-      "url": "CRM · Entreprises",
+      "url": "Attio · Entreprises",
       "entetes": [
         "Nom",
         "Domaine"
@@ -149,46 +133,35 @@
     },
     "legendes": [
       {
-        "k": "1 · NAVIGATEUR",
-        "t": "Vous consultez une entreprise.",
-        "d": "Elle n’est pas encore dans Attio."
+        "t": "Un panneau sur la page LinkedIn.",
+        "d": "Il indique si l’entreprise est déjà dans Attio."
       },
       {
-        "k": "2 · EXTENSION",
-        "t": "Un clic suffit.",
+        "t": "Un clic envoie l’entreprise.",
         "d": "Son nom et son site partent vers le pont."
       },
       {
-        "k": "3 · PONT",
-        "t": "Elle passe au contrôle.",
+        "t": "Le pont vérifie les doublons.",
         "d": "Il cherche le même domaine dans Attio."
       },
       {
-        "k": "4 · DOUBLON",
         "t": "Le doublon est écarté.",
-        "d": "La fiche existante est mise à jour."
+        "d": "Une entreprise, une seule fiche."
       },
       {
-        "k": "5 · CRM",
-        "t": "La fiche est à jour.",
-        "d": "Attio renvoie son identifiant."
+        "t": "La fiche Attio est à jour.",
+        "d": "Le pont garde l’entreprise en mémoire."
       },
       {
-        "k": "RÉSULTAT",
-        "t": "La fiche s’ouvre.",
-        "d": "Un lien direct, aussi aux visites suivantes."
+        "t": "Un lien mène à la fiche.",
+        "d": "Il reste affiché aux visites suivantes."
       }
     ]
   },
   "livre": {
-    "coupe": {
-      "nom": "Contenu",
-      "reperes": "03 → 04"
-    },
-    "kicker": "04 · Livré",
-    "titre": "Ce qui a été livré.",
+    "titre": "Une extension Chrome qui remplit le CRM.",
     "liste": [
-      "Une extension Chrome : un panneau sur les pages entreprise de LinkedIn",
+      "Un panneau sur les pages entreprise de LinkedIn",
       "Un pont qui vérifie la connexion et synchronise",
       "La mémoire des entreprises déjà reliées",
       "La gestion des doublons et le lien vers la fiche"
@@ -197,47 +170,37 @@
       "titre": "Ce que vérifie le pont",
       "lignes": [
         {
-          "code": "Connexion",
-          "sens": "pont",
-          "detail": "Vérifie la clé Attio."
+          "nom": "Connexion",
+          "detail": "La clé Attio est valable."
         },
         {
-          "code": "État",
-          "sens": "pont",
-          "detail": "Connecté ?"
+          "nom": "État",
+          "detail": "L’extension est bien connectée."
         },
         {
-          "code": "Vérification",
-          "sens": "pont",
-          "detail": "Déjà reliée ?"
+          "nom": "Vérification",
+          "detail": "L’entreprise est déjà reliée, ou non."
         },
         {
-          "code": "Synchronisation",
-          "sens": "pont",
-          "detail": "Écrit la fiche."
-        },
-        {
-          "code": "Correspondance",
-          "sens": "Attio",
+          "nom": "Correspondance",
           "detail": "Même domaine, une seule fiche."
+        },
+        {
+          "nom": "Synchronisation",
+          "detail": "La fiche est écrite dans Attio."
         }
-      ],
-      "legende": "Aucune donnée réelle."
+      ]
     }
   },
   "suite": {
-    "kicker": "05 · La suite",
     "titre": [
       "Un pont entre",
       "deux de vos",
       "outils ?"
     ],
-    "description": "30 minutes, en visio.",
     "reserver": "Réserver un appel",
     "nouvelOnglet": " (nouvel onglet)",
-    "anneau": "30 MINUTES · EN VISIO · SANS ENGAGEMENT ·",
     "suivant": {
-      "label": "Projet suivant",
       "nom": "Niko’ Life Rent"
     }
   }

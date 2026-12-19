@@ -4,57 +4,43 @@
     "description": "Notifai: Nora answers a beauty salon’s clients on Instagram and WhatsApp and gets them booked. Web and mobile app."
   },
   "ouverture": {
-    "kicker": "Need 02 · SaaS and AI applications",
     "titre": "Notifai",
     "lede": "Nora answers a beauty salon’s clients on Instagram and WhatsApp and gets them booked.",
-    "enLigne": "notifai.fr · live",
-    "illustration": "Illustration: fictional salon",
+    "infos": [
+      "Need 02 · SaaS and AI applications",
+      "Online: notifai.fr",
+      "Illustration: fictional salon"
+    ],
     "defiler": "Scroll down"
   },
   "besoin": {
-    "kicker": "02 · The need",
     "titre": "Messages don’t wait for the treatment to end.",
-    "lede": "A salon owner can’t answer while she is working, and bookings get lost.",
-    "numero": "02"
+    "lede": "A salon owner can’t answer while she is working, and bookings get lost."
   },
   "outil": {
-    "etiquette": "The tool at work",
-    "numero": "03",
-    "suiteSr": " : from message to appointment",
+    "titre": "Nora replies, even when the salon is closed.",
     "description": "Illustrated scene, fictional people and messages: an Instagram message arrives after the salon has closed, Nora offers two slots, the client picks 15:00 and the appointment appears in the calendar.",
-    "cabine": "With a client",
-    "illustrationTel": "Illustration · fictional client and messages",
-    "illustrationPlat": "Illustration: fictional client and messages",
+    "illustration": "Illustration: fictional client and messages",
     "legendes": [
       {
-        "k": "22:47 · SALON CLOSED",
         "t": "A message comes in.",
-        "d": "A client writes on Instagram."
+        "d": "It’s 22:47 and the salon is closed. A client writes on Instagram."
       },
       {
-        "k": "STEP 1",
         "t": "She asks for a slot.",
         "d": "Saturday, for a gel polish manicure."
       },
       {
-        "k": "STEP 2",
         "t": "Nora replies.",
         "d": "She offers two slots."
       },
       {
-        "k": "STEP 3",
-        "t": "She picks 15:00.",
+        "t": "The client picks 15:00.",
         "d": "One message, no call to the salon."
       },
       {
-        "k": "STEP 4",
         "t": "The appointment is booked.",
-        "d": "It shows up in the salon’s calendar."
-      },
-      {
-        "k": "RESULT",
-        "t": "The client has her appointment.",
-        "d": "The salon never had to pick up."
+        "d": "It shows up in the calendar. The salon never had to pick up the phone."
       }
     ],
     "vignettes": [
@@ -62,8 +48,7 @@
       "Instagram conversation: Maëlle asks for a slot on Saturday.",
       "Nora offers 10:30 or 15:00 on Saturday.",
       "The client picks 15:00.",
-      "Salon calendar: Maëlle’s appointment is booked for 15:00.",
-      "The same calendar, with the room lit."
+      "Salon calendar: Maëlle’s appointment is booked for 15:00."
     ],
     "transcript": {
       "titre": "Illustrated conversation (fictional)",
@@ -77,10 +62,11 @@
   },
   "telephone": {
     "heure": "22:47",
+    "heureJour": "11:20",
     "jour": "Friday",
     "banniere": {
       "app": "Instagram",
-      "texte": "New message from Maëlle D."
+      "texte": "New message from Maëlle D."
     },
     "notifs": [
       {
@@ -134,39 +120,30 @@
     }
   },
   "livre": {
-    "kicker": "04 · The project",
-    "titre": "What was delivered.",
+    "titre": "A web and mobile app for the salon.",
     "liste": [
-      "Web and mobile app",
       "Replies on Instagram and WhatsApp",
       "Synced calendars",
       "Salon administration"
     ],
-    "coupe": {
-      "nom": "Section A-A",
-      "reperes": "03 → 04"
-    },
     "legende": "The public site notifai.fr",
     "captures": {
-      "accueil": "The public site notifai.fr on desktop, in French: the home page headline and the button to book a call.",
-      "mobile": "The public site notifai.fr on mobile, in French: the “How it works” section."
+      "accueil": "The notifai.fr home page, in French: the assistant for beauty salons that answers clients 24/7, and the button to book a call.",
+      "produit": "The section “Nora works, you see everything”, in French: every conversation in one place, the calendar, and the confirmation call the day before.",
+      "mobile": "The “How it works” section on a phone, in French: connecting WhatsApp, Instagram and the salon’s calendar."
     }
   },
   "suite": {
-    "kicker": "05 · What’s next",
     "titre": [
       "A tool",
       "like this one",
       "for your trade?"
     ],
-    "description": "Tell me what you need.",
     "reserver": "Book a call",
     "nouvelOnglet": " (new tab)",
     "voir": "Visit notifai.fr",
     "fine": "Private source code.",
-    "anneau": "30 MINUTES · VIDEO CALL · NO COMMITMENT ·",
     "suivant": {
-      "label": "Next project",
       "nom": "Phoenix Oasis"
     }
   }

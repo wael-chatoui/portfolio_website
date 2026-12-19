@@ -1,8 +1,7 @@
 import type { CSSProperties } from 'react';
 import { getTranslations } from 'next-intl/server';
 
-type Vars = CSSProperties & Record<`--${string}`, string | number>;
-const v = (o: Record<`--${string}`, string | number>): CSSProperties => o as Vars;
+const v = (o: Record<`--${string}`, number>): CSSProperties => o as CSSProperties;
 
 function Ig() {
   return (
@@ -28,63 +27,58 @@ function Wa() {
 }
 
 type Props = {
-  /** Lock screen visible (1) or hidden (0). */
-  lk: 0 | 1;
-  /** Chat visible. */
-  ch: 0 | 1;
-  /** Calendar visible (also sets the appointment card and its tick). */
-  ag: 0 | 1;
-  /** Instagram banner shown on the lock screen. */
-  bd: 0 | 1;
-  /** Notification list shown on the lock screen. */
-  nd: 0 | 1;
-  /** Number of chat messages already written: 0 none, 1 client, 2 + Nora, 3 + client choice, 4 + confirmation. */
-  messages: 0 | 1 | 2 | 3 | 4;
-  /** The single phone driven by the effect module (class nf-tel-live): all texts present, hidden from assistive tech. */
-  live?: boolean;
+  /** Screen shown: lock screen, conversation or calendar. */
+  ecran: 'verrou' | 'fil' | 'agenda';
+  /** Lock screen only: the one message of the evening (class l-ban), or the messages that pile up during the day. */
+  alerte?: 'soir' | 'liste';
+  /** Conversation only, messages already written: 1 client, 2 Nora and her two slots, 3 client choice, 4 Nora's confirmation. */
+  messages?: 1 | 2 | 3 | 4;
+  /** The one phone main.ts drives (class nf-tel-vivant). Hidden from assistive tech: scene 3 has the transcript. */
+  vivant?: boolean;
 };
 
-/** The phone of the Notifai story. Each instance is a frozen state, except the live one that main.ts animates. */
-export default async function Telephone({ lk, ch, ag, bd, nd, messages, live }: Props) {
+/** The phone of the Notifai story, drawn on 250 x 520 units (--k, see notifai.css). Each instance is a frozen state, except the live one. */
+export default async function Telephone({ ecran, alerte, messages = 4, vivant }: Props) {
   const t = await getTranslations('projet-notifai');
   const tr = (k: string) => t(`telephone.${k}`);
   const notifs = t.raw('telephone.notifs') as { nom: string; texte: string }[];
   const heures = t.raw('telephone.agenda.heures') as string[];
   const creneaux = t.raw('telephone.creneaux') as string[];
+  const vu = (oui: boolean) => (oui ? 1 : 0);
   const msg = (k: 'c1' | 'n1' | 'c2' | 'n2', cls: string, n: number) => {
     const texte = tr(`messages.${k}`);
-    const on = messages >= n;
+    const ecrit = messages >= n;
     return (
-      <p className={`ms ${cls}`} data-k={k} style={on ? undefined : v({ '--sh': 0 })}>
+      <p className={`ms ${cls}`} data-k={k} style={v({ '--sh': vu(ecrit) })}>
         <span className="g">{texte}</span>
-        <span className="t">{on ? texte : ''}</span>
+        <span className="t">{ecrit ? texte : ''}</span>
       </p>
     );
   };
   return (
     <div
-      className={live ? 'nf-tel nf-tel-live' : 'nf-tel'}
-      style={v({ '--on': 1, '--lk': lk, '--ch': ch, '--ag': ag })}
-      aria-hidden={live ? true : undefined}
+      className={vivant ? 'nf-tel nf-tel-vivant' : 'nf-tel'}
+      style={v({ '--ch': vu(ecran !== 'verrou'), '--ag': vu(ecran === 'agenda') })}
+      aria-hidden={vivant ? true : undefined}
     >
       <div className="nf-ec">
         <i className="nf-isl" />
         <div className="v v-lock">
-          <p className="l-heure">{tr('heure')}</p>
+          <p className="l-heure" data-jour={tr('heureJour')} data-soir={tr('heure')}>{alerte === 'liste' ? tr('heureJour') : tr('heure')}</p>
           <p className="l-date">{tr('jour')}</p>
-          <div className="l-ban" style={v({ '--bd': bd })}>
-            <Ig />
-            <div className="nt-c">
-              <p className="nt-h"><strong>{tr('banniere.app')}</strong></p>
-              <p className="nt-t">{tr('banniere.texte')}</p>
-            </div>
-          </div>
           <ul className="l-nots">
+            <li className="nt l-ban" style={v({ '--nd': vu(alerte === 'soir') })}>
+              <Ig />
+              <div className="nt-c">
+                <p className="nt-h">{tr('banniere.app')}</p>
+                <p className="nt-t">{tr('banniere.texte')}</p>
+              </div>
+            </li>
             {notifs.map((n, i) => (
-              <li key={n.nom} className="nt" style={v({ '--nd': nd })}>
+              <li key={n.nom} className="nt" style={v({ '--nd': vu(alerte === 'liste') })}>
                 {i % 2 === 1 ? <Wa /> : <Ig />}
                 <div className="nt-c">
-                  <p className="nt-h"><strong>{n.nom}</strong></p>
+                  <p className="nt-h">{n.nom}</p>
                   <p className="nt-t">{n.texte}</p>
                 </div>
               </li>
@@ -95,34 +89,35 @@ export default async function Telephone({ lk, ch, ag, bd, nd, messages, live }: 
           <div className="c-tete">
             <i className="c-ret" />
             <span className="c-av">{tr('contact.initiale')}</span>
-            <span className="c-nom"><strong>{tr('contact.nom')}</strong></span>
+            <span className="c-nom">{tr('contact.nom')}</span>
           </div>
           <div className="c-fil">
             {msg('c1', 'ms-c', 1)}
-            <p className="ms-who" data-k="who" style={v({ '--sh': messages >= 2 ? 1 : 0 })}><i />{tr('nora')}</p>
+            <p className="ms-who" data-k="who" style={v({ '--sh': vu(messages >= 2) })}>{tr('nora')}</p>
             {msg('n1', 'ms-n', 2)}
-            <div className="c-chips" data-k="chips" style={v({ '--sh': 0 })}>
+            <div className="c-chips" data-k="chips" style={v({ '--sh': vu(messages >= 2) })}>
               <span className="chip">{creneaux[0]}</span>
-              <span className="chip chip-ok">{creneaux[1]}</span>
+              <span className={messages >= 3 ? 'chip chip-ok is-choisi' : 'chip chip-ok'}>{creneaux[1]}</span>
             </div>
             {msg('c2', 'ms-c', 3)}
             {msg('n2', 'ms-n', 4)}
           </div>
         </div>
         <div className="v v-ag">
-          <div className="a-tete"><p className="a-j">{tr('agenda.jour')}</p></div>
-          <ol className="a-heures">{heures.map((h, i) => <li key={i}><b>{h}</b></li>)}</ol>
-          <div className="a-carte" style={v({ '--cd': ag })}>
-            <p className="a-c-h">{tr('agenda.carte.nom')}</p>
-            <p className="a-c-t">{tr('agenda.carte.soin')}</p>
-            <span className="a-ok" style={v({ '--ck': ag })}>
-              <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.4 6.4l2.3 2.3 4.9-5.2" fill="none" stroke="currentColor" strokeWidth="1.7" /></svg>
-              {tr('agenda.carte.ok')}
-            </span>
+          <p className="a-tete">{tr('agenda.jour')}</p>
+          <div className="a-corps">
+            <ol className="a-heures">{heures.map((h, i) => <li key={i}>{h}</li>)}</ol>
+            <div className="a-carte" style={v({ '--cd': 1 })}>
+              <p className="a-c-h">{tr('agenda.carte.nom')}</p>
+              <p className="a-c-t">{tr('agenda.carte.soin')}</p>
+              <span className="a-ok" style={v({ '--ck': 1 })}>
+                <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.4 6.4l2.3 2.3 4.9-5.2" fill="none" stroke="currentColor" strokeWidth="1.7" /></svg>
+                {tr('agenda.carte.ok')}
+              </span>
+            </div>
           </div>
         </div>
       </div>
-      <i className="nf-tel-btn" aria-hidden="true" />
     </div>
   );
 }
