@@ -5,7 +5,7 @@ export type BillingProfile = Record<string, string>;
 
 export function newInvoice(profile: BillingProfile | null): Record<string, string> {
   const issueDate = parisDate();
-  return { ...invoiceTerms, language:'fr', billingMode:'daily', issueDate, dueDateMode:'30days', dueDate: dueDateIn30Days(issueDate), seller: profile?.name ? (/\bEI\b|entrepreneur individuel/i.test(profile.name) ? profile.name : profile.name + ' EI') : '', sellerAddress: profile?.registeredAddress || '', siren: profile?.siren || '', sellerSiret: profile?.siret || '', iban: profile?.iban || '', paymentTerms: 'Paiement par virement bancaire', status: 'Non payé' };
+  return { ...invoiceTerms, language:'fr', billingMode:'daily', issueDate, dueDateMode:'30days', dueDate: dueDateIn30Days(issueDate), seller: profile?.name ? (/\bEI\b|entrepreneur individuel/i.test(profile.name) ? profile.name : profile.name + ' EI') : '', sellerAddress: profile?.registeredAddress || '', siren: profile?.siren || '', sellerSiret: profile?.siret || '', iban: profile?.iban || '', paymentTerms: 'Paiement par virement bancaire', status: 'Non payé', declared: 'yes' };
 }
 
 export function editableInvoice(data: Record<string,string>, profile: BillingProfile | null): Record<string,string> {
@@ -29,10 +29,12 @@ export function newRectifyingInvoice(id: string, original: Record<string, string
   for (const key of [
     'language', 'name', 'clientId', 'client', 'clientAddress', 'clientAddressSource', 'clientEmail',
     'clientWarning', 'clientSiret', 'clientSiren', 'clientVatNumber', 'serviceDate', 'purchaseOrder',
-    'discountTerms', 'latePenalty', 'recoveryTerms', 'declared',
+    'discountTerms', 'latePenalty', 'recoveryTerms', 'projectId',
   ]) {
     if (original[key]) data[key] = original[key];
   }
+  // The correction follows the original: a fictive invoice stays out of the declaration.
+  data.declared = original.declared || '';
   const lines = linesForDraft(original);
   const total = linesTotal(lines);
   const originalDueDate = validInvoiceDate(original.dueDate) ? original.dueDate : '';

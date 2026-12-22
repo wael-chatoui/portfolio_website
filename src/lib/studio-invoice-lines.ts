@@ -3,8 +3,10 @@ export type InvoiceBillingMode = 'services' | 'daily';
 export const invoiceBillingMode = (value?: string): InvoiceBillingMode => value === 'daily' ? 'daily' : 'services';
 export const emptyLine = (): InvoiceLine => ({ name: '', description: '', quantity: '1', unitPrice: '' });
 
+/** « 1 500 », « 12.50 € » and « 29,90 » as typed: spaces and the euro sign are dropped. */
+export const normalizeAmount = (value: string) => value.replace(/[\s\u00a0\u202f€]/g, '');
 function decimalUnits(value: string, wholeDigits: number): bigint | null {
-  const match = value.match(new RegExp(`^(\\d{1,${wholeDigits}})(?:[.,](\\d{1,2}))?$`));
+  const match = normalizeAmount(value).match(new RegExp(`^(\\d{1,${wholeDigits}})(?:[.,](\\d{1,2}))?$`));
   if (!match) return null;
   return BigInt(match[1]) * BigInt(100) + BigInt((match[2] || '').padEnd(2, '0'));
 }

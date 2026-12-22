@@ -121,7 +121,7 @@ export function saveRequest(job: SaveJob, record: RecordItem | undefined): { met
   const post = (body: Record<string, unknown>) => ({ method: 'POST' as const, body: { id, base, kind, ...body } });
   switch (job.action) {
     case 'delete': return { method: 'DELETE', body: { id, base } };
-    case 'payment': return post({ update: 'payment', data: { name: data.name, status: job.value } });
+    case 'payment': return post({ update: 'payment', data: { name: data.name, status: job.value, ...(job.fields.paidAt ? { paidAt: job.fields.paidAt } : {}) } });
     case 'declaration': return post({ update: 'declaration', data: { name: data.name, declared: job.value } });
     case 'send': return post({ update: 'send', sentOn: job.value, data: { name: data.name } });
     case 'edit':
@@ -138,7 +138,7 @@ export function alreadySaved(record: RecordItem | undefined, job: SaveJob): bool
   const { data } = record;
   switch (job.action) {
     case 'create': return true;
-    case 'payment': return data.status === job.value && data.paymentUnconfirmed !== 'yes' && data.unsent !== 'yes';
+    case 'payment': return data.status === job.value && data.paymentUnconfirmed !== 'yes' && data.unsent !== 'yes' && (!job.fields.paidAt || data.paidAt === job.fields.paidAt);
     case 'declaration': return (data.declared || '') === job.value;
     case 'send': return invoiceSendDates(data).includes(job.value);
     case 'edit': return (job.value !== 'issue' || !!data.issuedAt) && Object.entries(job.fields).every(([key, value]) => (data[key] || '') === value.trim());

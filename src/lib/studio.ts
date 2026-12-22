@@ -1,5 +1,5 @@
 import { validInvoiceDate } from './studio-invoice-policy';
-import { formatCents, linesTotal, parseLines } from './studio-invoice-lines';
+import { formatCents, linesTotal, normalizeAmount, parseLines } from './studio-invoice-lines';
 import { cleanAchievements, cleanFigures } from './studio-project-data';
 import { createHmac, randomBytes, timingSafeEqual } from 'node:crypto';
 
@@ -86,6 +86,7 @@ export function clean(kind: Kind, value: unknown): Record<string, string> | null
     const lines = parseLines(result.items); const total = lines && linesTotal(lines);
     if (!lines || total === null || !result.amount || formatCents(total) !== formatCents(Math.round(Number(result.amount.replace(',', '.')) * 100))) return null;
   }
+  if (kind === 'expense' && result.amount) result.amount = normalizeAmount(result.amount);
   for (const field of ['amount', 'amountBeforeTax', 'vat']) if (result[field] && !/^\d{1,9}(?:[.,]\d{1,2})?$/.test(result[field])) return null;
   for (const field of ['date', 'issueDate', 'serviceDate', 'dueDate', 'paidAt', 'sentAt']) if (result[field] && !/^\d{4}-\d{2}-\d{2}$/.test(result[field])) return null;
   if (kind === 'invoice' && result.amount && result.amountBeforeTax && result.vat) {
