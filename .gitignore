@@ -43,3 +43,6 @@ next-env.d.ts
 
 # Studio en mode local : fiches privées
 /.studio-local/
+
+# Noms à ne jamais citer : liste locale, jamais envoyée sur GitHub
+/noms-interdits.local.md

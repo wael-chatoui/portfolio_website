@@ -10,4 +10,4 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 ## Noms à ne jamais citer
 
-Décision de Wael du 14 décembre 2026 : ne jamais écrire « La rédaction », « PhraseLane » (le produit s’appelle Motapli), « Rippletide » ni « Glint » dans un texte, une donnée, une traduction ou une métadonnée du site. Le projet autrefois appelé « AI Call / Blackbox » s’appelle Screen AI Copilot. Les noms de technologies n’apparaissent que dans la section savoir-faire de l’accueil. Détail dans le README.
+Décision de Wael du 14 décembre 2026 : certains noms ne doivent apparaître dans aucun texte, donnée, traduction ou métadonnée du site, ni dans un fichier, un message de commit ou une demande de fusion de ce dépôt public. Leur liste est dans `noms-interdits.local.md`, à la racine : un fichier local que git ignore et qui ne part jamais sur GitHub. Le lire avant d’écrire un texte du site ; s’il manque, demander la liste à Wael. Le projet autrefois appelé « AI Call / Blackbox » s’appelle Screen AI Copilot. Les noms de technologies n’apparaissent que dans la section savoir-faire de l’accueil. Détail dans le README.

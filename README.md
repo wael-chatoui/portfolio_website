@@ -17,13 +17,9 @@ Le site public vit dans `src/app/(parcours)/` et `src/parcours/` ; le studio dan
 
 ## Noms à ne jamais citer
 
-Décision de Wael du 14 décembre 2026. Aucun texte, donnée, traduction ou métadonnée du site ne doit contenir :
+Décision de Wael du 14 décembre 2026 : certains noms ne doivent apparaître dans aucun texte, donnée, traduction ou métadonnée du site. Ce dépôt est public, donc leur liste n’y figure pas : elle est dans `noms-interdits.local.md`, un fichier local que git ignore. Le lire avant d’écrire un texte du site ; s’il manque, demander la liste à Wael.
 
-- « La rédaction » : produit retiré.
-- « PhraseLane » : ancien nom. Le produit s’appelle Motapli (motapli.com).
-- « Rippletide » : jamais client ni référence.
-- « Glint » : projet à ne pas reprendre.
-- « AI Call / Blackbox » comme nom de projet : il s’appelle Screen AI Copilot. Son bouton GitHub mène au dépôt `AI-CALL-Blackbox`, qui contient le code.
+Le projet autrefois appelé « AI Call / Blackbox » s’appelle Screen AI Copilot. Son bouton GitHub mène au dépôt `AI-CALL-Blackbox`, qui contient le code.
 
 Les produits présentés sont Motapli et Fluide. Les noms de technologies n’apparaissent que dans la section savoir-faire de l’accueil. Exception décidée par Wael le 17 décembre 2026 : l’écran du besoin 04 montre LinkedIn et Attio, comme la présentation d’Attio Bridge.
 

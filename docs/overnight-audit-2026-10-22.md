@@ -15,7 +15,7 @@ Le formulaire contrôle les types et limites, distingue JSON invalide et service
 - Cookie de langue arbitraire : seules les valeurs `fr` et `en` sont acceptées, les autres retombent sur le français.
 - Métadonnées limitées, domaine historique non configuré : titres localisés, canonical sur le domaine actif, carte sociale, données structurées Person, sitemap et robots. Les previews et l’ancienne candidature restent hors indexation.
 - Anciennes dépendances serveur et carrousel inutilisées : retirées. Next.js passe de16.1.7 à16.4.2; configuration ESLint adaptée à cette version. Aucun changement de majeure Tailwind.
-- Acquisition : trois prestations reliées à leurs preuves, proposition au forfait sans tarif affiché, portail public `/produits` vers FluentFlow, Fluide et La rédaction. Liens de campagne sans donnée personnelle.
+- Acquisition : trois prestations reliées à leurs preuves, proposition au forfait sans tarif affiché, portail public `/produits` vers FluentFlow, Fluide et un troisième produit, retiré depuis. Liens de campagne sans donnée personnelle.
 
 ## Vérification locale
 
@@ -34,7 +34,7 @@ Le formulaire contrôle les types et limites, distingue JSON invalide et service
 - Le domaine`.ovh` doit être rétabli avant de redevenir canonique. Le domaine Vercel actif est confirmé dans le navigateur.
 - Les fonctions d’inscription, d’abonnement ou de démo des autres produits ne sont annoncées qu’après leur propre recette.
 
-## Mise à jour du parcours La Rédaction
+## Mise à jour du parcours d'un produit retiré depuis
 
 Après confirmation du déploiement `739d989` et vérification dans Chrome de la démo publique, le bouton du portail pointe directement vers `/demo` avec les UTMs existants. Libellés : « Essayer la démo » et « Try the demo ». Cette démo est fictive, sans compte; le portfolio ne promet pas d'abonnement ni d'inscription ouverts. Les fonctionnalités décrites restent celles déjà vérifiées.
 
@@ -52,7 +52,7 @@ Les trois champs du contact utilisent 16 px sur téléphone (14 px conservés à
 
 ## Reprise du soir : accès au contact et installation neuve
 
-Le contrôle du site publié sur Chrome desktop a mesuré 20 px de haut pour le lien email de secours et 34 px pour les liens GitHub, LinkedIn, email et téléphone. Le token du projet prévoit 44 px minimum. Le correctif ajoute `min-h-11` aux deux composants concernés et centre le libellé du lien de secours. Les destinations, le retour à la ligne, le formulaire et le transport email restent identiques. Le brief cite maintenant la marque PhraseLane.
+Le contrôle du site publié sur Chrome desktop a mesuré 20 px de haut pour le lien email de secours et 34 px pour les liens GitHub, LinkedIn, email et téléphone. Le token du projet prévoit 44 px minimum. Le correctif ajoute `min-h-11` aux deux composants concernés et centre le libellé du lien de secours. Les destinations, le retour à la ligne, le formulaire et le transport email restent identiques. Le brief cite maintenant la nouvelle marque du produit.
 
 Une installation pnpm neuve a aussi révélé que `npm run lint` ne trouvait pas `eslint`. Il existait dans les deux lockfiles uniquement comme dépendance transitive. Le commit séparé `e6a1796` déclare directement la même version 9.39.5. Aucun paquet résolu ni empreinte d'intégrité ne change ; seuls les liens de dépendance directe et les métadonnées npm sont mis à jour. Aucun script d'installation tiers n'a été approuvé ou exécuté pendant cette correction.
 
