@@ -16,6 +16,7 @@ export default async function Deroule() {
           </div>
           <i className="fn-ring" id="fn-ring" aria-hidden="true" />
           <div className="fn-layer fn-dark" id="fn-dark">
+            <i className="fn-halo" aria-hidden="true" />
             <h2 className="t-geant fn-big" id="deroule-t"><Mots mots={titre} /></h2>
           </div>
         </div>
