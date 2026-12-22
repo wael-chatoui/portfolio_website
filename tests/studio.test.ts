@@ -102,3 +102,9 @@ test('new fields have explicit caps and rules', () => {
   assert.equal(clean('contact', { name: 'C', driveFolder: 'a'.repeat(301) }), null);
   assert.ok(fields.invoice.includes('projectId') && fields.project.includes('workedDays') && fields.contact.includes('driveFolder'));
 });
+
+test('invoice reminder history is validated and sorted', () => {
+  const refs = {};
+  assert.equal(clean('invoice', { name: 'T', ...refs, reminderHistory: '["2020-03-03","2020-03-01","2020-03-03"]' })!.reminderHistory, '["2020-03-01","2020-03-03"]');
+  for (const reminderHistory of ['invalid', '{}', '[1]', '["2020-02-30"]']) assert.equal(clean('invoice', { name: 'T', reminderHistory }), null);
+});

@@ -21,7 +21,7 @@ export default function UrssafEstimate({ records, period, today, profile, base, 
       {estimate.lines.map(line => <small key={`${line.rate}-${line.acre}`}>{percent(line.rate)} de {money(line.revenue)}{line.acre ? ', taux réduit par l’ACRE' : ''}{estimate.lines.length > 1 && ` : ${money(line.due)}`}</small>)}
       {acreEnd && <small>{acreEnd < today ? `ACRE terminée le ${shortDate(acreEnd)} : taux plein sur ce qui est encaissé depuis.` : `ACRE jusqu’au ${shortDate(acreEnd)}.`}</small>}
       {estimate.unchecked && <small className="studio-revenue-warning">Calculé avec les taux {ratesCheckedYear}, à vérifier pour cette année.</small>}</>
-      : <small>{profile ? 'Choisis ton activité dans les réglages ci-dessous.' : 'Enregistre d’abord tes coordonnées de facturation, dans Factures.'}</small>}
+      : <small>{profile ? 'Choisis ton activité dans « Réglages de l’estimation », ci-dessous.' : 'Enregistre d’abord tes coordonnées de facturation, dans Réglages.'}</small>}
     {profile && <UrssafSettingsForm key={base} profile={profile} base={base} onSaved={onSaved}/>}
   </div>;
 }

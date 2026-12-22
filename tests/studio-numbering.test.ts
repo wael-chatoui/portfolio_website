@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { currentSequence, duplicateGroups, duplicateLosers, invoiceSeriesNumber, missingInvoiceNumbers, missingNumbersLabel, mustGiveUp, nextInvoiceNumber, pdfNumberPattern, pdfSeriesNumber, usedNumberKeys, type NumberedFile } from '../src/lib/studio-numbering';
+import { currentSequence, duplicateGroups, duplicateLosers, invoiceSeriesNumber, missingInvoiceNumbers, missingNumbersLabel, missingNumbersSummary, mustGiveUp, nextInvoiceNumber, pdfNumberPattern, pdfSeriesNumber, usedNumberKeys, type NumberedFile } from '../src/lib/studio-numbering';
 
 const range = (from: number, to: number) => Array.from({ length: to - from + 1 }, (_, index) => from + index);
 const records13 = range(1, 13).filter(number => number !== 10).map(number => `INV${String(number).padStart(3, '0')}`);
@@ -79,4 +79,9 @@ test('a losing file takes the next number, which is then distinct from the winne
   const loser = file('b', 'INV023', '2026-12-01T10:00:01.000Z');
   assert.equal(mustGiveUp(loser, [winner, loser]), true);
   assert.equal(nextInvoiceNumber({ sequence: '23', recordNumbers: ['INV023', 'INV023'], pdfNames: [] }), 'INV024');
+});
+
+test('the summary of missing numbers is singular or plural', () => {
+  assert.equal(missingNumbersSummary(['INV010']), '1 numéro à retrouver');
+  assert.equal(missingNumbersSummary(['INV010', 'INV015']), '2 numéros à retrouver');
 });

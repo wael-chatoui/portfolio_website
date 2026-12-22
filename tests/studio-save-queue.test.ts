@@ -155,6 +155,8 @@ describe('requests', () => {
     assert.equal(alreadySaved(undefined, job('a', '', 'delete')), true);
     assert.equal(alreadySaved(record('a'), job('a', '', 'create')), true);
     assert.equal(alreadySaved(record('a', { sendHistory: '["2026-01-02"]' }), job('a', '2026-01-02', 'send')), true);
+    assert.equal(alreadySaved(record('a', { reminderHistory: '["2026-12-12"]' }), job('a', '2026-12-12', 'reminder')), true);
+    assert.equal(alreadySaved(record('a'), job('a', '2026-12-12', 'reminder')), false);
     assert.equal(alreadySaved(record('p', { next: 'Appeler' }), edit('p', { next: ' Appeler ' })), true);
     assert.equal(alreadySaved(record('p', { next: 'Appeler' }), edit('p', { next: 'Écrire' })), false);
   });

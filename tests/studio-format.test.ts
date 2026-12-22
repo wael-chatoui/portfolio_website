@@ -194,3 +194,9 @@ test('handwritten text the format does not recognise joins the notes instead of 
   assert.deepEqual(filled(again.data), filled(parsed.data));
   assert.deepEqual(again.warnings, []);
 });
+
+test('an invoice file keeps its reminder history, and an old file without it still loads', () => {
+  const data = clean('invoice', { name: 'Mission', invoiceNumber: 'F-1', reminderHistory: '["2026-12-12"]' })!;
+  assert.equal(back('invoice', data).parsed.data.reminderHistory, '["2026-12-12"]');
+  assert.equal(back('invoice', clean('invoice', { name: 'Mission' })!).parsed.data.reminderHistory || '', '');
+});
