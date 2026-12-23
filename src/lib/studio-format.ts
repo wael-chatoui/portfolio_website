@@ -21,7 +21,7 @@ export const draftPrefix = 'Brouillon ';
 export const fieldsOf = (kind: StoreKind): string[] => fields[kind === 'profile' ? 'contact' : kind];
 export const cleanKindOf = (kind: StoreKind): Kind => kind === 'profile' ? 'contact' : kind;
 
-const rawJsonFields = new Set(['items', 'sendHistory', 'rates', 'achievements']);
+const rawJsonFields = new Set(['items', 'sendHistory', 'reminderHistory', 'rates', 'achievements']);
 /** Fields written in the body, not in the front matter. */
 const bodyFields: Record<StoreKind, string[]> = { project: ['rates', 'achievements', 'notes'], invoice: ['notes'], contact: ['notes'], expense: ['notes'], gain: ['notes'], profile: ['notes'] };
 const frontKey = (field: string) => field === 'workedDays' ? 'tempsCorrige' : field;

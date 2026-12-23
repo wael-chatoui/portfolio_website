@@ -4,6 +4,7 @@ import { billingProfileId } from './studio-profile';
 import { nameKey, safeFileName } from './studio-format';
 import { invoiceIssueProblem, invoiceNumberKey, invoiceNumberParts, invoicePdfFilename, followingInvoiceNumber, parisDate, deletableInvoiceId, rewoundSequence, validInvoiceDate, invoiceReplacementLinksProblem, invoiceReplacementProblem, invoiceSendDates, invoiceSendUpdate } from './studio-invoice-policy';
 import { nextPaidAt } from './studio-collection';
+import { newExpenseProblem } from './studio-expense';
 import { invoiceDigest, modifiedAfterSendProblem, withIssuedDigest } from './studio-invoice-digest';
 import { currentSequence, formatInvoiceNumber, missingInvoiceNumbers, mustGiveUp, nextInvoiceNumber, usedNumberKeys, type NumberSources, type NumberedFile } from './studio-numbering';
 import { projectGainsSection, projectRollup } from './studio-project-rollup';
@@ -228,6 +229,7 @@ export function saveRecord(store: StudioStore, rawBody: unknown, options: Servic
     }
     const twin = newId ? entries.find(entry => entry.id === newId) : undefined;
     if (twin) return twin.kind === kind ? saved(twin, options) : reject(400, 'Identifiant invalide.');
+    if (kind === 'expense' && !existing) { const problem = newExpenseProblem(data); if (problem) return reject(400, problem.message); }
     const projects = entries.filter(entry => entry.kind === 'project');
     if (kind === 'invoice' && data.projectId && data.projectId !== (existing?.data.projectId || '') && !projects.some(entry => entry.id === data.projectId)) return reject(400, 'Projet introuvable.', 'projectId');
 
@@ -270,6 +272,14 @@ async function saveInvoice(c: InvoiceContext): Promise<Result> {
     const updated = { ...previous! };
     if (Object.hasOwn(bodyData, 'projectId')) updated.projectId = data.projectId;
     if (Object.hasOwn(bodyData, 'notes')) updated.notes = data.notes;
+    // Reminders are not part of what was sent either. Only days up to today are accepted.
+    if (Object.hasOwn(bodyData, 'reminderHistory')) {
+      if (previous!.status === 'Payé' || previous!.historical === 'yes') return reject(409, 'Cette facture ne peut pas être relancée.', 'reminderHistory');
+      const days: string[] = JSON.parse(data.reminderHistory || '[]');
+      if (days.some(day => day > parisDate())) return reject(400, 'La date de relance ne peut pas être dans le futur.', 'reminderHistory');
+      // Append only: a stale form cannot erase a reminder noted elsewhere.
+      updated.reminderHistory = JSON.stringify([...new Set([...JSON.parse(previous!.reminderHistory || '[]'), ...days])].sort());
+    }
     return persist(updated);
   }
   if (c.sendOnly) {
@@ -318,7 +328,7 @@ async function saveInvoice(c: InvoiceContext): Promise<Result> {
       ...data, invoiceNumber: previous.invoiceNumber, numberConflict: previous.numberConflict || '', issuedAt: previous.issuedAt,
       historical: '', sourcePdf: '', sourceName: '', sourceSha256: '', paymentUnconfirmed: '', status,
       paidAt: status === 'Payé' ? nextPaidAt(status, data.paidAt, previous.paidAt || '', today) : '',
-      unsent: stillUnsent ? 'yes' : '', sentAt: previous.sentAt || (stillUnsent ? '' : today), sendHistory: previous.sendHistory || '',
+      unsent: stillUnsent ? 'yes' : '', sentAt: previous.sentAt || (stillUnsent ? '' : today), sendHistory: previous.sendHistory || '', reminderHistory: previous.reminderHistory || '',
       pdfFileId: previous.pdfFileId || '', pdfSha256: previous.pdfSha256 || '', pdfDigest: previous.pdfDigest || '', issuedDigest: '',
     });
     return persist(updated);
@@ -327,6 +337,9 @@ async function saveInvoice(c: InvoiceContext): Promise<Result> {
   if (previous?.issuedAt) {
     const declared = Object.hasOwn(bodyData, 'declared') ? data.declared : previous.declared || '';
     const status = ['Payé', 'Non payé'].includes(data.status) ? data.status : previous.status;
+    // Tracking data like the payment day: editable after sending, not part of the invoice digest.
+    const submittedMethod = Object.hasOwn(bodyData, 'paymentMethod') ? data.paymentMethod : previous.paymentMethod || '';
+    const paymentMethod = status === 'Payé' ? submittedMethod : '';
     const language = previous.historical === 'yes' ? previous.language || 'fr' : data.language || previous.language || 'fr';
     const today = parisDate();
     const requestedPaidAt = Object.hasOwn(bodyData, 'paidAt') ? data.paidAt : '';
@@ -336,14 +349,14 @@ async function saveInvoice(c: InvoiceContext): Promise<Result> {
     let updated: Invoice;
     if (c.paymentOnly) {
       // Choosing a payment state on an unsent invoice means it has now been sent.
-      updated = seal(previous, { ...previous, status, paymentUnconfirmed: '', paidAt, unsent: '', sentAt: previous.sentAt || (previous.unsent === 'yes' ? today : '') });
+      updated = seal(previous, { ...previous, status, paymentMethod, paymentUnconfirmed: '', paidAt, unsent: '', sentAt: previous.sentAt || (previous.unsent === 'yes' ? today : '') });
     } else if (body.update === 'declaration') {
       updated = { ...previous, declared };
     } else {
       const paymentUnconfirmed = Object.hasOwn(bodyData, 'paymentUnconfirmed')
         ? data.paymentUnconfirmed === 'yes' ? 'yes' : ''
         : previous.paymentUnconfirmed || '';
-      updated = { ...previous, declared, language, status, paymentUnconfirmed, paidAt: paymentUnconfirmed === 'yes' ? previous.paidAt || '' : paidAt };
+      updated = { ...previous, declared, language, status, paymentMethod, paymentUnconfirmed, paidAt: paymentUnconfirmed === 'yes' ? previous.paidAt || '' : paidAt };
       if (Object.hasOwn(bodyData, 'projectId')) updated.projectId = data.projectId;
       if (Object.hasOwn(bodyData, 'notes')) updated.notes = data.notes;
     }
@@ -403,7 +416,7 @@ async function issueInvoice(c: InvoiceContext & { replacementId: string; profile
   data.issuedAt = new Date().toISOString();
   // New invoices start unsent and editable; imported originals were already sent.
   data.unsent = historical ? '' : 'yes';
-  data.sentAt = ''; data.sendHistory = '';
+  data.sentAt = ''; data.sendHistory = ''; data.reminderHistory = '';
 
   if (sourceBytes) {
     const folder = clientFolder(data, entries, pdfs);

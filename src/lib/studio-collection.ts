@@ -1,6 +1,6 @@
 import { supersededInvoiceIds } from './studio-invoice-policy';
 // Cash collection and URSSAF revenue for the Studio.
-// « Déclaré » (declared === 'yes') marks a real invoice that will be declared to the URSSAF.
+// « À déclarer » (declared === 'yes') marks a real invoice that will be declared to the URSSAF. New invoices start ticked.
 // Unchecked invoices are not real: they are never chased for payment nor counted as revenue to declare.
 
 type CollectionRecord = { id?: string; kind: string; data: Record<string, string> };

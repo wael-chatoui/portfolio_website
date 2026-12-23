@@ -14,7 +14,7 @@ export type ProjectRollup = {
   collectedCents: number;
   /** Number of invoices behind the billed amount. */
   billedCount: number;
-  /** Issued invoices left out because « Déclaré » is not ticked. */
+  /** Issued invoices left out because « À déclarer » is not ticked. */
   undeclaredCents: number;
   undeclaredCount: number;
   /** Days summed from the quantity of the daily lines of the counted invoices. */
@@ -89,7 +89,7 @@ export function projectGainsSection(rollup: ProjectRollup): string {
     `Temps : ${daysText(rollup.computedDays)} (calculé depuis les lignes de facture)`,
   ];
   if (rollup.averagePerDayCents !== null) parts.push(`Moyenne : ${euros(rollup.averagePerDayCents)} par jour`);
-  if (rollup.undeclaredCount) parts.push(`Non comptées car « Déclaré » n'est pas coché : ${euros(rollup.undeclaredCents)} (${rollup.undeclaredCount})`);
+  if (rollup.undeclaredCount) parts.push(`Non comptées car « À déclarer » n'est pas coché : ${euros(rollup.undeclaredCents)} (${rollup.undeclaredCount})`);
   const lines = ['<!-- auto -->', parts.join(' · '), '<!-- /auto -->'];
   if (rollup.correctedDays !== null) lines.push(`Temps retenu : ${daysText(rollup.correctedDays)} (corrigé à la main, clé \`tempsCorrige\`)`);
   return lines.join('\n');

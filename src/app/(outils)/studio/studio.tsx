@@ -1,12 +1,22 @@
 'use client';
 
+import { isDue } from '@/lib/studio-agenda';
+import { plural } from '@/lib/studio-plural';
+import { todoCount, todoList } from '@/lib/studio-todo';
+import { filterProjects, overviewProjects, projectFilters, sortProjects, type ProjectFilter } from '@/lib/studio-project-list';
+import { matchesSearch } from '@/lib/studio-search';
+import { parseRoute, routeHash } from '@/lib/studio-hash';
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore, type FormEvent } from 'react';
 import Link from 'next/link';
 import { copyClientToInvoice } from '@/lib/studio-billing';
 import { revenueTotals } from '@/lib/studio-revenue';
+import { invoicePaymentMethod, invoicePaymentMethods, purchaseRegister, registerYears, revenueRegister } from '@/lib/studio-registers';
+import { contactInvoices, expensePeriodTotal, newExpenseProblem, paymentModes, sortExpenses } from '@/lib/studio-expense';
 import InvoiceEditor from './invoice-editor';
+import ContactInvoices from './contact-invoices';
 import InvoiceRevisionHistory from './invoice-revision-history';
 import InvoiceSendHistory from './invoice-send-history';
+import InvoiceReminder from './invoice-reminder';
 import BillingProfileForm from './billing-profile';
 import UrssafEstimate from './urssaf-estimate';
 import GainEditor from './gain-editor';
@@ -20,14 +30,15 @@ import { cleanAchievements, cleanRates, parseAchievements } from '@/lib/studio-p
 import { gainProblem, gainTotals, normalizeGain } from '@/lib/studio-gains';
 import { euroText, projectValue, settingNumber, trackedCategory, valueSettings } from '@/lib/studio-value';
 import { parseWorkedDays } from '@/lib/studio-project-rollup';
-import { missingNumbersLabel } from '@/lib/studio-numbering';
+import { missingNumbersLabel, missingNumbersSummary } from '@/lib/studio-numbering';
 import { analyticsDashboardUrl } from '@/lib/analytics-policy';
 import { invoiceLanguage } from '@/lib/studio-invoice-i18n';
 import { deletableInvoiceId, dueDateIn30Days, invoiceIssueProblem, invoicePdfFilename, invoiceRectificationProblem, invoiceSendUpdate, modifiedAfterSendProblem, parisDate, type InvoiceFieldError } from '@/lib/studio-invoice-policy';
 import { collectionState, collectionSummary, daysLate, declarableRevenue, potentialRevenue, revenuePeriods, type CollectionState, type RevenuePeriod } from '@/lib/studio-collection';
+import { lastReminder, withReminder } from '@/lib/studio-reminder';
 import { addFailure, alreadySaved, createSaveQueue, mergeLoaded, sameChange, saveRequest, withPending, type EditMode, type RecordItem, type RecordKind as Kind, type SaveFailure, type SaveJob } from '@/lib/studio-save-queue';
 import { editableInvoice, newInvoice, newRectifyingInvoice, paymentStatus, type BillingProfile } from '@/lib/studio-profile';
-import { displayCents, formatCents, linesForDraft, linesTotal, parseLines, type InvoiceLine } from '@/lib/studio-invoice-lines';
+import { displayCents, formatCents, linesForDraft, linesTotal, normalizeAmount, parseLines, type InvoiceLine } from '@/lib/studio-invoice-lines';
 import { AlarmClock, ArrowDownLeft, ArrowUpRight, Hourglass, BriefcaseBusiness, FolderKanban, LayoutDashboard, LogOut, Plus, ShieldCheck, ReceiptText, Search, TrendingUp, Users, Wallet, X } from 'lucide-react';
 
 type PdfInDrive = { name: string; folder: string; invoiceId?: string | null };
@@ -70,20 +81,20 @@ const projectTabs: { key: ProjectTab; label: string }[] = [{ key: 'sheet', label
 type Section = 'overview' | 'backup' | Kind;
 type Field = { key: string; label: string; type?: string; options?: string[]; placeholder?: string };
 const sections: { key: Section; label: string; icon: typeof LayoutDashboard }[] = [
-  { key: 'overview', label: 'Vue d’ensemble', icon: LayoutDashboard }, { key: 'project', label: 'Projets', icon: FolderKanban }, { key: 'gain', label: 'Gains', icon: TrendingUp }, { key: 'contact', label: 'Contacts', icon: Users }, { key: 'invoice', label: 'Facturation', icon: ReceiptText }, { key: 'expense', label: 'Dépenses', icon: Wallet }, { key: 'backup', label: 'Sauvegardes', icon: ShieldCheck },
+  { key: 'overview', label: 'Vue d’ensemble', icon: LayoutDashboard }, { key: 'project', label: 'Projets', icon: FolderKanban }, { key: 'gain', label: 'Gains', icon: TrendingUp }, { key: 'contact', label: 'Contacts', icon: Users }, { key: 'invoice', label: 'Facturation', icon: ReceiptText }, { key: 'expense', label: 'Dépenses', icon: Wallet }, { key: 'backup', label: 'Réglages', icon: ShieldCheck },
 ];
 const forms: Record<Kind, { singular: string; intro: string; fields: Field[] }> = {
   project: { singular: 'projet', intro: 'Rassemble tes activités, leur place dans ton travail et leur prochaine étape.', fields: [
-    { key: 'name', label: 'Nom du projet' }, { key: 'category', label: 'Type', options: ['Produit personnel', trackedCategory, 'Outil interne', 'Réalisation', 'Autre'] }, { key: 'status', label: 'Situation', options: ['À préciser', 'En cours', 'En pause', 'Terminé'] }, { key: 'priority', label: 'Priorité', options: ['À définir', 'Haute', 'Normale', 'Basse'] }, { key: 'next', label: 'Prochaine action' }, { key: 'url', label: 'Lien', type: 'url', placeholder: 'https://…' },
+    { key: 'name', label: 'Nom du projet' }, { key: 'category', label: 'Type', options: ['Produit personnel', trackedCategory, 'Outil interne', 'Réalisation', 'Autre'] }, { key: 'status', label: 'Situation', options: ['À préciser', 'En cours', 'En pause', 'Terminé'] }, { key: 'priority', label: 'Priorité', options: ['À définir', 'Haute', 'Normale', 'Basse'] }, { key: 'next', label: 'Prochaine action' }, { key: 'nextDate', label: 'Pour le', type: 'date' }, { key: 'url', label: 'Lien', type: 'url', placeholder: 'https://…' },
   ] },
   contact: { singular: 'contact', intro: 'Suis tes échanges et garde une prochaine action pour chaque relation.', fields: [
-    { key: 'name', label: 'Nom' }, { key: 'company', label: 'Organisation' }, { key: 'email', label: 'Email', type: 'email' }, { key: 'phone', label: 'Téléphone', type: 'tel' }, { key: 'status', label: 'Relation', options: ['À qualifier', 'Prospect', 'Échange en cours', 'Client', 'Partenaire', 'Sans suite'] }, { key: 'next', label: 'Prochaine action' }, { key: 'notes', label: 'Notes', type: 'textarea' },
+    { key: 'name', label: 'Nom' }, { key: 'company', label: 'Organisation' }, { key: 'email', label: 'Email', type: 'email' }, { key: 'phone', label: 'Téléphone', type: 'tel' }, { key: 'status', label: 'Relation', options: ['À qualifier', 'Prospect', 'Échange en cours', 'Client', 'Partenaire', 'Sans suite'] }, { key: 'next', label: 'Prochaine action' }, { key: 'nextDate', label: 'Pour le', type: 'date' }, { key: 'notes', label: 'Notes', type: 'textarea' },
     { key: 'legalName', label: 'Raison sociale' }, { key: 'billingEmail', label: 'E-mail de facturation', type: 'email' }, { key: 'siren', label: 'SIREN' }, { key: 'siret', label: 'SIRET' }, { key: 'vatNumber', label: 'Numéro de TVA intracommunautaire' }, { key: 'registeredAddress', label: 'Adresse du siège', type: 'textarea' }, { key: 'billingAddress', label: 'Adresse de facturation', type: 'textarea' }, { key: 'driveFolder', label: 'Dossier Google Drive du client (sous Factures)' }, { key: 'billingWarning', label: 'Point à vérifier pour la facturation', type: 'textarea' },
   ] },
   invoice: { singular: 'facture', intro: 'Crée tes factures et suis leur paiement et leur déclaration.', fields: [] },
   gain: { singular: 'gain', intro: 'Note ce que ton travail a fait gagner ou économiser à tes clients, preuve à l’appui.', fields: [] },
   expense: { singular: 'dépense', intro: 'Note les dépenses professionnelles pour garder une vue de trésorerie.', fields: [
-    { key: 'name', label: 'Libellé' }, { key: 'category', label: 'Catégorie', options: ['Logiciel', 'Hébergement', 'Matériel', 'Déplacement', 'Prestataire', 'Autre'] }, { key: 'amount', label: 'Montant en euros', type: 'text', placeholder: 'Ex. 29,90' }, { key: 'date', label: 'Date', type: 'date' }, { key: 'status', label: 'Suivi', options: ['À payer', 'Payé'] }, { key: 'notes', label: 'Notes', type: 'textarea' },
+    { key: 'name', label: 'Libellé' }, { key: 'category', label: 'Catégorie', options: ['Logiciel', 'Hébergement', 'Matériel', 'Déplacement', 'Prestataire', 'Autre'] }, { key: 'amount', label: 'Montant en euros', type: 'text', placeholder: 'Ex. 29,90' }, { key: 'date', label: 'Date', type: 'date' }, { key: 'status', label: 'Suivi', options: ['À payer', 'Payé'] }, { key: 'paymentMode', label: 'Mode de paiement', options: paymentModes }, { key: 'receipt', label: 'Justificatif', placeholder: 'Référence ou nom du fichier' }, { key: 'notes', label: 'Notes', type: 'textarea' },
   ] },
 };
 const money = (n: number) => new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR' }).format(n / 100);
@@ -93,7 +104,7 @@ const newGain = (projectId = ''): Record<string, string> => ({ projectId, type: 
 type InvoiceFilter = 'all' | 'unsent' | 'due' | 'late' | 'paid' | 'fictive';
 const invoiceFilters: { key: InvoiceFilter; label: string; states?: CollectionState[] }[] = [
   { key: 'all', label: 'Toutes' }, { key: 'unsent', label: 'Non envoyées', states: ['unsent'] }, { key: 'due', label: 'À encaisser', states: ['due', 'late'] }, { key: 'late', label: 'En retard', states: ['late'] },
-  { key: 'paid', label: 'Payées', states: ['paid'] }, { key: 'fictive', label: 'Non déclarées', states: ['fictive'] },
+  { key: 'paid', label: 'Payées', states: ['paid'] }, { key: 'fictive', label: 'Hors déclaration', states: ['fictive'] },
 ];
 async function buildInvoicePdf(data: Record<string, string>): Promise<Blob> {
   if (data.vat && Number(data.vat.replace(',', '.')) !== 0) throw new Error('Cette facture ancienne contient de la TVA et ne peut pas être exportée avec ce modèle.');
@@ -120,18 +131,21 @@ const loginMessages: Record<string, string> = {
 };
 const failureTitles: Record<SaveJob['action'], string> = {
   payment: 'paiement non enregistré', declaration: 'déclaration non enregistrée', edit: 'modifications non enregistrées', create: 'création non enregistrée',
-  send: 'envoi non enregistré', delete: 'suppression non effectuée', pdf: 'PDF non envoyé vers Google Drive',
+  send: 'envoi non enregistré', reminder: 'relance non enregistrée', delete: 'suppression non effectuée', pdf: 'PDF non envoyé vers Google Drive',
 };
 /** What was typed in a form is lost when its failure is closed. */
 const holdsTyping = (job: SaveJob) => job.action === 'edit' || job.action === 'create';
+/** Invoices shown before « Voir plus », and added by each click. */
+const invoicePage = 20;
 const shortDate = (value: string) => value.split('-').reverse().join('/');
-const plural = (n: number, word: string) => `${n} ${word}${n > 1 ? 's' : ''}`;
 
 export default function Studio({ initiallyAuthenticated, devLogin, loginError }: { initiallyAuthenticated: boolean; devLogin: boolean; loginError?: string }) {
   const [auth, setAuth] = useState(initiallyAuthenticated);
-  const [invoiceLimit, setInvoiceLimit] = useState(5);
+  const [invoiceLimit, setInvoiceLimit] = useState(invoicePage);
   const [invoiceFilter, setInvoiceFilter] = useState<InvoiceFilter>('all');
+  const [registerYear, setRegisterYear] = useState(Number(parisDate().slice(0, 4)));
   const [revenuePeriod, setRevenuePeriod] = useState<RevenuePeriod>('quarter');
+  const [expensePeriod, setExpensePeriod] = useState<RevenuePeriod>('month');
   const [profile, setProfile] = useState<BillingProfile | null>(null); const [profileBase, setProfileBase] = useState('');
   const [missing, setMissing] = useState<string[]>([]); const [nextNumber, setNextNumber] = useState<string | null>(null);
   const [drivePdfs, setDrivePdfs] = useState<PdfInDrive[]>([]); const [drivePdfsError, setDrivePdfsError] = useState('');
@@ -152,13 +166,27 @@ export default function Studio({ initiallyAuthenticated, devLogin, loginError }:
   const [loading, setLoading] = useState(initiallyAuthenticated); const [opening, setOpening] = useState(false); const [backupBusy, setBackupBusy] = useState(false); const [error, setError] = useState('');
   const [backupNotice, setBackupNotice] = useState('');
   const [query, setQuery] = useState('');
+  const [projectFilter, setProjectFilter] = useState<ProjectFilter>('active');
   const [editing, setEditing] = useState<Editor | null>(null);
+  // Read by the back button handler: a route change must not happen behind an open editor.
+  const editingRef = useRef<Editor | null>(null);
+  useEffect(() => { editingRef.current = editing; }, [editing]);
   const [projectTab, setProjectTab] = useState<ProjectTab>('sheet');
   const [confirmClose, setConfirmClose] = useState(false);
   const [confirmUnpaid, setConfirmUnpaid] = useState(false);
   const [formError, setFormError] = useState<FormError | null>(null);
   const [createdId, setCreatedId] = useState<string | null>(null);
+  const [paying, setPaying] = useState<{ id: string; date: string; method: string } | null>(null);
   const [pdfBusy, setPdfBusy] = useState(false);
+  const showRoute = useCallback((next: Section, filter: InvoiceFilter) => {
+    setCreatedId(null); setSection(next); setQuery(''); setInvoiceLimit(invoicePage); setInvoiceFilter(filter); setError(''); setBackupNotice('');
+  }, [setCreatedId, setSection, setQuery, setInvoiceLimit, setInvoiceFilter, setError, setBackupNotice]);
+  useEffect(() => {
+    const follow = () => { if (editingRef.current) return; const route = parseRoute(window.location.hash); showRoute(route.section as Section, route.filter as InvoiceFilter); };
+    window.addEventListener('popstate', follow);
+    void Promise.resolve().then(follow);
+    return () => window.removeEventListener('popstate', follow);
+  }, [showRoute]);
   const dialogRef = useRef<HTMLDivElement>(null);
   const trigger = useRef<HTMLElement | null>(null);
   const closeTrigger = useRef<HTMLElement | null>(null);
@@ -379,6 +407,20 @@ export default function Studio({ initiallyAuthenticated, devLogin, loginError }:
       return;
     }
 
+    if (editing.kind === 'expense' && !editing.id) {
+      const problem = newExpenseProblem(editing.data);
+      if (problem) { setFormError({ field: '', message: problem.message }); return; }
+    }
+    let typedAmount = '';
+    if (editing.kind === 'expense' && editing.data.amount?.trim()) {
+      const amount = normalizeAmount(editing.data.amount);
+      if (!/^\d{1,9}(?:[.,]\d{1,2})?$/.test(amount)) {
+        setFormError({ field: '', message: 'Écris le montant en euros, par exemple 29,90 ou 1 500.' });
+        return;
+      }
+      typedAmount = amount;
+    }
+
     if (editing.kind === 'project') {
       // Only the open tab is in the page, so the browser cannot check the other one.
       if (!editing.data.name?.trim()) {
@@ -435,7 +477,7 @@ export default function Studio({ initiallyAuthenticated, devLogin, loginError }:
     }
 
     const { initialData, kind } = editing;
-    const data = kind === 'gain' ? normalizeGain(editing.data) : editing.data;
+    const data = kind === 'gain' ? normalizeGain(editing.data) : typedAmount ? { ...editing.data, amount: typedAmount } : editing.data;
     const name = kind === 'invoice' ? data.invoiceNumber || `Facture ${data.client || data.name || ''}`.trim() : data.name.trim();
     if (!backToProject()) setEditing(null);
     if (!editing.id) {
@@ -443,12 +485,12 @@ export default function Studio({ initiallyAuthenticated, devLogin, loginError }:
       delete shown.sourcePdf;
       queueJob({ id: editing.newId || crypto.randomUUID(), kind, action: 'create', label: name, value: '', fields: data, changes: shown,
         ...(isInvoice ? { lane: 'numbers' } : {}), ...(startingCorrection ? { confirmUnpaid } : {}) });
-      if (isInvoice) { setQuery(''); setInvoiceLimit(5); }
+      if (isInvoice) { setQuery(''); setInvoiceLimit(invoicePage); }
       return;
     }
     const { id } = editing;
     const mode: EditMode = !isInvoice ? 'record' : issuing ? 'issue' : editingUnsent ? 'content' : 'tracking';
-    const keys = mode === 'tracking' ? ['status', 'paidAt', 'paymentUnconfirmed', 'declared', 'language', 'projectId'] : Object.keys({ ...initialData, ...data });
+    const keys = mode === 'tracking' ? ['status', 'paidAt', 'paymentMethod', 'paymentUnconfirmed', 'declared', 'language', 'projectId'] : Object.keys({ ...initialData, ...data });
     // Only what was changed is sent: the rest keeps the value now in Google Drive. A draft to issue is sent whole, with its proposed values.
     const changed = Object.fromEntries(keys.filter(key => mode === 'issue' || (data[key] || '') !== (initialData[key] || '')).map(key => [key, data[key] || '']));
     // A save refused while this form was open is not lost: it goes along with this one.
@@ -467,14 +509,20 @@ export default function Studio({ initiallyAuthenticated, devLogin, loginError }:
   }
 
   /** Shows the change at once and saves it in the background, so that several invoices can be handled in a row. */
-  function updateInvoiceTracking(item: RecordItem, update: 'payment' | 'declaration', value: string) {
+  function updateInvoiceTracking(item: RecordItem, update: 'payment' | 'declaration', value: string, paidOn?: string, method?: string) {
     if (!item.data.issuedAt) return;
     if (update === 'payment' && item.data.unsent === 'yes'
       && !window.confirm(`Marquer ${item.data.invoiceNumber || item.data.name} comme envoyée ? Elle ne pourra plus être modifiée.`)) return;
     const changes: Record<string, string> = update === 'payment'
-      ? { status: value, paymentUnconfirmed: '', paidAt: value === 'Payé' ? item.data.paidAt || parisDate() : '', unsent: '', sentAt: item.data.unsent === 'yes' ? parisDate() : item.data.sentAt || '' }
+      ? { status: value, paymentUnconfirmed: '', paidAt: value === 'Payé' ? paidOn || item.data.paidAt || parisDate() : '', unsent: '', sentAt: item.data.unsent === 'yes' ? parisDate() : item.data.sentAt || '' }
       : { declared: value };
-    queueJob({ id: item.id, kind: 'invoice', action: update, value, fields: {}, changes, label: invoiceLabel(item, records) });
+    queueJob({ id: item.id, kind: 'invoice', action: update, value, fields: paidOn ? { paidAt: paidOn, ...(method ? { paymentMethod: method } : {}) } : {}, changes: method ? { ...changes, paymentMethod: method } : changes, label: invoiceLabel(item, records) });
+  }
+  /** « Payé » chosen in the list: the payment day is asked first, since it decides the URSSAF period. */
+  function confirmPayment(item: RecordItem) {
+    if (!paying || paying.id !== item.id || !paying.date) return;
+    setPaying(null);
+    updateInvoiceTracking(item, 'payment', 'Payé', paying.date, paying.method);
   }
 
   function dismissFailure(job: SaveJob) {
@@ -544,6 +592,13 @@ export default function Studio({ initiallyAuthenticated, devLogin, loginError }:
     if (issued || job.action === 'delete') { void load(); void loadPdfs(); }
   }
 
+  /** Notes today's reminder of a late invoice. The save goes on in the background. */
+  function noteReminder(item: RecordItem, day: string) {
+    const reminderHistory = withReminder(item.data, day);
+    queueJob({ id: item.id, kind: 'invoice', action: 'reminder', value: day, fields: {}, changes: { reminderHistory }, label: invoiceLabel(item, records) });
+    setEditing(current => current?.id === item.id ? { ...current, data: { ...current.data, reminderHistory }, initialData: { ...current.initialData, reminderHistory } } : current);
+  }
+
   /** Notes a sending. Returns false, with a message in the form, when the date cannot be accepted. */
   function recordInvoiceSend(sentOn: string) {
     const item = records.find(record => record.id === editing?.id);
@@ -583,11 +638,21 @@ export default function Studio({ initiallyAuthenticated, devLogin, loginError }:
   }
 
   function remove(item: RecordItem) {
-    if (!window.confirm(item.data.issuedAt
-      ? `Supprimer la facture ${item.data.invoiceNumber} ? Fais-le seulement si tu ne l’as jamais envoyée. Le numéro ${item.data.invoiceNumber} sera réutilisé pour la prochaine facture. Le fichier de la facture et son PDF iront dans la corbeille de Google Drive.`
-      : `Supprimer « ${item.data.name} » ? Le fichier ira dans la corbeille de Google Drive.`)) return;
+    const linked = item.kind === 'contact' ? contactInvoices(records, item.id).length : 0;
+    const message = linked > 0
+      ? `Supprimer « ${item.data.name} » ? ${plural(linked, 'facture')} ${linked > 1 ? 'sont liées' : 'est liée'} à ce contact. ${linked > 1 ? 'Elles gardent' : 'Elle garde'} leur propre copie des coordonnées du client. Le fichier du contact ira dans la corbeille de Google Drive.`
+      : item.data.issuedAt
+        ? `Supprimer la facture ${item.data.invoiceNumber} ? Fais-le seulement si tu ne l’as jamais envoyée. Le numéro ${item.data.invoiceNumber} sera réutilisé pour la prochaine facture. Le fichier de la facture et son PDF iront dans la corbeille de Google Drive.`
+        : `Supprimer « ${item.data.name} » ? Le fichier ira dans la corbeille de Google Drive.`;
+    if (!window.confirm(message)) return;
     if (createdId === item.id) setCreatedId(null);
     queueJob({ id: item.id, kind: item.kind, action: 'delete', value: '', fields: {}, changes: {}, label: item.kind === 'invoice' ? invoiceLabel(item, records) : item.data.name, ...(item.kind === 'invoice' ? { lane: 'numbers' } : {}) });
+  }
+  /** Builds a register from the loaded records and downloads it in the browser. */
+  function downloadRegister(kind: 'revenue' | 'purchases') {
+    const { filename, csv } = kind === 'revenue' ? revenueRegister(counted, registerYear) : purchaseRegister(counted, registerYear);
+    const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' })); const a = document.createElement('a');
+    a.href = url; a.download = filename; document.body.appendChild(a); a.click(); a.remove(); window.setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
   async function exportBackup() {
     setBackupBusy(true); setError(''); setBackupNotice('');
@@ -610,10 +675,9 @@ export default function Studio({ initiallyAuthenticated, devLogin, loginError }:
       await load(); setBackupNotice(`${result.inserted} élément(s) importé(s), ${result.skipped} déjà présent(s) conservé(s).`);
     } catch (e) { setError(e instanceof Error ? e.message : 'Restauration impossible.'); } finally { setBackupBusy(false); }
   }
-  const priorityOrder: Record<string, number> = { Haute: 0, Normale: 1, Basse: 2 };
-  // A record being created cannot be opened or linked yet.
+    // A record being created cannot be opened or linked yet.
   const healthy = records.filter(r => !r.problem && !r.creating); const problems = records.filter(r => r.problem);
-  const projects = healthy.filter(r => r.kind === 'project').sort((a, b) => (priorityOrder[a.data.priority] ?? 3) - (priorityOrder[b.data.priority] ?? 3) || a.id.localeCompare(b.id)); const contacts = healthy.filter(r => r.kind === 'contact'); const invoiceItems = records.filter(r => r.kind === 'invoice');
+  const projects = sortProjects(healthy.filter(r => r.kind === 'project')); const contacts = healthy.filter(r => r.kind === 'contact'); const invoiceItems = records.filter(r => r.kind === 'invoice');
   function selectInvoiceClient(id: string) {
     setFormError(current => current?.field === 'client' || current?.field === 'clientAddress' ? null : current);
     setEditing(current => {
@@ -622,6 +686,14 @@ export default function Studio({ initiallyAuthenticated, devLogin, loginError }:
       const contact = contacts.find(item => item.id === id);
       return contact ? { ...current, data: copyClientToInvoice(current.data, contact) } : current;
     });
+  }
+  /** Amount and date are required for a new expense; older files without them stay editable. */
+  const requiredNewExpense = (key: string) => editing?.kind === 'expense' && !editing.id && (key === 'amount' || key === 'date');
+  function newInvoiceForContact() {
+    const contact = contacts.find(item => item.id === editing?.id);
+    if (!contact) return;
+    navigate('invoice');
+    openEditor({ kind: 'invoice', data: copyClientToInvoice(newInvoice(profile), contact) });
   }
   function updateInvoiceLines(lines: InvoiceLine[]) {
     setFormError(current => current?.field === 'lines' ? null : current);
@@ -672,7 +744,26 @@ export default function Studio({ initiallyAuthenticated, devLogin, loginError }:
   const collection = collectionSummary(counted, today);
   const deletableInvoice = deletableInvoiceId(invoiceItems);
   const periodRevenue = declarableRevenue(counted, revenuePeriod, today);
+  const periodExpenses = expensePeriodTotal(healthy, expensePeriod, today);
   const periodPotential = potentialRevenue(counted, revenuePeriod, today);
+  const shownProjects = overviewProjects(projects);
+  function pushRoute(next: Section, filter: InvoiceFilter, replace = false) {
+    const hash = routeHash({ section: next, filter });
+    if (hash !== window.location.hash) window.history[replace ? 'replaceState' : 'pushState'](null, '', hash || `${window.location.pathname}${window.location.search}`);
+  }
+  function navigate(next: Section, filter: InvoiceFilter = 'all') { showRoute(next, filter); pushRoute(next, filter); }
+  const todo = todoList(counted, today);
+  const todoLimit = 5;
+  const openById = (id: string) => { const item = records.find(record => record.id === id); if (item) openRecord(item); };
+  const todoPanel = <section className="studio-panel studio-todo" aria-labelledby="studio-todo-title"><div className="studio-panel-head"><div><p className="studio-eyebrow">AUJOURD’HUI</p><h2 id="studio-todo-title">À faire</h2></div></div>
+    {todoCount(todo) ? <ul className="studio-todo-list">
+      {todo.late.slice(0, todoLimit).map(item => <li key={`late-${item.id}`}><button type="button" className="studio-todo-row" onClick={() => navigate('invoice', 'late')}><span className="studio-project-icon"><AlarmClock size={17}/></span><span><strong>{[item.number, item.client].filter(Boolean).join(' · ')}</strong><small>{item.cents === null ? '' : `${money(item.cents)} · `}{plural(item.days, 'jour')} de retard</small></span><span className="studio-tag studio-tag-late">À relancer</span></button></li>)}
+      {todo.late.length > todoLimit && <li><button type="button" className="studio-todo-more" onClick={() => navigate('invoice', 'late')}>Voir les {todo.late.length} factures en retard</button></li>}
+      {todo.unsent.slice(0, todoLimit).map(item => <li key={`unsent-${item.id}`}><button type="button" className="studio-todo-row" onClick={() => openById(item.id)}><span className="studio-project-icon"><ReceiptText size={17}/></span><span><strong>{[item.number, item.client].filter(Boolean).join(' · ')}</strong><small>{item.cents === null ? 'Pas encore envoyée' : `${money(item.cents)} · pas encore envoyée`}</small></span><span className="studio-tag">À envoyer</span></button></li>)}
+      {todo.unsent.length > todoLimit && <li><button type="button" className="studio-todo-more" onClick={() => navigate('invoice', 'unsent')}>Voir les {todo.unsent.length} factures à envoyer</button></li>}
+      {todo.dated.slice(0, todoLimit).map(item => <li key={`dated-${item.id}`}><button type="button" className="studio-todo-row" onClick={() => openById(item.id)}><span className="studio-project-icon">{item.kind === 'contact' ? <Users size={17}/> : <BriefcaseBusiness size={17}/>}</span><span><strong>{item.name}</strong><small>{item.next ? `${item.next} · ` : ''}<time dateTime={item.date} className={isDue(item.date, today) ? 'studio-next-late' : undefined}>{isDue(item.date, today) ? 'à faire depuis le' : 'pour le'} {shortDate(item.date)}</time></small></span><span className="studio-tag">{item.kind === 'contact' ? 'Contact' : 'Projet'}</span></button></li>)}
+      {todo.dated.length > todoLimit && <li><p className="studio-todo-more">Et {plural(todo.dated.length - todoLimit, 'autre action')} dans les 7 jours.</p></li>}
+    </ul> : <p className="studio-todo-empty">Rien à faire pour le moment.</p>}</section>;
   const successor = editing?.id ? replacements.get(editing.id) : undefined;
   const predecessor = editing?.data.issuedAt && editing.data.replacesInvoiceId
     ? records.find(item => item.id === editing.data.replacesInvoiceId) : undefined;
@@ -703,24 +794,27 @@ export default function Studio({ initiallyAuthenticated, devLogin, loginError }:
     const states = section === 'invoice' ? invoiceFilters.find(filter => filter.key === invoiceFilter)?.states : undefined;
     const filtered = records.filter(r => r.kind === section
       && (!states || (!r.problem && !replacements.has(r.id) && states.includes(collectionState(r.data, parisDate()) as CollectionState)))
-      && Object.values(r.data).some(v => v.toLocaleLowerCase('fr').includes(query.toLocaleLowerCase('fr'))));
+      && (section !== 'project' || r.problem || !!query || filterProjects([r], projectFilter).length > 0)
+      && matchesSearch(r.data, query));
     if (section === 'invoice') filtered.sort((a,b) => (b.data.issueDate || b.data.date || '').localeCompare(a.data.issueDate || a.data.date || '') || (b.data.invoiceNumber || '').localeCompare(a.data.invoiceNumber || '', 'fr', { numeric: true }) || a.id.localeCompare(b.id));
+    if (section === 'expense') return sortExpenses(filtered);
+    if (section === 'project') return [...sortProjects(filtered.filter(r => !r.problem)), ...filtered.filter(r => r.problem)];
     return filtered;
-  }, [records, section, query, invoiceFilter, replacements]);
+  }, [records, section, query, invoiceFilter, projectFilter, replacements]);
   const visible = section === 'invoice' ? matched.slice(0, invoiceLimit) : matched;
-  function navigate(next: Section, filter: InvoiceFilter = 'all') { setCreatedId(null); setSection(next); setQuery(''); setInvoiceLimit(5); setInvoiceFilter(filter); setError(''); setBackupNotice(''); }
+  /** Moves to a section and keeps it in the URL hash, so reload and the back button return to it. */
   if (!auth) return <main id="main-content" className="studio-login"><div className="studio-login-card"><div className="studio-mark">w<span>.</span></div><p className="studio-eyebrow">ESPACE PRIVÉ</p><h1>Bienvenue dans ton studio.</h1><p>Retrouve tes projets et ton activité au même endroit.</p><div className="studio-login-actions">{devLogin ? <button type="button" className="studio-primary" disabled={opening} onClick={() => void openLocal()}>{opening ? 'Ouverture…' : 'Ouvrir en local'}</button> : <a className="studio-primary" href="/api/studio/auth/login">Se connecter avec Google</a>}{(error || loginError) && <p className="studio-error" role="alert">{error || (loginError && (loginMessages[loginError] || loginError))}{error && lost.length > 0 && ` Non enregistré : ${lost.join(', ')}.`}</p>}</div><Link href="/">← Retour au portfolio</Link></div></main>;
   const current = sections.find(s => s.key === section)!;
   return <div className="studio-shell"><aside className="studio-sidebar" inert={dialogOpen}><a href="/studio" className="studio-brand"><span className="studio-mark">w<span>.</span></span><span>Studio<small>ESPACE DE TRAVAIL</small></span></a><p className="studio-nav-label">MON ACTIVITÉ</p><nav aria-label="Navigation du studio">{sections.map(({ key, label, icon: Icon }) => <button key={key} className={section === key ? 'active' : ''} onClick={() => navigate(key)} aria-current={section === key ? 'page' : undefined}><Icon size={18} strokeWidth={1.7} />{label}</button>)}</nav><div className="studio-sidebar-bottom"><span className="studio-avatar">W</span><span>Wael Chatoui<small>Espace personnel</small></span><button aria-label="Se déconnecter" onClick={logout}><LogOut size={17}/></button></div></aside>
-    <main id="main-content" className="studio-main" inert={dialogOpen}><header className="studio-topbar"><span>ESPACE PERSONNEL <span className="studio-slash">/</span> <strong>{current.label}</strong></span><div className="studio-topbar-actions"><Link href="/">Voir le portfolio <ArrowUpRight size={15}/></Link><button onClick={logout} className="studio-mobile-logout" aria-label="Se déconnecter"><LogOut size={17}/></button></div></header><div className="studio-content"><div className="studio-heading"><div><p className="studio-eyebrow">TON ESPACE DE TRAVAIL</p><h1>{section === 'overview' ? 'Bonjour Wael,' : current.label}</h1><p>{section === 'overview' ? 'Une vue claire sur tes projets et ton activité.' : section === 'backup' ? 'Garde une copie de tes données et récupère les éléments manquants.' : forms[section].intro}</p></div>{section !== 'overview' && section !== 'backup' && <button className="studio-primary" disabled={loading} onClick={() => openEditor({ kind: section, data: section === 'invoice' ? newInvoice(profile) : section === 'gain' ? newGain() : {} })}><Plus size={17}/> Ajouter {section === 'invoice' ? 'une facture' : section === 'expense' ? 'une dépense' : `un ${forms[section].singular}`}</button>}</div>
+    <main id="main-content" className="studio-main" inert={dialogOpen}><header className="studio-topbar"><span>ESPACE PERSONNEL <span className="studio-slash">/</span> <strong>{current.label}</strong></span><div className="studio-topbar-actions"><Link href="/">Voir le portfolio <ArrowUpRight size={15}/></Link><button onClick={logout} className="studio-mobile-logout" aria-label="Se déconnecter"><LogOut size={17}/></button></div></header><div className="studio-content"><div className="studio-heading"><div><p className="studio-eyebrow">TON ESPACE DE TRAVAIL</p><h1>{section === 'overview' ? 'Bonjour Wael,' : section === 'backup' ? 'Réglages et sauvegardes' : current.label}</h1><p>{section === 'overview' ? 'Une vue claire sur tes projets et ton activité.' : section === 'backup' ? 'Tes coordonnées de facturation, une copie de tes données et les registres.' : forms[section].intro}</p></div>{section !== 'overview' && section !== 'backup' && <button className="studio-primary" disabled={loading} onClick={() => openEditor({ kind: section, data: section === 'invoice' ? newInvoice(profile) : section === 'expense' ? { status: 'Payé' } : section === 'gain' ? newGain() : {} })}><Plus size={17}/> Ajouter {section === 'invoice' ? 'une facture' : section === 'expense' ? 'une dépense' : `un ${forms[section].singular}`}</button>}</div>
     {section === 'invoice' && !loading && <button className="studio-import-invoice" onClick={()=>openEditor({kind:'invoice',data:{...newInvoice(profile),historical:'yes',issueDate:'',dueDate:'',dueDateMode:'custom',invoiceNumber:'',paymentUnconfirmed:'yes'}})}>Importer une facture existante</button>}
     {error && !editing && <div className="studio-notice error" role="alert">{error} <button onClick={() => void load()}>Recharger</button></div>}
-    {loading ? <div className="studio-empty">Chargement de ton espace…</div> : error && records.length === 0 ? <div className="studio-empty">Les données ne sont pas disponibles.</div> : section === 'overview' ? <>{missingLabel && <div className="studio-notice" role="status">{missingLabel}</div>}<ValueAlerts projects={tracked} onOpen={openValue}/>{problems.length > 0 && <div className="studio-notice error" role="status">{plural(problems.length, 'fichier')} à corriger dans Google Drive, {problems.length > 1 ? 'signalés dans leur section et absents des totaux' : 'signalé dans sa section et absent des totaux'}. Une facture modifiée après son envoi reste comptée. L’historique du fichier dans Google Drive garde la version précédente.</div>}<div className="studio-stats"><div><span>Projets recensés</span><strong>{projects.length}</strong><small><FolderKanban size={14}/> Ton inventaire</small></div><div><span>Contacts</span><strong>{contacts.length}</strong><small><Users size={14}/> Relations suivies</small></div><button type="button" onClick={() => navigate('invoice', 'due')}><span>À encaisser</span><strong>{money(collection.toCollect)}</strong><small><Hourglass size={14}/> {collection.toCollectCount ? plural(collection.toCollectCount, 'facture envoyée') : 'Rien en attente'}{collection.unsentCount > 0 && ` · ${collection.unsentCount} non envoyée${collection.unsentCount > 1 ? 's' : ''}`}</small></button><button type="button" className={collection.lateCount ? 'studio-stat-alert' : ''} onClick={() => navigate('invoice', 'late')}><span>En retard</span><strong>{money(collection.late)}</strong><small><AlarmClock size={14}/> {collection.lateCount ? `${plural(collection.lateCount, 'facture')} à relancer` : 'Aucun retard'}</small></button><div><span>Dépenses payées</span><strong>{money(sum(expenses))}</strong><small><ArrowUpRight size={14}/> Saisies manuelles</small></div></div><ValueOverview projects={tracked} profile={profile} base={profileBase} onOpen={openValue} onSaved={async () => { await load(); }}/><section className="studio-panel studio-revenue" aria-labelledby="studio-revenue-title"><div className="studio-panel-head"><div><p className="studio-eyebrow">URSSAF</p><h2 id="studio-revenue-title">Chiffre d’affaires à déclarer</h2></div><label><span className="sr-only">Période du chiffre d’affaires</span><select value={revenuePeriod} onChange={event => setRevenuePeriod(event.target.value as RevenuePeriod)}>{revenuePeriods.map(period => <option key={period.key} value={period.key}>{period.label}</option>)}</select></label></div><div className="studio-revenue-body"><strong>{money(periodRevenue.total)}</strong><p>{periodRevenue.count ? `${plural(periodRevenue.count, 'facture')} encaissée${periodRevenue.count > 1 ? 's' : ''}` : 'Aucun encaissement'} du {shortDate(periodRevenue.from)} au {shortDate(periodRevenue.to)}, sur les factures cochées « Déclaré ».</p>{periodRevenue.withoutPaymentDate > 0 && <p className="studio-revenue-warning">{plural(periodRevenue.withoutPaymentDate, 'facture')} sans date d’encaissement : la date de facture est utilisée. Renseigne la date dans la fiche pour un montant exact.</p>}{collection.unconfirmedCount > 0 && <p className="studio-revenue-warning">{plural(collection.unconfirmedCount, 'facture importée')} avec un paiement à confirmer, non comptée{collection.unconfirmedCount > 1 ? 's' : ''}.</p>}<UrssafEstimate records={counted} period={revenuePeriod} today={today} profile={profile} base={profileBase} onSaved={async () => { await load(); }}/><div className="studio-revenue-potential"><span>Si toutes les factures de la période étaient payées</span><strong>{money(periodPotential.total)}</strong><small>{periodPotential.count ? `${plural(periodPotential.count, 'facture')} émise${periodPotential.count > 1 ? 's' : ''} sur la période, déclarées ou non` : 'Aucune facture émise sur la période'}{periodPotential.undeclaredCount > 0 && `, dont ${money(periodPotential.undeclared)} sur ${plural(periodPotential.undeclaredCount, 'facture')} non déclarée${periodPotential.undeclaredCount > 1 ? 's' : ''}`}. Datées par la date de facture.</small></div><p className="studio-revenue-total"><ArrowDownLeft size={14}/> Encaissé au total sur les factures déclarées : {money(revenue.declared)}</p></div></section><section className="studio-panel studio-visits" aria-labelledby="studio-visits-title"><div className="studio-panel-head"><div><p className="studio-eyebrow">TON PORTFOLIO</p><h2 id="studio-visits-title">Visites du site</h2></div><a className="studio-visits-link" href={analyticsDashboardUrl} target="_blank" rel="noreferrer">Ouvrir les statistiques ↗</a></div><div className="studio-visits-body"><AnalyticsPreference/></div></section><div className="studio-overview-grid"><section className="studio-panel"><div className="studio-panel-head"><div><p className="studio-eyebrow">À GARDER EN VUE</p><h2>Tes projets</h2></div><button onClick={() => navigate('project')}>Tout voir →</button></div>{projects.length ? <div className="studio-project-list">{projects.slice(0, 6).map(p => <button className="studio-project-row" key={p.id} onClick={() => openRecord(p)}><span className="studio-project-icon"><BriefcaseBusiness size={17}/></span><span><strong>{p.data.name}</strong><small>{p.data.next || p.data.category || 'Prochaine action à préciser'}</small></span><span className="studio-tag">{p.data.priority || 'À définir'}</span></button>)}</div> : <div className="studio-empty">Ajoute ton premier projet pour commencer.</div>}</section><section className="studio-panel studio-side-panel"><p className="studio-eyebrow">TON ACTIVITÉ</p><h2>La suite, simplement.</h2><p>Choisis les projets qui comptent, note tes prochaines actions et garde le fil de tes échanges.</p><button onClick={() => navigate('project')}>Organiser mes projets →</button><div className="studio-divider"/><h3>Suivi financier</h3><p>Les montants affichés proviennent de tes saisies. Le suivi des paiements est manuel.</p><button onClick={() => navigate('invoice')}>Voir la facturation →</button></section></div></> : section === 'backup' ? <div className="studio-panel studio-backup"><p className="studio-eyebrow">TES DONNÉES</p><h2>Une copie à conserver chez toi</h2><p>Télécharge régulièrement une copie de tes projets, gains, contacts, factures et dépenses. Le fichier contient des informations privées : conserve-le dans un espace protégé. Tes fiches existent aussi comme fichiers dans ton Google Drive, qui garde leurs versions précédentes.</p><button className="studio-primary" disabled={backupBusy} onClick={() => void exportBackup()}>Télécharger la sauvegarde</button><div className="studio-divider"/><h2>Importer une sauvegarde</h2><p>Les éléments absents seront ajoutés. Les éléments déjà présents ne seront ni modifiés ni remplacés.</p><label className="studio-file-label">Choisir un fichier JSON<input type="file" accept="application/json,.json" disabled={backupBusy} onChange={e => { const file = e.target.files?.[0]; e.target.value = ''; void importBackup(file); }}/></label>{backupNotice && <p className="studio-backup-notice" role="status">{backupNotice}</p>}</div> : <><div className="studio-section-bar"><div>{section === 'invoice' ? <><strong>{visible.length}</strong> sur <strong>{matched.length}</strong> factures</> : <><strong>{visible.length}</strong> {visible.length === 1 ? 'élément' : 'éléments'}</>}</div><label className="studio-search"><Search size={17}/><span className="sr-only">Rechercher</span><input value={query} onChange={e => {setQuery(e.target.value); setInvoiceLimit(5);}} placeholder="Rechercher…" /></label></div>{section === 'invoice' && <div className="studio-invoice-filters" role="group" aria-label="Filtrer les factures">{invoiceFilters.map(filter => <button key={filter.key} type="button" aria-pressed={invoiceFilter === filter.key} onClick={() => { setInvoiceFilter(filter.key); setInvoiceLimit(5); }}>{filter.label}{filter.key === 'unsent' && collection.unsentCount > 0 && <span>{collection.unsentCount}</span>}{filter.key === 'due' && collection.toCollectCount > 0 && <span>{collection.toCollectCount}</span>}{filter.key === 'late' && collection.lateCount > 0 && <span>{collection.lateCount}</span>}</button>)}</div>}{section === 'invoice' && <>{missingLabel && <div className="studio-notice" role="status">{missingLabel}</div>}<div className="studio-notice">Pour corriger une facture déjà envoyée et impayée, ouvre-la et choisis « Créer une rectificative ».</div><BillingProfileForm key={profile?.invoiceSequence || 'unset'} profile={profile} base={profileBase} onSaved={async () => { await load(); }}/>{orphanPdfs.length > 0 && <details className="studio-profile studio-drive-pdfs"><summary>PDF dans Google Drive sans fiche ({orphanPdfs.length})</summary><p>Ces PDF sont dans ton dossier de factures, mais aucune fiche du Studio ne leur correspond.</p><ul>{orphanPdfs.map(pdf => <li key={`${pdf.folder}/${pdf.name}`}><span>{pdf.folder}</span> {pdf.name}</li>)}</ul></details>}{drivePdfsError && <p className="studio-drive-pdfs-error" role="status">{drivePdfsError}</p>}</>}<div className="studio-panel studio-list" id="studio-record-list">{visible.length ? visible.map(item => item.problem ? <div className="studio-list-row studio-problem-row" key={item.id}><div className="studio-list-main"><span className="studio-project-icon">{item.kind === 'contact' ? <Users size={17}/> : item.kind === 'project' ? <FolderKanban size={17}/> : item.kind === 'gain' ? <TrendingUp size={17}/> : <ReceiptText size={17}/>}</span><span><strong>{item.kind === 'invoice' ? [item.data.invoiceNumber || 'Numéro à définir', item.data.client].filter(Boolean).join(' ') : item.data.name || 'Fichier à corriger'}</strong><small>À corriger dans Google Drive</small></span></div><div className="studio-problem"><p role="status">{item.problem}</p>{item.driveUrl && <a href={item.driveUrl} target="_blank" rel="noreferrer">Ouvrir dans Google Drive ↗</a>}</div></div> : <div className="studio-list-row" key={item.id}><button className="studio-list-main" disabled={item.creating} onClick={() => openRecord(item)}><span className="studio-project-icon">{item.kind === 'contact' ? <Users size={17}/> : item.kind === 'project' ? <FolderKanban size={17}/> : item.kind === 'gain' ? <TrendingUp size={17}/> : <ReceiptText size={17}/>}</span><span>{item.kind === 'invoice' ? <><strong className="studio-invoice-title"><span>{item.data.invoiceNumber || 'Numéro à définir'}</span>{' '}<span>{item.data.client || 'Client à préciser'}</span></strong><small>{item.data.name}{item.data.replacesInvoiceNumber && ` · Rectifie ${item.data.replacesInvoiceNumber}`}{item.data.issueDate && <> · <time dateTime={item.data.issueDate}>{shortDate(item.data.issueDate)}</time></>}{item.data.issuedAt && !replacements.has(item.id) && item.data.declared === 'yes' && (collectionState(item.data, today) === 'paid' ? item.data.paidAt && <> · payée le <time dateTime={item.data.paidAt}>{shortDate(item.data.paidAt)}</time></> : item.data.dueDate && <> · échéance <time dateTime={item.data.dueDate}>{shortDate(item.data.dueDate)}</time></>)}</small></> : <><strong>{item.data.name}</strong><small>{item.kind === 'gain' ? [projectNames.get(item.data.projectId) || 'Projet à choisir', item.data.type, item.data.state].filter(Boolean).join(' · ') : item.data.next || item.data.client || item.data.company || item.data.category || 'Aucun détail'}</small></>}</span></button><span className="studio-row-amount">{item.kind === 'gain' ? gainAmount(item) : item.data.amount ? money(cents(item.data.amount)) : ''}</span>{item.kind === 'invoice' && item.data.issuedAt && !replacements.has(item.id) && <label className="studio-declaration"><input type="checkbox" checked={item.data.declared === 'yes'} aria-label={`Déclaré : ${item.data.invoiceNumber || item.data.name}, ${item.data.client || 'client à préciser'}`} onChange={event => updateInvoiceTracking(item, 'declaration', event.target.checked ? 'yes' : '')}/><span>Déclaré</span></label>}{replacements.has(item.id)
+    {loading ? <div className="studio-empty">Chargement de ton espace…</div> : error && records.length === 0 ? <div className="studio-empty">Les données ne sont pas disponibles.</div> : section === 'overview' ? <>{missingLabel && <div className="studio-notice" role="status">{missingLabel}</div>}<ValueAlerts projects={tracked} onOpen={openValue}/>{problems.length > 0 && <div className="studio-notice error" role="status">{plural(problems.length, 'fichier')} à corriger dans Google Drive, {problems.length > 1 ? 'signalés dans leur section et absents des totaux' : 'signalé dans sa section et absent des totaux'}. Une facture modifiée après son envoi reste comptée. L’historique du fichier dans Google Drive garde la version précédente.</div>}{todoPanel}<div className="studio-stats"><button type="button" onClick={() => navigate('invoice', 'due')}><span>À encaisser</span><strong>{money(collection.toCollect)}</strong><small><Hourglass size={14}/> {collection.toCollectCount ? plural(collection.toCollectCount, 'facture envoyée') : 'Rien en attente'}{collection.unsentCount > 0 && ` · ${plural(collection.unsentCount, 'non envoyée')}`}</small></button><button type="button" className={collection.lateCount ? 'studio-stat-alert' : ''} onClick={() => navigate('invoice', 'late')}><span>En retard</span><strong>{money(collection.late)}</strong><small><AlarmClock size={14}/> {collection.lateCount ? `${plural(collection.lateCount, 'facture')} à relancer` : 'Aucun retard'}</small></button><button type="button" onClick={() => navigate('expense')}><span>Dépenses déjà payées</span><strong>{money(sum(expenses))}</strong><small><ArrowUpRight size={14}/> Voir les dépenses</small></button></div><ValueOverview projects={tracked} profile={profile} base={profileBase} onOpen={openValue} onSaved={async () => { await load(); }}/><section className="studio-panel studio-revenue" aria-labelledby="studio-revenue-title"><div className="studio-panel-head"><div><p className="studio-eyebrow">URSSAF</p><h2 id="studio-revenue-title">Chiffre d’affaires à déclarer</h2></div><label><span className="sr-only">Période du chiffre d’affaires</span><select value={revenuePeriod} onChange={event => setRevenuePeriod(event.target.value as RevenuePeriod)}>{revenuePeriods.map(period => <option key={period.key} value={period.key}>{period.label}</option>)}</select></label></div><div className="studio-revenue-body"><strong>{money(periodRevenue.total)}</strong><p>{periodRevenue.count ? plural(periodRevenue.count, 'facture encaissée') : 'Aucun encaissement'} du {shortDate(periodRevenue.from)} au {shortDate(periodRevenue.to)}, sur les factures cochées « À déclarer ».</p>{periodRevenue.withoutPaymentDate > 0 && <p className="studio-revenue-warning">{plural(periodRevenue.withoutPaymentDate, 'facture')} sans date d’encaissement : la date de facture est utilisée. Renseigne la date dans la fiche pour un montant exact.</p>}{collection.unconfirmedCount > 0 && <p className="studio-revenue-warning">{plural(collection.unconfirmedCount, 'facture importée')} avec un paiement à confirmer, non comptée{collection.unconfirmedCount > 1 ? 's' : ''}.</p>}<UrssafEstimate records={counted} period={revenuePeriod} today={today} profile={profile} base={profileBase} onSaved={async () => { await load(); }}/><div className="studio-revenue-potential"><span>Si toutes les factures de la période étaient payées</span><strong>{money(periodPotential.total)}</strong><small>{periodPotential.count ? `${plural(periodPotential.count, 'facture émise')} sur la période, à déclarer ou non` : 'Aucune facture émise sur la période'}{periodPotential.undeclaredCount > 0 && `, dont ${money(periodPotential.undeclared)} sur ${plural(periodPotential.undeclaredCount, 'facture')} hors déclaration`}. Datées par la date de facture.</small></div><p className="studio-revenue-total"><ArrowDownLeft size={14}/> Encaissé au total sur les factures à déclarer : {money(revenue.declared)}</p></div></section><section className="studio-panel studio-visits" aria-labelledby="studio-visits-title"><div className="studio-panel-head"><div><p className="studio-eyebrow">TON PORTFOLIO</p><h2 id="studio-visits-title">Visites du site</h2></div><a className="studio-visits-link" href={analyticsDashboardUrl} target="_blank" rel="noreferrer">Ouvrir les statistiques ↗</a></div><div className="studio-visits-body"><AnalyticsPreference/></div></section><div className="studio-overview-grid"><section className="studio-panel"><div className="studio-panel-head"><div><p className="studio-eyebrow">À GARDER EN VUE</p><h2>Tes projets</h2></div><button onClick={() => navigate('project')}>Tout voir →</button></div>{shownProjects.length ? <div className="studio-project-list">{shownProjects.slice(0, 6).map(p => <button className="studio-project-row" key={p.id} onClick={() => openRecord(p)}><span className="studio-project-icon"><BriefcaseBusiness size={17}/></span><span><strong>{p.data.name}</strong><small>{p.data.next || p.data.category || (p.data.nextDate ? '' : 'Prochaine action à préciser')}{p.data.nextDate && <>{p.data.next ? ' · ' : ''}<time dateTime={p.data.nextDate} className={isDue(p.data.nextDate, today) ? 'studio-next-late' : undefined}>pour le {shortDate(p.data.nextDate)}</time></>}</small></span><span className="studio-tag">{p.data.priority || 'À définir'}</span></button>)}</div> : <div className="studio-empty">Ajoute ton premier projet pour commencer.</div>}</section></div></> : section === 'backup' ? <><BillingProfileForm key={profile?.invoiceSequence || 'unset'} profile={profile} base={profileBase} onSaved={async () => { await load(); }}/><div className="studio-panel studio-backup"><p className="studio-eyebrow">TES DONNÉES</p><h2>Une copie à conserver chez toi</h2><p>Télécharge régulièrement une copie de tes projets, gains, contacts, factures et dépenses. Le fichier contient des informations privées : conserve-le dans un espace protégé. Tes fiches existent aussi comme fichiers dans ton Google Drive, qui garde leurs versions précédentes.</p><button className="studio-primary" disabled={backupBusy} onClick={() => void exportBackup()}>Télécharger la sauvegarde</button><div className="studio-divider"/><section className="studio-registers" aria-labelledby="studio-registers-title"><h2 id="studio-registers-title">Registres</h2><p>Le livre des recettes et le registre des achats d’une année, au format CSV pour Excel.</p><label className="studio-register-year"><span>Année</span><select value={registerYear} onChange={event => setRegisterYear(Number(event.target.value))}>{registerYears(counted, Number(today.slice(0, 4))).map(year => <option key={year} value={year}>{year}</option>)}</select></label><div className="studio-register-actions"><button type="button" className="studio-secondary" onClick={() => downloadRegister('revenue')}>Livre des recettes {registerYear}</button><button type="button" className="studio-secondary" onClick={() => downloadRegister('purchases')}>Registre des achats {registerYear}</button></div><p>Une facture sans date d’encaissement est classée à sa date de facture et signalée dans la dernière colonne.</p></section><div className="studio-divider"/><h2>Importer une sauvegarde</h2><p>Les éléments absents seront ajoutés. Les éléments déjà présents ne seront ni modifiés ni remplacés.</p><label className="studio-file-label">Choisir un fichier JSON<input type="file" accept="application/json,.json" disabled={backupBusy} onChange={e => { const file = e.target.files?.[0]; e.target.value = ''; void importBackup(file); }}/></label>{backupNotice && <p className="studio-backup-notice" role="status">{backupNotice}</p>}</div></> : <><div className="studio-section-bar"><div>{section === 'invoice' ? <><strong>{visible.length}</strong> sur <strong>{matched.length}</strong> {matched.length > 1 ? 'factures' : 'facture'}</> : <><strong>{visible.length}</strong> {visible.length > 1 ? 'éléments' : 'élément'}</>}</div><label className="studio-search"><Search size={17}/><span className="sr-only">Rechercher</span><input value={query} onChange={e => {setQuery(e.target.value); setInvoiceLimit(invoicePage);}} placeholder="Rechercher…" /></label></div>{section === 'project' && <div className="studio-invoice-filters" role="group" aria-label="Filtrer les projets">{projectFilters.map(filter => <button key={filter.key} type="button" aria-pressed={projectFilter === filter.key} onClick={() => setProjectFilter(filter.key)}>{filter.label}</button>)}</div>}{section === 'invoice' && <div className="studio-invoice-filters" role="group" aria-label="Filtrer les factures">{invoiceFilters.map(filter => <button key={filter.key} type="button" aria-pressed={invoiceFilter === filter.key} onClick={() => { setInvoiceFilter(filter.key); setInvoiceLimit(invoicePage); pushRoute('invoice', filter.key, true); }}>{filter.label}{filter.key === 'unsent' && collection.unsentCount > 0 && <span>{collection.unsentCount}</span>}{filter.key === 'due' && collection.toCollectCount > 0 && <span>{collection.toCollectCount}</span>}{filter.key === 'late' && collection.lateCount > 0 && <span>{collection.lateCount}</span>}</button>)}</div>}{section === 'invoice' && <>{orphanPdfs.length > 0 && <details className="studio-profile studio-drive-pdfs"><summary>PDF dans Google Drive sans fiche ({orphanPdfs.length})</summary><p>Ces PDF sont dans ton dossier de factures, mais aucune fiche du Studio ne leur correspond.</p><ul>{orphanPdfs.map(pdf => <li key={`${pdf.folder}/${pdf.name}`}><span>{pdf.folder}</span> {pdf.name}</li>)}</ul></details>}{drivePdfsError && <p className="studio-drive-pdfs-error" role="status">{drivePdfsError}</p>}</>}{section === 'expense' && <section className="studio-panel studio-expense-total" aria-labelledby="studio-expense-total-title"><div className="studio-panel-head"><div><h2 id="studio-expense-total-title">Total des dépenses</h2></div><label><span className="sr-only">Période des dépenses</span><select value={expensePeriod} onChange={event => setExpensePeriod(event.target.value as RevenuePeriod)}>{revenuePeriods.map(period => <option key={period.key} value={period.key}>{period.label}</option>)}</select></label></div><div className="studio-revenue-body"><strong>{money(periodExpenses.total)}</strong><p>{periodExpenses.count ? plural(periodExpenses.count, 'dépense') : 'Aucune dépense'} du {shortDate(periodExpenses.from)} au {shortDate(periodExpenses.to)}, payées ou non. Les dépenses sans date ne sont pas comptées.</p></div></section>}<div className="studio-panel studio-list" id="studio-record-list">{visible.length ? visible.map(item => item.problem ? <div className="studio-list-row studio-problem-row" key={item.id}><div className="studio-list-main"><span className="studio-project-icon">{item.kind === 'contact' ? <Users size={17}/> : item.kind === 'project' ? <FolderKanban size={17}/> : item.kind === 'gain' ? <TrendingUp size={17}/> : <ReceiptText size={17}/>}</span><span><strong>{item.kind === 'invoice' ? [item.data.invoiceNumber || 'Numéro à définir', item.data.client].filter(Boolean).join(' ') : item.data.name || 'Fichier à corriger'}</strong><small>À corriger dans Google Drive</small></span></div><div className="studio-problem"><p role="status">{item.problem}</p>{item.driveUrl && <a href={item.driveUrl} target="_blank" rel="noreferrer">Ouvrir dans Google Drive ↗</a>}</div></div> : <div className={item.kind === 'invoice' ? 'studio-list-row studio-invoice-row' : 'studio-list-row'} key={item.id}><button className="studio-list-main" disabled={item.creating} onClick={() => openRecord(item)}><span className="studio-project-icon">{item.kind === 'contact' ? <Users size={17}/> : item.kind === 'project' ? <FolderKanban size={17}/> : item.kind === 'gain' ? <TrendingUp size={17}/> : <ReceiptText size={17}/>}</span><span>{item.kind === 'invoice' ? <><strong className="studio-invoice-title"><span>{item.data.invoiceNumber || 'Numéro à définir'}</span>{' '}<span>{item.data.client || 'Client à préciser'}</span></strong><small>{item.data.name}{item.data.replacesInvoiceNumber && ` · Rectifie ${item.data.replacesInvoiceNumber}`}{item.data.issueDate && <> · <time dateTime={item.data.issueDate}>{shortDate(item.data.issueDate)}</time></>}{item.data.issuedAt && !replacements.has(item.id) && item.data.declared === 'yes' && (collectionState(item.data, today) === 'paid' ? item.data.paidAt && <> · payée le <time dateTime={item.data.paidAt}>{shortDate(item.data.paidAt)}</time></> : item.data.dueDate && <> · échéance <time dateTime={item.data.dueDate}>{shortDate(item.data.dueDate)}</time></>)}</small></> : item.kind === 'expense' ? <><strong>{item.data.name}</strong><small>{item.data.date ? <time dateTime={item.data.date}>{shortDate(item.data.date)}</time> : 'Sans date'}{[item.data.category, item.data.paymentMode, item.data.status].filter(Boolean).map(part => ` · ${part}`).join('')}</small></> : item.kind === 'gain' ? <><strong>{item.data.name}</strong><small>{[projectNames.get(item.data.projectId) || 'Projet à choisir', item.data.type, item.data.state].filter(Boolean).join(' · ')}</small></> : <><strong>{item.data.name}</strong><small>{item.data.next || item.data.client || item.data.company || item.data.category || (item.data.nextDate ? '' : 'Aucun détail')}{item.data.nextDate && <>{item.data.next ? ' · ' : ''}<time dateTime={item.data.nextDate} className={isDue(item.data.nextDate, today) ? 'studio-next-late' : undefined}>pour le {shortDate(item.data.nextDate)}</time></>}</small></>}</span></button><span className="studio-row-amount">{item.kind === 'gain' ? gainAmount(item) : item.data.amount ? money(cents(item.data.amount)) : ''}</span>{item.kind === 'invoice' && (!item.data.issuedAt || replacements.has(item.id) ? <span aria-hidden="true"/> : <label className="studio-declaration"><input type="checkbox" checked={item.data.declared === 'yes'} aria-label={`À déclarer : ${item.data.invoiceNumber || item.data.name}, ${item.data.client || 'client à préciser'}`} onChange={event => updateInvoiceTracking(item, 'declaration', event.target.checked ? 'yes' : '')}/><span>À déclarer</span></label>)}{replacements.has(item.id)
       ? <span className="studio-tag">Remplacée par {replacements.get(item.id)?.data.invoiceNumber}</span>
       : item.kind === 'invoice' && item.data.issuedAt
       ? <select className="studio-payment-status" aria-label={`Paiement : ${item.data.invoiceNumber || item.data.name}`}
           value={item.data.unsent === 'yes' ? 'unsent' : item.data.paymentUnconfirmed === 'yes' ? 'unknown' : paymentStatus(item.data.status)}
-          onChange={event => updateInvoiceTracking(item, 'payment', event.target.value)}>
+          onChange={event => event.target.value === 'Payé' ? setPaying({ id: item.id, date: today, method: invoicePaymentMethod(item.data) }) : updateInvoiceTracking(item, 'payment', event.target.value)}>
           {item.data.unsent === 'yes' && <option value="unsent" disabled>Non envoyée</option>}
           {item.data.paymentUnconfirmed === 'yes' && <option value="unknown" disabled>Paiement à confirmer</option>}
           <option value="Non payé">{item.data.unsent === 'yes' ? 'Envoyée, non payée' : 'Non payé'}</option><option value="Payé">Payé</option>
@@ -728,10 +822,18 @@ export default function Studio({ initiallyAuthenticated, devLogin, loginError }:
       : item.creating ? <span className="studio-tag">Création en cours…</span>
       : item.kind === 'gain' ? <span className="studio-tag" data-value={gainFacts.get(item.id)?.standing === 'counted' ? 'green' : undefined}>{standingLabels[gainFacts.get(item.id)?.standing || 'incomplete']}</span>
       : <span className="studio-tag">{item.kind === 'invoice' ? paymentStatus(item.data.status) : item.data.status || 'À préciser'}</span>}
-    {item.kind === 'invoice' && !replacements.has(item.id) && collectionState(item.data, today) === 'late' && <span className="studio-tag studio-tag-late">En retard · {plural(daysLate(item.data.dueDate, today), 'jour')}</span>}{item.kind === 'invoice' && item.data.numberConflict === 'yes' && <span className="studio-tag">Numéro en doublon</span>}{item.pdfMissing && <><span className="studio-tag studio-tag-late">PDF absent de Google Drive</span><button type="button" className="studio-secondary" onClick={() => queueJob({ id: item.id, kind: 'invoice', action: 'pdf', value: '', fields: {}, changes: {}, label: invoiceLabel(item, records) })} disabled={savingIds.has(item.id)}>Envoyer le PDF vers Google Drive</button></>}{!item.creating && (!item.data.issuedAt || item.id === deletableInvoice) && !replacements.has(item.id) && <button className="studio-delete" onClick={() => remove(item)} aria-label={`Supprimer ${item.kind === 'invoice' && item.data.invoiceNumber ? `la facture ${item.data.invoiceNumber}` : item.data.name}`}>Supprimer</button>}</div>) : <div className="studio-empty">{query ? 'Aucun résultat pour cette recherche.' : section === 'invoice' && invoiceFilter !== 'all' ? 'Aucune facture dans ce filtre.' : `${section === 'invoice' || section === 'expense' ? 'Aucune' : 'Aucun'} ${forms[section].singular} pour le moment.`}</div>}</div>{section === 'invoice' && visible.length < matched.length && <div className="studio-load-more"><button type="button" aria-controls="studio-record-list" onClick={()=>setInvoiceLimit(n=>n+5)}>Voir plus</button></div>}</>}
+    {paying?.id === item.id && <form className="studio-paid-date" onSubmit={event => { event.preventDefault(); confirmPayment(item); }}
+      onKeyDown={event => { if (event.key === 'Escape') { event.stopPropagation(); setPaying(null); } }}>
+      <label>Encaissée le <input type="date" required autoFocus min={item.data.issueDate || undefined} max={today} value={paying.date}
+        onChange={event => setPaying({ ...paying, date: event.target.value })}/></label>
+      <label>Mode de paiement <select value={paying.method} onChange={event => setPaying({ ...paying, method: event.target.value })}>{invoicePaymentMethods.map(method => <option key={method} value={method}>{method}</option>)}</select></label>
+      <button type="submit" className="studio-secondary">Valider</button>
+      <button type="button" onClick={() => setPaying(null)}>Annuler</button>
+    </form>}
+    <span className="studio-row-extra">{item.kind === 'invoice' && !replacements.has(item.id) && collectionState(item.data, today) === 'late' && <span className="studio-tag studio-tag-late">En retard · {plural(daysLate(item.data.dueDate, today), 'jour')}{lastReminder(item.data) && ` · relancée le ${shortDate(lastReminder(item.data))}`}</span>}{item.kind === 'invoice' && !replacements.has(item.id) && collectionState(item.data, today) === 'late' && <InvoiceReminder data={item.data} today={today} label={invoiceLabel(item, records)} onNote={day => noteReminder(item, day)}/>}{item.kind === 'invoice' && item.data.numberConflict === 'yes' && <span className="studio-tag">Numéro en doublon</span>}{item.pdfMissing && <><span className="studio-tag studio-tag-late">PDF absent de Google Drive</span><button type="button" className="studio-secondary" onClick={() => queueJob({ id: item.id, kind: 'invoice', action: 'pdf', value: '', fields: {}, changes: {}, label: invoiceLabel(item, records) })} disabled={savingIds.has(item.id)}>Envoyer le PDF vers Google Drive</button></>}{!item.creating && (!item.data.issuedAt || item.id === deletableInvoice) && !replacements.has(item.id) && <button className="studio-delete" onClick={() => remove(item)} aria-label={`Supprimer ${item.kind === 'invoice' && item.data.invoiceNumber ? `la facture ${item.data.invoiceNumber}` : item.data.name}`}>Supprimer</button>}</span></div>) : <div className="studio-empty">{query ? 'Aucun résultat pour cette recherche.' : section === 'invoice' && invoiceFilter !== 'all' ? 'Aucune facture dans ce filtre.' : section === 'project' && projectFilter !== 'all' && projects.length ? 'Aucun projet dans ce filtre.' : `${section === 'invoice' || section === 'expense' ? 'Aucune' : 'Aucun'} ${forms[section].singular} pour le moment.`}</div>}</div>{section === 'invoice' && missing.length > 0 && <details className="studio-missing-numbers"><summary>{missingNumbersSummary(missing)}</summary><p>{missingLabel}</p></details>}{section === 'invoice' && visible.length < matched.length && <div className="studio-load-more"><button type="button" aria-controls="studio-record-list" onClick={()=>setInvoiceLimit(n=>n+invoicePage)}>Voir plus</button></div>}</>}
     </div></main>
     <div className="studio-toasts">
-      <div role="alert">{failures.map(failure => { const { job, reason } = failure; return <div className="studio-toast" key={`${job.id}:${job.action}:${job.action === 'send' ? job.value : ''}`}>
+      <div role="alert">{failures.map(failure => { const { job, reason } = failure; return <div className="studio-toast" key={`${job.id}:${job.action}:${job.action === 'send' || job.action === 'reminder' ? job.value : ''}`}>
         <p><strong>{job.label} : {failureTitles[job.action]}</strong>{reason}</p>
         {holdsTyping(job)
           ? <button type="button" disabled={dialogOpen} onClick={() => reopenFailure(failure)}>Rouvrir</button>
@@ -751,10 +853,11 @@ export default function Studio({ initiallyAuthenticated, devLogin, loginError }:
       <div ref={dialogRef} className={`studio-modal${editing.kind === 'invoice' ? ' studio-modal-invoice' : ''}`}
         role="dialog" aria-modal="true" aria-labelledby="studio-modal-title">
         <div className="studio-modal-head">
-          <h2 id="studio-modal-title" className={editing.kind === 'project' && editing.id ? 'studio-modal-name' : undefined}>{editing.kind === 'project' && editing.id ? editing.initialData.name : editing.kind === 'invoice'
+          <h2 id="studio-modal-title">{editing.kind === 'invoice'
             ? editing.data.invoiceNumber && editing.data.issuedAt ? `${editing.data.replacesInvoiceId ? 'Rectificative' : 'Facture'} ${editing.data.invoiceNumber}`
               : editing.data.historical === 'yes' ? 'Importer une facture' : startingCorrection ? 'Nouvelle facture rectificative' : 'Nouvelle facture'
-            : forms[editing.kind].singular}</h2>
+            : editing.id && editing.data.name?.trim() ? editing.data.name
+            : `${editing.kind === 'expense' ? 'Nouvelle' : 'Nouveau'} ${forms[editing.kind].singular}`}</h2>
           <button type="button" className="studio-modal-close" aria-label="Fermer" onClick={closeEditor}><X size={20}/></button>
         </div>
         {editing.kind === 'project' && <div className="studio-tabs" role="tablist" aria-label="Contenu du projet">
@@ -787,6 +890,10 @@ export default function Studio({ initiallyAuthenticated, devLogin, loginError }:
               {predecessor && <button type="button" className="studio-secondary studio-open-original" disabled={dirty} onClick={() => openRecord(predecessor)}>
                 Ouvrir la facture d’origine {predecessor.data.invoiceNumber}
               </button>}
+              {editing.id && !successor && collectionState(editing.initialData, today) === 'late' && <div className="studio-correction-notice">
+                <p><span className="studio-tag studio-tag-late">En retard · {plural(daysLate(editing.initialData.dueDate, today), 'jour')}{lastReminder(editing.initialData) && ` · relancée le ${shortDate(lastReminder(editing.initialData))}`}</span></p>
+                <InvoiceReminder data={editing.initialData} today={today} label={invoiceLabel({ id: editing.id, data: editing.initialData } as RecordItem, records)} onNote={day => noteReminder(records.find(record => record.id === editing.id)!, day)}/>
+              </div>}
               <InvoiceSendHistory key={editing.id} data={editing.initialData}
                 latestDate={successor ? successor.data.issueDate : today} disabled={dirty} onSend={recordInvoiceSend} />
               {editing.id && (successor || predecessor) && <InvoiceRevisionHistory revisions={invoiceRevisionPairs(editing.id, records, replacements)} />}
@@ -821,15 +928,16 @@ export default function Studio({ initiallyAuthenticated, devLogin, loginError }:
               : editing.kind === 'project' && projectTab === 'notes'
               ? <div className="studio-form-grid" id="studio-tab-panel" role="tabpanel" aria-labelledby="studio-tab-notes"><label className="wide">Notes<textarea rows={12} value={editing.data.notes || ''} onChange={event => updateField('notes', event.target.value)}/></label></div>
               : <div className="studio-form-grid" {...(editing.kind === 'project' ? { id: 'studio-tab-panel', role: 'tabpanel', 'aria-labelledby': 'studio-tab-sheet' } : {})}>{forms[editing.kind].fields.map(field => <label key={field.key} className={field.type === 'textarea' ? 'wide' : ''}>
-                  {field.label}{field.key === 'name' && ' *'}
+                  {field.label}{(field.key === 'name' || requiredNewExpense(field.key)) && ' *'}
                   {field.options
                     ? <select value={editing.data[field.key] || ''} onChange={e => updateField(field.key, e.target.value)}>
                         <option value="">Choisir…</option>{field.options.map(o => <option key={o}>{o}</option>)}
                       </select>
                     : field.type === 'textarea'
                       ? <textarea rows={4} value={editing.data[field.key] || ''} onChange={e => updateField(field.key, e.target.value)}/>
-                      : <input required={field.key === 'name'} type={field.type || 'text'} placeholder={field.placeholder} value={editing.data[field.key] || ''} onChange={e => updateField(field.key, e.target.value)}/>}
+                      : <input required={field.key === 'name' || requiredNewExpense(field.key)} type={field.type || 'text'} placeholder={field.placeholder} value={editing.data[field.key] || ''} onChange={e => updateField(field.key, e.target.value)}/>}
                 </label>)}</div>}
+            {editing.kind === 'contact' && editing.id && <ContactInvoices invoices={contactInvoices(invoiceItems, editing.id)} today={today} disabled={dirty} onNew={newInvoiceForContact}/>}
           </fieldset>
           {formError && !formError.field && <p className="studio-error studio-form-error" role="alert" tabIndex={-1}>{formError.message}</p>}
           <div className={`studio-modal-actions${editing.kind === 'invoice' ? ' studio-invoice-actions' : ''}`}>

@@ -12,7 +12,7 @@ test('the digest covers exactly the documented fields', () => {
 });
 test('status, notes, payment, project and history are not part of it', () => {
   const digest = invoiceDigest(base);
-  for (const change of [{ status: 'Payé' }, { notes: 'Une note' }, { paidAt: '2026-12-01' }, { projectId: 'p' }, { sentAt: '2026-11-03' }, { sendHistory: '["2026-11-03"]' }, { pdfFileId: 'x' }, { client: ' Client Test ' }] as Record<string, string>[]) assert.equal(invoiceDigest({ ...base, ...change }), digest, JSON.stringify(change));
+  for (const change of [{ status: 'Payé' }, { notes: 'Une note' }, { paidAt: '2026-12-01' }, { projectId: 'p' }, { sentAt: '2026-11-03' }, { sendHistory: '["2026-11-03"]' }, { reminderHistory: '["2026-12-12"]' }, { pdfFileId: 'x' }, { client: ' Client Test ' }] as Record<string, string>[]) assert.equal(invoiceDigest({ ...base, ...change }), digest, JSON.stringify(change));
   assert.equal(invoiceDigest({ ...base, items: '[ {"name":"Jour", "description":"", "quantity":"2","unitPrice":"70"} ]' }), digest);
 });
 test('a sent invoice whose digest differs is a problem; others are accepted as they are', () => {
@@ -24,4 +24,8 @@ test('a sent invoice whose digest differs is a problem; others are accepted as t
   assert.equal(digestProblem(base), null);
   assert.equal(digestProblem({ ...sent, amount: '141.00', unsent: 'yes' }), null);
   assert.equal(digestProblem({ name: 'Brouillon', issuedDigest: 'abc' }), null);
+});
+
+test('the payment method is tracking data and does not change the digest', () => {
+  assert.equal(invoiceDigest({ amount: '10', paymentMethod: 'Chèque' }), invoiceDigest({ amount: '10' }));
 });

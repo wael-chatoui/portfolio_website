@@ -3,7 +3,9 @@
 import { useId } from 'react';
 import { invoiceDate, invoiceLanguage, invoiceReplacementText, invoiceText, invoiceTermsText } from '@/lib/studio-invoice-i18n';
 import InvoiceOriginalUpload from './invoice-original-upload';
+import { invoicePaymentMethod, invoicePaymentMethods } from '@/lib/studio-registers';
 import { paymentStatus } from '@/lib/studio-profile';
+import { formatIban } from '@/lib/studio-iban';
 import { parisDate } from '@/lib/studio-invoice-policy';
 import { displayCents, emptyLine, invoiceBillingMode, lineTotal, linesForDraft, linesTotal, type InvoiceLine } from '@/lib/studio-invoice-lines';
 
@@ -105,7 +107,7 @@ export default function InvoiceEditor({ data, contacts, projects, onChange, onSe
         <div {...errorProps('seller')} tabIndex={-1}><p className="invoice-seller">{data.seller || t.sellerHelp}{data.sellerAddress && <><br/>{data.sellerAddress}</>}</p>{fieldMessage('seller')}</div>
         <div {...errorProps('sellerSiret')} tabIndex={-1}><p>{data.sellerSiret ? `SIRET : ${data.sellerSiret}` : data.siren ? `SIREN : ${data.siren}` : 'SIRET : —'}</p>{fieldMessage('sellerSiret')}</div>
       </section>
-    <div className="invoice-payment" {...errorProps('iban')} tabIndex={-1}><h4>{t.payment}</h4><p>{t.bankTransfer}{data.iban ? <><br/>IBAN : {data.iban}</> : <><br/>{t.ibanHelp}</>}</p>{fieldMessage('iban')}<p className="invoice-thanks">{t.thanks}</p></div>
+    <div className="invoice-payment" {...errorProps('iban')} tabIndex={-1}><h4>{t.payment}</h4><p>{t.bankTransfer}{data.iban ? <><br/>IBAN : {formatIban(data.iban)}</> : <><br/>{t.ibanHelp}</>}</p>{fieldMessage('iban')}<p className="invoice-thanks">{t.thanks}</p></div>
     <details className="invoice-details" {...errorProps('conditions')} tabIndex={-1} open={fieldError?.field === 'conditions' || undefined}><summary>{t.conditions}</summary>{fieldMessage('conditions')}{input('purchaseOrder', t.po, language === 'en' ? 'Optional reference' : 'Référence facultative')}<label className="invoice-field"><span>{t.discount}</span><input value={terms.discountTerms} onChange={e=>onChange('discountTerms',e.target.value)}/></label><label className="invoice-field"><span>{t.latePenalty}</span><textarea rows={3} value={terms.latePenalty} onChange={e=>onChange('latePenalty',e.target.value)}/></label><p>{terms.recoveryTerms}</p></details>
     </details>
     </fieldset>
@@ -121,7 +123,8 @@ export default function InvoiceEditor({ data, contacts, projects, onChange, onSe
       if (value === 'unsent') { onChange('unsent', 'yes'); onChange('status', 'Non payé'); return; }
       if (editable) onChange('unsent', '');
       onChange('status', value);
-    }}>{editable && <option value="unsent">{t.unsent}</option>}{data.paymentUnconfirmed === 'yes' && <option value="À confirmer">{t.unconfirmed}</option>}<option value="Non payé">{editable ? t.sentUnpaid : t.unpaid}</option><option value="Payé">{t.paid}</option></select></label>{data.paymentUnconfirmed !== 'yes' && paymentStatus(data.status) === 'Payé' && <label className="invoice-field"><span>{t.paidAt}</span><input type="date" {...errorProps('paidAt')} max={parisDate()} value={data.paidAt || ''} onChange={event => onChange('paidAt', event.target.value)} />{fieldMessage('paidAt')}</label>}<label className="invoice-declaration"><input type="checkbox" checked={data.declared === 'yes'} onChange={event=>onChange('declared',event.target.checked ? 'yes' : '')}/><span>{t.declared}</span></label></div>
+      if (value === 'Payé' && !data.paymentMethod) onChange('paymentMethod', invoicePaymentMethod(data));
+    }}>{editable && <option value="unsent">{t.unsent}</option>}{data.paymentUnconfirmed === 'yes' && <option value="À confirmer">{t.unconfirmed}</option>}<option value="Non payé">{editable ? t.sentUnpaid : t.unpaid}</option><option value="Payé">{t.paid}</option></select></label>{data.paymentUnconfirmed !== 'yes' && paymentStatus(data.status) === 'Payé' && <label className="invoice-field"><span>{t.paidAt}</span><input type="date" {...errorProps('paidAt')} max={parisDate()} value={data.paidAt || ''} onChange={event => onChange('paidAt', event.target.value)} />{fieldMessage('paidAt')}</label>}{data.paymentUnconfirmed !== 'yes' && paymentStatus(data.status) === 'Payé' && <label className="invoice-field"><span>{t.paymentMethod}</span><select value={invoicePaymentMethod(data)} onChange={event => onChange('paymentMethod', event.target.value)}>{invoicePaymentMethods.map(method => <option key={method} value={method}>{method}</option>)}</select></label>}<label className="invoice-declaration"><input type="checkbox" checked={data.declared === 'yes'} onChange={event=>onChange('declared',event.target.checked ? 'yes' : '')}/><span>{t.declared}</span></label></div>
     <p className="invoice-tracking-help">{editable && <>{t.sentHelp} </>}{t.declarationHelp}</p>
   </section>}</>;
 }

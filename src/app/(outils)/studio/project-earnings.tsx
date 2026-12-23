@@ -4,7 +4,7 @@ import { useId, useMemo } from 'react';
 import { daysText, euros, parseWorkedDays, projectRollup, type LinkedInvoiceStatus, type RollupInvoice } from '@/lib/studio-project-rollup';
 
 const statusLabels: Record<LinkedInvoiceStatus, string> = {
-  draft: 'Brouillon', superseded: 'Remplacée', fictive: 'Non déclarée', unsent: 'Non envoyée',
+  draft: 'Brouillon', superseded: 'Remplacée', fictive: 'Hors déclaration', unsent: 'Non envoyée',
   paid: 'Payée', unconfirmed: 'Paiement à confirmer', late: 'En retard', due: 'À encaisser',
 };
 const shortDate = (value: string) => value.split('-').reverse().join('/');
@@ -29,7 +29,7 @@ export default function ProjectEarnings({ projectId, invoices, workedDays, onWor
       <div><dt>Temps retenu</dt><dd>{daysText(rollup.keptDays)}<small>{rollup.correctedDays !== null ? `corrigé, calculé : ${daysText(rollup.computedDays)}` : 'calculé depuis les factures'}</small></dd></div>
       <div><dt>Moyenne par jour</dt><dd>{rollup.averagePerDayCents === null ? '—' : euros(rollup.averagePerDayCents)}</dd></div>
     </dl>
-    {rollup.undeclaredCount > 0 && <p className="studio-earnings-note">{rollup.undeclaredCount} facture{rollup.undeclaredCount > 1 ? 's' : ''} pour {euros(rollup.undeclaredCents)} {rollup.undeclaredCount > 1 ? 'ne sont pas comptées' : 'n’est pas comptée'} : « Déclaré » n’est pas coché.</p>}
+    {rollup.undeclaredCount > 0 && <p className="studio-earnings-note">{rollup.undeclaredCount} facture{rollup.undeclaredCount > 1 ? 's' : ''} pour {euros(rollup.undeclaredCents)} {rollup.undeclaredCount > 1 ? 'ne sont pas comptées' : 'n’est pas comptée'} : « À déclarer » n’est pas coché.</p>}
     <label className="studio-earnings-days">Temps retenu, en jours (pour corriger)
       <input inputMode="decimal" maxLength={30} value={workedDays} placeholder={`Calculé : ${String(rollup.computedDays).replace('.', ',')}`} aria-invalid={invalid || undefined} aria-describedby={`${id}-help`} onChange={event => onWorkedDays(event.target.value)}/>
     </label>

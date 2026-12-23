@@ -89,7 +89,7 @@ Vide, le bloc n’existe pas dans la page. N’y écrire qu’un gain coché « 
 3. **API Google Drive** : l’activer dans le même projet Google.
 4. **Drive** : choisir le dossier racine (celui qui contient ou contiendra `Studio` et `Factures`) et copier son identifiant, la fin de son adresse.
 5. **Variables d’environnement** (Vercel, jamais dans Git) : `STUDIO_EMAIL`, `STUDIO_SESSION_SECRET` (32 caractères au moins), `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `STUDIO_DRIVE_ROOT_ID`. Les noms sont dans `.env.example`. Supprimer `STUDIO_DATABASE_URL`, `STUDIO_DATABASE_DATABASE_URL` et `STUDIO_PASSWORD`.
-6. **Premières données** : dans le studio, Sauvegardes > Importer une sauvegarde. Les fiches déjà présentes sont ignorées et un PDF déjà rangé dans `Factures` est relié sans être copié.
+6. **Premières données** : dans le studio, Réglages > Importer une sauvegarde. Les fiches déjà présentes sont ignorées et un PDF déjà rangé dans `Factures` est relié sans être copié.
 
 ### Connexion et sécurité
 

@@ -83,6 +83,11 @@ export function missingNumbersLabel(missing: string[], limit = 12): string {
   return `Factures à retrouver : ${shown}${missing.length > limit ? ` et ${missing.length - limit} autres` : ''}`;
 }
 
+/** Summary line of the collapsible list of missing numbers on the invoices page. */
+export function missingNumbersSummary(missing: string[]): string {
+  return `${missing.length} ${missing.length > 1 ? 'numéros' : 'numéro'} à retrouver`;
+}
+
 // ---------- Two files with the same number ----------
 
 export type NumberedFile = { id: string; fileId: string; number: string; createdTime: string };

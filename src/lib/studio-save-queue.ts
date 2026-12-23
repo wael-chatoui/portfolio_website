@@ -1,12 +1,13 @@
 // Background saving of everything the studio writes: the page shows a change at once and the queue sends it.
 // Two changes on one record are sent one after the other, because each write changes the token the next one needs.
 import { invoiceSendDates } from './studio-invoice-policy';
+import { reminderDates, withReminder } from './studio-reminder';
 
 export type RecordKind = 'project' | 'contact' | 'invoice' | 'expense' | 'gain';
 /** `base` is the token of the file as last read (never part of `data`). `problem` marks a file to fix in Google Drive. `creating` marks a record shown before its file exists. */
 export type RecordItem = { id: string; kind: RecordKind; data: Record<string, string>; updated_at: string; created_at?: string; base: string; problem?: string; driveUrl?: string; pdfMissing?: boolean; creating?: boolean };
 
-export type SaveAction = 'payment' | 'declaration' | 'edit' | 'create' | 'send' | 'delete' | 'pdf';
+export type SaveAction = 'payment' | 'declaration' | 'edit' | 'create' | 'send' | 'reminder' | 'delete' | 'pdf';
 /** How a form changes an existing record: its tracking only (sent invoice), the content of an unsent invoice, an old draft to issue, or any other record. */
 export type EditMode = 'tracking' | 'content' | 'issue' | 'record';
 export type SaveJob = {
@@ -121,9 +122,10 @@ export function saveRequest(job: SaveJob, record: RecordItem | undefined): { met
   const post = (body: Record<string, unknown>) => ({ method: 'POST' as const, body: { id, base, kind, ...body } });
   switch (job.action) {
     case 'delete': return { method: 'DELETE', body: { id, base } };
-    case 'payment': return post({ update: 'payment', data: { name: data.name, status: job.value } });
+    case 'payment': return post({ update: 'payment', data: { name: data.name, status: job.value, ...(job.fields.paidAt ? { paidAt: job.fields.paidAt } : {}), ...(job.fields.paymentMethod ? { paymentMethod: job.fields.paymentMethod } : {}) } });
     case 'declaration': return post({ update: 'declaration', data: { name: data.name, declared: job.value } });
     case 'send': return post({ update: 'send', sentOn: job.value, data: { name: data.name } });
+    case 'reminder': return post({ update: 'meta', data: { name: data.name, reminderHistory: withReminder(data, job.value) } });
     case 'edit':
       if (job.value === 'tracking') return post({ issue: true, data: { name: data.name, ...job.fields } });
       return post({ issue: invoice, data: { ...data, ...job.fields }, ...(job.value === 'content' ? { update: 'edit' } : {}), ...(job.confirmUnpaid ? { confirmUnpaid: true } : {}) });
@@ -138,16 +140,17 @@ export function alreadySaved(record: RecordItem | undefined, job: SaveJob): bool
   const { data } = record;
   switch (job.action) {
     case 'create': return true;
-    case 'payment': return data.status === job.value && data.paymentUnconfirmed !== 'yes' && data.unsent !== 'yes';
+    case 'payment': return data.status === job.value && data.paymentUnconfirmed !== 'yes' && data.unsent !== 'yes' && (!job.fields.paidAt || data.paidAt === job.fields.paidAt) && (!job.fields.paymentMethod || data.paymentMethod === job.fields.paymentMethod);
     case 'declaration': return (data.declared || '') === job.value;
     case 'send': return invoiceSendDates(data).includes(job.value);
+    case 'reminder': return reminderDates(data).includes(job.value);
     case 'edit': return (job.value !== 'issue' || !!data.issuedAt) && Object.entries(job.fields).every(([key, value]) => (data[key] || '') === value.trim());
     default: return false;
   }
 }
 
 /** Two failures of the same change: the newer one takes the place of the older one. */
-export const sameChange = (a: SaveJob, b: SaveJob) => a.id === b.id && a.action === b.action && (a.action !== 'send' || a.value === b.value);
+export const sameChange = (a: SaveJob, b: SaveJob) => a.id === b.id && a.action === b.action && (!['send', 'reminder'].includes(a.action) || a.value === b.value);
 
 /** Adds a failure. What was typed in two refused edits of one record is kept together. */
 export function addFailure(failures: SaveFailure[], failure: SaveFailure): SaveFailure[] {

@@ -1,6 +1,7 @@
 import { jsPDF } from 'jspdf';
 import { displayCents, invoiceBillingMode, lineTotal, linesForDraft, linesTotal } from './studio-invoice-lines';
 import { invoicePdfFilename } from './studio-invoice-policy';
+import { formatIban } from './studio-iban';
 
 import { invoiceLanguage, invoiceText, invoiceDate, invoiceQuantity, invoiceReplacementText, invoiceTermsText } from './studio-invoice-i18n';
 
@@ -69,7 +70,7 @@ export function createInvoicePdf(data: Record<string, string>, font: Uint8Array)
   y += 34; smallHeading(t.serviceDate, left, y); smallHeading(t.dueHeading, left + columnWidth + 28, y);
   doc.setFontSize(10); doc.setTextColor(ink); doc.text(formatDate(data.serviceDate), left, y + 18); doc.text(formatDate(data.dueDate), left + columnWidth + 28, y + 18);
   y += 48; rule(y); y += 24; smallHeading(t.bankTransfer, left, y);
-  y = wrapped(`IBAN : ${supplied(data.iban)}`, left, y + 18, contentWidth, 10);
+  y = wrapped(`IBAN : ${supplied(formatIban(data.iban))}`, left, y + 18, contentWidth, 10);
   y = wrapped(t.thanks, left, y + 12, contentWidth, 10) + 20;
   for (const term of [terms.discountTerms, terms.latePenalty, terms.recoveryTerms].filter(Boolean)) {
     doc.setFontSize(8);

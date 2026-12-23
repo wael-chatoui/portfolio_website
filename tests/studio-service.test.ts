@@ -147,6 +147,21 @@ describe('studio service: editing, sending, paying', () => {
     const unknown = await saveRecord(store, { kind: 'invoice', id: first.id, base: record(meta).base, update: 'meta', data: { name: 'x', projectId: '3b9f0c1e-0000-4000-8000-0000000000bb' } }, options);
     assert.equal(unknown.body.field, 'projectId');
   });
+  test('a reminder can be noted on a sent invoice without breaking the seal, and a future day is refused', async () => {
+    const store = await setup();
+    const first = await issueWithPdf(store);
+    const sent = record(await saveRecord(store, { kind: 'invoice', id: first.id, base: first.base, update: 'send', sentOn: today, data: draft() }, options));
+    const noted = await saveRecord(store, { kind: 'invoice', id: first.id, base: sent.base, update: 'meta', data: { name: 'Mission test', reminderHistory: JSON.stringify([today]) } }, options);
+    assert.equal(noted.status, 200, JSON.stringify(noted.body));
+    assert.equal(record(noted).data.reminderHistory, JSON.stringify([today]));
+    assert.equal(record(noted).data.issuedDigest, sent.data.issuedDigest);
+    assert.equal(((await listRecords(store)).body.records as { id: string; problem?: string }[]).find(item => item.id === first.id)?.problem, undefined);
+    const future = await saveRecord(store, { kind: 'invoice', id: first.id, base: record(noted).base, update: 'meta', data: { name: 'x', reminderHistory: '["2999-01-01"]' } }, options);
+    assert.equal(future.status, 400);
+    // A stale form cannot erase an earlier reminder: days are only added.
+    const stale = record(await saveRecord(store, { kind: 'invoice', id: first.id, base: record(noted).base, update: 'meta', data: { name: 'x', reminderHistory: '["2020-01-01"]' } }, options));
+    assert.equal(stale.data.reminderHistory, JSON.stringify(['2020-01-01', today].sort()));
+  });
   test('an invoice edited by hand after sending is shown but refused for writes (422), while a hand edit of the notes is fine', async () => {
     const store = await setup();
     const first = await issueWithPdf(store);
@@ -205,7 +220,7 @@ describe('studio service: deleting', () => {
   });
   test('projects, contacts and expenses go to the trash', async () => {
     const store = await setup();
-    const expense = record(await saveRecord(store, { kind: 'expense', data: { name: 'Domaine', amount: '10.00' } }, options));
+    const expense = record(await saveRecord(store, { kind: 'expense', data: { name: 'Domaine', amount: '10.00', date: '2026-12-01' } }, options));
     assert.equal((await deleteRecord(store, { id: expense.id, base: expense.base })).status, 200);
     assert.equal(((await listRecords(store)).body.records as unknown[]).length, 0);
     assert.equal((await deleteRecord(store, { id: 'nope' })).status, 400);
@@ -463,5 +478,16 @@ describe('studio service: PDF marker', () => {
     assert.equal(await flagged(), true);
     await withPdf(store, first);
     assert.equal(await flagged(), undefined);
+  });
+});
+
+describe('studio service: expenses', () => {
+  test('a new expense needs an amount and a date; an old one stays editable without them', async () => {
+    const store = await setup();
+    assert.equal((await saveRecord(store, { kind: 'expense', data: { name: 'Domaine', date: '2026-12-01' } }, options)).status, 400);
+    assert.equal((await saveRecord(store, { kind: 'expense', data: { name: 'Domaine', amount: '10' } }, options)).status, 400);
+    const old = await store.create('expense', { name: 'Ancienne' }, { id: '11111111-1111-4111-8111-111111111111' });
+    const edited = await saveRecord(store, { kind: 'expense', id: old.id, base: old.token, data: { name: 'Ancienne', notes: 'ok' } }, options);
+    assert.equal(edited.status, 200);
   });
 });
