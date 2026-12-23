@@ -3,7 +3,7 @@
 import { useId, useState } from 'react';
 import { parisDate } from '@/lib/studio-invoice-policy';
 import { parseRates, ratePeriods, type Rate } from '@/lib/studio-project-data';
-import { euroText, perEuroText, pitchFor, pitchText, reliability, reliabilityText, type Pitch, type PitchVerdict, type ProjectValue } from '@/lib/studio-value';
+import { euroText, extraWork, perEuroText, pitchFor, pitchText, reliability, reliabilityText, type Pitch, type PitchVerdict, type ProjectValue } from '@/lib/studio-value';
 
 const verdictTone: Record<PitchVerdict, string> = { gains: 'green', close: 'orange', market: 'orange', none: 'red' };
 const verdictLabels: Record<PitchVerdict, string> = { gains: 'Défendable par tes gains', close: 'Défendable de peu', market: 'Défendable par le marché', none: 'Pas encore défendable' };
@@ -58,6 +58,7 @@ export default function ProjectPitch({ value, data, onChange }: Props) {
       </table></div>
       {value.potentialCents > 0 && <p>Tes pistes estimées, {euroText(value.potentialCents, true)} par an, ne sont pas citées : mesure-les d’abord.</p>}
       {!reliabilityText(marks) && <p>Pour citer ta fiabilité, note les délais et les pannes dans l’onglet Réalisations.</p>}
+      {!extraWork(value.facts).items.length && <p>Pour citer ce que tu fais en plus (déplacements, service client), note-le « hors mission » dans l’onglet Valeur.</p>}
       <label className="studio-pitch-text">Ce que tu peux montrer au client<textarea readOnly rows={Math.min(14, text.split('\n').length + 2)} value={text}/></label>
       <div className="studio-pitch-copy"><button type="button" className="studio-secondary" onClick={() => void copy()}>Copier</button><span role="status">{copied}</span></div>
     </> : <p>{asked.amount.trim() ? 'Saisis un montant, par exemple 300 ou 312,50.' : 'Le résultat s’affiche dès que tu tapes un montant.'}</p>}

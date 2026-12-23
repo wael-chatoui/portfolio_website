@@ -69,6 +69,7 @@ Une suppression envoie le fichier dans la corbeille de Drive. Drive garde aussi 
 Le studio compare, sur les douze prochains mois, ce qu’un client gagne grâce à une mission et ce qu’elle lui coûte.
 
 - **Gains** : un fichier par gain dans `Studio/Gains/` (argent économisé, argent gagné ou temps gagné). Seul un gain complet, mesuré et en service entre dans les totaux ; une estimation s’affiche à part. Un gain compris dans un autre n’est jamais compté deux fois.
+- **Hors mission** : un gain de type `Hors mission` garde un fait daté et son temps passé (déplacement, service client), sans aucun montant. L’argumentaire le cite ; les totaux et l’alerte l’ignorent.
 - **Coût** : les tarifs datés du projet (section `## Mes tarifs`), multipliés par les jours et les semaines prévus. Un tarif « visé » sert seulement à l’argumentaire.
 - **Alerte** : dans la vue d’ensemble et sur la fiche du projet, selon ce que le client récupère pour 1 € payé. Elle attend qu’une part suffisante des jours travaillés ait un gain mesuré. Seuils, jours, semaines et prix du marché se règlent dans la vue d’ensemble et sont gardés dans `Profil.md`.
 - **Code** : `src/lib/studio-gains.ts` (un gain), `src/lib/studio-value.ts` (coût, alerte, argumentaire). Fonctions pures, sans accès aux fichiers.

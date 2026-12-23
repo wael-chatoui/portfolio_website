@@ -3,12 +3,12 @@
 import { useId } from 'react';
 import { Plus } from 'lucide-react';
 import { parisDate } from '@/lib/studio-invoice-policy';
-import type { GainFacts } from '@/lib/studio-gains';
-import { emptyRate, maxRates, parseRates, ratePeriods, rateStates, type Rate } from '@/lib/studio-project-data';
-import { euroText, perEuroText, settingNumber, type ProjectValue, type ValueStatus } from '@/lib/studio-value';
+import { extraType, type GainFacts } from '@/lib/studio-gains';
+import { achievementDateText, emptyRate, maxRates, parseRates, ratePeriods, rateStates, type Rate } from '@/lib/studio-project-data';
+import { euroText, extraWork, hoursText, perEuroText, settingNumber, type ProjectValue, type ValueStatus } from '@/lib/studio-value';
 
 const statusLabels: Record<Exclude<ValueStatus, 'green' | 'orange' | 'red'>, string> = { open: 'À chiffrer', noRate: 'Tarif à remplir', finished: 'Terminée', untracked: 'Pas suivi' };
-export const standingLabels: Record<GainFacts['standing'], string> = { counted: 'Compté', included: 'Compris dans un autre', estimated: 'Estimé', waiting: 'Pas en service', stopped: 'Arrêté', past: 'Plus d’un an', open: 'À chiffrer', incomplete: 'À compléter' };
+export const standingLabels: Record<GainFacts['standing'], string> = { counted: 'Compté', included: 'Compris dans un autre', estimated: 'Estimé', waiting: 'Pas en service', stopped: 'Arrêté', past: 'Plus d’un an', open: 'À chiffrer', extra: 'Hors mission', incomplete: 'À compléter' };
 const days = (value: number) => String(Math.round(value * 100) / 100).replace('.', ',');
 
 /** The thresholds choose the colour; the words follow the figure, so that a low threshold never calls a loss profitable. */
@@ -41,13 +41,16 @@ type Props = {
   /** Gains being created: they cannot be opened yet. */
   pending: ReadonlySet<string>;
   onChange: (key: string, value: string) => void;
-  onAddGain: () => void;
+  /** With a type, the form opens on it. */
+  onAddGain: (type?: string) => void;
   onOpenGain: (id: string) => void;
 };
 export default function ProjectValuePanel({ value, data, saved, dirty, pending, onChange, onAddGain, onOpenGain }: Props) {
   const id = useId();
   // What counts first, then the largest amounts.
-  const gains = [...value.facts].sort((a, b) => Number(b.standing === 'counted') - Number(a.standing === 'counted') || (b.perYearCents ?? -Infinity) - (a.perYearCents ?? -Infinity));
+  const gains = value.facts.filter(gain => gain.data.type !== extraType).sort((a, b) => Number(b.standing === 'counted') - Number(a.standing === 'counted') || (b.perYearCents ?? -Infinity) - (a.perYearCents ?? -Infinity));
+  const extras = value.facts.filter(gain => gain.data.type === extraType).sort((a, b) => (b.data.startedAt || '').localeCompare(a.data.startedAt || ''));
+  const extra = extraWork(extras);
   const parent = (gain: GainFacts) => value.facts.find(other => other.id === gain.data.includedIn && other.id !== gain.id)?.data.name;
   return <>
     <section className="studio-gains-part studio-earnings" aria-labelledby={`${id}-title`}>
@@ -66,7 +69,17 @@ export default function ProjectValuePanel({ value, data, saved, dirty, pending, 
         <span>{gain.perYearCents === null ? '' : `${euroText(gain.perYearCents, true)} ${gain.data.period === 'une fois' ? 'une fois' : 'par an'}`}</span>
         <span className="studio-tag" data-value={gain.standing === 'counted' ? 'green' : undefined}>{standingLabels[gain.standing]}</span>
       </li>)}</ul> : <p>Aucun gain noté pour ce projet.</p>}
-      <button type="button" className="studio-secondary studio-figure-add" disabled={!saved || dirty} onClick={onAddGain}><Plus size={16}/> Ajouter un gain</button>
+      <button type="button" className="studio-secondary studio-figure-add" disabled={!saved || dirty} onClick={() => onAddGain()}><Plus size={16}/> Ajouter un gain</button>
+      <h4>Fait en plus, hors mission</h4>
+      {extras.length ? <>
+        <p>{extra.hours > 0 && `Temps noté : ${hoursText(extra.hours)}. `}Cité dans ton argumentaire, jamais compté comme un gain.</p>
+        <ul className="studio-earnings-list studio-gain-list">{extras.map(gain => <li key={gain.id}>
+          <button type="button" disabled={dirty || pending.has(gain.id)} onClick={() => onOpenGain(gain.id)}><strong>{gain.data.name}</strong><small>{gain.data.startedAt ? achievementDateText(gain.data.startedAt) : 'Sans date'}</small></button>
+          <span>{Number(gain.data.hours) > 0 && hoursText(Number(gain.data.hours))}</span>
+          {gain.standing === 'incomplete' && <span className="studio-tag">{standingLabels.incomplete}</span>}
+        </li>)}</ul>
+      </> : <p>Un déplacement, du service client, un dépannage : note ce que ton tarif ne couvre pas.</p>}
+      <button type="button" className="studio-secondary studio-figure-add" disabled={!saved || dirty} onClick={() => onAddGain(extraType)}><Plus size={16}/> Ajouter hors mission</button>
       {(!saved || dirty) && <p>{saved ? 'Enregistre d’abord tes modifications pour ouvrir ou ajouter un gain.' : 'Enregistre le projet pour pouvoir lui ajouter des gains.'}</p>}
     </section>
     <Rates value={value} data={data} onChange={onChange}/>

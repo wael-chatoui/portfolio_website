@@ -1,7 +1,7 @@
 'use client';
 
 import { useId, type ReactNode } from 'react';
-import { deadlineMarks, gainPerYear, gainPeriods, gainProblem, gainProofs, gainStates, gainTypes, gainUnits, incidentMarks, normalizeGain, type GainData, type GainProblem } from '@/lib/studio-gains';
+import { deadlineMarks, extraType, gainPerYear, gainPeriods, gainProblem, gainProofs, gainStates, gainTypes, gainUnits, incidentMarks, normalizeGain, type GainData, type GainProblem } from '@/lib/studio-gains';
 import { euroText } from '@/lib/studio-value';
 
 type Option = { id: string; name: string };
@@ -48,15 +48,22 @@ export default function GainEditor({ data, error, projects, siblings, onChange }
   const text = (key: string) => ({ value: data[key] || '', onChange: (event: { target: { value: string } }) => onChange(key, event.target.value) });
   const options = (values: string[], empty?: string) => <>{empty !== undefined && <option value="">{empty}</option>}{values.map(value => <option key={value} value={value}>{capital(value)}</option>)}</>;
   const known = data.proof !== 'à chiffrer';
+  const extra = data.type === extraType;
   const approved = !!data.approvedBy?.trim() && !!data.approvedAt;
   const proofFields = ['quote', 'quoteAuthor', 'quoteDate', 'publicOk', 'approvedBy', 'approvedAt'];
   return <div className="studio-gain">
     <div className="studio-form-grid">
-      <Field name="name" label="Travail qui a apporté le gain *" wide {...field}>{props => <input {...props} maxLength={120} placeholder="Ex. Réponses automatiques allégées" {...text('name')}/>}</Field>
+      <Field name="name" label={extra ? 'Ce que tu as fait *' : 'Travail qui a apporté le gain *'} wide {...field}>{props => <input {...props} maxLength={120} placeholder={extra ? 'Ex. Installation sur place' : 'Ex. Réponses automatiques allégées'} {...text('name')}/>}</Field>
       <Field name="projectId" label="Projet *" {...field}>{props => <select {...props} {...text('projectId')}><option value="">Choisir…</option>{projects.map(project => <option key={project.id} value={project.id}>{project.name}</option>)}</select>}</Field>
-      <Field name="type" label="Ce que le client a gagné *" {...field}>{props => <select {...props} {...text('type')}>{options(gainTypes)}</select>}</Field>
+      <Field name="type" label="Ce que tu as apporté *" {...field}>{props => <select {...props} {...text('type')}>{options(gainTypes)}</select>}</Field>
+      {extra && <>
+        <Field name="startedAt" label="Fait le *" {...field}>{props => <input {...props} type="date" {...text('startedAt')}/>}</Field>
+        <Field name="hours" label="Temps passé, en heures" {...field}>{props => <input {...props} inputMode="decimal" maxLength={10} placeholder="Ex. 2 ou 0,5" {...text('hours')}/>}</Field>
+        <p className="studio-gain-help wide">Ce que ton tarif ne couvre pas : un déplacement, un appel, un dépannage. Cité dans ton argumentaire, jamais compté comme un gain.</p>
+      </>}
     </div>
 
+    {!extra && <>
     <h3>Le chiffre</h3>
     <div className="studio-form-grid">
       <Field name="proof" label="Preuve" {...field}>{props => <select {...props} {...text('proof')}>{options(gainProofs)}</select>}</Field>
@@ -87,6 +94,7 @@ export default function GainEditor({ data, error, projects, siblings, onChange }
       <Field name="incident" label="Après la mise en ligne" {...field}>{props => <select {...props} {...text('incident')}>{options(incidentMarks, 'Non noté')}</select>}</Field>
       {(siblings.length > 0 || data.includedIn) && <Field name="includedIn" label="Déjà compris dans un autre gain" wide {...field}>{props => <select {...props} {...text('includedIn')}><option value="">Non</option>{siblings.map(gain => <option key={gain.id} value={gain.id}>{gain.name}</option>)}{data.includedIn && !siblings.some(gain => gain.id === data.includedIn) && <option value={data.includedIn}>Gain introuvable</option>}</select>}</Field>}
     </div>
+    </>}
 
     <details key={proofFields.includes(error?.field || '') ? 'fix' : 'rest'} className="studio-gain-more" open={proofFields.some(key => data[key]) || proofFields.includes(error?.field || '') || undefined}>
       <summary>Avis et accord du client</summary>

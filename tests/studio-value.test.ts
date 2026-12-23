@@ -1,9 +1,9 @@
 import { describe, test } from 'node:test';
 import assert from 'node:assert/strict';
 import { clean } from '../src/lib/studio';
-import type { GainData, GainItem } from '../src/lib/studio-gains';
+import { extraType, type GainData, type GainItem } from '../src/lib/studio-gains';
 import { cleanRates, parseRates, type Rate } from '../src/lib/studio-project-data';
-import { currentRate, euroText, perEuroText, pitchFor, pitchText, plannedCost, projectValue, rateDayCents, rateYearCents, reliability, reliabilityText, targetRate, valueSettings, valueSettingsProblem } from '../src/lib/studio-value';
+import { currentRate, euroText, extraWork, extraWorkText, hoursText, perEuroText, pitchFor, pitchText, plannedCost, projectValue, rateDayCents, rateYearCents, reliability, reliabilityText, targetRate, valueSettings, valueSettingsProblem } from '../src/lib/studio-value';
 
 // Fictional data only.
 const today = '2026-06-01';
@@ -106,6 +106,30 @@ describe('value: reliability', () => {
     assert.deepEqual(marks, { deliveries: 4, onTime: 2, deadlines: 3, sound: 1, incidents: 2 });
     assert.equal(reliabilityText(marks), '2 sur 3 dans les délais, 1 sur 2 sans panne après la mise en ligne');
     assert.equal(reliabilityText(reliability('', [])), '');
+  });
+});
+
+describe('value: work done on top of the mission', () => {
+  const extra = (day: number, more: GainData = {}): GainItem => ({ id: `e${day}`, data: { name: `Appel ${day}`, projectId: id, type: extraType, startedAt: `2026-05-${String(day).padStart(2, '0')}`, ...more } });
+  test('time reads the French way', () => assert.deepEqual([0.25, 0.75, 1, 1.5, 2.05, 12].map(hoursText), ['15 min', '45 min', '1 h', '1 h 30', '2 h 03', '12 h']));
+  test('it changes neither the totals nor the alert, and is quoted oldest first', () => {
+    const facts = value([gain(), extra(20, { name: 'Installation sur place', hours: '2' }), extra(3, { hours: '0.5' }), extra(8, { startedAt: '' })]);
+    const alone = value([gain()]);
+    assert.deepEqual([facts.measuredCents, facts.status, facts.perEuro, facts.potentialCents, facts.measuredDays], [alone.measuredCents, alone.status, alone.perEuro, alone.potentialCents, alone.measuredDays]);
+    assert.equal(extraWorkText(extraWork(facts.facts)), '2 h 30');
+    const text = plain(pitchText(pitchFor(facts, { amount: '15', per: 'jour' })!, facts, reliability('', [])));
+    assert.match(text, /\nFait en plus, hors mission \(2 h 30\) :\n- 03\/05\/2026 : Appel 3 \(30 min\)\n- 20\/05\/2026 : Installation sur place \(2 h\)$/);
+  });
+  test('a long list keeps the latest lines and says how many are older', () => {
+    const facts = value(Array.from({ length: 14 }, (_, i) => extra(i + 1)));
+    const lines = pitchText(pitchFor(facts, { amount: '15', per: 'jour' })!, facts, reliability('', [])).split('\n');
+    const from = lines.indexOf('Fait en plus, hors mission :');
+    assert.deepEqual(lines.slice(from + 1, from + 3), ['- 2 plus anciennes', '- 03/05/2026 : Appel 3']);
+    assert.equal(lines.length, from + 14);
+  });
+  test('the total says « au moins » when a line has no time', () => {
+    assert.equal(extraWorkText(extraWork(value([extra(1), extra(2, { hours: '1.5' })]).facts)), 'au moins 1 h 30');
+    assert.equal(extraWorkText(extraWork(value([extra(1)]).facts)), '');
   });
 });
 

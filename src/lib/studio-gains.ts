@@ -8,7 +8,9 @@ export type GainData = Record<string, string>;
 export type GainItem = { id: string; data: GainData };
 export type GainProblem = { field: string; message: string };
 
-export const gainTypes = ['Argent économisé', 'Argent gagné', 'Temps gagné'];
+/** Work done on top of the mission, such as a trip or customer service: a dated fact with its time, never an amount. */
+export const extraType = 'Hors mission';
+export const gainTypes = ['Argent économisé', 'Argent gagné', 'Temps gagné', extraType];
 export const gainProofs = ['mesuré', 'estimé', 'à chiffrer'];
 export const gainStates = ['prévu', 'en service', 'arrêté'];
 export const gainUnits = ['€', '$', 'heures', 'nombre'];
@@ -19,7 +21,9 @@ export const incidentMarks = ['sans panne', 'panne'];
 
 const periodsPerYear: Record<string, number> = { 'une fois': 1, 'par jour': 365, 'par semaine': 52, 'par mois': 12, 'par an': 1 };
 const choices: Record<string, string[]> = { type: gainTypes, proof: gainProofs, state: gainStates, unit: gainUnits, period: gainPeriods, deadline: deadlineMarks, incident: incidentMarks, publicOk: ['yes'] };
-const decimalFields: Record<string, number> = { before: 2, after: 2, unitValue: 6, workDays: 2 };
+const decimalFields: Record<string, number> = { before: 2, after: 2, unitValue: 6, workDays: 2, hours: 2 };
+/** The fields that describe an amount or its proof: they mean nothing for work done on top of the mission. */
+const amountFields = ['proof', 'state', 'endedAt', 'before', 'after', 'unit', 'unitValue', 'period', 'share', 'includedIn', 'workDays', 'measuredAt', 'method', 'deadline', 'incident'];
 const dateFields = ['startedAt', 'endedAt', 'measuredAt', 'quoteDate', 'approvedAt'];
 
 /** « 1 500,50 » gives « 1500.50 »; null when the text is not a positive number with at most that many decimals. */
@@ -28,10 +32,12 @@ export function decimalText(value: string, decimals = 2): string | null {
   return new RegExp(`^\\d{1,12}(?:\\.\\d{1,${decimals}})?$`).test(compact) ? compact : null;
 }
 
-/** The form stored in the file: plain numbers, and no value for one unit when the amounts are already in euros. */
+/** The form stored in the file: plain numbers, no value for one unit when the amounts are already in euros, and only the fields that go with the type. */
 export function normalizeGain(data: GainData): GainData {
   const result = { ...data };
   for (const [field, decimals] of Object.entries(decimalFields)) if (result[field]) result[field] = decimalText(result[field], decimals) ?? result[field].trim();
+  if (result.type === extraType) { for (const field of amountFields) if (result[field]) result[field] = ''; return result; }
+  if (result.hours) result.hours = '';
   if (result.share) result.share = result.share.replace('%', '').trim();
   if (result.type === 'Temps gagné') result.unit = 'heures';
   if (result.unit === '€') result.unitValue = '';
@@ -54,7 +60,15 @@ export function gainProblem(data: GainData): GainProblem | null {
   const need = (field: string, message: string): GainProblem => ({ field, message });
   if (!data.name?.trim()) return need('name', 'Donne un nom à ce gain.');
   if (!data.projectId) return need('projectId', 'Choisis le projet.');
-  if (!data.type) return need('type', 'Choisis ce que le client a gagné.');
+  if (!data.type) return need('type', 'Choisis ce que tu as apporté.');
+  const problemOfType = data.type === extraType ? (data.startedAt ? null : need('startedAt', 'Note le jour où tu l’as fait.')) : amountProblem(data, need);
+  if (problemOfType) return problemOfType;
+  if (data.quote && !data.quoteAuthor) return need('quoteAuthor', 'Note qui a donné cet avis.');
+  if (data.publicOk === 'yes' && (!data.approvedBy || !data.approvedAt)) return need(data.approvedBy ? 'approvedAt' : 'approvedBy', 'Note qui a donné son accord, et à quelle date, avant de montrer ce gain.');
+  return null;
+}
+/** What is missing in the figures and the dates of a gain that carries an amount. */
+function amountProblem(data: GainData, need: (field: string, message: string) => GainProblem): GainProblem | null {
   if (!data.proof) return need('proof', 'Dis si le gain est mesuré, estimé ou à chiffrer.');
   if (!data.state) return need('state', 'Dis si le travail est prévu, en service ou arrêté.');
   if (data.proof !== 'à chiffrer') {
@@ -70,8 +84,6 @@ export function gainProblem(data: GainData): GainProblem | null {
   if (data.state !== 'prévu' && !data.startedAt) return need('startedAt', 'Note la date de mise en service.');
   if (data.state === 'arrêté' && !data.endedAt) return need('endedAt', 'Note la date d’arrêt.');
   if (data.startedAt && data.endedAt && data.endedAt < data.startedAt) return need('endedAt', 'La date d’arrêt est avant la mise en service.');
-  if (data.quote && !data.quoteAuthor) return need('quoteAuthor', 'Note qui a donné cet avis.');
-  if (data.publicOk === 'yes' && (!data.approvedBy || !data.approvedAt)) return need(data.approvedBy ? 'approvedAt' : 'approvedBy', 'Note qui a donné son accord, et à quelle date, avant de montrer ce gain.');
   return null;
 }
 
@@ -79,7 +91,7 @@ export function gainProblem(data: GainData): GainProblem | null {
 
 /** Amount of one period for the whole team, in cents, or null without a usable figure. Negative when the client lost. */
 function periodCents(data: GainData): number | null {
-  if (data.proof === 'à chiffrer' || !data.before || !data.after || !periodsPerYear[data.period]) return null;
+  if (data.type === extraType || data.proof === 'à chiffrer' || !data.before || !data.after || !periodsPerYear[data.period]) return null;
   // A text that is not a number gives NaN, never zero: no amount is shown while a value is wrong.
   const before = Number(decimalText(data.before) ?? NaN); const after = Number(decimalText(data.after) ?? NaN);
   const unit = data.unit === '€' ? 1 : Number(decimalText(data.unitValue || '', 6) ?? NaN);
@@ -100,8 +112,9 @@ const dayNumber = (day: string) => Math.round(Date.parse(day + 'T00:00:00Z') / 8
 /**
  * counted: complete, measured, in service. included: already inside another counted gain. estimated: not measured.
  * waiting: measured, not in service yet. stopped: ended. past: a one-off gain older than a year. open: no figure yet.
+ * extra: work done on top of the mission, never an amount.
  */
-export type GainStanding = 'counted' | 'included' | 'estimated' | 'waiting' | 'stopped' | 'past' | 'open' | 'incomplete';
+export type GainStanding = 'counted' | 'included' | 'estimated' | 'waiting' | 'stopped' | 'past' | 'open' | 'extra' | 'incomplete';
 export type GainFacts = {
   id: string;
   data: GainData;
@@ -117,6 +130,7 @@ export type GainTotals = { facts: GainFacts[]; measuredCents: number; potentialC
 
 function standingOf(data: GainData, today: string): GainStanding {
   if (gainProblem(data)) return 'incomplete';
+  if (data.type === extraType) return 'extra';
   if (data.proof === 'à chiffrer') return 'open';
   if (data.state === 'arrêté' || (data.endedAt && data.endedAt < today)) return 'stopped';
   if (data.proof !== 'mesuré') return 'estimated';

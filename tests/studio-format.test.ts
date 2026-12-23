@@ -42,6 +42,14 @@ for (const kind of ['project', 'contact', 'expense', 'invoice', 'gain'] as const
   });
 }
 
+test('work done on top of the mission is a short file named after its day', () => {
+  const data = clean('gain', { ...examples.gain, name: 'Installation sur place', type: 'Hors mission', startedAt: '2026-11-12', hours: '1,5', quote: '', quoteAuthor: '', quoteDate: '', publicOk: '', approvedBy: '', approvedAt: '', notes: 'Trajet non compté.' })!;
+  const { text, parsed } = back('gain', data);
+  assert.equal(text, `---\nid: ${ids.project}\ncreatedAt: 2026-11-02T10:00:00.000Z\nname: Installation sur place\nprojectId: ${ids.project}\ntype: Hors mission\nstartedAt: 2026-11-12\nhours: 1.5\n---\nTrajet non compté.\n`);
+  assert.deepEqual(clean('gain', parsed.data), data);
+  assert.equal(fileNameFor('gain', data, ids.project, new Set()), '2026-11-12 Installation sur place.md');
+});
+
 test('the project layout matches the documented example', () => {
   const { text } = back('project', clean('project', examples.project)!, {}, '<!-- auto -->\nFacturé : 0,00 €\n<!-- /auto -->');
   assert.match(text, /^---\nid: 1a2b3c4d-1111-4111-8111-111111111111\ncreatedAt: 2026-11-02T10:00:00.000Z\nname: Exemple\ncategory: Produit\n/);

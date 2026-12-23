@@ -379,7 +379,8 @@ Sections reconnues, dans cet ordre : \`## Mes tarifs\` (tableau À partir du, Mo
 Un fichier par gain, avec ces clés :
 
 - \`projectId\` : la ligne \`id\` du projet. \`name\` : le travail qui a apporté le gain.
-- \`type\` : \`Argent économisé\`, \`Argent gagné\` ou \`Temps gagné\`.
+- \`type\` : \`Argent économisé\`, \`Argent gagné\`, \`Temps gagné\` ou \`Hors mission\`.
+- \`Hors mission\` : ce que tu as fait en plus, par exemple un déplacement ou du service client. Seulement \`startedAt\` (le jour), \`hours\` (le temps passé, en heures, facultatif), l'avis du client et les notes. Cité dans l'argumentaire, jamais compté comme un gain.
 - \`proof\` : \`mesuré\`, \`estimé\` ou \`à chiffrer\`. \`state\` : \`prévu\`, \`en service\` ou \`arrêté\`. Seul un gain mesuré et en service entre dans les totaux.
 - \`startedAt\`, \`endedAt\`, \`measuredAt\` : dates \`AAAA-MM-JJ\`.
 - \`before\`, \`after\` : la valeur avant et après, sans espace, dans l'unité \`unit\` (\`€\`, \`$\`, \`heures\`, \`nombre\`) et sur la période \`period\` (\`une fois\`, \`par jour\`, \`par semaine\`, \`par mois\`, \`par an\`). \`unitValue\` : ce que vaut une unité en euros, sauf pour \`€\`.

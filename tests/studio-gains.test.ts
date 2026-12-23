@@ -1,7 +1,7 @@
 import { describe, test } from 'node:test';
 import assert from 'node:assert/strict';
 import { clean } from '../src/lib/studio';
-import { decimalText, gainFormatProblem, gainPerYear, gainProblem, gainTotals, normalizeGain, type GainData, type GainItem } from '../src/lib/studio-gains';
+import { decimalText, extraType, gainFormatProblem, gainPerYear, gainProblem, gainTotals, normalizeGain, type GainData, type GainItem } from '../src/lib/studio-gains';
 
 // Fictional data only.
 const today = '2026-06-01';
@@ -34,6 +34,24 @@ describe('gain: values', () => {
     assert.ok(clean('gain', { name: 'Idée', projectId: project }));
     assert.equal(gainTotals([{ id: 'a', data: { name: 'Idée', projectId: project } }], today).facts[0].standing, 'incomplete');
   });
+});
+
+describe('gain: work done on top of the mission', () => {
+  const extra = (more: GainData = {}): GainData => ({ name: 'Installation sur place', projectId: project, type: extraType, startedAt: '2026-05-12', hours: '1,5', ...more });
+  test('a name, a project and a day are enough', () => {
+    assert.equal(gainProblem(extra()), null); assert.equal(gainProblem(extra({ hours: '' })), null);
+    assert.equal(gainProblem(extra({ startedAt: '' }))?.field, 'startedAt');
+    assert.equal(gainProblem(extra({ quote: 'Merci' }))?.field, 'quoteAuthor');
+    assert.equal(clean('gain', extra({ hours: 'deux' })), null);
+  });
+  test('it never carries an amount, whatever was typed before', () => {
+    const stored = clean('gain', saved({ ...extra(), share: '50' }))!;
+    assert.deepEqual(Object.fromEntries(Object.entries(stored).filter(([, value]) => value)), { name: 'Installation sur place', projectId: project, type: extraType, startedAt: '2026-05-12', hours: '1.5' });
+    const all = totals(item('a'), { id: 'b', data: saved(extra()) });
+    assert.equal(all.facts[1].standing, 'extra'); assert.equal(all.facts[1].perYearCents, null);
+    assert.deepEqual([all.measuredCents, all.potentialCents, all.soFarCents, all.measuredDays], [totals(item('a')).measuredCents, 0, totals(item('a')).soFarCents, 2]);
+  });
+  test('hours only belong to it', () => assert.equal(clean('gain', saved({ hours: '3' }))?.hours, ''));
 });
 
 describe('gain: what is missing', () => {

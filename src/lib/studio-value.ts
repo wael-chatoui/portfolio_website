@@ -158,6 +158,24 @@ export function reliabilityText(value: Reliability): string {
   return parts.join(', ');
 }
 
+// ---------- Work done on top of the mission ----------
+
+/** « 1 h 30 », « 45 min », « 2 h ». */
+export function hoursText(hours: number): string {
+  const minutes = Math.round(hours * 60); const rest = minutes % 60;
+  return minutes < 60 ? `${minutes} min` : `${Math.floor(minutes / 60)} h${rest ? ` ${String(rest).padStart(2, '0')}` : ''}`;
+}
+/** The complete « hors mission » facts of a project, oldest first, with the time noted on them. */
+export function extraWork(facts: GainFacts[]): { items: GainFacts[]; hours: number } {
+  const items = facts.filter(fact => fact.standing === 'extra').sort((a, b) => a.data.startedAt.localeCompare(b.data.startedAt));
+  return { items, hours: items.reduce((total, { data }) => total + Number(data.hours || 0), 0) };
+}
+/** « 4 h 30 », or « au moins 4 h 30 » when some lines have no time. The lines are not counted: one of them can stand for a month of calls. */
+export const extraWorkText = ({ items, hours }: ReturnType<typeof extraWork>): string =>
+  hours > 0 ? `${items.some(({ data }) => !(Number(data.hours) > 0)) ? 'au moins ' : ''}${hoursText(hours)}` : '';
+/** The lines quoted to the client: the latest ones when there are many. */
+const maxExtraLines = 12;
+
 // ---------- Pitch for a higher rate ----------
 
 /** `gains`: the measured gains defend the rate. `close`: the client still gets more than what is paid, but not by much. `market`: only the market does. `none`: nothing does yet. */
@@ -197,6 +215,7 @@ export function pitchText(pitch: Pitch, value: ProjectValue, marks: Reliability)
   const { settings } = value;
   const shown = value.facts.filter(fact => fact.standing === 'counted').sort((a, b) => b.nextYearCents - a.nextYearCents);
   const quotes = value.facts.filter(fact => fact.data.quote);
+  const extra = extraWork(value.facts); const extraTime = extraWorkText(extra); const older = extra.items.length - maxExtraLines;
   const date = (iso?: string) => iso ? achievementDateText(iso) : '';
   const lines = [
     ...(pitch.current ? [`Tarif actuel : ${pitch.current.text}, soit ${euroText(pitch.current.yearCents, true)} par an.`] : []),
@@ -208,6 +227,11 @@ export function pitchText(pitch: Pitch, value: ProjectValue, marks: Reliability)
     ] : []),
     ...(pitch.marketGapCents !== null && pitch.marketGapCents >= 0 ? [`Prix du marché : ${euroText(settings.marketCents!)} par jour${settings.marketSource || settings.marketDate ? ` (${[settings.marketSource, settings.marketDate && `relevé le ${date(settings.marketDate)}`].filter(Boolean).join(', ')})` : ''}. ${pitch.marketGapCents > 0 ? `Le tarif visé est ${euroText(pitch.marketGapCents)} en dessous.` : 'Le tarif visé est au même niveau.'}`] : []),
     ...(reliabilityText(marks) ? [`Fiabilité : ${reliabilityText(marks)}.`] : []),
+    ...(extra.items.length ? [
+      `Fait en plus, hors mission${extraTime ? ` (${extraTime})` : ''} :`,
+      ...(older > 0 ? [`- ${older} plus ${older > 1 ? 'anciennes' : 'ancienne'}`] : []),
+      ...extra.items.slice(-maxExtraLines).map(({ data }) => `- ${date(data.startedAt)} : ${data.name}${data.hours ? ` (${hoursText(Number(data.hours))})` : ''}`),
+    ] : []),
     ...quotes.map(({ data }) => `Avis du client : « ${data.quote} » (${[data.quoteAuthor, date(data.quoteDate)].filter(Boolean).join(', ')})`),
   ];
   return lines.join('\n');
