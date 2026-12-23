@@ -1,5 +1,6 @@
 import '@/parcours/projets/phoenix/phoenix.css';
 import PageProjet from '@/parcours/projets/commun/page-projet';
+import Resultats from '@/parcours/projets/commun/resultats';
 import { metadonneesProjet, viewportProjet } from '@/parcours/projets/commun/metadata';
 import Effets from '@/parcours/projets/phoenix/effets';
 import Fixe from '@/parcours/projets/phoenix/scenes/fixe';
@@ -23,6 +24,7 @@ export default function Phoenix() {
         <Outil />
       </div>
       <Livre />
+      <Resultats slug="phoenix" />
       <Suite />
     </PageProjet>
   );

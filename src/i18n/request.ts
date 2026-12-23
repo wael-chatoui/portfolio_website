@@ -17,6 +17,7 @@ export const namespaces = [
   'projet-motapli',
   'projet-fluide',
   'prestation-crm',
+  'resultats',
 ] as const;
 
 export default getRequestConfig(async () => {
