@@ -134,6 +134,28 @@ describe('Drive store', () => {
     assert.equal((await newStore().list()).length, 1);
   });
 
+  test('a gain goes to its own folder, and one added by hand there is read', async () => {
+    const created = await newStore().create('gain', { name: 'Traitement simple', projectId: crypto.randomUUID(), startedAt: '2026-05-02' });
+    assert.equal(created.fileName, '2026-05-02 Traitement simple.md');
+    const gains = [...drive.files.values()].find(file => file.name === 'Gains')!;
+    assert.deepEqual(gains.parents, [studio]);
+    drive.add('à la main.md', gains.id, 'text/markdown', text(serializeFile('gain', { id: crypto.randomUUID(), data: { name: 'Ajouté dans Drive' } })));
+    assert.deepEqual((await newStore().list()).map(entry => [entry.kind, entry.data.name, entry.problem]).sort(), [['gain', 'Ajouté dans Drive', undefined], ['gain', 'Traitement simple', undefined]]);
+  });
+
+  test('the guide of the folder is rewritten when its text is old, and only then', async () => {
+    const guide = drive.add('LISEZ-MOI.md', studio, 'text/markdown', text('Ancien mode d’emploi'));
+    await newStore().create('project', { name: 'Un' });
+    assert.match(new TextDecoder().decode(drive.files.get(guide)!.bytes), /## Gains/);
+    assert.equal([...drive.files.values()].filter(file => file.name === 'LISEZ-MOI.md').length, 1);
+    drive.calls = [];
+    await newStore().create('project', { name: 'Deux' });
+    assert.equal(drive.calls.some(call => call.startsWith('PATCH')), false);
+    drive.files.get(guide)!.mimeType = 'application/vnd.google-apps.document';
+    await newStore().create('project', { name: 'Trois' });
+    assert.equal(drive.calls.some(call => call.startsWith('PATCH')), false);
+  });
+
   test('update with the live token writes, a stale token gives 409 and writes nothing', async () => {
     const id = drive.add('Phoenix.md', projets, 'text/markdown', text(record('Phoenix')));
     const [entry] = await newStore().list();

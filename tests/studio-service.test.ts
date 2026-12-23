@@ -249,6 +249,48 @@ describe('studio service: other records', () => {
   });
 });
 
+describe('studio service: gains', () => {
+  const gain = (projectId: string, extra: Record<string, string> = {}) => ({ name: 'Traitement allégé', projectId, type: 'Argent économisé', proof: 'mesuré', state: 'en service', startedAt: '2026-01-02', before: '1 200,5', after: '20', unit: '€', period: 'par mois', measuredAt: '2026-01-20', method: 'Relevé de deux semaines', ...extra });
+  const save = (store: MemoryStore, data: Record<string, string>, more: Record<string, unknown> = {}) => saveRecord(store, { kind: 'gain', data, ...more }, options);
+  test('a gain is saved with plain numbers, changed and deleted like any other record', async () => {
+    const store = await setup();
+    const project = record(await saveRecord(store, { kind: 'project', data: { name: 'Site' } }, options)).id;
+    const created = await save(store, gain(project));
+    assert.equal(created.status, 200, JSON.stringify(created.body));
+    assert.equal(record(created).data.before, '1200.5');
+    const changed = await save(store, gain(project, { share: '50' }), { id: record(created).id, base: record(created).base });
+    assert.equal(record(changed).data.share, '50');
+    assert.equal((await deleteRecord(store, { id: record(changed).id, base: record(changed).base })).status, 200);
+    assert.equal(((await listRecords(store)).body.records as { kind: string }[]).some(item => item.kind === 'gain'), false);
+  });
+  test('an incomplete gain, an unknown project and a wrong link are refused with the field to fix', async () => {
+    const store = await setup();
+    const project = record(await saveRecord(store, { kind: 'project', data: { name: 'Site' } }, options)).id;
+    const other = record(await saveRecord(store, { kind: 'project', data: { name: 'Autre' } }, options)).id;
+    const refused = async (data: Record<string, string>, field: string, more: Record<string, unknown> = {}) => { const result = await save(store, data, more); assert.equal(result.status, 400, JSON.stringify(result.body)); assert.equal(result.body.field, field); };
+    await refused(gain(project, { method: '' }), 'method');
+    await refused(gain('3b9f0c1e-0000-4000-8000-0000000000bb'), 'projectId');
+    await refused(gain(project, { publicOk: 'yes', approvedBy: 'Camille Test' }), 'approvedAt');
+    const whole = record(await save(store, gain(project, { name: 'Tout' })));
+    await refused(gain(other, { includedIn: whole.id }), 'includedIn');
+    const part = record(await save(store, gain(project, { includedIn: whole.id })));
+    assert.equal(part.data.includedIn, whole.id);
+    await refused(gain(project, { name: 'Tout', includedIn: part.id }), 'includedIn', { id: whole.id, base: whole.base });
+    await refused(gain(project, { name: 'Tout', includedIn: whole.id }), 'includedIn', { id: whole.id, base: whole.base });
+  });
+  test('a backup brings the gains back', async () => {
+    const store = await setup();
+    const project = record(await saveRecord(store, { kind: 'project', data: { name: 'Site', rates: JSON.stringify([{ from: '2026-01-01', amount: '100', per: 'jour', state: 'accepté' }]) } }, options)).id;
+    await save(store, gain(project));
+    const copy = new MemoryStore();
+    const result = await importBackup(copy, JSON.stringify((await exportBackup(store)).body));
+    assert.equal(result.status, 200, JSON.stringify(result.body));
+    const records = (await listRecords(copy)).body.records as (Rec & { kind: string })[];
+    assert.equal(records.find(item => item.kind === 'gain')?.data.projectId, project);
+    assert.match(records.find(item => item.kind === 'project')!.data.rates, /"amount":"100"/);
+  });
+});
+
 describe('studio service: PDFs', () => {
   test('uploads once, replaces its own file while unsent, refuses once sent, and reads it back', async () => {
     const store = await setup();

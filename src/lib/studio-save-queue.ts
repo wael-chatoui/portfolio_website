@@ -2,7 +2,7 @@
 // Two changes on one record are sent one after the other, because each write changes the token the next one needs.
 import { invoiceSendDates } from './studio-invoice-policy';
 
-export type RecordKind = 'project' | 'contact' | 'invoice' | 'expense';
+export type RecordKind = 'project' | 'contact' | 'invoice' | 'expense' | 'gain';
 /** `base` is the token of the file as last read (never part of `data`). `problem` marks a file to fix in Google Drive. `creating` marks a record shown before its file exists. */
 export type RecordItem = { id: string; kind: RecordKind; data: Record<string, string>; updated_at: string; created_at?: string; base: string; problem?: string; driveUrl?: string; pdfMissing?: boolean; creating?: boolean };
 
