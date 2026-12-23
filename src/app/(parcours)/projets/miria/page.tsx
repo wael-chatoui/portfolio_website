@@ -1,5 +1,6 @@
 import '@/parcours/projets/miria/miria.css';
 import PageProjet from '@/parcours/projets/commun/page-projet';
+import Resultats from '@/parcours/projets/commun/resultats';
 import { metadonneesProjet, viewportProjet } from '@/parcours/projets/commun/metadata';
 import Bibliotheque from '@/parcours/projets/miria/bibliotheque';
 import Effets from '@/parcours/projets/miria/effets';
@@ -23,6 +24,7 @@ export default function Miria() {
         <Outil />
       </div>
       <Livre />
+      <Resultats slug="miria" />
       <Suite />
     </PageProjet>
   );

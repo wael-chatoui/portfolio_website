@@ -24,6 +24,9 @@
   "nouvelOnglet": "(new tab)",
   "appel": "30 minutes by video, no commitment.",
   "projetSuivant": "Next project",
+  "resultats": {
+    "titre": "What the client gains"
+  },
   "retour": "Projects",
   "scenes": {
     "repere": "The five scenes of this presentation",

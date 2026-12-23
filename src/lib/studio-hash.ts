@@ -3,7 +3,7 @@
 export type Route = { section: string; filter: string };
 
 const sectionHashes: Record<string, string> = {
-  overview: '', project: 'projets', contact: 'contacts', invoice: 'facturation', expense: 'depenses', backup: 'sauvegardes',
+  overview: '', project: 'projets', gain: 'gains', contact: 'contacts', invoice: 'facturation', expense: 'depenses', backup: 'sauvegardes',
 };
 const filterHashes: Record<string, string> = {
   all: '', unsent: 'non-envoyees', due: 'a-encaisser', late: 'retard', paid: 'payees', fictive: 'hors-declaration',

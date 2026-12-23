@@ -76,7 +76,7 @@ html.pj-pin #lg-suivi{position:absolute;right:var(--bord);top:calc((100svh + var
 .lg-suivi-c{margin:12px 0 8px;font:500 13px/1.2 var(--sans);color:var(--lg-mut)}
 .lg-lignes{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .lg-slot{position:relative;height:clamp(48px,7.6svh,68px);border-radius:5px;background:#0d1830}
-.lg-fiche{position:absolute;inset:0;border-radius:5px;background:color-mix(in srgb,#3a1c38 calc(var(--ct,0)*100%),#142444);box-shadow:inset 3px 0 0 var(--lg-rose)}
+.lg-fiche{position:absolute;inset:0;border-radius:5px;background:color-mix(in srgb,#3a1c38 calc(var(--ct,0)*100%),#142444)}
 /* en vol, une fiche passe devant les autres lignes */
 html.pj-pin .lg-fiche{z-index:1;opacity:var(--fo,0);transform:translate3d(var(--fx,0px),var(--fy,0px),0) scale(var(--fs,1))}
 .lg-sc{font:900 34px/1 var(--disp);color:var(--lg-rose);letter-spacing:.01em}

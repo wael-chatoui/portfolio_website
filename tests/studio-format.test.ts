@@ -9,15 +9,18 @@ const ids = {
   contact: '1d7a4ea6-2222-4222-8222-222222222222',
   expense: 'ab12cd34-3333-4333-8333-333333333333',
   invoice: '22b889b9-4444-4444-8444-444444444444',
+  gain: '33c990ca-5555-4555-8555-555555555555',
 };
-const figures = JSON.stringify([
-  { label: 'Temps gagné', value: '12', unit: 'heures', period: 'par mois', source: 'Retour client, mars', portfolio: 'yes' },
-  { label: 'Argent gagné', value: '12000.50', unit: '€', period: 'au total', source: 'Facture | client' },
+const rates = JSON.stringify([
+  { from: '2026-10-01', amount: '100', per: 'jour', state: 'accepté' },
+  { from: '2027-01-01', amount: '1200.50', per: 'mois', state: 'visé' },
 ]);
+const achievements = JSON.stringify([{ date: '2026-11-02', text: 'Première version en ligne' }, { date: '2026-10', text: 'Maquette', deadline: 'tenu', incident: 'sans panne' }, { date: '2026', text: 'Cadrage [v2]', deadline: 'dépassé' }]);
 const examples: Record<Kind, Record<string, string>> = {
-  project: { name: 'Exemple', category: 'Produit', status: 'En cours', priority: 'Haute', next: 'Envoyer la démo', url: 'https://exemple.test', figures, achievements: JSON.stringify([{ date: '2026-11-02', text: 'Première version en ligne' }]), workedDays: '20', notes: 'Texte libre.\nDeux lignes.' },
+  project: { name: 'Exemple', category: 'Produit', status: 'En cours', priority: 'Haute', next: 'Envoyer la démo', url: 'https://exemple.test', rates, daysPerWeek: '4', missionEnd: '2027-06-30', achievements, workedDays: '20', notes: 'Texte libre.\nDeux lignes.' },
   contact: { name: 'Camille Test', company: 'ATELIER EXEMPLE', email: 'contact@exemple.test', status: 'Client', legalName: 'ATELIER EXEMPLE', billingAddress: '12 rue Fictive\n75000 Ville', siret: '123 456 789 00012', driveFolder: 'Atelier', notes: 'Un client "tout à fait" fictif : ok.' },
   expense: { name: 'Nom de domaine', category: 'Outils', amount: '10.00', date: '2026-12-01', status: 'Payé', notes: '' },
+  gain: { name: 'Traitement allégé', projectId: ids.project, type: 'Argent économisé', proof: 'mesuré', state: 'en service', startedAt: '2026-11-05', before: '30', after: '12.5', unit: '$', unitValue: '0.9', period: 'par jour', share: '80', workDays: '2', measuredAt: '2026-11-20', method: 'Relevé : sept jours avant, sept jours après', deadline: 'tenu', incident: 'sans panne', quote: '« Bien plus rapide »\nMerci.', quoteAuthor: 'Camille Test', notes: 'Texte libre.' },
   invoice: { name: 'Journée de test', invoiceNumber: 'INV013', issueDate: '2026-11-02', issuedAt: '2026-11-02T10:00:00.000Z', dueDate: '2026-12-02', billingMode: 'daily', language: 'fr', declared: 'yes', clientId: ids.contact, client: 'Atelier Exemple', projectId: ids.project, items: '[{"name":"Journée de travail","description":"","quantity":"3","unitPrice":"70"}]', amount: '210.00', status: 'Non payé', historical: 'yes', sourceSha256: 'a'.repeat(64), pdfFileId: 'fichier-1', notes: 'Texte libre.' },
 };
 const back = (kind: StoreKind, data: Record<string, string>, extra: Record<string, string> = {}, computed = '') => {
@@ -27,7 +30,7 @@ const back = (kind: StoreKind, data: Record<string, string>, extra: Record<strin
   return { text, parsed: parsed as Extract<typeof parsed, { ok: true }> };
 };
 
-for (const kind of ['project', 'contact', 'expense', 'invoice'] as const) {
+for (const kind of ['project', 'contact', 'expense', 'invoice', 'gain'] as const) {
   test(`${kind}: clean(parse(serialize(x))) equals x`, () => {
     const data = clean(kind, examples[kind])!;
     assert.ok(data);
@@ -42,9 +45,9 @@ for (const kind of ['project', 'contact', 'expense', 'invoice'] as const) {
 test('the project layout matches the documented example', () => {
   const { text } = back('project', clean('project', examples.project)!, {}, '<!-- auto -->\nFacturé : 0,00 €\n<!-- /auto -->');
   assert.match(text, /^---\nid: 1a2b3c4d-1111-4111-8111-111111111111\ncreatedAt: 2026-11-02T10:00:00.000Z\nname: Exemple\ncategory: Produit\n/);
-  assert.match(text, /tempsCorrige: 20\n---\n## Gains du client\n\| Gain \| Valeur \| Unité \| Période \| Affichable sur le portfolio \| Source \|\n\|---\|---\|---\|---\|---\|---\|\n\| Temps gagné \| 12 \| heures \| par mois \| oui \| Retour client, mars \|\n\| Argent gagné \| 12000.50 \| € \| au total \| non \| Facture \\\| client \|/);
-  assert.match(text, /## Ce que le projet m'a rapporté\n<!-- auto -->\nFacturé : 0,00 €\n<!-- \/auto -->\n\n## Réalisations\n- 2026-11-02 : Première version en ligne\n\n## Notes libres\nTexte libre\.\nDeux lignes\.\n$/);
-  assert.ok(!text.includes('workedDays') && !text.includes('figures:'));
+  assert.match(text, /tempsCorrige: 20\n---\n## Mes tarifs\n\| À partir du \| Montant \| Par \| État \|\n\|---\|---\|---\|---\|\n\| 2026-10-01 \| 100 \| jour \| accepté \|\n\| 2027-01-01 \| 1200\.50 \| mois \| visé \|\n/);
+  assert.match(text, /## Ce que le projet m'a rapporté\n<!-- auto -->\nFacturé : 0,00 €\n<!-- \/auto -->\n\n## Réalisations\n- 2026-11-02 : Première version en ligne\n- 2026-10 \[délai tenu, sans panne\] : Maquette\n- 2026 \[délai dépassé\] : Cadrage \[v2\]\n\n## Notes libres\nTexte libre\.\nDeux lignes\.\n$/);
+  assert.ok(!text.includes('workedDays') && !text.includes('rates:'));
 });
 
 test('invoices write a generated title that is ignored on read, and keep raw JSON on one line', () => {
@@ -92,10 +95,10 @@ test('hostile notes round trip in every kind and cannot forge structure', () => 
     const { text, parsed } = back(kind, data);
     assert.equal(parsed.data.notes, data.notes, kind);
     assert.deepEqual(parsed.warnings, [], kind);
-    // Structure is intact: the figures and achievements of the example did not change.
+    // Structure is intact: the rates and achievements of the example did not change.
     assert.deepEqual(clean(kind, parsed.data), data, kind);
     for (const line of text.split(/\r\n|[\n\r\u000b\u000c\u0085\u2028\u2029]/).slice(0)) {
-      if (kind === 'project' && /^## /.test(line)) assert.ok(['Gains du client', 'Réalisations', 'Notes libres'].includes(line.slice(3)), line);
+      if (kind === 'project' && /^## /.test(line)) assert.ok(['Mes tarifs', 'Réalisations', 'Notes libres'].includes(line.slice(3)), line);
     }
   }
   for (const text of [hostile, '', '\\', '---', '\\---\n---', '## a\n\\## b\n\\\\## c']) assert.equal(unescapeNotes(escapeNotes(text)), text);
@@ -131,14 +134,29 @@ test('malformed files are reported, never thrown', () => {
   const quote = parseFile('contact', '---\nname: A\nstatus: "pas fermé\n---\n');
   assert.ok(quote.ok);
   if (quote.ok) { assert.equal(quote.data.status, undefined); assert.equal(quote.warnings.length, 1); }
-  const table = parseFile('project', '---\nname: A\n---\n## Gains du client\n| Truc | Machin |\n|---|---|\n| a | b |\n');
+  const table = parseFile('project', '---\nname: A\n---\n## Mes tarifs\n| Truc | Machin |\n|---|---|\n| a | b |\n');
   assert.equal(table.ok, false);
-  const rows = parseFile('project', '---\nname: A\n---\n## Gains du client\n| Gain | Valeur | Unité | Période | Affichable sur le portfolio | Source |\n|---|---|---|---|---|---|\n| X | 1 | € | au total | oui | s | trop |\n| Y | 2 | € | par an | | |\n\n## Inconnue\ntexte\n\ndu texte\n');
+  const rows = parseFile('project', '---\nname: A\n---\n## Mes tarifs\n| À partir du | Montant | Par | État |\n|---|---|---|---|\n| 2026-01-01 | 1 | jour | accepté | trop |\n| 01/02/2026 | 2 | Mois | |\n\n## Inconnue\ntexte\n\ndu texte\n');
   assert.ok(rows.ok);
-  if (rows.ok) { assert.equal(JSON.parse(rows.data.figures).length, 1); assert.ok(rows.warnings.length >= 2); }
+  if (rows.ok) { assert.deepEqual(JSON.parse(rows.data.rates), [{ from: '01/02/2026', amount: '2', per: 'mois', state: 'accepté' }]); assert.ok(rows.warnings.length >= 2); assert.match(rows.data.notes, /trop/); }
   const bom = parseFile('contact', '\ufeff---\r\nname: Crlf\r\n---\r\nNotes\r\nsuite\r\n');
   assert.ok(bom.ok);
   if (bom.ok) { assert.equal(bom.data.name, 'Crlf'); assert.equal(bom.data.notes, 'Notes\r\nsuite'); }
+});
+
+test('achievements written before the marks are read as they were, and an unknown mark is never lost', () => {
+  const file = (line: string) => parseFile('project', `---\nname: A\n---\n## Réalisations\n${line}\n`);
+  const old = file('- 2026-11-02 : Texte [avec crochets] : et deux points');
+  assert.ok(old.ok); if (old.ok) { assert.deepEqual(JSON.parse(old.data.achievements), [{ date: '2026-11-02', text: 'Texte [avec crochets] : et deux points' }]); assert.deepEqual(old.warnings, []); }
+  const hand = file('- 02/11/2026 [Sans panne, DÉLAI TENU]: Texte');
+  assert.ok(hand.ok); if (hand.ok) assert.deepEqual(JSON.parse(hand.data.achievements), [{ date: '2026-11-02', text: 'Texte', incident: 'sans panne', deadline: 'tenu' }]);
+  const unknown = file('- 2026-11-02 [presque] : Texte');
+  assert.ok(unknown.ok); if (unknown.ok) { assert.equal(unknown.data.achievements, ''); assert.match(unknown.data.notes, /presque/); assert.equal(unknown.warnings.length, 1); }
+});
+
+test('a table of gains from the former version joins the notes instead of being lost', () => {
+  const former = parseFile('project', '---\nname: A\n---\n## Gains du client\n| Gain | Valeur |\n|---|---|\n| Temps | 12 |\n\n## Notes libres\nDéjà là.\n');
+  assert.ok(former.ok); if (former.ok) { assert.match(former.data.notes, /^Déjà là\./); assert.match(former.data.notes, /\| Temps \| 12 \|/); }
 });
 
 test('the generated block is kept as read and ignored as data', () => {

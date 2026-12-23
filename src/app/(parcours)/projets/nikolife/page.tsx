@@ -1,5 +1,6 @@
 import '@/parcours/projets/nikolife/nikolife.css';
 import PageProjet from '@/parcours/projets/commun/page-projet';
+import Resultats from '@/parcours/projets/commun/resultats';
 import { metadonneesProjet, viewportProjet } from '@/parcours/projets/commun/metadata';
 import Effets from '@/parcours/projets/nikolife/effets-serveur';
 import Fixe from '@/parcours/projets/nikolife/scenes/fixe';
@@ -23,6 +24,7 @@ export default function Nikolife() {
         <Outil />
       </div>
       <Livre />
+      <Resultats slug="nikolife" />
       <Suite />
     </PageProjet>
   );

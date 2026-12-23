@@ -1,10 +1,11 @@
+import { createHash } from 'node:crypto';
 import { kinds, type Kind } from './studio';
 import { invoicesFolderName, kindFolders, nameKey, profileFileName, readmeFileName, studioFolderName, type StoreKind } from './studio-format';
 import { AuthError } from './studio-drive-session';
 import { ConflictError, FileBackedStore, StoreError, maxPdfBytes, maxRecordBytes, planPdfWrite, sha256Hex, type FileBackend, type PdfInfo, type PdfReplace, type RawFile } from './studio-store';
 
 // Google Drive store: plain fetch on the Drive v3 REST API, no SDK. Server side only.
-// Layout under the root folder (STUDIO_DRIVE_ROOT_ID): Studio/{Projets,Contacts,Dépenses,Suivi des factures}/*.md, Studio/Profil.md, Factures/<client>/*.pdf.
+// Layout under the root folder (STUDIO_DRIVE_ROOT_ID): Studio/{Projets,Contacts,Dépenses,Suivi des factures,Gains}/*.md, Studio/Profil.md, Factures/<client>/*.pdf.
 // Scope guard: the API never takes a Drive id from the browser. Every read, write and trash walks the parents of the file up to the root and
 // refuses anything that is not in the expected folder. Nothing is cached across requests except file contents keyed by (id, md5).
 
@@ -175,7 +176,7 @@ class DriveBackend implements FileBackend {
         if (folder) { folderIds[kind] = folder.id; kindFolderIds.set(folder.id, kind); }
       }
       const profiles = children.filter(child => child.mimeType !== folderMime && child.name === profileFileName);
-      return { studioId: studio.id, folderIds, kindFolderIds, profiles, hasReadme: children.some(child => child.mimeType !== folderMime && child.name === readmeFileName) };
+      return { studioId: studio.id, folderIds, kindFolderIds, profiles, readme: children.find(child => child.mimeType !== folderMime && child.name === readmeFileName) || null };
     })().catch(error => { this.layoutCache = null; throw error; });
   }
   private async ensureStudio(): Promise<string> {
@@ -318,8 +319,11 @@ class DriveBackend implements FileBackend {
 
   async ensureReadme(text: string): Promise<void> {
     const studioId = await this.ensureStudio();
-    if ((await this.layout())?.hasReadme) return;
-    await this.upload('POST', null, { name: readmeFileName, parents: [studioId], mimeType: 'text/markdown' }, 'text/markdown; charset=UTF-8', encoder.encode(text));
+    const readme = (await this.layout())?.readme;
+    // A guide replaced by a Google document or a shortcut has no md5: it is left alone.
+    if (readme && (!readme.md5Checksum || readme.md5Checksum === createHash('md5').update(text).digest('hex'))) return;
+    const metadata = readme ? null : { name: readmeFileName, parents: [studioId], mimeType: 'text/markdown' };
+    await this.upload(readme ? 'PATCH' : 'POST', readme?.id || null, metadata, 'text/markdown; charset=UTF-8', encoder.encode(text));
     this.layoutCache = null;
   }
 
@@ -381,7 +385,7 @@ class DriveBackend implements FileBackend {
   }
 }
 
-type Layout = { studioId: string; folderIds: Record<Kind, string>; kindFolderIds: Map<string, Kind>; profiles: DriveFile[]; hasReadme: boolean };
+type Layout = { studioId: string; folderIds: Record<Kind, string>; kindFolderIds: Map<string, Kind>; profiles: DriveFile[]; readme: DriveFile | null };
 
 /** The studio on Google Drive. One instance per request: nothing it learns about folders is kept afterwards. */
 export class DriveStore extends FileBackedStore {

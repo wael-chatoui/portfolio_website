@@ -45,7 +45,7 @@ export async function migrateBackup(backup: unknown, store: StudioStore, options
   const existing = new Set((await store.list()).map(entry => entry.id));
   const pdfs = await store.pdfNames();
   const folders = new Map(records.filter(record => record.kind === 'contact').map(record => [record.id, typeof record.data.driveFolder === 'string' ? record.data.driveFolder.trim() : '']));
-  const order = (record: Parsed) => record.id === billingProfileId ? 0 : ({ contact: 1, project: 2, expense: 3, invoice: 4 } as Record<Kind, number>)[record.kind];
+  const order = (record: Parsed) => record.id === billingProfileId ? 0 : ({ contact: 1, project: 2, expense: 3, gain: 4, invoice: 5 } as Record<Kind, number>)[record.kind];
   for (const record of [...records].sort((a, b) => order(a) - order(b))) {
     const label = record.id.slice(0, 8);
     try {

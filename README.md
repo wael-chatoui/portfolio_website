@@ -17,13 +17,9 @@ Le site public vit dans `src/app/(parcours)/` et `src/parcours/` ; le studio dan
 
 ## Noms à ne jamais citer
 
-Décision de Wael du 14 décembre 2026. Aucun texte, donnée, traduction ou métadonnée du site ne doit contenir :
+Décision de Wael du 14 décembre 2026 : certains noms ne doivent apparaître dans aucun texte, donnée, traduction ou métadonnée du site. Ce dépôt est public, donc leur liste n’y figure pas : elle est dans `noms-interdits.local.md`, un fichier local que git ignore. Le lire avant d’écrire un texte du site ; s’il manque, demander la liste à Wael.
 
-- « La rédaction » : produit retiré.
-- « PhraseLane » : ancien nom. Le produit s’appelle Motapli (motapli.com).
-- « Rippletide » : jamais client ni référence.
-- « Glint » : projet à ne pas reprendre.
-- « AI Call / Blackbox » comme nom de projet : il s’appelle Screen AI Copilot. Son bouton GitHub mène au dépôt `AI-CALL-Blackbox`, qui contient le code.
+Le projet autrefois appelé « AI Call / Blackbox » s’appelle Screen AI Copilot. Son bouton GitHub mène au dépôt `AI-CALL-Blackbox`, qui contient le code.
 
 Les produits présentés sont Motapli et Fluide. Les noms de technologies n’apparaissent que dans la section savoir-faire de l’accueil. Exception décidée par Wael le 17 décembre 2026 : l’écran du besoin 04 montre LinkedIn et Attio, comme la présentation d’Attio Bridge.
 
@@ -62,11 +58,29 @@ Le studio range ses fiches en fichiers Markdown dans Google Drive. Il n’y a pl
   Studio/
     LISEZ-MOI.md          description du format, pour un assistant IA
     Profil.md             profil de facturation et numérotation
-    Projets/  Contacts/  Dépenses/  Suivi des factures/
+    Projets/  Gains/  Contacts/  Dépenses/  Suivi des factures/
   Factures/<client>/INV023.pdf
 ```
 
 Une suppression envoie le fichier dans la corbeille de Drive. Drive garde aussi l’historique des versions d’un fichier ; aucune durée n’est promise ici. Un fichier modifié à la main dans Drive est relu au prochain chargement. Si l’on enregistre une fiche que Drive a changée entre-temps, le studio répond « Ce fichier a changé dans Drive depuis ta lecture » et n’écrit rien.
+
+### Valeur apportée à un client
+
+Le studio compare, sur les douze prochains mois, ce qu’un client gagne grâce à une mission et ce qu’elle lui coûte.
+
+- **Gains** : un fichier par gain dans `Studio/Gains/` (argent économisé, argent gagné ou temps gagné). Seul un gain complet, mesuré et en service entre dans les totaux ; une estimation s’affiche à part. Un gain compris dans un autre n’est jamais compté deux fois.
+- **Coût** : les tarifs datés du projet (section `## Mes tarifs`), multipliés par les jours et les semaines prévus. Un tarif « visé » sert seulement à l’argumentaire.
+- **Alerte** : dans la vue d’ensemble et sur la fiche du projet, selon ce que le client récupère pour 1 € payé. Elle attend qu’une part suffisante des jours travaillés ait un gain mesuré. Seuils, jours, semaines et prix du marché se règlent dans la vue d’ensemble et sont gardés dans `Profil.md`.
+- **Code** : `src/lib/studio-gains.ts` (un gain), `src/lib/studio-value.ts` (coût, alerte, argumentaire). Fonctions pures, sans accès aux fichiers.
+- Un fichier créé à la main ou par un assistant dans `Studio/Gains/` est lu au prochain chargement ; le format est décrit dans `Studio/LISEZ-MOI.md`, que le studio réécrit quand son texte change.
+
+Le site public ne lit jamais Google Drive. Un résultat s’y affiche seulement s’il est écrit dans `messages/<langue>/resultats.json`, une entrée par projet et par langue :
+
+```json
+{ "<slug>": { "gains": [{ "texte": "Ce qui a changé", "mesure": "Comment c’est mesuré" }], "avis": { "texte": "Phrase du client", "auteur": "Nom" } } }
+```
+
+Vide, le bloc n’existe pas dans la page. N’y écrire qu’un gain coché « affichable » dans le studio, donc avec l’accord du client. Ce dépôt est public : aucun tarif, montant ou accord n’y est noté ailleurs.
 
 ### Mise en place
 
@@ -75,7 +89,7 @@ Une suppression envoie le fichier dans la corbeille de Drive. Drive garde aussi 
 3. **API Google Drive** : l’activer dans le même projet Google.
 4. **Drive** : choisir le dossier racine (celui qui contient ou contiendra `Studio` et `Factures`) et copier son identifiant, la fin de son adresse.
 5. **Variables d’environnement** (Vercel, jamais dans Git) : `STUDIO_EMAIL`, `STUDIO_SESSION_SECRET` (32 caractères au moins), `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `STUDIO_DRIVE_ROOT_ID`. Les noms sont dans `.env.example`. Supprimer `STUDIO_DATABASE_URL`, `STUDIO_DATABASE_DATABASE_URL` et `STUDIO_PASSWORD`.
-6. **Premières données** : dans le studio, Sauvegardes > Importer une sauvegarde. Les fiches déjà présentes sont ignorées et un PDF déjà rangé dans `Factures` est relié sans être copié.
+6. **Premières données** : dans le studio, Réglages > Importer une sauvegarde. Les fiches déjà présentes sont ignorées et un PDF déjà rangé dans `Factures` est relié sans être copié.
 
 ### Connexion et sécurité
 

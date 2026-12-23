@@ -241,7 +241,7 @@ export interface FileBackend {
   /** `expected` is the token the caller read: the backend compares it with the file right before it writes (ConflictError on a mismatch). */
   updateRecordFile(fileId: string, text: string, newName: string | undefined, expected: string): Promise<RawFile>;
   trashRecordFile(fileId: string, expected: string): Promise<void>;
-  /** Writes LISEZ-MOI.md when it is missing. */
+  /** Writes LISEZ-MOI.md when it is missing or describes an older format. */
   ensureReadme(text: string): Promise<void>;
   listPdfs(): Promise<PdfInfo[]>;
   /** Backend rules: with `replace`, the file must exist and have the sha256 given (else ConflictError); without it, an existing name with other bytes is a ConflictError. */

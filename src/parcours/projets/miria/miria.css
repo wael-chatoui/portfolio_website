@@ -187,7 +187,7 @@ html:not(.pj-pin) .mi-s3 .pj-calque{padding-bottom:0}
 .mi-liste li{display:flex;align-items:center;min-height:58px;padding:10px 0;border-top:1px solid rgba(14,14,17,.3);font:600 clamp(16px,1.35vw,19px)/1.35 var(--sans);opacity:var(--in,1);transform:translateX(calc((1 - var(--in,1))*-26px))}
 .mi-liste li:last-child{border-bottom:1px solid rgba(14,14,17,.3)}
 .mi-ecrans{position:relative;margin:0}
-.mi-fine{margin:0 0 22px;max-width:52ch;padding:2px 0 2px 16px;border-left:3px solid var(--mi-bleu);font:500 clamp(15px,1.25vw,17px)/1.45 var(--sans);color:#1c1d22}
+.mi-fine{margin:0 0 22px;max-width:52ch;font:500 clamp(15px,1.25vw,17px)/1.45 var(--sans);color:#1c1d22}
 .mi-cap{display:block;height:auto;background:#05070b;box-shadow:0 0 0 1.5px var(--mi-encre),var(--decale) var(--decale) 0 1.5px var(--mi-bleu)}
 .mi-cap1{width:88%}
 .mi-cap2{position:absolute;right:0;bottom:0;width:24%;aspect-ratio:78/150;object-fit:cover;object-position:50% 0}

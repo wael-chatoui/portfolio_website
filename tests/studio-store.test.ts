@@ -137,7 +137,7 @@ for (const [label, make] of [['MemoryStore', async () => memory()], ['FolderStor
       await handWrite('invoice', 'INV010 (copie).md', '---\nname: Cassée\ninvoiceNumber: INV010\n');
       await handWrite('invoice', 'Sans numéro.md', 'Facture INV-0031 retrouvée dans le texte');
       await handWrite('invoice', 'Valeur.md', '---\nname: Mauvais montant\ninvoiceNumber: INV011\namount: beaucoup\n---\n');
-      await handWrite('project', 'Projet cassé.md', '---\nname: Projet\n---\n## Gains du client\n| a | b |\n|---|---|\n');
+      await handWrite('project', 'Projet cassé.md', '---\nname: Projet\n---\n## Mes tarifs\n| a | b |\n|---|---|\n');
       const entries = await store.list();
       assert.equal(entries.length, 5);
       assert.ok(entries.every(entry => entry.problem), JSON.stringify(entries.map(entry => entry.problem)));
@@ -288,9 +288,11 @@ describe('FolderStore only', () => {
     await store.create('expense', { name: 'Domaine', date: '2026-12-01' });
     await store.create('contact', { name: 'Camille' });
     await store.create('invoice', invoice());
+    await store.create('gain', { name: 'Traitement allégé', startedAt: '2026-05-02' });
     await store.create('profile', { name: 'Vendeur' });
     await store.savePdf('Atelier', 'INV023.pdf', pdf());
-    assert.deepEqual((await readdir(path.join(dir, 'Studio'))).sort(), ['Contacts', 'Dépenses', 'LISEZ-MOI.md', 'Profil.md', 'Projets', 'Suivi des factures']);
+    assert.deepEqual((await readdir(path.join(dir, 'Studio'))).sort(), ['Contacts', 'Dépenses', 'Gains', 'LISEZ-MOI.md', 'Profil.md', 'Projets', 'Suivi des factures']);
+    assert.deepEqual(await readdir(path.join(dir, 'Studio', 'Gains')), ['2026-05-02 Traitement allégé.md']);
     assert.deepEqual(await readdir(path.join(dir, 'Studio', 'Projets')), ['AI - Test.md']);
     assert.deepEqual(await readdir(path.join(dir, 'Studio', 'Dépenses')), ['2026-12-01 Domaine.md']);
     assert.deepEqual(await readdir(path.join(dir, 'Studio', 'Suivi des factures')), ['INV023.md']);

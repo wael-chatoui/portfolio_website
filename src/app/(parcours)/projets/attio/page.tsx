@@ -1,5 +1,6 @@
 import '@/parcours/projets/attio/attio.css';
 import PageProjet from '@/parcours/projets/commun/page-projet';
+import Resultats from '@/parcours/projets/commun/resultats';
 import { metadonneesProjet, viewportProjet } from '@/parcours/projets/commun/metadata';
 import Effets from '@/parcours/projets/attio/effets';
 import Ouverture from '@/parcours/projets/attio/scenes/ouverture';
@@ -21,6 +22,7 @@ export default function Attio() {
         <Outil />
       </div>
       <Livre />
+      <Resultats slug="attio" />
       <Suite />
     </PageProjet>
   );

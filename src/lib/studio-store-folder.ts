@@ -6,7 +6,7 @@ import { invoicesFolderName, kindFolders, nameKey, profileFileName, readmeFileNa
 import { kinds } from './studio';
 
 // Local store: the same layout as Drive on a disk folder (STUDIO_LOCAL_DIR). Token = sha256 of the content.
-//   <dir>/Studio/Projets|Contacts|Dépenses|Suivi des factures/*.md, <dir>/Studio/Profil.md, <dir>/Factures/<client>/*.pdf
+//   <dir>/Studio/Projets|Contacts|Dépenses|Suivi des factures|Gains/*.md, <dir>/Studio/Profil.md, <dir>/Factures/<client>/*.pdf
 // A file id is its path relative to <dir>. Deleted files move to <dir>/.trash. Never used in production.
 
 const trashFolder = '.trash';
@@ -105,7 +105,8 @@ class FolderBackend implements FileBackend {
 
   async ensureReadme(text: string) {
     const file = path.join(this.root, studioFolderName, readmeFileName);
-    try { await writeFile(file, text, { flag: 'wx' }); } catch (error) { if ((error as NodeJS.ErrnoException).code !== 'EEXIST') throw error; }
+    const current = await this.regular(file) ? await readFile(file, 'utf8') : null;
+    if (current !== text) await writeFile(file, text);
   }
 
   async listPdfs(): Promise<PdfInfo[]> {
