@@ -38,7 +38,7 @@ class MemoryBackend implements FileBackend {
     if (!file || sha256Hex(file.text) !== expected) throw new ConflictError();
     this.files.delete(fileId); this.trashed.push({ fileId, name: file.name });
   }
-  async ensureReadme(text: string) { this.readme ||= text; }
+  async ensureReadme(text: string) { this.readme = text; }
   async listPdfs(): Promise<PdfInfo[]> { return [...this.pdfs].map(([fileId, pdf]) => ({ fileId, name: pdf.name, folder: pdf.folder, sha256: pdf.sha256 })); }
   async writePdf(folder: string, name: string, bytes: Uint8Array, replace?: PdfReplace) {
     const sha256 = sha256Hex(bytes); const infos = await this.listPdfs();

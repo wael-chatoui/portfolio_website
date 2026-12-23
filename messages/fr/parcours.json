@@ -24,6 +24,9 @@
   "nouvelOnglet": "(nouvel onglet)",
   "appel": "30 minutes en visio, sans engagement.",
   "projetSuivant": "Projet suivant",
+  "resultats": {
+    "titre": "Ce que le client y gagne"
+  },
   "retour": "Réalisations",
   "scenes": {
     "repere": "Les cinq scènes de la présentation",

@@ -58,11 +58,29 @@ Le studio range ses fiches en fichiers Markdown dans Google Drive. Il n’y a pl
   Studio/
     LISEZ-MOI.md          description du format, pour un assistant IA
     Profil.md             profil de facturation et numérotation
-    Projets/  Contacts/  Dépenses/  Suivi des factures/
+    Projets/  Gains/  Contacts/  Dépenses/  Suivi des factures/
   Factures/<client>/INV023.pdf
 ```
 
 Une suppression envoie le fichier dans la corbeille de Drive. Drive garde aussi l’historique des versions d’un fichier ; aucune durée n’est promise ici. Un fichier modifié à la main dans Drive est relu au prochain chargement. Si l’on enregistre une fiche que Drive a changée entre-temps, le studio répond « Ce fichier a changé dans Drive depuis ta lecture » et n’écrit rien.
+
+### Valeur apportée à un client
+
+Le studio compare, sur les douze prochains mois, ce qu’un client gagne grâce à une mission et ce qu’elle lui coûte.
+
+- **Gains** : un fichier par gain dans `Studio/Gains/` (argent économisé, argent gagné ou temps gagné). Seul un gain complet, mesuré et en service entre dans les totaux ; une estimation s’affiche à part. Un gain compris dans un autre n’est jamais compté deux fois.
+- **Coût** : les tarifs datés du projet (section `## Mes tarifs`), multipliés par les jours et les semaines prévus. Un tarif « visé » sert seulement à l’argumentaire.
+- **Alerte** : dans la vue d’ensemble et sur la fiche du projet, selon ce que le client récupère pour 1 € payé. Elle attend qu’une part suffisante des jours travaillés ait un gain mesuré. Seuils, jours, semaines et prix du marché se règlent dans la vue d’ensemble et sont gardés dans `Profil.md`.
+- **Code** : `src/lib/studio-gains.ts` (un gain), `src/lib/studio-value.ts` (coût, alerte, argumentaire). Fonctions pures, sans accès aux fichiers.
+- Un fichier créé à la main ou par un assistant dans `Studio/Gains/` est lu au prochain chargement ; le format est décrit dans `Studio/LISEZ-MOI.md`, que le studio réécrit quand son texte change.
+
+Le site public ne lit jamais Google Drive. Un résultat s’y affiche seulement s’il est écrit dans `messages/<langue>/resultats.json`, une entrée par projet et par langue :
+
+```json
+{ "<slug>": { "gains": [{ "texte": "Ce qui a changé", "mesure": "Comment c’est mesuré" }], "avis": { "texte": "Phrase du client", "auteur": "Nom" } } }
+```
+
+Vide, le bloc n’existe pas dans la page. N’y écrire qu’un gain coché « affichable » dans le studio, donc avec l’accord du client. Ce dépôt est public : aucun tarif, montant ou accord n’y est noté ailleurs.
 
 ### Mise en place
 

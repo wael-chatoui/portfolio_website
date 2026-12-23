@@ -1,6 +1,7 @@
 import { fields, type Kind } from './studio';
 import { invoiceNumberParts, invoicePdfFilename } from './studio-invoice-policy';
 import { achievementDate } from './studio-project-data';
+import { deadlineMarks, incidentMarks } from './studio-gains';
 
 // Markdown files of the studio: parse and serialize every kind, the billing profile and the file names.
 // Pure functions, no file system. Server side only (it imports studio.ts, which uses node:crypto).
@@ -11,7 +12,7 @@ import { achievementDate } from './studio-project-data';
 export type StoreKind = Kind | 'profile';
 export const studioFolderName = 'Studio';
 export const invoicesFolderName = 'Factures';
-export const kindFolders: Record<Kind, string> = { project: 'Projets', contact: 'Contacts', expense: 'Dépenses', invoice: 'Suivi des factures' };
+export const kindFolders: Record<Kind, string> = { project: 'Projets', contact: 'Contacts', expense: 'Dépenses', invoice: 'Suivi des factures', gain: 'Gains' };
 export const profileFileName = 'Profil.md';
 export const readmeFileName = 'LISEZ-MOI.md';
 export const draftPrefix = 'Brouillon ';
@@ -20,9 +21,9 @@ export const draftPrefix = 'Brouillon ';
 export const fieldsOf = (kind: StoreKind): string[] => fields[kind === 'profile' ? 'contact' : kind];
 export const cleanKindOf = (kind: StoreKind): Kind => kind === 'profile' ? 'contact' : kind;
 
-const rawJsonFields = new Set(['items', 'sendHistory', 'figures', 'achievements']);
+const rawJsonFields = new Set(['items', 'sendHistory', 'rates', 'achievements']);
 /** Fields written in the body, not in the front matter. */
-const bodyFields: Record<StoreKind, string[]> = { project: ['figures', 'achievements', 'notes'], invoice: ['notes'], contact: ['notes'], expense: ['notes'], profile: ['notes'] };
+const bodyFields: Record<StoreKind, string[]> = { project: ['rates', 'achievements', 'notes'], invoice: ['notes'], contact: ['notes'], expense: ['notes'], gain: ['notes'], profile: ['notes'] };
 const frontKey = (field: string) => field === 'workedDays' ? 'tempsCorrige' : field;
 const fieldOfKey = (kind: StoreKind, key: string) => fieldsOf(kind).find(field => frontKey(field) === key && field !== 'sourcePdf');
 const keyPattern = /^[A-Za-z][A-Za-z0-9_-]{0,63}$/;
@@ -89,74 +90,59 @@ function splitRow(line: string): string[] {
   return cells.map(cell => unescapeCell(cell.trim()));
 }
 
-const figureColumns = ['Gain', 'Valeur', 'Unité', 'Période', 'Affichable sur le portfolio', 'Source'] as const;
 const normalizeHeader = (value: string) => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
-const headerKey = (value: string): 'label' | 'value' | 'unit' | 'period' | 'portfolio' | 'source' | null => {
-  const header = normalizeHeader(value);
-  if (header === 'gain') return 'label';
-  if (header === 'valeur') return 'value';
-  if (header === 'unite') return 'unit';
-  if (header === 'periode') return 'period';
-  if (header.startsWith('affichable')) return 'portfolio';
-  if (header === 'source') return 'source';
-  return null;
-};
-const yes = new Set(['oui', 'yes', 'true', 'x', 'o', '✓']);
+const separatorRow = /^\|?\s*:?-{3,}:?\s*(\|\s*:?-{3,}:?\s*)*\|?\s*$/;
+const rateColumns = [['from', 'À partir du'], ['amount', 'Montant'], ['per', 'Par'], ['state', 'État']] as const;
 
-function figuresToTable(raw: string): string {
-  let figures: unknown;
-  try { figures = JSON.parse(raw); } catch { return ''; }
-  if (!Array.isArray(figures) || !figures.length) return '';
-  const rows = figures.map((figure: Record<string, unknown>) => {
-    const cell = (key: string) => escapeCell(typeof figure?.[key] === 'string' ? figure[key] as string : '');
-    return `| ${[cell('label'), cell('value'), cell('unit'), cell('period'), figure?.portfolio === 'yes' ? 'oui' : 'non', cell('source')].join(' | ')} |`;
-  });
-  return [`| ${figureColumns.join(' | ')} |`, `|${figureColumns.map(() => '---').join('|')}|`, ...rows].join('\n');
+function ratesToTable(raw: string): string {
+  let rates: unknown;
+  try { rates = JSON.parse(raw); } catch { return ''; }
+  if (!Array.isArray(rates) || !rates.length) return '';
+  const rows = rates.map((rate: Record<string, unknown>) => `| ${rateColumns.map(([key]) => escapeCell(typeof rate?.[key] === 'string' ? rate[key] as string : '')).join(' | ')} |`);
+  return [`| ${rateColumns.map(([, title]) => title).join(' | ')} |`, `|${rateColumns.map(() => '---').join('|')}|`, ...rows].join('\n');
 }
 
-/** Rebuilds the stored figures JSON from the table lines, or null when the table has no usable header. */
-function tableToFigures(lines: string[], warnings: string[], unread: string[]): string | null {
+/** Rebuilds the stored rates JSON from the table lines, or null when the table has no usable header. */
+function tableToRates(lines: string[], warnings: string[], unread: string[]): string | null {
   const rows = lines.filter(line => line.trim().startsWith('|'));
   unread.push(...lines.filter(line => line.trim() && !line.trim().startsWith('|')));
   if (!rows.length) return '';
-  const header = splitRow(rows[0]).map(headerKey);
-  if (!header.includes('label') || !header.includes('value')) return null;
-  const separator = /^\|?\s*:?-{3,}:?\s*(\|\s*:?-{3,}:?\s*)*\|?\s*$/;
-  const figures: Record<string, string>[] = [];
+  const header = splitRow(rows[0]).map(cell => rateColumns.find(([, title]) => normalizeHeader(title) === normalizeHeader(cell))?.[0]);
+  if (!header.includes('from') || !header.includes('amount')) return null;
+  const rates: Record<string, string>[] = [];
   for (const row of rows.slice(1)) {
-    if (separator.test(row.trim())) continue;
+    if (separatorRow.test(row.trim())) continue;
     const cells = splitRow(row);
-    if (cells.length > header.length) { warnings.push('Ligne du tableau des gains déplacée dans les notes (trop de colonnes).'); unread.push(row); continue; }
-    const item: Record<string, string> = { label: '', value: '', unit: '€', period: 'au total', source: '' };
-    let portfolio = '';
-    let blank = true;
-    header.forEach((key, index) => {
-      if (!key) return;
-      const cell = cells[index] ?? '';
-      if (cell) blank = false;
-      if (key === 'portfolio') portfolio = yes.has(cell.toLowerCase()) ? 'yes' : '';
-      else item[key] = cell;
-    });
-    if (blank) continue;
-    figures.push({ label: item.label, value: item.value, unit: item.unit, period: item.period, source: item.source, ...(portfolio ? { portfolio } : {}) });
+    if (cells.length > header.length) { warnings.push('Ligne du tableau des tarifs déplacée dans les notes (trop de colonnes).'); unread.push(row); continue; }
+    if (!cells.some(Boolean)) continue;
+    const rate: Record<string, string> = { from: '', amount: '', per: 'jour', state: 'accepté' };
+    header.forEach((key, index) => { if (key && cells[index]) rate[key] = key === 'per' || key === 'state' ? cells[index].toLowerCase() : cells[index]; });
+    rates.push(rate);
   }
-  return figures.length ? JSON.stringify(figures) : '';
+  return rates.length ? JSON.stringify(rates) : '';
 }
 
+/** The marks of an achievement, written between brackets after its date: `[délai tenu, sans panne]`. */
+const markWords = [...deadlineMarks.map(mark => ({ key: 'deadline', mark, word: `délai ${mark}` })), ...incidentMarks.map(mark => ({ key: 'incident', mark, word: mark }))];
 function achievementsToLines(raw: string): string {
   let items: unknown;
   try { items = JSON.parse(raw); } catch { return ''; }
   if (!Array.isArray(items)) return '';
-  return items.map((item: Record<string, unknown>) => `- ${String(item?.date ?? '')} : ${String(item?.text ?? '').replace(/[\r\n\u000b\u000c\u0085\u2028\u2029]+/g, ' ')}`).join('\n');
+  return items.map((item: Record<string, unknown>) => {
+    const words = markWords.filter(({ key, mark }) => item?.[key] === mark).map(({ word }) => word);
+    return `- ${String(item?.date ?? '')}${words.length ? ` [${words.join(', ')}]` : ''} : ${String(item?.text ?? '').replace(/[\r\n\u000b\u000c\u0085\u2028\u2029]+/g, ' ')}`;
+  }).join('\n');
 }
 function linesToAchievements(lines: string[], warnings: string[], unread: string[]): string {
-  const items: { date: string; text: string }[] = [];
+  const items: Record<string, string>[] = [];
   for (const line of lines) {
     if (!line.trim()) continue;
-    const match = line.match(/^\s*[-*]\s+([\d/-]{4,10})\s*:\s?(.*)$/);
+    const match = line.match(/^\s*[-*]\s+([\d/-]{4,10})\s*(?:\[([^\]]*)\])?\s*:\s?(.*)$/);
     const date = match && achievementDate(match[1]);
-    if (!match || !date || !match[2].trim()) { warnings.push('Ligne des réalisations déplacée dans les notes (date non reconnue).'); unread.push(line); continue; }
-    items.push({ date, text: match[2].trim() });
+    const words = (match?.[2] || '').split(',').map(normalizeHeader).filter(Boolean);
+    const found = words.map(word => markWords.find(item => normalizeHeader(item.word) === word));
+    if (!match || !date || !match[3].trim() || found.includes(undefined)) { warnings.push('Ligne des réalisations déplacée dans les notes (date ou mention non reconnue).'); unread.push(line); continue; }
+    items.push({ date, text: match[3].trim(), ...Object.fromEntries(found.map(item => [item!.key, item!.mark])) });
   }
   return items.length ? JSON.stringify(items) : '';
 }
@@ -167,8 +153,8 @@ export type ParsedFile =
   | { ok: true; id: string; createdAt: string; data: Record<string, string>; extra: Record<string, string>; computed: string; warnings: string[] }
   | { ok: false; problem: string; warnings: string[] };
 
-const projectSections: Record<string, 'gains' | 'computed' | 'achievements' | 'notes'> = {
-  'gains du client': 'gains',
+const projectSections: Record<string, 'rates' | 'computed' | 'achievements' | 'notes'> = {
+  'mes tarifs': 'rates',
   'ce que le projet m\'a rapporte': 'computed',
   'realisations': 'achievements',
   'notes libres': 'notes',
@@ -220,7 +206,7 @@ export function parseFile(kind: StoreKind, input: string): ParsedFile {
   const fromBody: Record<string, string> = {};
   let computed = '';
 
-  if (kind === 'contact' || kind === 'expense' || kind === 'profile') {
+  if (kind === 'contact' || kind === 'expense' || kind === 'gain' || kind === 'profile') {
     fromBody.notes = unescapeNotes(stripEnd(joinFrom(0)));
   } else {
     const noteTitle = kind === 'invoice' ? 'notes' : 'notes libres';
@@ -245,10 +231,10 @@ export function parseFile(kind: StoreKind, input: string): ParsedFile {
         if (!known || known === 'notes') { warnings.push(`Section « ${item.title} » inconnue, déplacée dans les notes.`); unread.push(item.title, ...item.lines); continue; }
         if (used.has(known)) { warnings.push(`Section « ${item.title} » en double, déplacée dans les notes.`); unread.push(item.title, ...item.lines); continue; }
         used.add(known);
-        if (known === 'gains') {
-          const figures = tableToFigures(item.lines, warnings, unread);
-          if (figures === null) return { ok: false, problem: 'Le tableau « Gains du client » est illisible (colonnes Gain et Valeur attendues).', warnings };
-          fromBody.figures = figures;
+        if (known === 'rates') {
+          const rates = tableToRates(item.lines, warnings, unread);
+          if (rates === null) return { ok: false, problem: 'Le tableau « Mes tarifs » est illisible (colonnes « À partir du » et « Montant » attendues).', warnings };
+          fromBody.rates = rates;
         } else if (known === 'achievements') fromBody.achievements = linesToAchievements(item.lines, warnings, unread);
         else {
           computed = item.lines.join('\n').trim();
@@ -295,8 +281,8 @@ export function serializeFile(kind: StoreKind, model: FileModel): string {
   const blocks: string[] = [];
   const notes = data.notes ? escapeNotes(data.notes) : '';
   if (kind === 'project') {
-    const table = data.figures ? figuresToTable(data.figures) : '';
-    if (table) blocks.push(`## Gains du client\n${table}`);
+    const table = data.rates ? ratesToTable(data.rates) : '';
+    if (table) blocks.push(`## Mes tarifs\n${table}`);
     if (model.computed) blocks.push(`## Ce que le projet m'a rapporté\n${model.computed}`);
     const achievements = data.achievements ? achievementsToLines(data.achievements) : '';
     if (achievements) blocks.push(`## Réalisations\n${achievements}`);
@@ -332,6 +318,7 @@ function baseName(kind: StoreKind, data: Record<string, string>): string {
     return safeFileName(draftPrefix + (data.name || ''), 'Brouillon');
   }
   if (kind === 'expense') return safeFileName(/^\d{4}-\d{2}-\d{2}$/.test(data.date || '') ? `${data.date} ${data.name || ''}` : data.name || '', 'Dépense');
+  if (kind === 'gain') return safeFileName([data.startedAt || data.measuredAt, data.name].filter(Boolean).join(' '), 'Gain');
   if (kind === 'profile') return 'Profil';
   return safeFileName(data.name || '', kind === 'project' ? 'Projet' : 'Contact');
 }
@@ -365,8 +352,9 @@ Ce dossier est la base de données du studio. Chaque fiche est un fichier Markdo
 - \`Projets\` : un fichier par projet.
 - \`Contacts\` : un fichier par contact ou client.
 - \`Dépenses\` : un fichier par dépense (\`AAAA-MM-JJ Nom.md\`).
+- \`Gains\` : un fichier par gain apporté à un client (\`AAAA-MM-JJ Nom.md\`).
 - \`Suivi des factures\` : un fichier par facture (\`INV023.md\`). Le PDF de chaque facture est dans le dossier \`Factures\`, sous le dossier du client.
-- \`Profil.md\` : coordonnées de facturation et numérotation (\`invoiceSequence\` ne baisse jamais).
+- \`Profil.md\` : coordonnées de facturation, numérotation (\`invoiceSequence\` ne baisse jamais) et réglages de la valeur apportée.
 
 ## Format d'un fichier
 
@@ -380,7 +368,25 @@ Les notes libres sont toujours la dernière partie du fichier. Une ligne de note
 
 ## Projets
 
-Sections reconnues, dans cet ordre : \`## Gains du client\` (tableau Gain, Valeur, Unité, Période, Affichable sur le portfolio, Source ; \`|\` s'écrit \`\\|\`), \`## Ce que le projet m'a rapporté\` (bloc calculé, ne pas le modifier), \`## Réalisations\` (une ligne \`- AAAA-MM-JJ : texte\` par réalisation ; \`AAAA-MM\` ou \`AAAA\` si le jour est inconnu) et \`## Notes libres\`. La clé \`tempsCorrige\` corrige le nombre de jours retenus.
+Sections reconnues, dans cet ordre : \`## Mes tarifs\` (tableau À partir du, Montant, Par, État), \`## Ce que le projet m'a rapporté\` (bloc calculé, ne pas le modifier), \`## Réalisations\` et \`## Notes libres\`.
+
+- Tarifs : un jour \`AAAA-MM-JJ\`, un montant en euros, \`jour\`, \`mois\` ou \`an\` (forfait sur douze mois), puis \`accepté\` ou \`visé\`. Un tarif visé n'entre pas dans le coût prévu.
+- Réalisations : une ligne \`- AAAA-MM-JJ : texte\` ; \`AAAA-MM\` ou \`AAAA\` si le jour est inconnu. Des mentions facultatives se placent après la date : \`- AAAA-MM-JJ [délai tenu, sans panne] : texte\` (ou \`délai dépassé\`, \`panne\`).
+- \`tempsCorrige\` corrige le nombre de jours retenus. \`daysPerWeek\`, \`weeksPerYear\`, \`missionEnd\` et \`marketRate\` remplacent les réglages généraux pour ce projet.
+
+## Gains
+
+Un fichier par gain, avec ces clés :
+
+- \`projectId\` : la ligne \`id\` du projet. \`name\` : le travail qui a apporté le gain.
+- \`type\` : \`Argent économisé\`, \`Argent gagné\` ou \`Temps gagné\`.
+- \`proof\` : \`mesuré\`, \`estimé\` ou \`à chiffrer\`. \`state\` : \`prévu\`, \`en service\` ou \`arrêté\`. Seul un gain mesuré et en service entre dans les totaux.
+- \`startedAt\`, \`endedAt\`, \`measuredAt\` : dates \`AAAA-MM-JJ\`.
+- \`before\`, \`after\` : la valeur avant et après, sans espace, dans l'unité \`unit\` (\`€\`, \`$\`, \`heures\`, \`nombre\`) et sur la période \`period\` (\`une fois\`, \`par jour\`, \`par semaine\`, \`par mois\`, \`par an\`). \`unitValue\` : ce que vaut une unité en euros, sauf pour \`€\`.
+- \`share\` : ta part, en pour cent (100 si la clé est absente). \`includedIn\` : la ligne \`id\` d'un gain qui contient déjà celui-ci. \`workDays\` : les jours passés.
+- \`method\` : comment c'est mesuré. \`deadline\` : \`tenu\` ou \`dépassé\`. \`incident\` : \`sans panne\` ou \`panne\`.
+- \`quote\`, \`quoteAuthor\`, \`quoteDate\` : l'avis du client, mot pour mot.
+- \`publicOk: yes\` : affichable sur le portfolio, seulement avec \`approvedBy\` et \`approvedAt\`, l'accord du client.
 
 ## Factures
 

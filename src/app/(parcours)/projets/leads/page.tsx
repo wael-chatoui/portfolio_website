@@ -1,5 +1,6 @@
 import '@/parcours/projets/leads/leads.css';
 import PageProjet from '@/parcours/projets/commun/page-projet';
+import Resultats from '@/parcours/projets/commun/resultats';
 import { metadonneesProjet, viewportProjet } from '@/parcours/projets/commun/metadata';
 import Effets from '@/parcours/projets/leads/effets';
 import Ouverture from '@/parcours/projets/leads/scenes/ouverture';
@@ -23,6 +24,7 @@ export default function Leads() {
         <Outil />
       </div>
       <Livre />
+      <Resultats slug="leads" />
       <Suite />
     </PageProjet>
   );

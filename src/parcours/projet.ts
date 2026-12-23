@@ -33,12 +33,15 @@ export function demarrerProjet(): Projet | null {
   var anneaux = [].slice.call(doc.querySelectorAll('[data-anneau], #nf-anneau'));
   var anneauVu = [];
   function frame(s) {
-    var H = s.vh, mid = H * .5, idx = -1, p = 0, i, r;
+    var H = s.vh, mid = H * .5, idx = -1, p = 0, passee = -1, i, r;
     for (i = 0; i < PJ.scenes.length; i++) {
       r = PJ.scenes[i].getBoundingClientRect();
       if (r.top <= mid && r.bottom > mid) { idx = i; p = clamp((mid - r.top) / Math.max(1, r.height)); }
+      else if (r.bottom <= mid) passee = i;
     }
     if (idx < 0 && PJ.scenes.length && PJ.scenes[0].getBoundingClientRect().top > mid) idx = 0;
+    /* entre deux scènes (les résultats mesurés ne sont pas une scène) : la précédente reste allumée, complète */
+    if (idx < 0 && passee >= 0) { idx = passee; p = 1; }
     /* en fin de page, la dernière scène est complète */
     if (s.y + H >= root.scrollHeight - 2 && PJ.scenes.length) { idx = PJ.scenes.length - 1; p = 1; }
     if (P.repere && P.repere.liens.length) P.repere.set(idx, idx === PJ.scenes.length - 1 ? 1 : p);

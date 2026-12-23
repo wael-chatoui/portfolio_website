@@ -7,6 +7,7 @@ import { nextPaidAt } from './studio-collection';
 import { invoiceDigest, modifiedAfterSendProblem, withIssuedDigest } from './studio-invoice-digest';
 import { currentSequence, formatInvoiceNumber, missingInvoiceNumbers, mustGiveUp, nextInvoiceNumber, usedNumberKeys, type NumberSources, type NumberedFile } from './studio-numbering';
 import { projectGainsSection, projectRollup } from './studio-project-rollup';
+import { gainAncestors, gainProblem } from './studio-gains';
 import { ConflictError, StoreError, createMutex, maxPdfBytes, readOnlyMessage, sha256Hex, type Entry, type PdfInfo, type StudioStore } from './studio-store';
 
 // What the studio routes do, on a StudioStore. Server side only. Each function answers { status, body } and never throws:
@@ -230,6 +231,16 @@ export function saveRecord(store: StudioStore, rawBody: unknown, options: Servic
     const projects = entries.filter(entry => entry.kind === 'project');
     if (kind === 'invoice' && data.projectId && data.projectId !== (existing?.data.projectId || '') && !projects.some(entry => entry.id === data.projectId)) return reject(400, 'Projet introuvable.', 'projectId');
 
+    if (kind === 'gain') {
+      const problem = gainProblem(data);
+      if (problem) return reject(400, problem.message, problem.field);
+      if (!projects.some(entry => entry.id === data.projectId)) return reject(400, 'Projet introuvable.', 'projectId');
+      if (data.includedIn) {
+        const gains = new Map(entries.filter(entry => entry.kind === 'gain').map(entry => [entry.id, entry as { id: string; data: Record<string, string> }]));
+        if (gains.get(data.includedIn)?.data.projectId !== data.projectId) return reject(400, 'Choisis un gain du même projet.', 'includedIn');
+        if (gainAncestors(id, gains.set(id, { id, data })) === null) return reject(400, 'Ces deux gains se contiennent l’un l’autre : retire un des deux liens.', 'includedIn');
+      }
+    }
     if (kind !== 'invoice') {
       const computed = kind === 'project' ? projectComputed(id, entries, data.workedDays) : undefined;
       const entry = existing ? await store.update({ ...existing, data }, base, { computed }) : await store.create(kind, data, { id, computed });
@@ -569,7 +580,7 @@ export function importBackup(store: StudioStore, raw: string): Promise<Result> {
     }
 
     const folders = new Map([...entries, ...restored.map(item => ({ id: item.id, kind: item.kind, data: item.data }))].filter(entry => entry.kind === 'contact').map(entry => [entry.id, entry.data.driveFolder || '']));
-    const order = (item: Item) => item.id === billingProfileId ? 0 : ({ contact: 1, project: 2, expense: 3, invoice: 4 } as Record<Kind, number>)[item.kind];
+    const order = (item: Item) => item.id === billingProfileId ? 0 : ({ contact: 1, project: 2, expense: 3, gain: 4, invoice: 5 } as Record<Kind, number>)[item.kind];
     const counts = { inserted: 0, pdfs: 0 };
     try {
       for (const item of [...restored].sort((a, b) => order(a) - order(b))) {

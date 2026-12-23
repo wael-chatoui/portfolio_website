@@ -7,6 +7,7 @@
    SCÈNES     .pj-piste (la piste, hauteur propre à chaque projet) > .pj-calque (la scène collante, 100svh).
               html.pj-pin (posé dans le <head>, absent en mouvement réduit ou ?flat) : les scènes épinglent.
               Sans lui, tout est en flux et lisible : .pj-calque devient un bloc ordinaire.
+   RÉSULTATS  .pj-res (ce que le client y gagne, seulement avec son accord : messages/<langue>/resultats.json).
    FIN        .pj-fin (fond uni --fin-bg, texte encre, titre à --fin-t), .pj-rond (anneau de texte cliquable),
               .pj-suivant (bande du projet suivant qui dépasse à droite). Même dessin pour les dix présentations.
    TEXTES     .pj-infos (sous la phrase d'ouverture : besoin, état, mention d'illustration), .pj-mention (« Illustration : ... »).
@@ -45,6 +46,21 @@ html.pj-pin .pj-calque{position:sticky;top:0;height:100vh;height:100svh;padding:
 .pj-infos{margin:clamp(14px,2.2vh,22px) 0 0;font:400 14px/1.6 var(--sans);color:var(--mute-t)}
 .pj-infos span{display:block}
 .pj-mention{margin:0;font:400 13px/1.45 var(--sans);color:var(--mute-t)}
+
+/* ---------- résultats mesurés : entre « livré » et la fin, absents tant qu'aucun client n'a donné son accord ---------- */
+.pj-res{padding:clamp(56px,10vh,120px) var(--pad);border-top:1px solid var(--rule)}
+.pj-res-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,5vw,80px);max-width:1800px;margin:0 auto}
+.pj-t4{margin:0;font:900 min(6.2vw,10.4vh,112px)/.98 var(--disp);text-transform:uppercase;letter-spacing:-.006em;text-wrap:balance}
+.pj-res ul{list-style:none;margin:0;padding:0;border-bottom:1px solid var(--rule)}
+.pj-res li{padding:20px 0;border-top:1px solid var(--rule)}
+.pj-res strong{display:block;font:600 clamp(18px,1.6vw,23px)/1.35 var(--sans)}
+.pj-res span{display:block;margin-top:6px;font:400 15px/1.5 var(--sans);color:var(--mute-t)}
+.pj-res figure{margin:28px 0 0}
+.pj-res blockquote{margin:0;font:400 clamp(17px,1.4vw,20px)/1.5 var(--sans)}
+.pj-res blockquote::before{content:"« "}.pj-res blockquote::after{content:" »"}
+:lang(en) .pj-res blockquote::before{content:"“"}:lang(en) .pj-res blockquote::after{content:"”"}
+.pj-res figcaption{margin-top:8px;font:400 15px/1.5 var(--sans);color:var(--mute-t)}
+@media (max-width:899px){.pj-res-in{grid-template-columns:minmax(0,1fr)}.pj-t4{font-size:min(12.4vw,84px)}}
 
 /* ---------- fin ---------- */
 .pj-fin{position:relative;display:flex;align-items:center;overflow:hidden;min-height:100vh;min-height:100svh;background:var(--fin-bg,#beb0f2);color:var(--ink)}

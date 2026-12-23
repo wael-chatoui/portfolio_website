@@ -1,5 +1,6 @@
 import '@/parcours/projets/screen-ai-copilot/screen-ai-copilot.css';
 import PageProjet from '@/parcours/projets/commun/page-projet';
+import Resultats from '@/parcours/projets/commun/resultats';
 import { metadonneesProjet, viewportProjet } from '@/parcours/projets/commun/metadata';
 import Effets from '@/parcours/projets/screen-ai-copilot/effets';
 import Ouverture from '@/parcours/projets/screen-ai-copilot/scenes/ouverture';
@@ -18,6 +19,7 @@ export default function ScreenAiCopilot() {
       <Besoin />
       <Outil />
       <Livre />
+      <Resultats slug="screen-ai-copilot" />
       <Suite />
     </PageProjet>
   );
