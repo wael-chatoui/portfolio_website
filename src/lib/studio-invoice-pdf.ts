@@ -6,7 +6,7 @@ import { formatIban } from './studio-iban';
 import { invoiceLanguage, invoiceText, invoiceDate, invoiceQuantity, invoiceReplacementText, invoiceTermsText } from './studio-invoice-i18n';
 
 /** Create a selectable, paginated PDF from the recorded invoice and an embedded font. */
-export function createInvoicePdf(data: Record<string, string>, font: Uint8Array): ArrayBuffer {
+export function createInvoicePdf(data: Record<string, string>, font: Uint8Array, { preview = false }: { preview?: boolean } = {}): ArrayBuffer {
   const lines = linesForDraft(data);
   const language = invoiceLanguage(data.language); const t = invoiceText[language];
   const replaces = invoiceReplacementText(data, language);
@@ -20,7 +20,7 @@ export function createInvoicePdf(data: Record<string, string>, font: Uint8Array)
   doc.addFileToVFS('NotoSans.ttf', btoa(binary));
   doc.addFont('NotoSans.ttf', 'NotoSans', 'normal');
   doc.setFont('NotoSans');
-  doc.setProperties({ title: `${t.invoice} ${data.invoiceNumber || ''}`.trim() });
+  doc.setProperties({ title: `${preview ? `${t.preview} - ` : ''}${t.invoice} ${data.invoiceNumber || ''}`.trim() });
   const width = doc.internal.pageSize.getWidth(); const height = doc.internal.pageSize.getHeight();
   const left = 46; const right = width - left; const contentWidth = right - left;
   const ink = '#243022'; const muted = '#65745f'; const lineColor = '#cbd2c7';
@@ -93,6 +93,15 @@ export function createInvoicePdf(data: Record<string, string>, font: Uint8Array)
     doc.setPage(page); doc.setFontSize(8); doc.setTextColor(muted);
     doc.text(`${t.invoice} ${data.invoiceNumber || ''}`, left, height - 34);
     doc.text(`${page} / ${pages}`, right, height - 34, { align: 'right' });
+  }
+  // The preview is the same document with a mark across every page, so that it cannot pass for an issued invoice.
+  if (preview) for (let page = 1; page <= pages; page++) {
+    doc.setPage(page); doc.saveGraphicsState();
+    doc.setGState(doc.GState({ opacity: 0.16 }));
+    doc.setFontSize(110); doc.setTextColor('#9b2c1f');
+    const half = doc.getTextWidth(t.preview) / 2; const angle = 40 * Math.PI / 180;
+    doc.text(t.preview, width / 2 - Math.cos(angle) * half, height / 2 + Math.sin(angle) * half, { angle: 40 });
+    doc.restoreGraphicsState();
   }
   return doc.output('arraybuffer');
 }

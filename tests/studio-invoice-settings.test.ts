@@ -1,6 +1,7 @@
 import { test, describe } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { inflateSync } from 'node:zlib';
 import { clean } from '../src/lib/studio';
 import { parseFile, serializeFile } from '../src/lib/studio-format';
 import { invoiceDueDelayText } from '../src/lib/studio-invoice-i18n';
@@ -27,8 +28,9 @@ const issued = {
   paymentTerms: 'Paiement par virement bancaire', items: '[{"name":"Jour","description":"","quantity":"2","unitPrice":"100"}]', amount: '200.00', unsent: 'yes',
 };
 /** The PDF without the parts that change at every generation (date of creation and file identifier). */
-const pdfText = (data: Record<string, string>) => Buffer.from(createInvoicePdf(data, font)).toString('latin1')
+const pdfText = (data: Record<string, string>, preview = false) => Buffer.from(createInvoicePdf(data, font, { preview })).toString('latin1')
   .replace(/\/CreationDate \(.*?\)/, '').replace(/\/ID \[.*?\]/, '');
+const streams = (pdf: string) => [...pdf.matchAll(/stream\r?\n([\s\S]*?)\r?\nendstream/g)].map(match => { try { return inflateSync(Buffer.from(match[1], 'latin1')).toString('latin1'); } catch { return ''; } });
 
 describe('invoice settings', () => {
   test('without any setting a new invoice is the same as before', () => {
@@ -152,5 +154,23 @@ describe('a created invoice never changes', () => {
     const now = (await records())[0].data;
     assert.deepEqual(now, stored);
     assert.equal(invoiceDigest(now), stored.pdfDigest);
+  });
+});
+
+describe('preview', () => {
+  test('is the same PDF as the invoice, with a mark added on each page', () => {
+    const data = { ...issued, ...{ paymentLine: custom.invoicePaymentLine, thanks: custom.invoiceThanks } };
+    const real = streams(pdfText(data)).filter(stream => stream.includes('BT'));
+    const preview = streams(pdfText(data, true)).filter(stream => stream.includes('BT'));
+    assert.equal(preview.length, real.length);
+    real.forEach((page, index) => {
+      // Every instruction of the invoice is there, in order; the mark comes after.
+      assert.ok(preview[index].startsWith(page.trimEnd()));
+      assert.ok(preview[index].length > page.length);
+    });
+  });
+
+  test('accepts a form still incomplete', () => {
+    assert.ok(createInvoicePdf({ ...newInvoice(null), items: '' }, font, { preview: true }).byteLength > 1000);
   });
 });

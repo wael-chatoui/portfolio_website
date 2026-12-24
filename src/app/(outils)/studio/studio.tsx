@@ -13,6 +13,7 @@ import { revenueTotals } from '@/lib/studio-revenue';
 import { invoicePaymentMethod, invoicePaymentMethods, purchaseRegister, registerYears, revenueRegister } from '@/lib/studio-registers';
 import { contactInvoices, expensePeriodTotal, newExpenseProblem, paymentModes, sortExpenses } from '@/lib/studio-expense';
 import InvoiceEditor from './invoice-editor';
+import InvoicePreview from './invoice-preview';
 import InvoiceSettingsForm from './invoice-settings';
 import { invoiceSettings } from '@/lib/studio-invoice-settings';
 import ContactInvoices from './contact-invoices';
@@ -99,6 +100,12 @@ const forms: Record<Kind, { singular: string; intro: string; fields: Field[] }> 
     { key: 'name', label: 'Libellé' }, { key: 'category', label: 'Catégorie', options: ['Logiciel', 'Hébergement', 'Matériel', 'Déplacement', 'Prestataire', 'Autre'] }, { key: 'amount', label: 'Montant en euros', type: 'text', placeholder: 'Ex. 29,90' }, { key: 'date', label: 'Date', type: 'date' }, { key: 'status', label: 'Suivi', options: ['À payer', 'Payé'] }, { key: 'paymentMode', label: 'Mode de paiement', options: paymentModes }, { key: 'receipt', label: 'Justificatif', placeholder: 'Référence ou nom du fichier' }, { key: 'notes', label: 'Notes', type: 'textarea' },
   ] },
 };
+/** What the preview prints: the values trimmed as the server stores them, with the number the invoice should get. */
+function previewData(data: Record<string, string>, suggested: string | null): Record<string, string> {
+  const trimmed = Object.fromEntries(Object.entries(data).map(([key, value]) => [key, (value || '').trim()]));
+  const own = data.replacesInvoiceId && !data.issuedAt ? '' : trimmed.invoiceNumber;
+  return { ...trimmed, invoiceNumber: own || suggested || '' };
+}
 const money = (n: number) => new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR' }).format(n / 100);
 const cents = (v?: string) => { const [whole, fraction = ''] = (v || '0').replace(',', '.').split('.'); return Number(whole || 0) * 100 + Number((fraction + '00').slice(0, 2)); };
 const sum = (items: RecordItem[]) => items.reduce((total, item) => total + cents(item.data.amount), 0);
@@ -112,11 +119,16 @@ const invoiceFilters: { key: InvoiceFilter; label: string; states?: CollectionSt
 async function buildInvoicePdf(data: Record<string, string>): Promise<Blob> {
   if (data.vat && Number(data.vat.replace(',', '.')) !== 0) throw new Error('Cette facture ancienne contient de la TVA et ne peut pas être exportée avec ce modèle.');
   if (linesTotal(linesForDraft(data)) === null) throw new Error('Vérifie les prestations enregistrées avant d’exporter le PDF.');
+  return renderInvoicePdf(data);
+}
+/** The one way a PDF is made: the archived invoice and the preview of the editor come from the same function. */
+async function renderInvoicePdf(data: Record<string, string>, options?: { preview: boolean }): Promise<Blob> {
+  if (data.vat && Number(data.vat.replace(',', '.')) !== 0) throw new Error('Cette facture ancienne contient de la TVA et ne peut pas être exportée avec ce modèle.');
   const [{ createInvoicePdf }, font] = await Promise.all([
     import('@/lib/studio-invoice-pdf'),
     fetch('/fonts/noto-sans-regular.ttf').then(response => { if (!response.ok) throw new Error('Police indisponible'); return response.arrayBuffer(); }),
   ]);
-  return new Blob([createInvoicePdf(data, new Uint8Array(font))], { type: 'application/pdf' });
+  return new Blob([createInvoicePdf(data, new Uint8Array(font), options)], { type: 'application/pdf' });
 }
 function saveBlob(blob: Blob, filename: string) {
   const url = URL.createObjectURL(blob);
@@ -181,6 +193,8 @@ export default function Studio({ initiallyAuthenticated, devLogin, loginError }:
   const [createdId, setCreatedId] = useState<string | null>(null);
   const [paying, setPaying] = useState<{ id: string; date: string; method: string } | null>(null);
   const [pdfBusy, setPdfBusy] = useState(false);
+  const [previewing, setPreviewing] = useState(false);
+  const previewButton = useRef<HTMLButtonElement>(null);
   const showRoute = useCallback((next: Section, filter: InvoiceFilter) => {
     setCreatedId(null); setSection(next); setQuery(''); setInvoiceLimit(invoicePage); setInvoiceFilter(filter); setError(''); setBackupNotice('');
   }, [setCreatedId, setSection, setQuery, setInvoiceLimit, setInvoiceFilter, setError, setBackupNotice]);
@@ -202,7 +216,13 @@ export default function Studio({ initiallyAuthenticated, devLogin, loginError }:
   const dirty = !!editing && Object.keys(editing.data).some(key =>
     (editing.data[key] || '') !== (editing.initialData[key] || ''));
 
+  const closePreview = () => {
+    setPreviewing(false);
+    requestAnimationFrame(() => previewButton.current?.focus());
+  };
+
   const discardEditor = () => {
+    setPreviewing(false);
     setConfirmClose(false);
     setConfirmUnpaid(false);
     setFormError(null);
@@ -234,6 +254,7 @@ export default function Studio({ initiallyAuthenticated, devLogin, loginError }:
 
   function openEditor(editor: EditorInput, typed: Record<string, string> = {}, tab: ProjectTab = 'sheet') {
     if (!editing) trigger.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    setPreviewing(false);
     setConfirmClose(false);
     setConfirmUnpaid(false);
     setFormError(null);
@@ -282,7 +303,9 @@ export default function Studio({ initiallyAuthenticated, devLogin, loginError }:
     function keydown(event: KeyboardEvent) {
       if (event.key === 'Escape') {
         event.preventDefault();
-        closeEditor();
+        // Escape leaves the preview before it leaves the form.
+        if (previewing && !confirmClose) closePreview();
+        else closeEditor();
         return;
       }
       if (event.key !== 'Tab' || !dialogRef.current) return;
@@ -398,7 +421,7 @@ export default function Studio({ initiallyAuthenticated, devLogin, loginError }:
   }
   function save(event: FormEvent) {
     event.preventDefault();
-    if (!editing || confirmClose) return;
+    if (!editing || confirmClose || previewing) return;
     const isInvoice = editing.kind === 'invoice';
     const issuing = isInvoice && !editing.data.issuedAt;
     const editingUnsent = isInvoice && !issuing && editing.initialData.unsent === 'yes';
@@ -791,6 +814,8 @@ export default function Studio({ initiallyAuthenticated, devLogin, loginError }:
   const createdInvoice = createdId ? records.find(item => item.id === createdId && !item.creating) : undefined;
   const savingIds = new Set(pendingJobs.map(job => job.id));
   const orphanPdfs = drivePdfs.filter(pdf => !pdf.invoiceId);
+  // Nothing to preview for an imported original (its PDF exists) or a sent invoice (its PDF is in Drive).
+  const previewable = editing?.kind === 'invoice' && editing.data.historical !== 'yes' && (!editing.data.issuedAt || editableInvoiceOpen) && !successor;
   const settledInvoice = editing?.kind === 'invoice' && (paymentStatus(editing.initialData.status) === 'Payé' || !!editing.initialData.paidAt);
   function gainAmount(item: RecordItem) {
     if (item.data.type === extraType) return Number(item.data.hours) > 0 ? hoursText(Number(item.data.hours)) : '';
@@ -882,7 +907,10 @@ export default function Studio({ initiallyAuthenticated, devLogin, loginError }:
             }}>{label}{key === 'value' && !!openProjectValue?.facts.length && <span>{openProjectValue.facts.length}</span>}{key === 'achievements' && projectAchievements > 0 && <span>{projectAchievements}</span>}</button>)}
         </div>}
         <form onSubmit={save}>
-          <fieldset className="studio-modal-fields" disabled={confirmClose}>
+          {previewable && previewing && <InvoicePreview
+            provisional={!editing.data.issuedAt}
+            build={() => renderInvoicePdf(previewData(editing.data, nextNumber), { preview: true })}/>}
+          <fieldset className="studio-modal-fields" disabled={confirmClose} hidden={previewable && previewing}>
             {editing.kind === 'invoice' && editing.data.issuedAt && <>
               {successor ? <div className="studio-correction-notice">
                 <p>Facture remplacée par <strong>{successor.data.invoiceNumber}</strong>{successor.data.unsent === 'yes' ? ', à transmettre au client' : ''}.</p>
@@ -954,12 +982,13 @@ export default function Studio({ initiallyAuthenticated, devLogin, loginError }:
               <p className="studio-discard-message" role="alert">Fermer et perdre les modifications de ce formulaire ?</p>
               <button type="button" onClick={discardEditor}>Fermer sans enregistrer</button>
               <button type="button" className="studio-primary studio-keep-editing" onClick={keepEditing}>Continuer la saisie</button>
-            </> : <>
+            </> : previewable && previewing ? <button type="button" className="studio-primary" onClick={closePreview}>Revenir à la saisie</button> : <>
             {editing.kind === 'invoice' && (!editing.data.issuedAt || editableInvoiceOpen) && editing.data.historical !== 'yes' && <div className="studio-invoice-action-total">
               <span>Total</span><strong>{displayCents(linesTotal(linesForDraft(editing.data)), invoiceLanguage(editing.data.language))}</strong>
             </div>}
             {editing.kind === 'invoice' && editing.id && editing.data.issuedAt && <button type="button" disabled={pdfBusy}
               onClick={() => void exportInvoice(editing.id!, editing.data, true)}>{pdfBusy ? 'Préparation du PDF…' : 'Exporter en PDF'}</button>}
+            {previewable && <button type="button" ref={previewButton} onClick={() => setPreviewing(true)}>Aperçu</button>}
             <button type="button" onClick={closeEditor}>{successor ? 'Fermer' : 'Annuler'}</button>
             {!successor && <button type="submit" className="studio-primary">
               {editing.kind === 'invoice' && !editing.data.issuedAt
