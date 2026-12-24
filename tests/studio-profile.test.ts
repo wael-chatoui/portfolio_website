@@ -62,3 +62,16 @@ test('previous preparations receive the fields needed for creation without chang
   const issued = {...old,issuedAt:'2026-10-18T10:00:00.000Z'};
   assert.strictEqual(editableInvoice(issued,null),issued);
 });
+
+test('the empty fields of a draft read from Drive fall back to the profile', async () => {
+  const { editableInvoice } = await import('../src/lib/studio-profile');
+  const profile = { name: 'Entreprise Exemple', registeredAddress: 'Adresse fictive', siret: '12345678900012', iban: 'FR0000000000000000000000000' };
+  const draft = clean('invoice', { name: 'Mission' })!;
+  const editable = editableInvoice(draft, profile);
+  assert.equal(editable.sellerAddress, profile.registeredAddress);
+  assert.equal(editable.sellerSiret, profile.siret);
+  assert.equal(editable.iban, profile.iban);
+  assert.equal(editable.paymentTerms, 'Paiement par virement bancaire');
+  assert.equal(editable.language, 'fr');
+  assert.equal(editable.declared, '');
+});

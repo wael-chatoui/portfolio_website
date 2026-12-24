@@ -8,9 +8,15 @@ export function newInvoice(profile: BillingProfile | null): Record<string, strin
   return { ...invoiceTerms, language:'fr', billingMode:'daily', issueDate, dueDateMode:'30days', dueDate: dueDateIn30Days(issueDate), seller: profile?.name ? (/\bEI\b|entrepreneur individuel/i.test(profile.name) ? profile.name : profile.name + ' EI') : '', sellerAddress: profile?.registeredAddress || '', siren: profile?.siren || '', sellerSiret: profile?.siret || '', iban: profile?.iban || '', paymentTerms: 'Paiement par virement bancaire', status: 'Non payé', declared: 'yes' };
 }
 
+/** Fields of a draft that fall back to the profile when the file leaves them empty. */
+const draftDefaults = ['sellerAddress', 'siren', 'sellerSiret', 'iban', 'paymentTerms', 'language'];
+
 export function editableInvoice(data: Record<string,string>, profile: BillingProfile | null): Record<string,string> {
   if (data.issuedAt) return data;
-  const result: Record<string,string> = { ...newInvoice(profile), ...data, billingMode: invoiceBillingMode(data.billingMode) };
+  const defaults = newInvoice(profile);
+  const result: Record<string,string> = { ...defaults, ...data, billingMode: invoiceBillingMode(data.billingMode) };
+  // A record read from Drive holds an empty string for every absent field.
+  for (const key of draftDefaults) result[key] = data[key] || defaults[key] || '';
   const seller = data.seller || profile?.name || '';
   result.seller = seller && !/\bEI\b|entrepreneur individuel/i.test(seller) ? seller + ' EI' : seller;
   result.issueDate = data.issueDate || parisDate();
