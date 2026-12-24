@@ -64,6 +64,15 @@ Le studio range ses fiches en fichiers Markdown dans Google Drive. Il n’y a pl
 
 Une suppression envoie le fichier dans la corbeille de Drive. Drive garde aussi l’historique des versions d’un fichier ; aucune durée n’est promise ici. Un fichier modifié à la main dans Drive est relu au prochain chargement. Si l’on enregistre une fiche que Drive a changée entre-temps, le studio répond « Ce fichier a changé dans Drive depuis ta lecture » et n’écrit rien.
 
+### Réglages des factures
+
+Dans le studio, Réglages > « Réglages des factures » : délai d’échéance (0 à 60 jours, plafond de l’article L441-10 du Code de commerce), mode de facturation, langue, ligne de paiement, remerciement, escompte, pénalités de retard et indemnité de recouvrement. Ils sont gardés dans `Profil.md` (`invoiceDueDays`, `invoiceBillingMode`, `invoiceLanguage`, `invoicePaymentLine`, `invoiceThanks`, `invoiceDiscountTerms`, `invoiceLatePenalty`, `invoiceRecoveryTerms`). Sans réglage : 30 jours, au jour, en français, textes d’origine.
+
+- Ils ne servent qu’aux nouvelles factures et aux brouillons pas encore créés : une facture créée porte sa propre copie, et son PDF ne les lit jamais.
+- Les mentions obligatoires ne peuvent pas être vidées : un champ vide reprend le texte d’origine.
+- Un texte modifié est imprimé tel quel, aussi sur une facture en anglais ; seuls les textes d’origine sont traduits.
+- **Aperçu** : dans l’éditeur, le bouton « Aperçu » fabrique le PDF avec la même fonction que la facture (`createInvoicePdf`), avec la mention « APERÇU » en travers. Rien n’est créé, numéroté ni envoyé vers Drive.
+
 ### Valeur apportée à un client
 
 Le studio compare, sur les douze prochains mois, ce qu’un client gagne grâce à une mission et ce qu’elle lui coûte.
