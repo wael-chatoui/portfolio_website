@@ -1,7 +1,7 @@
 'use client';
 
 import { useId } from 'react';
-import { invoiceDate, invoiceLanguage, invoiceReplacementText, invoiceText, invoiceTermsText } from '@/lib/studio-invoice-i18n';
+import { invoiceDate, invoiceDueDelayText, invoiceLanguage, invoiceReplacementText, invoiceText, invoiceTermsText } from '@/lib/studio-invoice-i18n';
 import InvoiceOriginalUpload from './invoice-original-upload';
 import { invoicePaymentMethod, invoicePaymentMethods } from '@/lib/studio-registers';
 import { paymentStatus } from '@/lib/studio-profile';
@@ -16,6 +16,8 @@ type Props = {
   fieldError?: { field: string; message: string };
   onOriginal: (data: Record<string,string>) => void;
   suggestedNumber: string | null;
+  /** Delay of the default due date, from the settings. */
+  dueDays: number;
   contacts: Contact[];
   projects: Project[];
   onChange: (key: string, value: string) => void;
@@ -26,7 +28,7 @@ type Props = {
   replaced?: boolean;
 };
 
-export default function InvoiceEditor({ data, contacts, projects, onChange, onSelectClient, onLinesChange, suggestedNumber, onOriginal, fieldError, editable = false, replaced = false }: Props) {
+export default function InvoiceEditor({ data, contacts, projects, onChange, onSelectClient, onLinesChange, suggestedNumber, dueDays, onOriginal, fieldError, editable = false, replaced = false }: Props) {
   const errorId = useId();
   const errorProps = (field: string) => ({
     'data-invoice-field': field,
@@ -37,7 +39,7 @@ export default function InvoiceEditor({ data, contacts, projects, onChange, onSe
   const issued = !!data.issuedAt;
   const locked = issued && !editable;
   const historical = data.historical === 'yes';
-  const automaticDueDate = data.dueDateMode === '30days';
+  const automaticDueDate = data.dueDateMode === 'default';
   const language = invoiceLanguage(data.language); const t = invoiceText[language];
   const replacementText = invoiceReplacementText(data, language);
   const terms = invoiceTermsText(data, language);
@@ -89,8 +91,8 @@ export default function InvoiceEditor({ data, contacts, projects, onChange, onSe
           <legend>{t.dueHeading}</legend>
           <div className="invoice-due-options">
             <label>
-              <input type="radio" name="invoice-due-mode" checked={automaticDueDate} onChange={() => onChange('dueDateMode', '30days')} />
-              {t.dueIn30Days}
+              <input type="radio" name="invoice-due-mode" checked={automaticDueDate} onChange={() => onChange('dueDateMode', 'default')} />
+              {invoiceDueDelayText(dueDays, language)}
             </label>
             <label>
               <input type="radio" name="invoice-due-mode" checked={!automaticDueDate} onChange={() => onChange('dueDateMode', 'custom')} />
@@ -99,6 +101,7 @@ export default function InvoiceEditor({ data, contacts, projects, onChange, onSe
           </div>
           {automaticDueDate ? <><output aria-label={t.dueDate}>{invoiceDate(data.dueDate, language)}</output>{fieldMessage('dueDate')}</>
             : input('dueDate', t.dueDate, '', { type: 'date', required: true })}
+          <small>{t.dueSettingsHelp}</small>
         </fieldset>
       )}
     </div>
@@ -107,7 +110,7 @@ export default function InvoiceEditor({ data, contacts, projects, onChange, onSe
         <div {...errorProps('seller')} tabIndex={-1}><p className="invoice-seller">{data.seller || t.sellerHelp}{data.sellerAddress && <><br/>{data.sellerAddress}</>}</p>{fieldMessage('seller')}</div>
         <div {...errorProps('sellerSiret')} tabIndex={-1}><p>{data.sellerSiret ? `SIRET : ${data.sellerSiret}` : data.siren ? `SIREN : ${data.siren}` : 'SIRET : —'}</p>{fieldMessage('sellerSiret')}</div>
       </section>
-    <div className="invoice-payment" {...errorProps('iban')} tabIndex={-1}><h4>{t.payment}</h4><p>{t.bankTransfer}{data.iban ? <><br/>IBAN : {formatIban(data.iban)}</> : <><br/>{t.ibanHelp}</>}</p>{fieldMessage('iban')}<p className="invoice-thanks">{t.thanks}</p></div>
+    <div className="invoice-payment" {...errorProps('iban')} tabIndex={-1}><h4>{t.payment}</h4><p>{data.paymentLine || t.bankTransfer}{data.iban ? <><br/>IBAN : {formatIban(data.iban)}</> : <><br/>{t.ibanHelp}</>}</p>{fieldMessage('iban')}<p className="invoice-thanks">{data.thanks || t.thanks}</p></div>
     <details className="invoice-details" {...errorProps('conditions')} tabIndex={-1} open={fieldError?.field === 'conditions' || undefined}><summary>{t.conditions}</summary>{fieldMessage('conditions')}{input('purchaseOrder', t.po, language === 'en' ? 'Optional reference' : 'Référence facultative')}<label className="invoice-field"><span>{t.discount}</span><input value={terms.discountTerms} onChange={e=>onChange('discountTerms',e.target.value)}/></label><label className="invoice-field"><span>{t.latePenalty}</span><textarea rows={3} value={terms.latePenalty} onChange={e=>onChange('latePenalty',e.target.value)}/></label><p>{terms.recoveryTerms}</p></details>
     </details>
     </fieldset>

@@ -64,14 +64,23 @@ export function createInvoicePdf(data: Record<string, string>, font: Uint8Array)
     doc.text(displayCents(lineTotal(line), language), right, y, { align: 'right' });
     y += rowHeight; rule(y - 5); y += 10;
   }
-  ensure(270); y += 12; doc.setFontSize(10); doc.setTextColor(ink); doc.text(t.subtotal, left, y); doc.text(displayCents(linesTotal(lines), language), right, y, { align: 'right' });
+  // Custom wordings may take more lines than the default ones: keep the whole block on one page.
+  const rowsOf = (value: string | undefined, size: number) => { if (!value) return 1; doc.setFontSize(size); return (doc.splitTextToSize(value, contentWidth) as string[]).length; };
+  const extra = (rowsOf(data.paymentLine, 9) - 1) * 13 + (rowsOf(data.thanks, 10) - 1) * 14;
+  ensure(270 + extra); y += 12; doc.setFontSize(10); doc.setTextColor(ink); doc.text(t.subtotal, left, y); doc.text(displayCents(linesTotal(lines), language), right, y, { align: 'right' });
   y += 22; doc.setFontSize(14); doc.text(t.amountDue, left, y); doc.text(displayCents(linesTotal(lines), language), right, y, { align: 'right' });
   y = wrapped(t.exemption, left, y + 23, contentWidth, 9);
   y += 34; smallHeading(t.serviceDate, left, y); smallHeading(t.dueHeading, left + columnWidth + 28, y);
   doc.setFontSize(10); doc.setTextColor(ink); doc.text(formatDate(data.serviceDate), left, y + 18); doc.text(formatDate(data.dueDate), left + columnWidth + 28, y + 18);
-  y += 48; rule(y); y += 24; smallHeading(t.bankTransfer, left, y);
+  y += 48; rule(y); y += 24;
+  if (data.paymentLine) {
+    doc.setFontSize(9); doc.setTextColor(muted);
+    const rows: string[] = doc.splitTextToSize(data.paymentLine, contentWidth);
+    doc.text(rows, left, y, { lineHeightFactor: 1.35 });
+    y += (rows.length - 1) * 12;
+  } else smallHeading(t.bankTransfer, left, y);
   y = wrapped(`IBAN : ${supplied(formatIban(data.iban))}`, left, y + 18, contentWidth, 10);
-  y = wrapped(t.thanks, left, y + 12, contentWidth, 10) + 20;
+  y = wrapped(data.thanks || t.thanks, left, y + 12, contentWidth, 10) + 20;
   for (const term of [terms.discountTerms, terms.latePenalty, terms.recoveryTerms].filter(Boolean)) {
     doc.setFontSize(8);
     const rows: string[] = doc.splitTextToSize(term, contentWidth);

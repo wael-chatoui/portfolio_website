@@ -354,7 +354,7 @@ Ce dossier est la base de données du studio. Chaque fiche est un fichier Markdo
 - \`Dépenses\` : un fichier par dépense (\`AAAA-MM-JJ Nom.md\`).
 - \`Gains\` : un fichier par gain apporté à un client (\`AAAA-MM-JJ Nom.md\`).
 - \`Suivi des factures\` : un fichier par facture (\`INV023.md\`). Le PDF de chaque facture est dans le dossier \`Factures\`, sous le dossier du client.
-- \`Profil.md\` : coordonnées de facturation, numérotation (\`invoiceSequence\` ne baisse jamais) et réglages de la valeur apportée.
+- \`Profil.md\` : coordonnées de facturation, numérotation (\`invoiceSequence\` ne baisse jamais), réglages de la valeur apportée et réglages des factures.
 
 ## Format d'un fichier
 
@@ -365,6 +365,14 @@ L'identité d'une fiche est la ligne \`id:\` : ne la change pas, ne la copie pas
 Les clés inconnues sont conservées telles quelles. Une ligne qui n'est pas de la forme \`clé: valeur\` est ignorée et signalée.
 
 Les notes libres sont toujours la dernière partie du fichier. Une ligne de notes qui commence par \`## \`, \`---\` ou \`<!--\` est écrite avec une barre oblique inverse devant (\`\\## \`) et relue sans.
+
+## Réglages des factures, dans Profil.md
+
+Ils servent aux nouvelles factures et aux brouillons pas encore créés ; une facture créée garde ses propres valeurs. Une clé absente garde la valeur d'origine.
+
+- \`invoiceDueDays\` : délai de paiement en jours, de 0 (à réception) à 60, le plafond légal (30 par défaut).
+- \`invoiceBillingMode\` : \`daily\` (par défaut) ou \`services\`. \`invoiceLanguage\` : \`fr\` (par défaut) ou \`en\`.
+- \`invoicePaymentLine\`, \`invoiceThanks\` (200 caractères au plus), \`invoiceDiscountTerms\`, \`invoiceLatePenalty\` (avec son taux), \`invoiceRecoveryTerms\` (avec les 40 €) : textes imprimés tels quels.
 
 ## Projets
 

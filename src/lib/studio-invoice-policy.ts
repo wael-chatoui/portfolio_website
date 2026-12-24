@@ -32,11 +32,11 @@ export function followingInvoiceNumber(value: string): string | null {
   return p.prefix + String(p.number + 1).padStart(p.digits.length, '0');
 }
 export const parisDate = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Paris', year:'numeric',month:'2-digit',day:'2-digit' }).format(new Date());
-export function dueDateIn30Days(issueDate: string): string {
+export function dueDateAfter(issueDate: string, days: number): string {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(issueDate)) return '';
   const date = new Date(issueDate + 'T00:00:00Z');
   if (!Number.isFinite(date.getTime()) || date.toISOString().slice(0, 10) !== issueDate) return '';
-  date.setUTCDate(date.getUTCDate() + 30);
+  date.setUTCDate(date.getUTCDate() + days);
   return date.getUTCFullYear() <= 9999 ? date.toISOString().slice(0, 10) : '';
 }
 
