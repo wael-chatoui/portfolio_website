@@ -3,7 +3,7 @@ import { invoiceTerms } from './studio-invoice-policy';
 export type InvoiceLanguage = 'fr' | 'en';
 export const invoiceLanguage = (value?: string): InvoiceLanguage => value === 'en' ? 'en' : 'fr';
 const fr = {
-  invoice:'Facture', replacesInvoice:'Annule et remplace la facture n°', dated:'du', number:'Numéro de facture', numberPrefix:'N°', from:'De', to:'À',
+  invoice:'Facture', preview:'APERÇU', replacesInvoice:'Annule et remplace la facture n°', dated:'du', number:'Numéro de facture', numberPrefix:'N°', from:'De', to:'À',
   service:'Prestation', services:'Prestations', name:'Nom de la prestation', description:'Description',
   quantity:'Quantité', quantityShort:'Qté', unitPrice:'Prix unitaire en €', price:'Prix', total:'Total',
   billingMode:'Mode de facturation', servicesMode:'Prestations', dailyMode:'TJM', mission:'Mission', missionName:'Nom de la mission',
@@ -11,7 +11,7 @@ const fr = {
   dailyHelp:'Nombre de jours × tarif journalier. Les fractions de journée sont acceptées, par exemple 0,5.',
   addMission:'+ Ajouter une mission', removeMission:'Supprimer cette mission',
   subtotal:'Total HT', amountDue:'Total à payer', issueDate:'Date de facture', serviceDate:'Date de prestation', dueDate:'Date limite de paiement',
-  dueIn30Days:'À 30 jours', customDueDate:'Date personnalisée',
+  customDueDate:'Date personnalisée', dueSettingsHelp:'Le délai proposé se change dans Réglages, « Réglages des factures ».',
   dueHeading:'Échéance', payment:'Paiement', bankTransfer:'Paiement par virement bancaire', thanks:'Merci de votre confiance',
   exemption:'TVA non applicable, art. 293 B du CGI.', missing:'À renseigner', billingCheck:'Coordonnées de facturation à vérifier.',
   po:'Bon de commande, si fourni', poShort:'Bon de commande', discount:'Escompte', latePenalty:'Pénalités de retard', conditions:'Conditions de facturation',
@@ -30,7 +30,7 @@ const fr = {
   numberHelp:'Proposé automatiquement, modifiable avant création.',
 };
 const en: Record<keyof typeof fr, string> = {
-  invoice:'Invoice', replacesInvoice:'Cancels and replaces invoice no.', dated:'dated', number:'Invoice number', numberPrefix:'No.', from:'From', to:'Bill to',
+  invoice:'Invoice', preview:'PREVIEW', replacesInvoice:'Cancels and replaces invoice no.', dated:'dated', number:'Invoice number', numberPrefix:'No.', from:'From', to:'Bill to',
   service:'Service', services:'Services', name:'Service name', description:'Description',
   quantity:'Quantity', quantityShort:'Qty', unitPrice:'Unit price in €', price:'Price', total:'Total',
   billingMode:'Billing mode', servicesMode:'Services', dailyMode:'Daily rate', mission:'Assignment', missionName:'Assignment name',
@@ -38,7 +38,7 @@ const en: Record<keyof typeof fr, string> = {
   dailyHelp:'Number of days × daily rate. Fractions of a day are accepted, for example 0.5.',
   addMission:'+ Add an assignment', removeMission:'Remove this assignment',
   subtotal:'Total excl. VAT', amountDue:'Amount due', issueDate:'Invoice date', serviceDate:'Service date', dueDate:'Payment due date',
-  dueIn30Days:'In 30 days', customDueDate:'Custom date',
+  customDueDate:'Custom date', dueSettingsHelp:'The suggested delay is set in Réglages, “Réglages des factures”.',
   dueHeading:'Due date', payment:'Payment', bankTransfer:'Payment by bank transfer', thanks:'Thank you for your business',
   exemption:'VAT not applicable, Article 293 B of the French General Tax Code.', missing:'To be completed', billingCheck:'Please confirm the billing details.',
   po:'Purchase order, if supplied', poShort:'Purchase order', discount:'Early payment discount', latePenalty:'Late payment interest', conditions:'Payment terms',
@@ -62,6 +62,11 @@ const englishTerms = {
   latePenalty:'Late payment interest: the applicable ECB refinancing rate plus 10 percentage points, accruing from the day after the due date.',
   recoveryTerms:'Fixed compensation for recovery costs: €40 for late payments between businesses.',
 };
+/** The default due date choice of the editor, named after the delay set in the settings. */
+export function invoiceDueDelayText(days: number, language: InvoiceLanguage): string {
+  if (days === 0) return language === 'en' ? 'On receipt' : 'À réception';
+  return language === 'en' ? `In ${days} day${days > 1 ? 's' : ''}` : `À ${days} jour${days > 1 ? 's' : ''}`;
+}
 export function invoiceTermsText(data: Record<string,string>, language: InvoiceLanguage) {
   const result = { discountTerms:'', latePenalty:'', recoveryTerms:'' };
   for (const key of Object.keys(result) as (keyof typeof result)[]) {

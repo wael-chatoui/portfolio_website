@@ -6,7 +6,7 @@ import { formatIban } from './studio-iban';
 import { invoiceLanguage, invoiceText, invoiceDate, invoiceQuantity, invoiceReplacementText, invoiceTermsText } from './studio-invoice-i18n';
 
 /** Create a selectable, paginated PDF from the recorded invoice and an embedded font. */
-export function createInvoicePdf(data: Record<string, string>, font: Uint8Array): ArrayBuffer {
+export function createInvoicePdf(data: Record<string, string>, font: Uint8Array, { preview = false }: { preview?: boolean } = {}): ArrayBuffer {
   const lines = linesForDraft(data);
   const language = invoiceLanguage(data.language); const t = invoiceText[language];
   const replaces = invoiceReplacementText(data, language);
@@ -20,7 +20,7 @@ export function createInvoicePdf(data: Record<string, string>, font: Uint8Array)
   doc.addFileToVFS('NotoSans.ttf', btoa(binary));
   doc.addFont('NotoSans.ttf', 'NotoSans', 'normal');
   doc.setFont('NotoSans');
-  doc.setProperties({ title: `${t.invoice} ${data.invoiceNumber || ''}`.trim() });
+  doc.setProperties({ title: `${preview ? `${t.preview} - ` : ''}${t.invoice} ${data.invoiceNumber || ''}`.trim() });
   const width = doc.internal.pageSize.getWidth(); const height = doc.internal.pageSize.getHeight();
   const left = 46; const right = width - left; const contentWidth = right - left;
   const ink = '#243022'; const muted = '#65745f'; const lineColor = '#cbd2c7';
@@ -64,14 +64,23 @@ export function createInvoicePdf(data: Record<string, string>, font: Uint8Array)
     doc.text(displayCents(lineTotal(line), language), right, y, { align: 'right' });
     y += rowHeight; rule(y - 5); y += 10;
   }
-  ensure(270); y += 12; doc.setFontSize(10); doc.setTextColor(ink); doc.text(t.subtotal, left, y); doc.text(displayCents(linesTotal(lines), language), right, y, { align: 'right' });
+  // Custom wordings may take more lines than the default ones: keep the whole block on one page.
+  const rowsOf = (value: string | undefined, size: number) => { if (!value) return 1; doc.setFontSize(size); return (doc.splitTextToSize(value, contentWidth) as string[]).length; };
+  const extra = (rowsOf(data.paymentLine, 9) - 1) * 13 + (rowsOf(data.thanks, 10) - 1) * 14;
+  ensure(270 + extra); y += 12; doc.setFontSize(10); doc.setTextColor(ink); doc.text(t.subtotal, left, y); doc.text(displayCents(linesTotal(lines), language), right, y, { align: 'right' });
   y += 22; doc.setFontSize(14); doc.text(t.amountDue, left, y); doc.text(displayCents(linesTotal(lines), language), right, y, { align: 'right' });
   y = wrapped(t.exemption, left, y + 23, contentWidth, 9);
   y += 34; smallHeading(t.serviceDate, left, y); smallHeading(t.dueHeading, left + columnWidth + 28, y);
   doc.setFontSize(10); doc.setTextColor(ink); doc.text(formatDate(data.serviceDate), left, y + 18); doc.text(formatDate(data.dueDate), left + columnWidth + 28, y + 18);
-  y += 48; rule(y); y += 24; smallHeading(t.bankTransfer, left, y);
+  y += 48; rule(y); y += 24;
+  if (data.paymentLine) {
+    doc.setFontSize(9); doc.setTextColor(muted);
+    const rows: string[] = doc.splitTextToSize(data.paymentLine, contentWidth);
+    doc.text(rows, left, y, { lineHeightFactor: 1.35 });
+    y += (rows.length - 1) * 12;
+  } else smallHeading(t.bankTransfer, left, y);
   y = wrapped(`IBAN : ${supplied(formatIban(data.iban))}`, left, y + 18, contentWidth, 10);
-  y = wrapped(t.thanks, left, y + 12, contentWidth, 10) + 20;
+  y = wrapped(data.thanks || t.thanks, left, y + 12, contentWidth, 10) + 20;
   for (const term of [terms.discountTerms, terms.latePenalty, terms.recoveryTerms].filter(Boolean)) {
     doc.setFontSize(8);
     const rows: string[] = doc.splitTextToSize(term, contentWidth);
@@ -84,6 +93,15 @@ export function createInvoicePdf(data: Record<string, string>, font: Uint8Array)
     doc.setPage(page); doc.setFontSize(8); doc.setTextColor(muted);
     doc.text(`${t.invoice} ${data.invoiceNumber || ''}`, left, height - 34);
     doc.text(`${page} / ${pages}`, right, height - 34, { align: 'right' });
+  }
+  // The preview is the same document with a mark across every page, so that it cannot pass for an issued invoice.
+  if (preview) for (let page = 1; page <= pages; page++) {
+    doc.setPage(page); doc.saveGraphicsState();
+    doc.setGState(doc.GState({ opacity: 0.16 }));
+    doc.setFontSize(110); doc.setTextColor('#9b2c1f');
+    const half = doc.getTextWidth(t.preview) / 2; const angle = 40 * Math.PI / 180;
+    doc.text(t.preview, width / 2 - Math.cos(angle) * half, height / 2 + Math.sin(angle) * half, { angle: 40 });
+    doc.restoreGraphicsState();
   }
   return doc.output('arraybuffer');
 }

@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { dueDateIn30Days, followingInvoiceNumber, invoiceIssueError, invoiceNumberKey, invoicePdfFilename, invoiceTerms, supersededInvoiceIds, invoiceRectificationProblem, invoiceReplacementProblem, invoiceReplacementLinksProblem, invoiceSendDates, invoiceSendUpdate } from '../src/lib/studio-invoice-policy';
+import { dueDateAfter, followingInvoiceNumber, invoiceIssueError, invoiceNumberKey, invoicePdfFilename, invoiceTerms, supersededInvoiceIds, invoiceRectificationProblem, invoiceReplacementProblem, invoiceReplacementLinksProblem, invoiceSendDates, invoiceSendUpdate } from '../src/lib/studio-invoice-policy';
 
 const invoice = { ...invoiceTerms, name:'Prestation exemple', seller:'Entreprise Exemple EI',sellerAddress:'1 rue Exemple',sellerSiret:'12345678900012',client:'Société Exemple',clientAddress:'2 rue Exemple',iban:'FR0000000000000000000000000',issueDate:'2020-02-28',serviceDate:'2020-02-28',dueDate:'2020-03-28',amount:'420',items:JSON.stringify([{name:'Mission',description:'',quantity:'2',unitPrice:'210'}]) };
 
@@ -36,11 +36,11 @@ test('impossible dates, past due dates and future issue dates are refused', () =
 });
 
 test('a 30-day due date crosses month, year and leap day boundaries', () => {
-  assert.equal(dueDateIn30Days('2026-11-07'), '2026-12-07');
-  assert.equal(dueDateIn30Days('2026-12-20'), '2027-01-19');
-  assert.equal(dueDateIn30Days('2028-01-30'), '2028-02-29');
-  assert.equal(dueDateIn30Days('2026-02-30'), '');
-  assert.equal(dueDateIn30Days(''), '');
+  assert.equal(dueDateAfter('2026-11-07', 30), '2026-12-07');
+  assert.equal(dueDateAfter('2026-12-20', 30), '2027-01-19');
+  assert.equal(dueDateAfter('2028-01-30', 30), '2028-02-29');
+  assert.equal(dueDateAfter('2026-02-30', 30), '');
+  assert.equal(dueDateAfter('', 30), '');
 });
 
 test('only the latest created invoice, never sent nor paid and carrying the highest number, can be deleted', async () => {

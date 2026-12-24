@@ -4,6 +4,8 @@ import { useEffect, useRef, useState, type FormEvent } from 'react';
 import type { BillingProfile } from '@/lib/studio-profile';
 
 /** `base` is the token of the profile file as last read; the server refuses the save when Drive holds a newer one. */
+// Only these are sent: the other settings of Profil.md keep what Drive holds, even when saved after this form was opened.
+const ownKeys = ['name', 'siren', 'siret', 'iban', 'invoiceSequence', 'registeredAddress'];
 type Props = { profile: BillingProfile | null; base: string; onSaved: () => Promise<void> };
 export default function BillingProfileForm({ profile, base, onSaved }: Props) {
   const [data, setData] = useState<BillingProfile>(profile || {});
@@ -20,7 +22,7 @@ export default function BillingProfileForm({ profile, base, onSaved }: Props) {
   async function save(event: FormEvent) {
     event.preventDefault(); setBusy(true); setNotice('');
     try {
-      const response = await fetch('/api/studio/profile', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...data, base }) });
+      const response = await fetch('/api/studio/profile', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...profile, ...Object.fromEntries(ownKeys.map(key => [key, data[key] || ''])), base }) });
       const result = await response.json();
       if (!response.ok) { setStale(response.status === 409); throw new Error(result.error); }
       setStale(false); await onSaved(); setNotice('Coordonnées enregistrées pour les nouvelles factures.');

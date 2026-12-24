@@ -143,6 +143,7 @@
 .invoice-due-options label:has(input:checked) { border-color:#667d56; background:#e9efe4; }
 .invoice-due-options input { accent-color:#667d56; }
 .invoice-due-choice output { display:block; color:#52604e; font-size:13px; }
+.invoice-due-choice > small { display:block; margin-top:6px; color:#66745f; font-size:12px; }
 .invoice-footnote { border-top:1px solid #d7dbd3; margin-top:20px; padding-top:15px; }
 @media(max-width:650px) { .invoice-document { padding:20px; } .invoice-parties,.invoice-service-row,.invoice-dates,.invoice-tracking { grid-template-columns:1fr; gap:4px; } .invoice-parties { gap:20px; } .invoice-field input,.invoice-field textarea,.invoice-field select { font-size:16px; } }
 .studio-profile { margin:0 0 18px; padding:16px; border:1px solid var(--s-line); border-radius:8px; background:var(--s-surface); }
@@ -508,6 +509,13 @@
   .studio-topbar-actions { flex:none; }
   .studio-profile { padding:14px; }
 }
+
+/* Preview of the PDF, in the invoice dialog */
+.studio-preview h3 { margin:0 0 6px; font-size:15px; }
+.studio-preview p { margin:0 0 12px; color:var(--s-muted); font-size:13px; line-height:1.5; }
+.studio-preview iframe { display:block; width:100%; height:min(52vh,760px); margin-bottom:12px; border:1px solid var(--s-line); border-radius:8px; background:#fff; }
+.studio-preview a { display:inline-flex; align-items:center; justify-content:center; min-height:44px; text-decoration:none; }
+@media(max-width:650px) { .studio-preview a { display:flex; width:100%; } }
 
 /* The reminder dialog sits outside the studio shell (portal): it needs the palette too. */
 .studio-reminder { --s-bg:#0c0d0f; --s-surface:#141619; --s-line:#292c30; --s-muted:#a5a8ae; --s-text:#f3f2ef; --s-accent:#d3e0bb; font-family:var(--font-dm-sans),sans-serif; }

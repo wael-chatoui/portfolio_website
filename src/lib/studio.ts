@@ -1,4 +1,5 @@
 import { validInvoiceDate } from './studio-invoice-policy';
+import { invoiceSettingKeys, invoiceSettingsProblem } from './studio-invoice-settings';
 import { formatCents, linesTotal, normalizeAmount, parseLines } from './studio-invoice-lines';
 import { cleanAchievements, cleanRates } from './studio-project-data';
 import { gainFormatProblem, normalizeGain } from './studio-gains';
@@ -37,8 +38,8 @@ export const kinds = ['project', 'contact', 'invoice', 'expense', 'gain'] as con
 export type Kind = typeof kinds[number];
 export const fields: Record<Kind, string[]> = {
   project: ['name', 'category', 'status', 'priority', 'next', 'nextDate', 'url', 'notes', 'rates', 'daysPerWeek', 'weeksPerYear', 'missionEnd', 'marketRate', 'achievements', 'workedDays'],
-  contact: ['name', 'company', 'email', 'phone', 'status', 'next', 'nextDate', 'notes', 'legalName', 'registeredAddress', 'billingAddress', 'billingEmail', 'billingWarning', 'siren', 'siret', 'vatNumber', 'role', 'iban', 'invoiceSequence', 'invoiceLastNumber', 'driveFolder', 'urssafActivity', 'activityStart', 'acre', 'incomeTaxOption', 'alertRed', 'alertOrange', 'alertCoverage', 'daysPerWeek', 'weeksPerYear', 'marketRate', 'marketSource', 'marketDate', 'dollarValue'],
-  invoice: ['name', 'invoiceNumber', 'issueDate', 'issuedAt', 'dueDate', 'serviceDate', 'billingMode', 'language', 'declared', 'historical', 'numberConflict', 'clientId', 'client', 'clientAddress', 'clientAddressSource', 'clientEmail', 'clientWarning', 'clientSiren', 'clientSiret', 'clientVatNumber', 'projectId', 'items', 'amountBeforeTax', 'vat', 'amount', 'date', 'status', 'paidAt', 'paymentUnconfirmed', 'unsent', 'sentAt', 'sendHistory', 'reminderHistory', 'issuedDigest', 'sourceName', 'sourceSha256', 'sourcePdf', 'pdfFileId', 'pdfSha256', 'pdfDigest', 'taxRegime', 'discountTerms', 'latePenalty', 'recoveryTerms', 'purchaseOrder', 'seller', 'sellerAddress', 'siren', 'sellerSiret', 'iban', 'replacesInvoiceId', 'replacesInvoiceNumber', 'replacesInvoiceDate', 'replacesInvoiceDueDate', 'paymentTerms', 'paymentMethod', 'notes'],
+  contact: ['name', 'company', 'email', 'phone', 'status', 'next', 'nextDate', 'notes', 'legalName', 'registeredAddress', 'billingAddress', 'billingEmail', 'billingWarning', 'siren', 'siret', 'vatNumber', 'role', 'iban', 'invoiceSequence', 'invoiceLastNumber', 'driveFolder', 'urssafActivity', 'activityStart', 'acre', 'incomeTaxOption', 'alertRed', 'alertOrange', 'alertCoverage', 'daysPerWeek', 'weeksPerYear', 'marketRate', 'marketSource', 'marketDate', 'dollarValue', ...invoiceSettingKeys],
+  invoice: ['name', 'invoiceNumber', 'issueDate', 'issuedAt', 'dueDate', 'serviceDate', 'billingMode', 'language', 'declared', 'historical', 'numberConflict', 'clientId', 'client', 'clientAddress', 'clientAddressSource', 'clientEmail', 'clientWarning', 'clientSiren', 'clientSiret', 'clientVatNumber', 'projectId', 'items', 'amountBeforeTax', 'vat', 'amount', 'date', 'status', 'paidAt', 'paymentUnconfirmed', 'unsent', 'sentAt', 'sendHistory', 'reminderHistory', 'issuedDigest', 'sourceName', 'sourceSha256', 'sourcePdf', 'pdfFileId', 'pdfSha256', 'pdfDigest', 'taxRegime', 'discountTerms', 'latePenalty', 'recoveryTerms', 'purchaseOrder', 'seller', 'sellerAddress', 'siren', 'sellerSiret', 'iban', 'replacesInvoiceId', 'replacesInvoiceNumber', 'replacesInvoiceDate', 'replacesInvoiceDueDate', 'paymentTerms', 'paymentLine', 'thanks', 'paymentMethod', 'notes'],
   expense: ['name', 'category', 'amount', 'date', 'status', 'paymentMode', 'receipt', 'notes'],
   gain: ['name', 'projectId', 'type', 'proof', 'state', 'startedAt', 'endedAt', 'before', 'after', 'unit', 'unitValue', 'period', 'share', 'includedIn', 'workDays', 'hours', 'measuredAt', 'method', 'deadline', 'incident', 'quote', 'quoteAuthor', 'quoteDate', 'publicOk', 'approvedBy', 'approvedAt', 'notes'],
 };
@@ -81,7 +82,7 @@ export function clean(kind: Kind, value: unknown): Record<string, string> | null
     return normalizeGain(result);
   }
   if (kind === 'contact') {
-    if (valueSettingsProblem(result)) return null;
+    if (valueSettingsProblem(result) || invoiceSettingsProblem(result)) return null;
     if (!['', 'bic', 'bnc'].includes(result.urssafActivity) || !['', 'yes'].includes(result.acre) || !['', 'yes'].includes(result.incomeTaxOption)) return null;
     if (result.activityStart && !validInvoiceDate(result.activityStart)) return null;
   }
