@@ -66,7 +66,7 @@ Une suppression envoie le fichier dans la corbeille de Drive. Drive garde aussi 
 
 ### Réglages des factures
 
-Dans le studio, Réglages > « Réglages des factures » : délai d’échéance (0 à 60 jours, plafond de l’article L441-10 du Code de commerce), mode de facturation, langue, ligne de paiement, remerciement, escompte, pénalités de retard et indemnité de recouvrement. Ils sont gardés dans `Profil.md` (`invoiceDueDays`, `invoiceBillingMode`, `invoiceLanguage`, `invoicePaymentLine`, `invoiceThanks`, `invoiceDiscountTerms`, `invoiceLatePenalty`, `invoiceRecoveryTerms`). Sans réglage : 30 jours, au jour, en français, textes d’origine.
+Dans le studio, Réglages > « Réglages des factures » : délai d’échéance (0 à 60 jours, plafond de l’article L441-10 du Code de commerce), mode de facturation, langue, ligne de paiement, remerciement, escompte, pénalités de retard et indemnité de recouvrement. Ils sont gardés dans `Profil.md` (`invoiceDueDays`, `invoiceBillingMode`, `invoiceLanguage`, `invoicePaymentLine`, `invoiceThanks`, `invoiceDiscountTerms`, `invoiceLatePenalty`, `invoiceRecoveryTerms`). Sans réglage : 30 jours, au jour, en français, textes d’origine. Une échéance saisie à la main dans l’éditeur est refusée au-delà du même plafond, sauf celle qu’une rectificative reprend de sa facture d’origine.
 
 - Ils ne servent qu’aux nouvelles factures et aux brouillons pas encore créés : une facture créée porte sa propre copie, et son PDF ne les lit jamais.
 - Les mentions obligatoires ne peuvent pas être vidées : un champ vide reprend le texte d’origine.

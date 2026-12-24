@@ -28,6 +28,14 @@ test('a service invoice needs identified parties, dates and payment conditions b
   assert.notEqual(invoiceIssueError({...invoice,vat:'20'}),null);
 });
 
+test('a due date beyond the legal ceiling of 60 days is refused, except the one a correction inherits', () => {
+  assert.equal(invoiceIssueError({ ...invoice, dueDate: dueDateAfter(invoice.issueDate, 60) }), null);
+  assert.match(invoiceIssueError({ ...invoice, dueDate: dueDateAfter(invoice.issueDate, 61) })!, /60 jours.*L441-10/);
+  const correction = { ...invoice, issueDate: '2020-03-10', replacesInvoiceId: '11111111-1111-4111-8111-111111111111', replacesInvoiceDate: '2020-01-01', replacesInvoiceDueDate: '2020-05-20', dueDate: '2020-05-20' };
+  assert.equal(invoiceIssueError(correction), null);
+  assert.match(invoiceIssueError({ ...correction, dueDate: '2020-05-21' })!, /60 jours/);
+});
+
 test('impossible dates, past due dates and future issue dates are refused', () => {
   assert.notEqual(invoiceIssueError({...invoice,serviceDate:'2020-02-30'}),null);
   assert.notEqual(invoiceIssueError({...invoice,dueDate:'2020-02-27'}),null);

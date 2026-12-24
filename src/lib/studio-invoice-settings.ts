@@ -1,6 +1,6 @@
 // Settings of the new invoices, kept in the billing profile (Profil.md). Pure: shared by the page and clean().
 // They only shape new invoices and drafts: a created invoice carries its own copy of every value.
-import { invoiceTerms } from './studio-invoice-policy';
+import { invoiceTerms, maxDueDays } from './studio-invoice-policy';
 import type { InvoiceBillingMode } from './studio-invoice-lines';
 import type { InvoiceLanguage } from './studio-invoice-i18n';
 
@@ -8,8 +8,8 @@ export const invoiceSettingKeys = ['invoiceDueDays', 'invoiceBillingMode', 'invo
 export type InvoiceSettingKey = typeof invoiceSettingKeys[number];
 
 export const defaultDueDays = 30;
-/** Legal ceiling between businesses, counted from the invoice date (article L441-10 of the Code de commerce). */
-export const maxDueDays = 60;
+/** The same ceiling as a due date typed in the editor. */
+export { maxDueDays };
 /** The two printed lines sit in a block of fixed room at the bottom of the PDF. */
 export const maxPrintedLine = 200;
 

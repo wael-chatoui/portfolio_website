@@ -32,6 +32,8 @@ export function followingInvoiceNumber(value: string): string | null {
   return p.prefix + String(p.number + 1).padStart(p.digits.length, '0');
 }
 export const parisDate = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Paris', year:'numeric',month:'2-digit',day:'2-digit' }).format(new Date());
+/** Legal ceiling of a payment delay between businesses, counted from the invoice date (article L441-10 of the Code de commerce). */
+export const maxDueDays = 60;
 export function dueDateAfter(issueDate: string, days: number): string {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(issueDate)) return '';
   const date = new Date(issueDate + 'T00:00:00Z');
@@ -152,6 +154,9 @@ export function invoiceIssueProblem(data: Record<string, string>): InvoiceFieldE
     }
   }
   if (data.dueDate < data.issueDate && !(data.replacesInvoiceId && validInvoiceDate(data.replacesInvoiceDate) && data.replacesInvoiceDate <= data.issueDate && validInvoiceDate(data.replacesInvoiceDueDate) && data.dueDate === data.replacesInvoiceDueDate)) return { field: 'dueDate', message: 'L’échéance ne peut pas précéder la date de facture.' };
+  // A correction keeps the due date of its original, whatever its own date: only a date chosen here is held to the ceiling.
+  const inheritedDueDate = !!data.replacesInvoiceId && data.dueDate === data.replacesInvoiceDueDate;
+  if (!inheritedDueDate && data.dueDate > dueDateAfter(data.issueDate, maxDueDays)) return { field: 'dueDate', message: `L’échéance ne peut pas dépasser ${maxDueDays} jours après la date de facture : c’est le plafond légal entre professionnels (art. L441-10 du Code de commerce).` };
   if (data.issueDate > parisDate()) return { field: 'issueDate', message: 'La date d’émission ne peut pas être dans le futur.' };
   if (data.taxRegime !== 'franchise' || Number((data.vat || '0').replace(',', '.')) !== 0) {
     return { field: 'conditions', message: 'Ce modèle concerne les prestations en franchise de TVA.' };
