@@ -52,6 +52,9 @@ export function validInvoiceDate(value?: string): value is string {
 
 type InvoiceRecord = { id?: string; kind: string; data: Record<string, string> };
 
+/** A credit note (« avoir »): it cancels all or part of a paid invoice. Its amount is kept positive, and it is no revenue by itself. */
+export const isCredit = (data: Record<string, string>): boolean => !!data.creditsInvoiceId;
+
 /** Derive the replacement state from the children, leaving every original untouched. */
 export function supersededInvoiceIds(records: InvoiceRecord[]): Set<string> {
   const issuedIds = new Set(records.filter(r => r.kind === 'invoice' && r.data.issuedAt && r.id).map(r => r.id!));
@@ -59,6 +62,7 @@ export function supersededInvoiceIds(records: InvoiceRecord[]): Set<string> {
 }
 
 export function invoiceRectificationProblem(original: Record<string, string>): string | null {
+  if (isCredit(original)) return 'Un avoir ne se rectifie pas.';
   if (!original.issuedAt || original.unsent === 'yes') return 'La facture originale doit être créée et déjà envoyée.';
   // Paid markers win over a contradictory unpaid label, including an unknown payment.
   if (original.status !== 'Non payé' || original.paidAt || original.paymentUnconfirmed === 'yes') return 'La facture originale doit être confirmée non payée. Une facture payée ou au paiement inconnu ne peut pas être remplacée.';
@@ -183,7 +187,7 @@ type IssuedInvoice = { id: string; data: Record<string, string> };
  * never marked as sent, unpaid and not an imported original. Deleting it leaves no gap in the numbering.
  */
 export function deletableInvoiceId(invoices: IssuedInvoice[]): string | null {
-  const issued = invoices.filter(item => item.data.issuedAt);
+  const issued = invoices.filter(item => item.data.issuedAt && !isCredit(item.data));
   const created = issued.filter(item => item.data.historical !== 'yes');
   const last = created.reduce<IssuedInvoice | null>((latest, item) => !latest || item.data.issuedAt > latest.data.issuedAt ? item : latest, null);
   if (!last) return null;

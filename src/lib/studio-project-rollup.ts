@@ -1,13 +1,14 @@
-import { parisDate, supersededInvoiceIds } from './studio-invoice-policy';
-import { collectionState, invoiceCents, invoicePaid } from './studio-collection';
+import { isCredit, parisDate, supersededInvoiceIds } from './studio-invoice-policy';
+import { cancelledInvoiceIds, collectionState, dueCents, invoicePaid, refundsByInvoice } from './studio-collection';
 import { invoiceBillingMode, parseLines } from './studio-invoice-lines';
 
 // What a project brought in, computed from the invoices that carry its `projectId`. Pure, safe to import from the UI.
 // Counted: issued, real (declared), not replaced by a rectifying invoice. Drafts, fictive and superseded invoices are listed but not counted.
 // Billed excludes invoices not sent yet, unless they are already paid. Collected counts the paid ones.
+// Credit notes: an invoice counts without what it deducts or what was given back; entirely cancelled, it no longer gives days.
 
 export type RollupInvoice = { id: string; data: Record<string, string> };
-export type LinkedInvoiceStatus = 'draft' | 'superseded' | 'fictive' | 'unsent' | 'paid' | 'unconfirmed' | 'late' | 'due';
+export type LinkedInvoiceStatus = 'draft' | 'superseded' | 'fictive' | 'unsent' | 'paid' | 'settled' | 'unconfirmed' | 'late' | 'due';
 export type LinkedInvoice = { id: string; invoiceNumber: string; name: string; issueDate: string; amountCents: number | null; status: LinkedInvoiceStatus; counted: boolean };
 export type ProjectRollup = {
   billedCents: number;
@@ -41,14 +42,16 @@ export function parseWorkedDays(value?: string): number | null {
 }
 
 export function projectRollup(projectId: string, invoices: RollupInvoice[], workedDays?: string, today = parisDate()): ProjectRollup {
-  const superseded = supersededInvoiceIds(invoices.map(({ id, data }) => ({ id, kind: 'invoice', data })));
-  const linked = invoices.filter(({ data }) => projectId && data.projectId === projectId);
+  const all = invoices.map(({ id, data }) => ({ id, kind: 'invoice', data }));
+  const superseded = supersededInvoiceIds(all); const cancelled = cancelledInvoiceIds(all); const refunds = refundsByInvoice(all);
+  const linked = invoices.filter(({ data }) => projectId && data.projectId === projectId && !isCredit(data));
   let billedCents = 0; let collectedCents = 0; let billedCount = 0; let undeclaredCents = 0; let undeclaredCount = 0; let hundredths = 0;
   const list: LinkedInvoice[] = [];
   for (const { id, data } of linked) {
     const state = collectionState(data, today);
     const status: LinkedInvoiceStatus = !data.issuedAt ? 'draft' : superseded.has(id) ? 'superseded' : state === 'fictive' ? 'fictive' : (state as LinkedInvoiceStatus);
-    const cents = invoiceCents(data.amount);
+    const due = dueCents(data);
+    const cents = due === null ? null : due - (refunds.get(id) || 0);
     const counted = status !== 'draft' && status !== 'superseded' && status !== 'fictive';
     const billed = counted && (status !== 'unsent' || invoicePaid(data));
     if (counted && cents !== null && invoicePaid(data)) collectedCents += cents;
@@ -57,7 +60,7 @@ export function projectRollup(projectId: string, invoices: RollupInvoice[], work
       if (cents !== null) { billedCents += cents; billedCount += 1; }
       // Older invoices have no daily mode: their lines named « Journée de travail » are counted too.
       const daily = invoiceBillingMode(data.billingMode) === 'daily';
-      for (const line of (data.items && parseLines(data.items)) || []) if (daily || (!data.billingMode && dayLine.test(line.name))) hundredths += quantityHundredths(line.quantity) ?? 0;
+      if (!cancelled.has(id)) for (const line of (data.items && parseLines(data.items)) || []) if (daily || (!data.billingMode && dayLine.test(line.name))) hundredths += quantityHundredths(line.quantity) ?? 0;
     }
     list.push({ id, invoiceNumber: data.invoiceNumber || '', name: data.name || '', issueDate: data.issueDate || '', amountCents: cents, status, counted: billed });
   }

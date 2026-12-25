@@ -9,9 +9,12 @@ export { modifiedAfterSendProblem };
 
 export const digestFields = ['invoiceNumber', 'issueDate', 'serviceDate', 'dueDate', 'seller', 'sellerAddress', 'sellerSiret', 'client', 'clientAddress', 'clientSiret', 'items', 'amount', 'amountBeforeTax', 'vat', 'taxRegime', 'replacesInvoiceNumber'] as const;
 
+/** Said by a credit note, or by an invoice that deducts one. They count only when filled: the seals made before they existed stay true. */
+const creditDigestFields = ['creditsInvoiceNumber', 'creditsInvoiceDate', 'deductsCreditNumber', 'deductsCreditDate', 'deductedAmount'];
+
 /** sha256 (hex) of the canonical JSON of the fields above, in this fixed order. */
 export function invoiceDigest(data: Record<string, string>): string {
-  const canonical = digestFields.map(field => {
+  const canonical = [...digestFields, ...creditDigestFields.filter(field => data[field]?.trim())].map(field => {
     const value = (data[field] || '').trim();
     if (field !== 'items') return [field, value];
     const lines = value ? parseLines(value) : null;

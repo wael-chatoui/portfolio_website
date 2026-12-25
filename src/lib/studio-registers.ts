@@ -1,6 +1,6 @@
-import { declaredPayments, invoiceCents } from './studio-collection';
+import { declaredPayments, dueCents, invoiceCents, invoicePaid } from './studio-collection';
 import { parseLines } from './studio-invoice-lines';
-import { supersededInvoiceIds } from './studio-invoice-policy';
+import { isCredit, supersededInvoiceIds } from './studio-invoice-policy';
 
 // Legal registers of a micro-entrepreneur as CSV for French Excel: livre des recettes and registre des achats.
 
@@ -14,9 +14,9 @@ const isoDate = /^\d{4}-\d{2}-\d{2}$/;
 const frDate = (day: string) => day.split('-').reverse().join('/');
 const euros = (cents: number) => `${cents < 0 ? '-' : ''}${Math.floor(Math.abs(cents) / 100)},${String(Math.abs(cents) % 100).padStart(2, '0')}`;
 
-/** One CSV value: quoted when it holds a separator, quote or line break; a leading formula character is neutralised. */
+/** One CSV value: quoted when it holds a separator, quote or line break; a leading formula character is neutralised, except the sign of an amount. */
 export function csvValue(value: string): string {
-  const text = /^[=+\-@\t\r]/.test(value) ? `'${value}` : value;
+  const text = /^[=+\-@\t\r]/.test(value) && !/^-\d+,\d{2}$/.test(value) ? `'${value}` : value;
   return /[";\r\n]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
 }
 
@@ -35,15 +35,25 @@ export function registerYears(records: RegisterRecord[], currentYear: number): n
   return [...years].sort((a, b) => b - a);
 }
 
-/** Livre des recettes: paid, declared, non-superseded invoices of the year by payment date (invoice date when it is missing, flagged). */
+/**
+ * Livre des recettes: paid, declared, non-superseded invoices of the year by payment date (invoice date when it is missing, flagged).
+ * An entry is never changed afterwards: money given back is a line of its own, on its day, even when it lowers the revenue of another period.
+ */
 export function revenueRegister(records: RegisterRecord[], year: number): { filename: string; csv: string; count: number; undated: number } {
   const superseded = supersededInvoiceIds(records);
   const bounds = [`${year}-01-01`, `${year}-12-31`] as const;
   const rows = records.flatMap(({ id, kind, data }) => {
-    if (kind !== 'invoice' || (id && superseded.has(id)) || !declaredPayments([{ kind, data }], ...bounds).length) return [];
+    if (kind !== 'invoice' || (id && superseded.has(id))) return [];
+    if (isCredit(data)) {
+      if (!invoicePaid(data) || data.paidAt < bounds[0] || data.paidAt > bounds[1]) return [];
+      const received = records.find(record => record.id === data.creditsInvoiceId)?.data.paidAt;
+      const cents = -(invoiceCents(data.amount) ?? 0);
+      return [{ day: data.paidAt, cents, undated: false, row: [frDate(data.paidAt), data.invoiceNumber || '', data.client || '', `Remboursement ${data.invoiceNumber}, facture ${data.creditsInvoiceNumber}${received ? ` encaissée le ${frDate(received)}` : ''}`, euros(cents), data.paymentMethod || '', ''] }];
+    }
+    if (!declaredPayments([{ kind, data }], ...bounds).length) return [];
     const undated = !isoDate.test(data.paidAt || '');
     const day = undated ? data.issueDate || data.date : data.paidAt;
-    const cents = invoiceCents(data.amount) ?? 0;
+    const cents = dueCents(data) ?? 0;
     const nature = (data.items && parseLines(data.items)?.[0]?.name) || data.name || '';
     return [{ day, cents, undated, row: [frDate(day), data.invoiceNumber || '', data.client || '', nature, euros(cents), data.paymentMethod || '', undated ? 'Oui' : ''] }];
   }).sort((a, b) => a.day.localeCompare(b.day) || a.row[1].localeCompare(b.row[1]));

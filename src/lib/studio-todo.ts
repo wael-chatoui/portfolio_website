@@ -1,4 +1,4 @@
-import { collectionState, daysLate, invoiceCents, invoicePaid, paymentToConfirm } from './studio-collection';
+import { collectionState, daysLate, dueCents, invoicePaid, paymentToConfirm } from './studio-collection';
 import { supersededInvoiceIds } from './studio-invoice-policy';
 import { dueItems, type AgendaItem } from './studio-agenda';
 import { sameWork } from './studio-same-work';
@@ -22,7 +22,7 @@ export function todoList(records: TodoRecord[], today: string): Todo {
     const asked = paymentToConfirm(data);
     if (state !== 'late' && state !== 'unsent' && !asked) continue;
     const twin = asked ? undefined : sameWork({ id, data }, records).find(other => invoicePaid(other.data));
-    const item: TodoInvoice = { id, number: data.invoiceNumber || data.name || '', client: data.client || '', cents: invoiceCents(data.amount), days: daysLate(data.dueDate, today), ...(twin ? { twin: twin.data.invoiceNumber } : {}) };
+    const item: TodoInvoice = { id, number: data.invoiceNumber || data.name || '', client: data.client || '', cents: dueCents(data), days: daysLate(data.dueDate, today), ...(twin ? { twin: twin.data.invoiceNumber } : {}) };
     (asked ? unconfirmed : state === 'late' ? late : unsent).push(item);
   }
   const byNumber = (a: TodoInvoice, b: TodoInvoice) => a.number.localeCompare(b.number, 'fr', { numeric: true });

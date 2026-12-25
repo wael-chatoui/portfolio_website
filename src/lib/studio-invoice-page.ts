@@ -89,10 +89,10 @@ export function invoiceView(target: InvoiceTarget, { records, replacements, prof
 }
 
 /** Where an issued invoice stands, declared or not. `collectionState` answers « fictive » before looking at the payment. */
-export type InvoiceStage = 'unsent' | 'due' | 'late' | 'paid' | 'unconfirmed';
+export type InvoiceStage = 'unsent' | 'due' | 'late' | 'paid' | 'unconfirmed' | 'settled';
 export function invoiceStage(data: Data, today: string): InvoiceStage {
   const state = collectionState({ ...data, declared: 'yes' }, today);
-  return state === null || state === 'fictive' ? 'unsent' : state;
+  return state === null || state === 'fictive' || state === 'credit' ? 'unsent' : state;
 }
 
 /** The invoice number, with the client when two invoices carry the same number. */

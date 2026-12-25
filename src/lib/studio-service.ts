@@ -2,8 +2,9 @@ import { randomUUID } from 'node:crypto';
 import { clean, kinds, type Kind } from './studio';
 import { billingProfileId } from './studio-profile';
 import { nameKey, safeFileName } from './studio-format';
-import { invoiceIssueProblem, invoiceNumberKey, invoiceNumberParts, invoicePdfFilename, parisDate, deletableInvoiceId, rewoundSequence, validInvoiceDate, invoiceReplacementLinksProblem, invoiceReplacementProblem, invoiceSendDates, invoiceSendUpdate } from './studio-invoice-policy';
+import { invoiceIssueProblem, invoiceNumberKey, invoiceNumberParts, invoicePdfFilename, parisDate, deletableInvoiceId, rewoundSequence, validInvoiceDate, invoiceReplacementLinksProblem, invoiceReplacementProblem, invoiceSendDates, invoiceSendUpdate, isCredit } from './studio-invoice-policy';
 import { nextPaidAt } from './studio-collection';
+import { creditLock, creditsOn, deductionProblem } from './studio-credit';
 import { newExpenseProblem } from './studio-expense';
 import { invoiceDigest, modifiedAfterSendProblem, withIssuedDigest } from './studio-invoice-digest';
 import { currentSequence, lastInvoiceNumber, missingInvoiceNumbers, mustGiveUp, nextInvoiceNumber, usedNumberKeys, type NumberSources, type NumberedFile } from './studio-numbering';
@@ -197,6 +198,9 @@ async function updateProfileNumbering(store: StudioStore, sequence: number, last
   }
 }
 
+/** The links of a credit note, and of an invoice that deducts one: written by this service only, never taken from a form. */
+const creditLinks = (from: Record<string, string>) => Object.fromEntries(['creditsInvoiceId', 'creditsInvoiceNumber', 'creditsInvoiceDate', 'deductsCreditId', 'deductsCreditNumber', 'deductsCreditDate', 'deductedAmount'].map(field => [field, from[field] || '']));
+
 export function saveRecord(store: StudioStore, rawBody: unknown, options: ServiceOptions = {}): Promise<Result> {
   return exclusive(store, async () => {
     if (!isObject(rawBody)) return reject(400, 'Requête invalide.');
@@ -207,7 +211,7 @@ export function saveRecord(store: StudioStore, rawBody: unknown, options: Servic
     const submitted = kind === 'invoice' && bodyData
       ? { ...bodyData, replacesInvoiceId: body.id && body.issue !== true ? '' : bodyData.replacesInvoiceId,
         ...(body.issue === true && bodyData.replacesInvoiceId ? { invoiceNumber: '' } : {}),
-        replacesInvoiceNumber: '', replacesInvoiceDate: '', replacesInvoiceDueDate: '' } : body.data;
+        replacesInvoiceNumber: '', replacesInvoiceDate: '', replacesInvoiceDueDate: '', ...creditLinks({}) } : body.data;
     const data = clean(kind, submitted);
     if (!data || !bodyData) return reject(400, 'Vérifie le nom et les champs saisis.');
     const paymentOnly = body.update === 'payment';
@@ -270,6 +274,7 @@ async function saveInvoice(c: InvoiceContext): Promise<Result> {
   const profile = profileEntry?.data;
   const persist = async (updated: Invoice) => saved(await store.update({ ...existing!, data: updated }, base), options);
   const successor = invoices.find(entry => entry.data.issuedAt && entry.data.replacesInvoiceId === id);
+  if (previous && isCredit(previous)) return reject(409, 'Un avoir ne se modifie pas. S’il n’a jamais été envoyé, supprime-le et refais-le.');
 
   // Only the project link and the notes: they are not part of what was sent, so they stay editable on a sent invoice.
   if (c.metaOnly) {
@@ -321,7 +326,7 @@ async function saveInvoice(c: InvoiceContext): Promise<Result> {
     if (previous.unsent !== 'yes' || previous.historical === 'yes') return reject(409, 'Cette facture a été envoyée : elle ne peut plus être modifiée. Fais une facture rectificative.');
     const problem = invoiceIssueProblem(data);
     if (problem) return reject(400, problem.message, problem.field);
-    const others = invoices.filter(entry => entry.id !== id && entry.data.issuedAt && entry.data.historical !== 'yes' && entry.data.issueDate);
+    const others = invoices.filter(entry => entry.id !== id && entry.data.issuedAt && entry.data.historical !== 'yes' && entry.data.issueDate && !isCredit(entry.data));
     const before = others.filter(entry => entry.data.issuedAt < previous.issuedAt).map(entry => entry.data.issueDate).sort().at(-1);
     const after = others.filter(entry => entry.data.issuedAt > previous.issuedAt).map(entry => entry.data.issueDate).sort()[0];
     if ((before && data.issueDate < before) || (after && data.issueDate > after)) return reject(400, 'La date doit respecter la chronologie des factures déjà enregistrées.', 'issueDate');
@@ -330,12 +335,16 @@ async function saveInvoice(c: InvoiceContext): Promise<Result> {
     const stillUnsent = data.unsent === 'yes' && status !== 'Payé';
     if (data.paidAt > today) return reject(400, 'La date d’encaissement ne peut pas être dans le futur.', 'paidAt');
     const updated = seal(previous, {
-      ...data, invoiceNumber: previous.invoiceNumber, numberConflict: previous.numberConflict || '', issuedAt: previous.issuedAt,
+      ...data, ...creditLinks(previous), invoiceNumber: previous.invoiceNumber, numberConflict: previous.numberConflict || '', issuedAt: previous.issuedAt,
       historical: '', sourcePdf: '', sourceName: '', sourceSha256: '', paymentUnconfirmed: '', status,
       paidAt: status === 'Payé' ? nextPaidAt(status, data.paidAt, previous.paidAt || '', today) : '',
       unsent: stillUnsent ? 'yes' : '', sentAt: previous.sentAt || (stillUnsent ? '' : today), sendHistory: previous.sendHistory || '', reminderHistory: previous.reminderHistory || '',
       pdfFileId: previous.pdfFileId || '', pdfSha256: previous.pdfSha256 || '', pdfDigest: previous.pdfDigest || '', issuedDigest: '',
     });
+    const deduction = updated.deductsCreditId && deductionProblem({ id, data: updated }, invoices.find(entry => entry.id === updated.deductsCreditId), invoices);
+    if (deduction) return reject(409, `${deduction} Retire d’abord l’avoir ${updated.deductsCreditNumber}.`);
+    const locked = creditLock(updated, []);
+    if (locked) return reject(409, locked);
     return persist(updated);
   }
 
@@ -365,6 +374,8 @@ async function saveInvoice(c: InvoiceContext): Promise<Result> {
       if (Object.hasOwn(bodyData, 'projectId')) updated.projectId = data.projectId;
       if (Object.hasOwn(bodyData, 'notes')) updated.notes = data.notes;
     }
+    const locked = creditLock(updated, creditsOn(id, invoices));
+    if (locked) return reject(409, locked);
     return persist(updated);
   }
   if (c.paymentOnly) return reject(409, 'Crée d’abord cette facture.');
@@ -408,7 +419,7 @@ async function issueInvoice(c: InvoiceContext & { replacementId: string; profile
   } else {
     const problem = invoiceIssueProblem(data);
     if (problem) return reject(400, problem.message, problem.field);
-    const latestDate = others.map(entry => entry.data.issueDate).filter(Boolean).sort().at(-1);
+    const latestDate = others.filter(entry => !isCredit(entry.data)).map(entry => entry.data.issueDate).filter(Boolean).sort().at(-1);
     if (latestDate && data.issueDate < latestDate) return reject(400, 'La date doit respecter la chronologie des factures déjà enregistrées.', 'issueDate');
     data.sourceName = ''; data.sourceSha256 = '';
   }

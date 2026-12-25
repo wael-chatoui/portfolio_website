@@ -337,9 +337,9 @@ export function renamedFileName(current: string, kind: StoreKind, data: Record<s
   return fileNameFor(kind, data, id, taken);
 }
 
-/** Number written in a record file name (`INV023.md`, `INV023 (1a2b3c4d).md`), for files that cannot be read. */
+/** Number written in a record file name (`INV023.md`, `AV001 (1a2b3c4d).md`), for files that cannot be read. */
 export function numberFromFileName(name: string): string {
-  return name.match(/^(INV-?\d{3,8})(?![A-Za-z0-9])/i)?.[1].toUpperCase() || '';
+  return name.match(/^((?:INV|AV)-?\d{3,8})(?![A-Za-z0-9])/i)?.[1].toUpperCase() || '';
 }
 
 export function studioReadme(): string {
@@ -400,6 +400,8 @@ Un fichier par gain, avec ces clés :
 ## Factures
 
 Une facture envoyée ne se modifie plus : si son contenu change après l'envoi, le studio l'affiche en lecture seule. Le statut de paiement et les notes peuvent se corriger. Un numéro n'est jamais réutilisé.
+
+Un avoir est un fichier \`AV001.md\` : \`creditsInvoiceId\` désigne la facture payée qu'il annule, en tout ou en partie. Son montant est écrit sans signe, mais il se retranche. Une facture qui déduit un avoir porte \`deductsCreditId\` et \`deductedAmount\` : elle vaut son montant moins celui de l'avoir.
 
 ## Fiches illisibles
 

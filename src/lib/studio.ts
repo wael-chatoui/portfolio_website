@@ -39,7 +39,7 @@ export type Kind = typeof kinds[number];
 export const fields: Record<Kind, string[]> = {
   project: ['name', 'category', 'status', 'priority', 'next', 'nextDate', 'url', 'notes', 'rates', 'daysPerWeek', 'weeksPerYear', 'missionEnd', 'marketRate', 'achievements', 'workedDays'],
   contact: ['name', 'company', 'email', 'phone', 'status', 'next', 'nextDate', 'notes', 'legalName', 'registeredAddress', 'billingAddress', 'billingEmail', 'billingWarning', 'siren', 'siret', 'vatNumber', 'role', 'iban', 'invoiceSequence', 'invoiceLastNumber', 'driveFolder', 'urssafActivity', 'activityStart', 'acre', 'incomeTaxOption', 'alertRed', 'alertOrange', 'alertCoverage', 'daysPerWeek', 'weeksPerYear', 'marketRate', 'marketSource', 'marketDate', 'dollarValue', 'numberNotes', 'urssafDeclarations', ...invoiceSettingKeys],
-  invoice: ['name', 'invoiceNumber', 'issueDate', 'issuedAt', 'dueDate', 'serviceDate', 'billingMode', 'language', 'declared', 'historical', 'numberConflict', 'clientId', 'client', 'clientAddress', 'clientAddressSource', 'clientEmail', 'clientWarning', 'clientSiren', 'clientSiret', 'clientVatNumber', 'projectId', 'items', 'amountBeforeTax', 'vat', 'amount', 'date', 'status', 'paidAt', 'paymentUnconfirmed', 'unsent', 'sentAt', 'sendHistory', 'reminderHistory', 'issuedDigest', 'sourceName', 'sourceSha256', 'sourcePdf', 'pdfFileId', 'pdfSha256', 'pdfDigest', 'taxRegime', 'discountTerms', 'latePenalty', 'recoveryTerms', 'purchaseOrder', 'seller', 'sellerAddress', 'siren', 'sellerSiret', 'iban', 'replacesInvoiceId', 'replacesInvoiceNumber', 'replacesInvoiceDate', 'replacesInvoiceDueDate', 'paymentTerms', 'paymentLine', 'thanks', 'paymentMethod', 'notes'],
+  invoice: ['name', 'invoiceNumber', 'issueDate', 'issuedAt', 'dueDate', 'serviceDate', 'billingMode', 'language', 'declared', 'historical', 'numberConflict', 'clientId', 'client', 'clientAddress', 'clientAddressSource', 'clientEmail', 'clientWarning', 'clientSiren', 'clientSiret', 'clientVatNumber', 'projectId', 'items', 'amountBeforeTax', 'vat', 'amount', 'date', 'status', 'paidAt', 'paymentUnconfirmed', 'unsent', 'sentAt', 'sendHistory', 'reminderHistory', 'issuedDigest', 'sourceName', 'sourceSha256', 'sourcePdf', 'pdfFileId', 'pdfSha256', 'pdfDigest', 'taxRegime', 'discountTerms', 'latePenalty', 'recoveryTerms', 'purchaseOrder', 'seller', 'sellerAddress', 'siren', 'sellerSiret', 'iban', 'replacesInvoiceId', 'replacesInvoiceNumber', 'replacesInvoiceDate', 'replacesInvoiceDueDate', 'creditsInvoiceId', 'creditsInvoiceNumber', 'creditsInvoiceDate', 'deductsCreditId', 'deductsCreditNumber', 'deductsCreditDate', 'deductedAmount', 'paymentTerms', 'paymentLine', 'thanks', 'paymentMethod', 'notes'],
   expense: ['name', 'category', 'amount', 'date', 'status', 'paymentMode', 'receipt', 'notes'],
   gain: ['name', 'projectId', 'type', 'proof', 'state', 'startedAt', 'endedAt', 'before', 'after', 'unit', 'unitValue', 'period', 'share', 'includedIn', 'workDays', 'hours', 'measuredAt', 'method', 'deadline', 'incident', 'quote', 'quoteAuthor', 'quoteDate', 'publicOk', 'approvedBy', 'approvedAt', 'notes'],
 };
@@ -92,7 +92,7 @@ export function clean(kind: Kind, value: unknown): Record<string, string> | null
   if (kind === 'invoice' && result.language && !['fr','en'].includes(result.language)) return null;
   if (kind === 'invoice' && result.billingMode && !['services','daily'].includes(result.billingMode)) return null;
   if (kind === 'invoice' && (!['', 'yes'].includes(result.declared) || !['', 'yes'].includes(result.unsent))) return null;
-  if (kind === 'invoice' && result.replacesInvoiceId) result.replacesInvoiceId = result.replacesInvoiceId.toLowerCase();
+  if (kind === 'invoice') for (const field of ['replacesInvoiceId', 'creditsInvoiceId', 'deductsCreditId']) result[field] = result[field].toLowerCase();
   if (kind === 'invoice' && result.sendHistory) {
     let history: unknown;
     try { history = JSON.parse(result.sendHistory); } catch { return null; }
@@ -110,8 +110,8 @@ export function clean(kind: Kind, value: unknown): Record<string, string> | null
     if (!lines || total === null || !result.amount || formatCents(total) !== formatCents(Math.round(Number(result.amount.replace(',', '.')) * 100))) return null;
   }
   if (kind === 'expense' && result.amount) result.amount = normalizeAmount(result.amount);
-  for (const field of ['amount', 'amountBeforeTax', 'vat']) if (result[field] && !/^\d{1,9}(?:[.,]\d{1,2})?$/.test(result[field])) return null;
-  for (const field of ['date', 'issueDate', 'serviceDate', 'dueDate', 'paidAt', 'sentAt']) if (result[field] && !/^\d{4}-\d{2}-\d{2}$/.test(result[field])) return null;
+  for (const field of ['amount', 'amountBeforeTax', 'vat', 'deductedAmount']) if (result[field] && !/^\d{1,9}(?:[.,]\d{1,2})?$/.test(result[field])) return null;
+  for (const field of ['date', 'issueDate', 'serviceDate', 'dueDate', 'paidAt', 'sentAt', 'creditsInvoiceDate', 'deductsCreditDate']) if (result[field] && !/^\d{4}-\d{2}-\d{2}$/.test(result[field])) return null;
   if (kind === 'invoice' && result.amount && result.amountBeforeTax && result.vat) {
     const cents = (value: string) => { const [whole, fraction = ''] = value.replace(',', '.').split('.'); return Number(whole) * 100 + Number((fraction + '00').slice(0, 2)); };
     if (cents(result.amountBeforeTax) + cents(result.vat) !== cents(result.amount)) return null;

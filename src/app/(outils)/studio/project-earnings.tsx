@@ -5,7 +5,7 @@ import { daysText, euros, parseWorkedDays, projectRollup, type LinkedInvoiceStat
 
 const statusLabels: Record<LinkedInvoiceStatus, string> = {
   draft: 'Brouillon', superseded: 'Remplacée', fictive: 'Hors déclaration', unsent: 'Non envoyée',
-  paid: 'Payée', unconfirmed: 'Paiement à confirmer', late: 'En retard', due: 'À encaisser',
+  paid: 'Payée', settled: 'Soldée par un avoir', unconfirmed: 'Paiement à confirmer', late: 'En retard', due: 'À encaisser',
 };
 const shortDate = (value: string) => value.split('-').reverse().join('/');
 

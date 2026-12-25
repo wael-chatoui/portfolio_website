@@ -1,4 +1,4 @@
-import { daysLate, invoiceCents } from './studio-collection';
+import { daysLate, dueCents } from './studio-collection';
 import { invoiceDate, invoiceLanguage, type InvoiceLanguage } from './studio-invoice-i18n';
 import { displayCents } from './studio-invoice-lines';
 import { validInvoiceDate } from './studio-invoice-policy';
@@ -28,7 +28,7 @@ export type ReminderMessage = { language: InvoiceLanguage; subject: string; body
 export function reminderMessage(data: Record<string, string>, today: string): ReminderMessage {
   const language = invoiceLanguage(data.language);
   const number = data.invoiceNumber || data.name || '';
-  const cents = invoiceCents(data.amount);
+  const cents = dueCents(data);
   const amount = cents === null ? '' : displayCents(cents, language);
   const issued = invoiceDate(data.issueDate, language);
   const due = invoiceDate(data.dueDate, language);
