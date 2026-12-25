@@ -64,6 +64,16 @@ Le studio range ses fiches en fichiers Markdown dans Google Drive. Il n’y a pl
 
 Une suppression envoie le fichier dans la corbeille de Drive. Drive garde aussi l’historique des versions d’un fichier ; aucune durée n’est promise ici. Un fichier modifié à la main dans Drive est relu au prochain chargement. Si l’on enregistre une fiche que Drive a changée entre-temps, le studio répond « Ce fichier a changé dans Drive depuis ta lecture » et n’écrit rien.
 
+### La page d’une facture
+
+Ouvrir une facture remplace la liste par sa page, dans le même composant (affichage conditionnel, pas de route Next). À gauche le document ; à droite, au-dessus sur téléphone, où elle en est et ce qu’il reste à faire : télécharger, marquer comme envoyée ou payée, relancer, corriger. Les projets, contacts, dépenses et gains gardent leur fenêtre.
+
+- **Adresse** : `#facturation/facture/<id>`, `#facturation/nouvelle` (suivi de l’id d’un contact pour partir de lui), `#facturation/importer`, `#facturation/rectifier/<id>`. L’adresse porte l’id et non le numéro : deux factures d’origine peuvent avoir le même. Une page se recharge, et le bouton retour du navigateur ramène à la liste, avec son filtre, sa recherche et sa position.
+- **Rien n’est copié à l’ouverture** : `invoiceView` (`src/lib/studio-invoice-page.ts`) recalcule la page depuis les fiches à chaque affichage, et ce qui est tapé est un calque par-dessus. Un enregistrement, un refus ou une relecture de Drive ne laisse donc ni ancien montant à l’écran, ni saisie effacée. Quitter une saisie non enregistrée pose toujours la question.
+- **Suivi enregistré au clic** : envoi, paiement, déclaration et relance partent tout de suite. Le formulaire ne s’enregistre qu’avec son bouton ; tant qu’il est modifié, le suivi attend. L’envoi et le paiement attendent aussi, ici comme dans la liste, que le nouveau contenu soit bien dans Drive : si Drive le refuse, la facture n’est pas verrouillée avec l’ancien.
+- **Création** : la page garde le même id si l’on clique deux fois ou si la réponse se perd, donc une seule facture est créée. Si elle existait déjà avec d’autres valeurs, les corrections restent dans le formulaire, à enregistrer (sauf pour un import, verrouillé dès sa création).
+- **PDF d’une facture envoyée** : le fichier archivé dans Drive, à l’octet près. Une copie est refaite si la langue a été changée depuis, ou si Drive ne répond pas.
+
 ### Réglages des factures
 
 Dans le studio, Réglages > « Réglages des factures » : délai d’échéance (0 à 60 jours, plafond de l’article L441-10 du Code de commerce), mode de facturation, langue, ligne de paiement, remerciement, escompte, pénalités de retard et indemnité de recouvrement. Ils sont gardés dans `Profil.md` (`invoiceDueDays`, `invoiceBillingMode`, `invoiceLanguage`, `invoicePaymentLine`, `invoiceThanks`, `invoiceDiscountTerms`, `invoiceLatePenalty`, `invoiceRecoveryTerms`). Sans réglage : 30 jours, au jour, en français, textes d’origine. Une échéance saisie à la main dans l’éditeur est refusée au-delà du même plafond, sauf celle qu’une rectificative reprend de sa facture d’origine.
@@ -71,7 +81,7 @@ Dans le studio, Réglages > « Réglages des factures » : délai d’échéance
 - Ils ne servent qu’aux nouvelles factures et aux brouillons pas encore créés : une facture créée porte sa propre copie, et son PDF ne les lit jamais.
 - Les mentions obligatoires ne peuvent pas être vidées : un champ vide reprend le texte d’origine.
 - Un texte modifié est imprimé tel quel, aussi sur une facture en anglais ; seuls les textes d’origine sont traduits.
-- **Aperçu** : dans l’éditeur, le bouton « Aperçu » fabrique le PDF avec la même fonction que la facture (`createInvoicePdf`), avec la mention « APERÇU » en travers. Rien n’est créé, numéroté ni envoyé vers Drive.
+- **Aperçu** : sur la page de la facture, le bouton « Aperçu » fabrique le PDF avec la même fonction que la facture (`createInvoicePdf`), avec la mention « APERÇU » en travers. Rien n’est créé, numéroté ni envoyé vers Drive.
 
 ### Valeur apportée à un client
 

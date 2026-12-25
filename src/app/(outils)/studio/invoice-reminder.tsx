@@ -12,10 +12,13 @@ type Props = {
   label: string;
   /** Saves today's date in the background. */
   onNote: (date: string) => void;
+  /** On the page of the invoice, chasing is the first thing to do. */
+  primary?: boolean;
+  disabled?: boolean;
 };
 
 /** A « Relancer » button and the dialog with the message to send to the client of a late invoice. */
-export default function InvoiceReminder({ data, today, label, onNote }: Props) {
+export default function InvoiceReminder({ data, today, label, onNote, primary = false, disabled = false }: Props) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [open, setOpen] = useState(false);
   const [copied, setCopied] = useState(false);
@@ -44,9 +47,9 @@ export default function InvoiceReminder({ data, today, label, onNote }: Props) {
   }
 
   return <>
-    <button type="button" className="studio-secondary" aria-label={`Relancer ${label}`} onClick={() => setOpen(true)}>Relancer</button>
+    <button type="button" className={primary ? 'studio-primary' : 'studio-secondary'} disabled={disabled} aria-label={`Relancer ${label}`} onClick={() => setOpen(true)}>Relancer</button>
     {open && createPortal(
-      // Keys pressed here stay here: the invoice dialog behind listens to the whole page.
+      // Keys pressed here stay here: through this portal they would reach the page of the invoice, which listens to Escape.
       <dialog ref={dialog} className="studio-reminder" aria-labelledby={titleId} onClose={() => setOpen(false)} onKeyDown={event => event.stopPropagation()}>
         <h2 id={titleId}>Relancer {label}</h2>
         <p>Message en {message.language === 'en' ? 'anglais' : 'français'}, dans la langue de la facture.</p>

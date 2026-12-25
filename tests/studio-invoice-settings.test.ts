@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { inflateSync } from 'node:zlib';
 import { clean } from '../src/lib/studio';
 import { parseFile, serializeFile } from '../src/lib/studio-format';
-import { invoiceDueDelayText } from '../src/lib/studio-invoice-i18n';
+import { invoiceDueDelayText, printedLanguage } from '../src/lib/studio-invoice-i18n';
 import { invoiceDigest } from '../src/lib/studio-invoice-digest';
 import { invoiceIssueProblem, invoiceTerms, parisDate, dueDateAfter } from '../src/lib/studio-invoice-policy';
 import { createInvoicePdf } from '../src/lib/studio-invoice-pdf';
@@ -173,4 +173,12 @@ describe('preview', () => {
   test('accepts a form still incomplete', () => {
     assert.ok(createInvoicePdf({ ...newInvoice(null), items: '' }, font, { preview: true }).byteLength > 1000);
   });
+});
+
+describe('the archived PDF of a sent invoice', () => {
+  test('says the language it was printed in, so that a copy is made only when the language was changed', () => {
+    assert.equal(printedLanguage(pdfText(issued)), 'fr');
+    assert.equal(printedLanguage(pdfText({ ...issued, language: 'en' })), 'en');
+  });
+  test('a file made elsewhere is given as it is', () => assert.equal(printedLanguage('%PDF-1.4 /Title (Scan 12)'), null));
 });

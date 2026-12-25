@@ -19,7 +19,7 @@ const fr = {
   clientSiret:'SIRET du client', clientSiren:'SIREN du client', clientEmail:'E-mail du client',
   addService:'+ Ajouter une prestation', removeService:'Supprimer cette prestation', paid:'Payé', unpaid:'Non payé', unconfirmed:'À confirmer', declared:'À déclarer', declarationHelp:'Coché par défaut : tout encaissement réel se déclare à l’Urssaf. Décoche seulement une facture fictive, qui ne sera ni relancée ni comptée dans le chiffre d’affaires.', paidAt:'Date d’encaissement', paymentMethod:'Mode de paiement',
   namePlaceholder:'Ex. Création de site', descriptionPlaceholder:'Détail de la prestation',
-  editPrompt:'Complète les informations puis crée la facture.', unsentPrompt:'Facture non envoyée : tu peux encore la modifier. Son numéro est conservé.', sending:'Envoi et paiement', unsent:'Non envoyée', sentUnpaid:'Envoyée, non payée', sentHelp:'Une fois envoyée, la facture ne peut plus être modifiée.', saved:'Facture enregistrée. Langue, paiement et déclaration restent modifiables.',
+  editPrompt:'Complète les informations puis crée la facture.', unsentPrompt:'Facture non envoyée : tu peux encore la modifier. Son numéro est conservé.', saved:'Facture enregistrée. Langue, paiement et déclaration restent modifiables.',
   invoiceOptions:'Options de la facture', billingDetails:'Coordonnées et conditions', tracking:'Suivi de la facture', internalNotes:'Notes internes', notes:'Notes',
   languageLabel:'Langue de la facture', languageHelp:'Les prestations et conditions personnalisées gardent le texte saisi.',
   manualRecovery:'Compléter les coordonnées sur cette facture', manualRecoveryHelp:'La fiche du contact ne sera pas modifiée.',
@@ -46,7 +46,7 @@ const en: Record<keyof typeof fr, string> = {
   clientSiret:'Client SIRET', clientSiren:'Client SIREN', clientEmail:'Client email',
   addService:'+ Add a service', removeService:'Remove this service', paid:'Paid', unpaid:'Unpaid', unconfirmed:'To be confirmed', declared:'To declare', declarationHelp:'Ticked by default: every real payment is declared to the URSSAF. Untick only a fictive invoice, which is then neither chased nor counted as revenue.', paidAt:'Payment date', paymentMethod:'Payment method',
   namePlaceholder:'e.g. Website development', descriptionPlaceholder:'Service details',
-  editPrompt:'Complete the details, then create the invoice.', unsentPrompt:'Invoice not sent yet: you can still edit it. Its number is kept.', sending:'Sending and payment', unsent:'Not sent', sentUnpaid:'Sent, unpaid', sentHelp:'Once sent, the invoice can no longer be edited.', saved:'Invoice saved. Language, payment and declaration status can be updated.',
+  editPrompt:'Complete the details, then create the invoice.', unsentPrompt:'Invoice not sent yet: you can still edit it. Its number is kept.', saved:'Invoice saved. Language, payment and declaration status can be updated.',
   invoiceOptions:'Invoice options', billingDetails:'Billing details and terms', tracking:'Invoice tracking', internalNotes:'Internal notes', notes:'Notes',
   languageLabel:'Invoice language', languageHelp:'Services and custom payment terms keep the text entered.',
   manualRecovery:'Complete the billing details on this invoice', manualRecoveryHelp:'The contact record will not be changed.',
@@ -57,6 +57,11 @@ const en: Record<keyof typeof fr, string> = {
   numberHelp:'Suggested automatically; editable before creation.',
 };
 export const invoiceText = { fr, en };
+/** The language a PDF made by the studio is printed in, read in its title. Null for a file made elsewhere. */
+export function printedLanguage(pdf: string): InvoiceLanguage | null {
+  const title = pdf.match(/\/Title \((\w+) /)?.[1];
+  return title === fr.invoice ? 'fr' : title === en.invoice ? 'en' : null;
+}
 const englishTerms = {
   discountTerms:'No discount for early payment.',
   latePenalty:'Late payment interest: the applicable ECB refinancing rate plus 10 percentage points, accruing from the day after the due date.',
