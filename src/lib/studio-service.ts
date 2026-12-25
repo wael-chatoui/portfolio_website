@@ -2,11 +2,11 @@ import { randomUUID } from 'node:crypto';
 import { clean, kinds, type Kind } from './studio';
 import { billingProfileId } from './studio-profile';
 import { nameKey, safeFileName } from './studio-format';
-import { invoiceIssueProblem, invoiceNumberKey, invoiceNumberParts, invoicePdfFilename, followingInvoiceNumber, parisDate, deletableInvoiceId, rewoundSequence, validInvoiceDate, invoiceReplacementLinksProblem, invoiceReplacementProblem, invoiceSendDates, invoiceSendUpdate } from './studio-invoice-policy';
+import { invoiceIssueProblem, invoiceNumberKey, invoiceNumberParts, invoicePdfFilename, parisDate, deletableInvoiceId, rewoundSequence, validInvoiceDate, invoiceReplacementLinksProblem, invoiceReplacementProblem, invoiceSendDates, invoiceSendUpdate } from './studio-invoice-policy';
 import { nextPaidAt } from './studio-collection';
 import { newExpenseProblem } from './studio-expense';
 import { invoiceDigest, modifiedAfterSendProblem, withIssuedDigest } from './studio-invoice-digest';
-import { currentSequence, formatInvoiceNumber, missingInvoiceNumbers, mustGiveUp, nextInvoiceNumber, usedNumberKeys, type NumberSources, type NumberedFile } from './studio-numbering';
+import { currentSequence, lastInvoiceNumber, missingInvoiceNumbers, mustGiveUp, nextInvoiceNumber, usedNumberKeys, type NumberSources, type NumberedFile } from './studio-numbering';
 import { projectGainsSection, projectRollup } from './studio-project-rollup';
 import { gainAncestors, gainProblem } from './studio-gains';
 import { ConflictError, StoreError, createMutex, maxPdfBytes, readOnlyMessage, sha256Hex, type Entry, type PdfInfo, type StudioStore } from './studio-store';
@@ -72,10 +72,12 @@ export function toRecord(entry: Entry & { kind: Kind }, options: ServiceOptions 
 }
 const saved = (entry: Entry, options: ServiceOptions, extra: Record<string, unknown> = {}): Result => ok({ id: entry.id, record: toRecord(entry as Entry & { kind: Kind }, options), base: entry.token, ...extra });
 
-function numberSources(entries: Entry[], pdfs: PdfInfo[], profile: Record<string, string> | undefined, skip: (entry: Entry) => boolean = () => false): NumberSources {
+/** A file that cannot be read keeps its number: it may be a created invoice. */
+const carriesNumber = (entry: Entry) => entry.kind === 'invoice' && !!entry.data.invoiceNumber && (!!entry.data.issuedAt || !!entry.problem);
+function numberSources(entries: Entry[], pdfs: PdfInfo[], profile: Record<string, string> | undefined, except = ''): NumberSources {
   return {
     sequence: profile?.invoiceSequence, lastNumber: profile?.invoiceLastNumber,
-    recordNumbers: entries.filter(entry => entry.kind === 'invoice' && !skip(entry)).map(entry => entry.data.invoiceNumber || '').filter(Boolean),
+    recordNumbers: entries.filter(entry => carriesNumber(entry) && entry.id !== except).map(entry => entry.data.invoiceNumber),
     pdfNames: pdfs.map(pdf => pdf.name),
   };
 }
@@ -152,7 +154,8 @@ export function saveProfile(store: StudioStore, body: unknown): Promise<Result> 
     const data = clean('contact', { ...input, role: 'billing-profile' });
     if (!data || (data.invoiceSequence && !/^\d{1,8}$/.test(data.invoiceSequence))) return reject(400, 'Vérifie les coordonnées et le dernier numéro saisi.');
     const base = typeof input.base === 'string' ? input.base : '';
-    const existing = profileOf(await store.list());
+    const entries = await store.list();
+    const existing = profileOf(entries);
     if (!existing) {
       const created = await store.create('profile', data);
       return ok({ ok: true, profile: created.data, base: created.token });
@@ -160,6 +163,8 @@ export function saveProfile(store: StudioStore, body: unknown): Promise<Result> 
     if (!base || base !== existing.token) throw new ConflictError();
     if (existing.problem) return reject(422, readOnlyMessage);
     const previous = existing.data.invoiceSequence || '';
+    // Raising the counter by hand would skip numbers. It is only a starting point, until there is an invoice.
+    if (Number(data.invoiceSequence || 0) > Number(previous || 0) && entries.some(entry => entry.kind === 'invoice' && entry.data.issuedAt)) return reject(400, 'Le dernier numéro ne se change plus : la prochaine facture suit la dernière. Pour une facture faite ailleurs, importe-la.', 'invoiceSequence');
     data.invoiceLastNumber = existing.data.invoiceLastNumber || '';
     if (data.invoiceSequence && Number(data.invoiceSequence) > Number(previous || 0)) data.invoiceLastNumber = '';
     if (previous && (!data.invoiceSequence || Number(data.invoiceSequence) < Number(previous))) data.invoiceSequence = previous;
@@ -376,19 +381,16 @@ async function issueInvoice(c: InvoiceContext & { replacementId: string; profile
   const others = entries.filter(entry => entry.kind === 'invoice' && entry.id !== id);
   const pdfs = await store.pdfNames();
   // An imported original ignores the PDF names: its own file may already sit in Drive.
-  const sources: NumberSources = { ...numberSources(entries, historical ? [] : pdfs, profile, entry => entry.id === id || (historical && !entry.data.issuedAt)) };
+  const sources = numberSources(entries, historical ? [] : pdfs, profile, id);
   const maxInv = currentSequence({ ...sources, pdfNames: pdfs.map(pdf => pdf.name) });
-  let last = profile.invoiceLastNumber || formatInvoiceNumber(maxInv);
-  const lastParts = invoiceNumberParts(last);
-  if (lastParts && sameSeries(lastParts.prefix, 'INV') && lastParts.number < maxInv) last = lastParts.prefix + String(maxInv).padStart(lastParts.digits.length, '0');
+  let last = lastInvoiceNumber({ ...sources, pdfNames: pdfs.map(pdf => pdf.name) });
   const used = usedNumberKeys(sources);
 
-  let number = replacementId ? '' : data.invoiceNumber;
-  const explicit = !!number;
+  // Only an imported original says its number: a new invoice always takes the next one, whatever an old draft or an old tab sends.
+  let number = historical ? data.invoiceNumber : '';
   if (historical && !number) return reject(400, 'Renseigne le numéro exact du PDF original.', 'invoiceNumber');
   if (number && !invoiceNumberParts(number)) return reject(400, 'Le numéro doit se terminer par des chiffres et contenir uniquement lettres, chiffres, points, tirets ou barres obliques.', 'invoiceNumber');
-  const pick = (from: string) => { let candidate = followingInvoiceNumber(from) || ''; while (candidate && used.has(invoiceNumberKey(candidate))) candidate = followingInvoiceNumber(candidate) || ''; return candidate; };
-  if (!number) number = pick(last);
+  if (!number) number = nextInvoiceNumber(sources, last) || '';
   if (!number) return reject(400, 'Numérotation indisponible.');
   const numberConflict = used.has(invoiceNumberKey(number));
   if (numberConflict && !(historical && data.numberConflict === 'yes')) return reject(409, 'Ce numéro de facture est déjà utilisé. Choisis un autre numéro.', 'invoiceNumber');
@@ -436,15 +438,14 @@ async function issueInvoice(c: InvoiceContext & { replacementId: string; profile
     const record = historical ? withIssuedDigest(data) : { ...data };
     if (existing) created = await store.update({ ...existing, data: record }, c.base);
     else created = await store.create('invoice', record, { id });
-    if (existing || explicit || historical) break;
+    if (existing || historical) break;
     await (options.wait || ((ms: number) => new Promise<void>(resolve => setTimeout(resolve, ms))))(800);
-    const files: NumberedFile[] = (await store.list()).filter(entry => entry.kind === 'invoice' && entry.data.invoiceNumber).map(entry => ({ id: entry.id, fileId: entry.fileId, number: entry.data.invoiceNumber, createdTime: entry.createdTime }));
+    const files: NumberedFile[] = (await store.list()).filter(carriesNumber).map(entry => ({ id: entry.id, fileId: entry.fileId, number: entry.data.invoiceNumber, createdTime: entry.createdTime }));
     const mine = files.find(file => file.id === id);
     if (mine && mustGiveUp(mine, files)) {
       await store.trash(created, created.token);
       created = null;
-      used.add(invoiceNumberKey(number));
-      number = pick(number);
+      number = nextInvoiceNumber(sources, number) || '';
       if (!number) return reject(400, 'Numérotation indisponible.');
     }
   }
@@ -452,7 +453,7 @@ async function issueInvoice(c: InvoiceContext & { replacementId: string; profile
   const chosen = invoiceNumberParts(number)!;
   const currentLast = invoiceNumberParts(last);
   const inSeries = !!currentLast && sameSeries(chosen.prefix, currentLast.prefix);
-  if ((inSeries && chosen.number > currentLast!.number) || (!inSeries && !historical)) last = number;
+  if (inSeries && chosen.number > currentLast!.number) last = number;
   const sequence = sameSeries(chosen.prefix, 'INV') ? Math.max(maxInv, chosen.number) : maxInv;
   await updateProfileNumbering(store, sequence, last);
   return saved(created, options);

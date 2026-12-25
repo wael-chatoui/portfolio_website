@@ -27,7 +27,7 @@ const fr = {
   imported:'Facture importée', importPrompt:'Reprends le numéro et les montants du PDF original.', importSaved:'Facture enregistrée. Paiement et déclaration restent modifiables.',
   importNumberHelp:'Numéro exact du document d’origine.', originalDownload:'Le téléchargement restitue le PDF original conservé.',
   paymentConfirm:'État du paiement à confirmer.', missingContact:'Fiche client introuvable', addressWarning:'Adresse du siège : vérifie qu’elle convient pour la facturation.',
-  numberHelp:'Proposé automatiquement, modifiable avant création.',
+  numberHelp:'Donné automatiquement à la création.',
 };
 const en: Record<keyof typeof fr, string> = {
   invoice:'Invoice', preview:'PREVIEW', replacesInvoice:'Cancels and replaces invoice no.', dated:'dated', number:'Invoice number', numberPrefix:'No.', from:'From', to:'Bill to',
@@ -54,7 +54,7 @@ const en: Record<keyof typeof fr, string> = {
   imported:'Imported invoice', importPrompt:'Copy the number and amounts from the original PDF.', importSaved:'Invoice saved. Payment and declaration status can be updated.',
   importNumberHelp:'Exact number on the original document.', originalDownload:'Downloading returns the original PDF stored.',
   paymentConfirm:'Payment status needs confirmation.', missingContact:'Client record not found', addressWarning:'Registered address: check it is suitable for billing.',
-  numberHelp:'Suggested automatically; editable before creation.',
+  numberHelp:'Assigned automatically on creation.',
 };
 export const invoiceText = { fr, en };
 /** The language a PDF made by the studio is printed in, read in its title. Null for a file made elsewhere. */

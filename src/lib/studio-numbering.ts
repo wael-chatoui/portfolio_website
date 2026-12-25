@@ -1,12 +1,11 @@
-import { invoiceNumberKey, invoiceNumberParts } from './studio-invoice-policy';
+import { followingInvoiceNumber, invoiceNumberKey, invoiceNumberParts } from './studio-invoice-policy';
 
 // Invoice numbering without transactions: pure functions, safe to import from the UI.
-// A number is never reused. The next one is the highest of the profile, the records and the PDF names, plus one.
+// A number is never reused. The next one follows the last of the profile, or the highest of the records and the PDF names.
 
 /** Names of PDFs that count for numbering: INV023.pdf, INV-0012.pdf. */
 export const pdfNumberPattern = /^INV-?\d{3,}\.pdf$/;
 const seriesPattern = /^INV[^A-Za-z0-9]*$/i;
-const maxNumber = 99999999;
 const maxScan = 5000;
 
 /** Number of an invoice of the INV series (`INV023`, `INV-0012`), or null for another series or an invalid text. */
@@ -28,7 +27,7 @@ export type NumberSources = {
   sequence?: string | number;
   /** Profile `invoiceLastNumber`. */
   lastNumber?: string;
-  /** `invoiceNumber` of every invoice record, including unreadable ones. */
+  /** `invoiceNumber` of every created invoice, including unreadable ones. A draft has none, whatever was typed in it. */
   recordNumbers: string[];
   /** File names of the PDFs found under the invoices folder. */
   pdfNames: string[];
@@ -59,12 +58,19 @@ export function currentSequence(sources: NumberSources): number {
   return highest;
 }
 
-/** `INV023` when the highest known number is 22. Null only when the series is exhausted. */
-export function nextInvoiceNumber(sources: NumberSources): string | null {
+/** The number the next one follows: the last of the profile, raised to the highest known one when it belongs to the INV series. */
+export function lastInvoiceNumber(sources: NumberSources): string {
+  const highest = currentSequence(sources);
+  const parts = invoiceNumberParts(sources.lastNumber || '');
+  if (!parts) return formatInvoiceNumber(highest);
+  return seriesPattern.test(parts.prefix) && parts.number < highest ? parts.prefix + String(highest).padStart(parts.digits.length, '0') : sources.lastNumber!;
+}
+/** The number a new invoice takes, announced and given by this same rule: `INV023` after INV022. Null only when the series is exhausted. */
+export function nextInvoiceNumber(sources: NumberSources, after = lastInvoiceNumber(sources)): string | null {
   const used = usedNumberKeys(sources);
-  let candidate = currentSequence(sources) + 1;
-  while (used.has(`INV:${candidate}`) && candidate <= maxNumber) candidate += 1;
-  return candidate > maxNumber ? null : formatInvoiceNumber(candidate);
+  let candidate = followingInvoiceNumber(after);
+  while (candidate && used.has(invoiceNumberKey(candidate))) candidate = followingInvoiceNumber(candidate);
+  return candidate;
 }
 
 /** Numbers of the series from 1 to the current sequence that no record and no PDF carries (INV010...). */
@@ -76,16 +82,25 @@ export function missingInvoiceNumbers(sources: NumberSources): string[] {
   return missing;
 }
 
-/** « Factures à retrouver : INV010, INV015 », or an empty string when nothing is missing. */
-export function missingNumbersLabel(missing: string[], limit = 12): string {
-  if (!missing.length) return '';
-  const shown = missing.slice(0, limit).join(', ');
-  return `Factures à retrouver : ${shown}${missing.length > limit ? ` et ${missing.length - limit} autres` : ''}`;
+export type NumberNote = { number: string; reason: string };
+/** Why some numbers carry no invoice, as kept in the billing profile. An entry broken by hand in Drive is left aside. */
+export function numberNotes(raw?: string): NumberNote[] {
+  let list: unknown;
+  try { list = JSON.parse(raw || '[]'); } catch { return []; }
+  return (Array.isArray(list) ? list : []).filter((note): note is NumberNote =>
+    typeof note?.number === 'string' && !!invoiceNumberParts(note.number) && typeof note.reason === 'string' && !!note.reason.trim());
+}
+/** The missing numbers left to explain, and the explained ones. A number found since, because its PDF was imported, is in neither. */
+export function explainMissing(missing: string[], raw?: string): { open: string[]; explained: NumberNote[] } {
+  const notes = new Map(numberNotes(raw).map(note => [invoiceNumberKey(note.number), note]));
+  const noteOf = (number: string) => notes.get(invoiceNumberKey(number));
+  return { open: missing.filter(number => !noteOf(number)), explained: missing.flatMap(number => noteOf(number) || []) };
 }
 
-/** Summary line of the collapsible list of missing numbers on the invoices page. */
-export function missingNumbersSummary(missing: string[]): string {
-  return `${missing.length} ${missing.length > 1 ? 'numéros' : 'numéro'} à retrouver`;
+/** True when importing that number would leave numbers without an invoice before it: the counter then goes on from there. */
+export function importLeavesGap(number: string, next: string | null): boolean {
+  const typed = invoiceSeriesNumber(number); const expected = invoiceSeriesNumber(next || '');
+  return typed !== null && expected !== null && typed > expected;
 }
 
 // ---------- Two files with the same number ----------

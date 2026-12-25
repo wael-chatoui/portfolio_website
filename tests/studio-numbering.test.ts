@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { currentSequence, duplicateGroups, duplicateLosers, invoiceSeriesNumber, missingInvoiceNumbers, missingNumbersLabel, missingNumbersSummary, mustGiveUp, nextInvoiceNumber, pdfNumberPattern, pdfSeriesNumber, usedNumberKeys, type NumberedFile } from '../src/lib/studio-numbering';
+import { currentSequence, duplicateGroups, duplicateLosers, explainMissing, importLeavesGap, invoiceSeriesNumber, missingInvoiceNumbers, mustGiveUp, numberNotes, nextInvoiceNumber, pdfNumberPattern, pdfSeriesNumber, usedNumberKeys, type NumberedFile } from '../src/lib/studio-numbering';
 
 const range = (from: number, to: number) => Array.from({ length: to - from + 1 }, (_, index) => from + index);
 const records13 = range(1, 13).filter(number => number !== 10).map(number => `INV${String(number).padStart(3, '0')}`);
@@ -37,21 +37,23 @@ test('numbers of another series are kept apart but still block duplicates', () =
   assert.ok(usedNumberKeys({ recordNumbers: ['FAC-050', 'INV-0012', ''], pdfNames: ['INV013.pdf'] }).has('FAC:50'));
   assert.ok(usedNumberKeys({ recordNumbers: ['INV-0012'], pdfNames: ['INV013.pdf'] }).has('INV:13'));
 });
+test('the next number follows the last of the profile, in its own series', () => {
+  assert.equal(nextInvoiceNumber({ sequence: '22', lastNumber: '2026-004', recordNumbers: ['INV022', '2026-005'], pdfNames: [] }), '2026-006');
+  assert.equal(nextInvoiceNumber({ lastNumber: 'INV-0012', recordNumbers: ['INV-0014'], pdfNames: [] }), 'INV-0015');
+  assert.equal(nextInvoiceNumber({ sequence: '9', lastNumber: 'n’importe quoi', recordNumbers: [], pdfNames: [] }), 'INV010');
+});
 test('the series stops at 99999999', () => {
   assert.equal(nextInvoiceNumber({ recordNumbers: ['INV99999999'], pdfNames: [] }), null);
 });
 test('missing numbers of the series from 1 to the current sequence', () => {
   const sources = { sequence: '22', lastNumber: 'INV022', recordNumbers: records13, pdfNames: pdfs22.filter(name => name !== 'INV010.pdf' && name !== 'INV015.pdf') };
   assert.deepEqual(missingInvoiceNumbers(sources), ['INV010', 'INV015']);
-  assert.equal(missingNumbersLabel(missingInvoiceNumbers(sources)), 'Factures à retrouver : INV010, INV015');
   assert.deepEqual(missingInvoiceNumbers({ sequence: '22', recordNumbers: records13, pdfNames: pdfs22 }), []);
   assert.deepEqual(missingInvoiceNumbers({ sequence: '0', recordNumbers: [], pdfNames: [] }), []);
   assert.deepEqual(missingInvoiceNumbers({ sequence: '3', recordNumbers: ['INV002'], pdfNames: [] }), ['INV001', 'INV003']);
   // A number found somewhere above the profile sequence raises the range.
   assert.deepEqual(missingInvoiceNumbers({ sequence: '1', recordNumbers: ['INV004'], pdfNames: [] }), ['INV001', 'INV002', 'INV003']);
   assert.equal(currentSequence({ sequence: '1', recordNumbers: ['INV004'], pdfNames: [] }), 4);
-  assert.equal(missingNumbersLabel([]), '');
-  assert.equal(missingNumbersLabel(range(1, 15).map(number => `INV${String(number).padStart(3, '0')}`)), 'Factures à retrouver : INV001, INV002, INV003, INV004, INV005, INV006, INV007, INV008, INV009, INV010, INV011, INV012 et 3 autres');
   assert.ok(missingInvoiceNumbers({ sequence: '99999999', recordNumbers: [], pdfNames: [] }).length <= 5000);
 });
 test('PDF names count as present even without a record', () => {
@@ -81,7 +83,16 @@ test('a losing file takes the next number, which is then distinct from the winne
   assert.equal(nextInvoiceNumber({ sequence: '23', recordNumbers: ['INV023', 'INV023'], pdfNames: [] }), 'INV024');
 });
 
-test('the summary of missing numbers is singular or plural', () => {
-  assert.equal(missingNumbersSummary(['INV010']), '1 numéro à retrouver');
-  assert.equal(missingNumbersSummary(['INV010', 'INV015']), '2 numéros à retrouver');
+test('an explained number is no longer asked for, and goes away once its invoice is found', () => {
+  const notes = JSON.stringify([{ number: 'INV101', reason: 'Jamais émise' }, { number: 'INV-0104', reason: 'Remplacée par INV107' }, { number: 'INV099', reason: 'Importée depuis' }]);
+  assert.deepEqual(explainMissing(['INV101', 'INV104', 'INV105'], notes), { open: ['INV105'], explained: [{ number: 'INV101', reason: 'Jamais émise' }, { number: 'INV-0104', reason: 'Remplacée par INV107' }] });
+  assert.deepEqual(explainMissing(['INV101'], undefined), { open: ['INV101'], explained: [] });
+});
+test('notes broken by hand in Drive explain nothing and break nothing', () => {
+  for (const raw of ['', 'n’importe quoi', '{"INV010":"x"}', 'null', '[null, 3, {"number":"INV010"}, {"number":"INV010","reason":"  "}, {"number":"?","reason":"x"}]']) assert.deepEqual(numberNotes(raw), [], raw);
+});
+test('an import above the next number leaves a gap; a missing or next one does not', () => {
+  assert.equal(importLeavesGap('INV230', 'INV024'), true);
+  for (const number of ['INV007', 'INV-0024', 'INV024', 'FAC230', 'abc']) assert.equal(importLeavesGap(number, 'INV024'), false, number);
+  assert.equal(importLeavesGap('INV230', null), false);
 });

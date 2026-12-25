@@ -85,11 +85,60 @@ describe('studio service: issuing', () => {
     assert.equal(record(result).data.invoiceNumber, 'INV024');
     assert.equal(store.trashed.length, 1);
   });
-  test('refuses a number already used, a missing client address and the future', async () => {
+  test('a number sent for a new invoice is ignored: used, missing, too high or of another series, it takes the next one', async () => {
     const store = await setup();
+    for (const [index, invoiceNumber] of ['', 'INV023', 'INV005', 'INV230', 'IVN024'].entries()) assert.equal(record(await issue(store, { invoiceNumber })).data.invoiceNumber, `INV0${23 + index}`);
+    const both = await Promise.all([issue(store, { invoiceNumber: 'INV028' }), issue(store, { invoiceNumber: 'INV028' })]);
+    assert.deepEqual(both.map(result => record(result).data.invoiceNumber).sort(), ['INV028', 'INV029']);
+  });
+  test('the number announced is the one given: an old draft with a number, a profile whose last number is of another series', async () => {
+    const store = await setup();
+    const id = '3b9f0c1e-0000-4000-8000-0000000000dd';
+    store.putFile('invoice', 'Brouillon ancien.md', serializeFile('invoice', { id, createdAt: '2026-01-01T00:00:00.000Z', data: draft({ invoiceNumber: 'INV023' }) }), '2000-01-01T00:00:00.000Z');
+    const announced = async () => (await listRecords(store)).body.nextInvoiceNumber;
+    assert.equal(await announced(), 'INV023');
+    assert.equal(record(await issue(store)).data.invoiceNumber, 'INV023');
+    const old = ((await listRecords(store)).body.records as Rec[]).find(item => item.id === id)!;
+    assert.equal(await announced(), 'INV024');
+    assert.equal(record(await saveRecord(store, { kind: 'invoice', issue: true, id, base: old.base, data: draft({ invoiceNumber: 'INV023' }) }, options)).data.invoiceNumber, 'INV024');
+    const other = new MemoryStore();
+    await saveProfile(other, { ...profileData, invoiceLastNumber: '2026-004' });
+    assert.equal((await listRecords(other)).body.nextInvoiceNumber, '2026-005');
+    assert.equal(record(await issue(other)).data.invoiceNumber, '2026-005');
+    assert.equal(record(await issue(other)).data.invoiceNumber, '2026-006');
+  });
+  test('an original with a missing number can still be imported, and the series goes on from the highest', async () => {
+    const store = await setup();
+    const imported = await issue(store, { historical: 'yes', invoiceNumber: 'INV010', issueDate: '2026-01-05', sourcePdf: Buffer.from(pdf('original')).toString('base64') });
+    assert.equal(imported.status, 200, JSON.stringify(imported.body));
+    assert.equal(record(imported).data.invoiceNumber, 'INV010');
+    assert.equal(record(await issue(store)).data.invoiceNumber, 'INV023');
+  });
+  test('the counter of the profile no longer goes up by hand once there is an invoice', async () => {
+    const store = await setup();
+    const read = async () => (await getProfile(store)).body as { profile: Record<string, string>; base: string };
+    const free = await read();
+    assert.equal((await saveProfile(store, { ...free.profile, invoiceSequence: '30', base: free.base })).status, 200);
+    assert.equal(record(await issue(store)).data.invoiceNumber, 'INV031');
+    const { profile, base } = await read();
+    const raised = await saveProfile(store, { ...profile, invoiceSequence: '50', base });
+    assert.equal(raised.status, 400); assert.equal(raised.body.field, 'invoiceSequence');
+    assert.equal((await saveProfile(store, { ...profile, name: 'Vendeur Deux EI', base })).status, 200);
+  });
+  test('the notes of the profile survive the other settings, a new invoice and a value broken by hand', async () => {
+    const store = await setup();
+    const read = async () => (await getProfile(store)).body as { profile: Record<string, string>; base: string };
+    const numberNotes = JSON.stringify(Array.from({ length: 12 }, (_, index) => ({ number: `INV0${index + 10}`, reason: 'Remplacée par une autre facture' })));
+    const first = await read();
+    assert.equal((await saveProfile(store, { ...first.profile, numberNotes, urssafDeclarations: 'pas du JSON', base: first.base })).status, 200);
     await issue(store);
-    const used = await issue(store, { invoiceNumber: 'INV023' });
-    assert.equal(used.status, 409);
+    const second = await read();
+    assert.equal((await saveProfile(store, { ...second.profile, iban: 'FR7600000000000000000000000', base: second.base })).status, 200);
+    const { profile } = await read();
+    assert.deepEqual([profile.numberNotes, profile.urssafDeclarations], [numberNotes, 'pas du JSON']);
+  });
+  test('refuses a missing client address and the future', async () => {
+    const store = await setup();
     const noAddress = await issue(store, { clientAddress: '' });
     assert.equal(noAddress.status, 400); assert.equal(noAddress.body.field, 'clientAddress');
     const future = await issue(store, { issueDate: '2999-01-01', dueDate: '2999-02-01', serviceDate: '2999-01-01' });

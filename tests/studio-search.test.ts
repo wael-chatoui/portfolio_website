@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { foldText, matchesSearch } from '../src/lib/studio-search';
+import { foldText, invoiceSearchFields, matchesSearch } from '../src/lib/studio-search';
 
 const invoice = { name: 'Support téléphonique', client: 'Société Équinoxe', amount: '1350', issueDate: '2026-09-28', status: 'Non payé' };
 
@@ -29,4 +29,12 @@ test('search finds dates as displayed', () => {
 
 test('an empty search matches everything', () => {
   assert.ok(matchesSearch(invoice, '  '));
+});
+
+test('an invoice is found by what it shows, not by its hidden fields', () => {
+  const full = { id: 'a1b2', name: 'Maintenance', client: 'Atelier Nord', clientId: 'c-77', seller: 'Vendeur EI', taxRegime: 'franchise', declared: 'yes', unsent: 'yes', pdfDigest: 'abcdef', invoiceNumber: 'INV031', replacesInvoiceNumber: 'INV030',
+    amount: '1350.00', issueDate: '2026-09-28', paidAt: '2026-10-02', purchaseOrder: 'BC-9', notes: 'Payé en deux fois', items: '[{"name":"Maintenance","description":"Sauvegardes chiffrées","quantity":"1","unitPrice":"1350"}]' };
+  const finds = (query: string) => matchesSearch(invoiceSearchFields(full), query);
+  for (const query of ['inv031', 'INV030', 'atelier', 'chiffrees', '02/10/2026', '1 350', 'bc-9', 'deux fois']) assert.ok(finds(query), query);
+  for (const query of ['franchise', 'yes', 'vendeur', 'c-77', 'abcdef', 'unitPrice', 'quantity']) assert.ok(!finds(query), query);
 });

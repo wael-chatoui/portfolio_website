@@ -42,3 +42,8 @@ test('an incomplete or odd invoice address gives the list, never a page', () => 
   }
   assert.deepEqual(parseRoute('#projets/facture/i-1'), { section: 'project', filter: 'all' });
 });
+
+test('the filter of the payments to confirm has its address', () => {
+  assert.equal(routeHash({ section: 'invoice', filter: 'unconfirmed' }), '#facturation/a-confirmer');
+  assert.deepEqual(parseRoute('#facturation/a-confirmer'), { section: 'invoice', filter: 'unconfirmed' });
+});

@@ -1,7 +1,7 @@
 'use client';
 
 import { useRef, useState } from 'react';
-import { daysLate } from '@/lib/studio-collection';
+import { daysLate, proposedPaidAt } from '@/lib/studio-collection';
 import { invoiceDate } from '@/lib/studio-invoice-i18n';
 import { invoiceStage } from '@/lib/studio-invoice-page';
 import { invoiceRectificationProblem } from '@/lib/studio-invoice-policy';
@@ -21,6 +21,10 @@ export type InvoiceTrackingProps = {
   label: string;
   successor?: RecordItem;
   predecessor?: RecordItem;
+  /** Another counted invoice for the same work. */
+  twin?: { id: string; number: string; paid: boolean };
+  /** The last invoice, never sent: the list offers to delete it. */
+  deletable?: boolean;
   /** The invoice and its PDF are being saved: sending or paying waits, in case Google Drive refuses the change. */
   sendingPdf: boolean;
   pdfBusy: boolean;
@@ -51,7 +55,7 @@ function dueText(dueDate: string, today: string): string {
 }
 
 /** Where an issued invoice stands and what is left to do, beside the document. */
-export default function InvoiceTracking({ item, today, label, successor, predecessor, sendingPdf, pdfBusy, held, onPay, onUnpaid, onDeclare, onSend, onNote, onSendPdf, onDownload, onOpen, onCorrect, onPreview }: Props) {
+export default function InvoiceTracking({ item, today, label, successor, predecessor, twin, deletable, sendingPdf, pdfBusy, held, onPay, onUnpaid, onDeclare, onSend, onNote, onSendPdf, onDownload, onOpen, onCorrect, onPreview }: Props) {
   const [payment, setPayment] = useState<InvoicePayment | null>(null);
   const [problem, setProblem] = useState('');
   const heading = useRef<HTMLHeadingElement>(null);
@@ -60,11 +64,13 @@ export default function InvoiceTracking({ item, today, label, successor, predece
   const stage = invoiceStage(data, today);
   const declared = data.declared === 'yes';
   const settled = stage === 'paid' || !!data.paidAt;
+  /** It may bill again a work that is already paid: only the owner knows whether it is a duplicate, a correction or the rest of a price. */
+  const paidTwice = stage === 'unsent' && !!twin?.paid;
   const rectification = stage === 'unsent' || successor ? null : invoiceRectificationProblem(data);
   const reminder = lastReminder(data);
 
   const title = successor ? `Remplacée par ${successor.data.invoiceNumber}`
-    : stage === 'unsent' ? 'À envoyer au client'
+    : stage === 'unsent' ? paidTwice ? 'À vérifier avant l’envoi' : 'À envoyer au client'
     : stage === 'due' ? 'À encaisser'
     : stage === 'late' ? `${declared ? 'En retard' : 'Échéance dépassée'} de ${plural(daysLate(data.dueDate, today), 'jour')}`
     : stage === 'paid' ? data.paidAt ? `Payée le ${day(data.paidAt)}` : 'Payée'
@@ -76,7 +82,7 @@ export default function InvoiceTracking({ item, today, label, successor, predece
     : `${dueText(data.dueDate, today)}${reminder ? ` Relancée le ${day(reminder)}.` : ''}`;
 
   const settle = () => keepFocus(() => heading.current);
-  const askPayment = () => setPayment({ day: data.paidAt || today, method: invoicePaymentMethod(data) });
+  const askPayment = () => setPayment({ day: proposedPaidAt(data, today), method: invoicePaymentMethod(data) });
   function closePayment(action?: () => void) {
     action?.();
     setPayment(null);
@@ -89,15 +95,19 @@ export default function InvoiceTracking({ item, today, label, successor, predece
 
   return <aside className="studio-panel studio-invoice-side" aria-label="Suivi de la facture">
     <section>
-      <h2 ref={heading} tabIndex={-1} data-alert={!successor && canRemind ? '' : undefined}>{title}</h2>
+      <h2 ref={heading} tabIndex={-1} data-alert={!successor && (canRemind || paidTwice) ? '' : undefined}>{title}</h2>
       {detail && <p>{detail}</p>}
+      {twin && <div className="studio-side-alert">
+        <p>{paidTwice ? `${twin.number} est déjà payée pour le même travail. Si c’est un double, ${deletable ? 'supprime celle-ci depuis la liste' : 'n’envoie pas celle-ci'}. Si ${twin.number} est fausse, il faut un avoir : une facture payée ne se remplace pas. Sinon, tu peux l’envoyer.` : `Même travail que ${twin.number} (${twin.paid ? 'payée' : 'non payée'}). Vérifie qu’il n’est pas facturé deux fois.`}</p>
+        <button type="button" className="studio-side-link" onClick={() => onOpen(twin.id)}>Ouvrir {twin.number}</button>
+      </div>}
       {held && <p className="studio-side-held">Enregistre ou annule tes modifications pour reprendre le suivi.</p>}
       {payment ? <InvoicePaymentForm payment={payment} onEdit={setPayment} today={today} disabled={waiting}
         onConfirm={() => closePayment(() => onPay(payment.day, payment.method))} onCancel={() => closePayment()}>
         {stage === 'paid' && <button type="button" className="studio-side-link" disabled={waiting} onClick={() => closePayment(onUnpaid)}>Remettre en non payée</button>}
       </InvoicePaymentForm> : <div className="studio-side-actions">
         {successor ? <><button type="button" className="studio-primary" onClick={() => onOpen(successor.id)}>Ouvrir la rectificative</button>{downloadButton(false)}</>
-          : stage === 'unsent' ? <>{downloadButton(true)}{onPreview && <button type="button" className="studio-secondary" data-preview-button="" onClick={onPreview}>Aperçu</button>}</>
+          : stage === 'unsent' ? <>{downloadButton(!paidTwice)}{onPreview && <button type="button" className="studio-secondary" data-preview-button="" onClick={onPreview}>Aperçu</button>}</>
           : stage === 'paid' ? <>{downloadButton(false)}<button type="button" className="studio-secondary" disabled={waiting} onClick={askPayment}>Modifier le paiement</button></>
           : stage === 'unconfirmed' ? <>{payButton(true)}<button type="button" className="studio-secondary" disabled={waiting} onClick={() => closePayment(onUnpaid)}>Pas encore payée</button>{downloadButton(false)}</>
           : <>{canRemind && <InvoiceReminder primary disabled={held} data={data} today={today} label={label} onNote={onNote}/>}{payButton(!canRemind)}{downloadButton(false)}</>}
@@ -114,7 +124,7 @@ export default function InvoiceTracking({ item, today, label, successor, predece
     </section>
     {!successor && <section>
       <label className="studio-declaration"><input type="checkbox" checked={declared} disabled={held} onChange={event => onDeclare(event.target.checked)}/><span>À déclarer</span></label>
-      <p>{!declared ? 'Hors déclaration : ni relancée, ni comptée.' : stage === 'paid' ? 'Comptée dans le chiffre d’affaires à déclarer.' : 'Comptée dans le chiffre d’affaires à déclarer dès qu’elle sera payée.'}</p>
+      <p>{!declared ? stage === 'paid' ? 'Payée, mais hors déclaration : elle n’est pas comptée. Si tu as reçu l’argent, coche « À déclarer ».' : stage === 'unconfirmed' ? 'Hors déclaration. Dis si elle a été payée.' : 'Hors déclaration : ni relancée, ni comptée.' : stage === 'paid' ? 'Comptée dans le chiffre d’affaires à déclarer.' : 'Comptée dans le chiffre d’affaires à déclarer dès qu’elle sera payée.'}</p>
     </section>}
     {predecessor && <section><button type="button" className="studio-side-link" onClick={() => onOpen(predecessor.id)}>Ouvrir la facture d’origine {predecessor.data.invoiceNumber}</button></section>}
     {stage !== 'unsent' && !successor && <section><details>

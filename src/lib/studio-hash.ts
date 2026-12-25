@@ -9,7 +9,7 @@ const sectionHashes: Record<string, string> = {
   overview: '', project: 'projets', gain: 'gains', contact: 'contacts', invoice: 'facturation', expense: 'depenses', backup: 'sauvegardes',
 };
 const filterHashes: Record<string, string> = {
-  all: '', unsent: 'non-envoyees', due: 'a-encaisser', late: 'retard', paid: 'payees', fictive: 'hors-declaration',
+  all: '', unsent: 'non-envoyees', due: 'a-encaisser', late: 'retard', paid: 'payees', unconfirmed: 'a-confirmer', fictive: 'hors-declaration',
 };
 
 const keyOf = (table: Record<string, string>, hash: string) => Object.keys(table).find(key => table[key] && table[key] === hash);

@@ -24,6 +24,8 @@ type Props = {
   revisions: { original: Data; corrected: Data }[];
   /** What the form needs besides the invoice. */
   editor: Pick<ComponentProps<typeof InvoiceEditor>, 'contacts' | 'projects' | 'suggestedNumber' | 'dueDays'>;
+  /** Something to check before creating the invoice. It never blocks. */
+  caution?: string;
   confirmUnpaid: boolean;
   onConfirmUnpaid: (confirmed: boolean) => void;
   onField: (key: string, value: string) => void;
@@ -54,7 +56,7 @@ function pageTitle({ status, data }: InvoiceView): string {
 }
 
 /** One invoice in place of the list: the document on one side, what is left to do on the other. */
-export default function InvoicePage({ view, backLabel, tracking, revisions, editor, confirmUnpaid, onConfirmUnpaid, onField, onFields, onClient, onLines, onSave, onDiscard, onBack, onOpen, preview, archive }: Props) {
+export default function InvoicePage({ view, backLabel, tracking, revisions, editor, caution, confirmUnpaid, onConfirmUnpaid, onField, onFields, onClient, onLines, onSave, onDiscard, onBack, onOpen, preview, archive }: Props) {
   const root = useRef<HTMLElement>(null);
   const creationId = useRef('');
   const [previewing, setPreviewing] = useState(false);
@@ -153,6 +155,7 @@ export default function InvoicePage({ view, backLabel, tracking, revisions, edit
         <button type="button" className={tracking ? 'studio-secondary' : 'studio-primary'} onClick={closePreview}>Revenir à la saisie</button>
       </div> : pending ? <div className="studio-invoice-bar" data-new={!issued && !view.failure ? '' : undefined}>
         {refused}
+        {caution && <p className="studio-invoice-caution" role="status">{caution}</p>}
         {editable && !historical && <p className="studio-invoice-bar-total"><span>Total</span><strong>{total}</strong></p>}
         <button type="submit" form={formId} className="studio-primary">{issued ? 'Enregistrer' : historical ? 'Importer la facture' : correcting ? 'Créer la rectificative' : 'Créer la facture'}</button>
         {previewable && previewButton}

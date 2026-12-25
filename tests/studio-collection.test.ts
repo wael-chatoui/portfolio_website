@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { collectionState, collectionSummary, daysLate, declarableRevenue, nextPaidAt, periodBounds, potentialRevenue } from '../src/lib/studio-collection';
+import { collectionState, collectionSummary, daysLate, declarableRevenue, nextPaidAt, paymentToConfirm, periodBounds, potentialRevenue, proposedPaidAt } from '../src/lib/studio-collection';
 
 const invoice = (data: Record<string, string>) => ({ kind: 'invoice', data: { issuedAt: '2026-01-01T00:00:00Z', ...data } });
 const today = '2026-11-30';
@@ -25,6 +25,16 @@ test('collection summary sums amounts to collect and late amounts, ignoring fict
     { kind: 'expense', data: { status: 'À payer', amount: '20' } },
   ];
   assert.deepEqual(collectionSummary(records, today), { toCollect: 139550, toCollectCount: 2, late: 27050, lateCount: 1, unconfirmedCount: 1, unsent: 0, unsentCount: 0 });
+});
+
+test('a payment to confirm is asked for even out of the declaration, and its day is never made up', () => {
+  const asked = invoice({ status: 'Non payé', paymentUnconfirmed: 'yes', amount: '300' });
+  assert.equal(paymentToConfirm(asked.data), true);
+  assert.equal(paymentToConfirm({ paymentUnconfirmed: 'yes' }), false);
+  assert.equal(collectionSummary([asked], today).unconfirmedCount, 1);
+  assert.equal(proposedPaidAt(asked.data, today), '');
+  assert.equal(proposedPaidAt({ ...asked.data, paidAt: '2026-02-01' }, today), '2026-02-01');
+  assert.equal(proposedPaidAt(invoice({ status: 'Non payé' }).data, today), today);
 });
 
 test('days late counts calendar days', () => {

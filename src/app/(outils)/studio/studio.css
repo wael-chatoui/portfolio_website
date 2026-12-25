@@ -472,11 +472,8 @@
 
 /* Interface polish: text links and small buttons stay at least 24px high. */
 .studio-topbar a,.studio-panel-head button,.studio-notice button,.studio-import-invoice,.studio-problem a { min-height:32px; display:inline-flex; align-items:center; }
-.studio-profile summary,.studio-urssaf-settings summary,.studio-missing-numbers summary,.studio-drive-pdfs summary { min-height:32px; padding-block:6px; box-sizing:border-box; }
+.studio-profile summary,.studio-urssaf-settings summary,.studio-drive-pdfs summary { min-height:32px; padding-block:6px; box-sizing:border-box; }
 .studio-profile { max-width:760px; }
-.studio-missing-numbers { margin:14px 0 0; color:var(--s-muted); font-size:12px; line-height:1.5; }
-.studio-missing-numbers summary { width:fit-content; cursor:pointer; color:var(--s-muted); }
-.studio-missing-numbers p { margin:6px 0 0; overflow-wrap:anywhere; }
 @media(max-width:650px) {
   .studio-topbar > span { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; letter-spacing:.06em; }
   .studio-topbar-actions { flex:none; }
@@ -611,6 +608,7 @@ p.studio-todo-more { color:var(--s-muted); }
 .studio-invoice-side .studio-send-controls input { flex:1; min-height:44px; }
 .studio-invoice-side .studio-declaration { color:var(--s-text); font-size:13px; }
 .studio-invoice-side .studio-declaration + p { margin-top:0; }
+.studio-invoice-side .studio-declaration input { width:22px; height:22px; }
 .studio-invoice-side summary { padding-block:12px; cursor:pointer; font-size:13px; font-weight:600; }
 .studio-invoice-side details[open] { padding-bottom:14px; }
 .studio-invoice-side details > .studio-secondary { margin-top:12px; }
@@ -657,3 +655,27 @@ p.studio-todo-more { color:var(--s-muted); }
   .studio-main:has(.studio-invoice-page) :is(.studio-topbar,.studio-notice,.studio-invoice-head,.studio-invoice-side,.studio-invoice-bar) { display:none; }
   .studio-main:has(.studio-invoice-page) .studio-content { padding:0; }
 }
+
+/* ---------- Numbers to explain, declared periods, same work billed twice ---------- */
+.studio-numbers form { display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin:0 0 10px; }
+.studio-numbers label { display:flex; flex:1 1 260px; align-items:center; gap:12px; min-width:0; font-size:13px; }
+.studio-numbers label strong { flex:none; min-width:62px; font-variant-numeric:tabular-nums; }
+.studio-numbers input { flex:1; min-width:0; min-height:44px; padding:0 12px; background:#0f1113; color:var(--s-text); border:1px solid #393d40; border-radius:7px; font:inherit; font-size:13px; }
+.studio-numbers ul { display:grid; gap:2px; margin:12px 0 0; padding:0; list-style:none; color:var(--s-muted); font-size:13px; }
+.studio-numbers li { display:flex; align-items:center; justify-content:space-between; gap:12px; min-height:40px; overflow-wrap:anywhere; }
+.studio-numbers li button { flex:none; min-height:40px; color:var(--s-accent); font:inherit; text-decoration:underline; text-underline-offset:3px; background:none; cursor:pointer; }
+.studio-numbers form > button { margin-top:0; }
+.studio-numbers button:disabled { cursor:default; opacity:.55; }
+.studio-declared form { display:flex; flex-wrap:wrap; align-items:end; gap:10px 14px; }
+.studio-declared form button { min-height:44px; }
+.studio-declared > .studio-side-link { width:fit-content; }
+.studio-declared form small { flex-basis:100%; color:var(--s-muted); font-size:12px; }
+.studio-declared label { display:grid; gap:6px; color:var(--s-muted); font-size:12px; }
+.studio-declared input { width:170px; min-height:44px; padding:0 12px; background:#0f1113; color:var(--s-text); border:1px solid #393d40; border-radius:7px; font:inherit; font-size:13px; }
+.studio-todo-gap { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; padding:12px 14px; border-top:1px solid #26292c; }
+.studio-todo-gap > span { flex:1 1 300px; min-width:0; }
+.studio-todo-gap strong { display:block; color:#e7c98f; font-size:13px; font-weight:600; line-height:1.45; }
+.studio-todo-gap small { display:block; margin-top:4px; color:var(--s-muted); font-size:12px; }
+.studio-invoice-caution { margin:0; padding:10px 12px; border:1px solid #5f4e29; border-radius:8px; background:#2e2718; color:#e7c98f; font-size:12px; line-height:1.5; }
+@media(max-width:1199px) { .studio-invoice-caution { flex-basis:100%; } }
+@media(max-width:650px) { .studio-numbers input,.studio-declared input { font-size:16px; } .studio-declared label,.studio-declared input,.studio-declared form button { width:100%; } }

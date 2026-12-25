@@ -1,6 +1,6 @@
 import { copyClientToInvoice, type StudioContact } from './studio-billing';
 import { formatCents, linesTotal, parseLines, type InvoiceLine } from './studio-invoice-lines';
-import { dueDateAfter, invoiceIssueProblem, parisDate, type InvoiceFieldError } from './studio-invoice-policy';
+import { dueDateAfter, invoiceIssueProblem, type InvoiceFieldError } from './studio-invoice-policy';
 import type { InvoiceDraft, InvoiceView } from './studio-invoice-page';
 import type { RecordItem, SaveFailure, SaveJob } from './studio-save-queue';
 
@@ -25,7 +25,8 @@ export function typeField(draft: InvoiceDraft | null, view: InvoiceView, key: st
     const data = { ...before, [key]: value };
     if (key === 'status') {
       data.paymentUnconfirmed = '';
-      data.paidAt = value === 'Payé' ? view.base.paidAt || parisDate() : '';
+      // Only an import asks for the payment here. Its day is on the bank statement: today would count an old invoice in the current period.
+      data.paidAt = value === 'Payé' ? view.base.paidAt || '' : '';
     }
     if (key === 'amount' && data.amountBeforeTax && noTax(data)) data.amountBeforeTax = value;
     if (key === 'clientAddress') data.clientAddressSource = 'manual';
@@ -70,6 +71,7 @@ export function planInvoiceSave(view: InvoiceView, { newId, label, confirmUnpaid
   const mode = issuing ? 'issue' : base.unsent === 'yes' ? 'content' : 'tracking';
   if (mode !== 'tracking') {
     if (historical && !data.sourcePdf) return { error: { field: 'sourcePdf', message: 'Choisis un PDF valide à importer.' } };
+    if (historical && data.status === 'Payé' && data.paymentUnconfirmed !== 'yes' && !data.paidAt) return { error: { field: 'paidAt', message: 'Renseigne le jour où l’argent est arrivé.' } };
     const problem = historical ? null : invoiceIssueProblem(data);
     if (problem) return { error: problem };
     const lines = data.items ? parseLines(data.items) : null;

@@ -1,4 +1,7 @@
-/** A button that goes away with the state it belonged to leaves the keyboard nowhere: `target` then takes the focus, and is read out. */
+/** A control that goes away, or stops working, with the state it belonged to leaves the keyboard nowhere: `target` then takes the focus, and is read out. */
 export function keepFocus(target: () => HTMLElement | null | undefined) {
-  requestAnimationFrame(() => { if (!document.activeElement || document.activeElement === document.body) target()?.focus(); });
+  requestAnimationFrame(() => {
+    const active = document.activeElement;
+    if (!active || active === document.body || active.matches(':disabled')) target()?.focus();
+  });
 }

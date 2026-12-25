@@ -3,7 +3,6 @@ import { describe, test } from 'node:test';
 import { lostCorrections, planInvoiceSave, typeClient, typeField, typeFields, typeLines } from '../src/lib/studio-invoice-form';
 import type { InvoiceTarget } from '../src/lib/studio-hash';
 import { invoiceView, type InvoiceDraft, type InvoiceView } from '../src/lib/studio-invoice-page';
-import { parisDate } from '../src/lib/studio-invoice-policy';
 import type { RecordItem, SaveFailure, SaveJob } from '../src/lib/studio-save-queue';
 
 const profile = { name: 'Vendeur Test', registeredAddress: '1 rue du Test', siret: '12345678900011', siren: '123456789', iban: 'FR7630006000011234567890189' };
@@ -62,7 +61,10 @@ describe('typing in the form', () => {
 
   test('the payment of an imported invoice asks for its day', () => {
     const paid = fill({ page: 'import' }, [], [field('status', 'Payé')]);
-    assert.equal(paid.data.paidAt, parisDate());
+    assert.equal(paid.data.paidAt, '', 'today would count an old invoice in the current period');
+    const typed = (...steps: Parameters<typeof fill>[2]) => planInvoiceSave(fill({ page: 'import' }, [], [field('sourcePdf', 'JVBERi0'), field('status', 'Payé'), ...steps]), options);
+    assert.equal(error(typed()).field, 'paidAt');
+    assert.equal(job(typed(field('paidAt', '2026-02-10'))).fields.paidAt, '2026-02-10');
     assert.equal(paid.data.paymentUnconfirmed, '');
     assert.equal(fill({ page: 'import' }, [], [field('status', 'Payé'), field('status', 'Non payé')]).data.paidAt, '');
   });

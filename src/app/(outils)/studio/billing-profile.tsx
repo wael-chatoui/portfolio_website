@@ -6,8 +6,9 @@ import type { BillingProfile } from '@/lib/studio-profile';
 /** `base` is the token of the profile file as last read; the server refuses the save when Drive holds a newer one. */
 // Only these are sent: the other settings of Profil.md keep what Drive holds, even when saved after this form was opened.
 const ownKeys = ['name', 'siren', 'siret', 'iban', 'invoiceSequence', 'registeredAddress'];
-type Props = { profile: BillingProfile | null; base: string; onSaved: () => Promise<void> };
-export default function BillingProfileForm({ profile, base, onSaved }: Props) {
+/** `numbered`: an invoice exists, so the numbers follow it and are no longer set here. */
+type Props = { profile: BillingProfile | null; base: string; numbered: boolean; onSaved: () => Promise<void> };
+export default function BillingProfileForm({ profile, base, numbered, onSaved }: Props) {
   const [data, setData] = useState<BillingProfile>(profile || {});
   const [notice, setNotice] = useState('');
   const [busy, setBusy] = useState(false);
@@ -30,5 +31,5 @@ export default function BillingProfileForm({ profile, base, onSaved }: Props) {
     finally { setBusy(false); }
   }
   const field = (key: string, label: string) => <label>{label}<input required={key === 'name'} value={data[key] || ''} onChange={e => setData({ ...data, [key]: e.target.value })} /></label>;
-  return <details className="studio-profile"><summary>Mes coordonnées de facturation</summary><p>Ces informations privées sont copiées dans tes nouvelles factures. Un changement ne modifie pas les factures existantes. Pour la numérotation, saisis uniquement les chiffres du dernier numéro utilisé.</p><form onSubmit={save}><div className="studio-form-grid">{field('name', 'Nom ou entreprise')}{field('siren', 'SIREN')}{field('siret', 'SIRET')}{field('iban', 'IBAN')}{field('invoiceSequence', 'Dernier numéro de facture (chiffres)')}<label className="wide">Adresse professionnelle<textarea rows={2} value={data.registeredAddress || ''} onChange={e => setData({ ...data, registeredAddress: e.target.value })}/></label></div><button className="studio-primary" disabled={busy}>{busy ? 'Enregistrement…' : 'Enregistrer mes coordonnées'}</button>{notice && <p role="status">{notice}{stale && <> <button type="button" className="studio-secondary" disabled={busy} onClick={() => { reloading.current = true; void onSaved(); }}>Recharger</button></>}</p>}</form></details>;
+  return <details className="studio-profile"><summary>Mes coordonnées de facturation</summary><p>Ces informations privées sont copiées dans tes nouvelles factures. Un changement ne modifie pas les factures existantes.{!numbered && ' Pour la numérotation, saisis uniquement les chiffres du dernier numéro utilisé.'}</p><form onSubmit={save}><div className="studio-form-grid">{field('name', 'Nom ou entreprise')}{field('siren', 'SIREN')}{field('siret', 'SIRET')}{field('iban', 'IBAN')}{!numbered && field('invoiceSequence', 'Dernier numéro de facture (chiffres)')}<label className="wide">Adresse professionnelle<textarea rows={2} value={data.registeredAddress || ''} onChange={e => setData({ ...data, registeredAddress: e.target.value })}/></label></div><button className="studio-primary" disabled={busy}>{busy ? 'Enregistrement…' : 'Enregistrer mes coordonnées'}</button>{notice && <p role="status">{notice}{stale && <> <button type="button" className="studio-secondary" disabled={busy} onClick={() => { reloading.current = true; void onSaved(); }}>Recharger</button></>}</p>}</form></details>;
 }

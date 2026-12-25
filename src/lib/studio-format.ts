@@ -21,7 +21,7 @@ export const draftPrefix = 'Brouillon ';
 export const fieldsOf = (kind: StoreKind): string[] => fields[kind === 'profile' ? 'contact' : kind];
 export const cleanKindOf = (kind: StoreKind): Kind => kind === 'profile' ? 'contact' : kind;
 
-const rawJsonFields = new Set(['items', 'sendHistory', 'reminderHistory', 'rates', 'achievements']);
+const rawJsonFields = new Set(['items', 'sendHistory', 'reminderHistory', 'rates', 'achievements', 'numberNotes', 'urssafDeclarations']);
 /** Fields written in the body, not in the front matter. */
 const bodyFields: Record<StoreKind, string[]> = { project: ['rates', 'achievements', 'notes'], invoice: ['notes'], contact: ['notes'], expense: ['notes'], gain: ['notes'], profile: ['notes'] };
 const frontKey = (field: string) => field === 'workedDays' ? 'tempsCorrige' : field;
@@ -354,7 +354,7 @@ Ce dossier est la base de données du studio. Chaque fiche est un fichier Markdo
 - \`Dépenses\` : un fichier par dépense (\`AAAA-MM-JJ Nom.md\`).
 - \`Gains\` : un fichier par gain apporté à un client (\`AAAA-MM-JJ Nom.md\`).
 - \`Suivi des factures\` : un fichier par facture (\`INV023.md\`). Le PDF de chaque facture est dans le dossier \`Factures\`, sous le dossier du client.
-- \`Profil.md\` : coordonnées de facturation, numérotation (\`invoiceSequence\` ne baisse jamais), réglages de la valeur apportée et réglages des factures.
+- \`Profil.md\` : coordonnées de facturation, numérotation (\`invoiceSequence\` ne baisse jamais), réglages de la valeur apportée, réglages des factures, explications des numéros sans facture (\`numberNotes\`) et montants déclarés à l’Urssaf, en centimes (\`urssafDeclarations\`).
 
 ## Format d'un fichier
 

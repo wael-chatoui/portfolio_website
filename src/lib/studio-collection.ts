@@ -16,6 +16,11 @@ export function invoicePaid(data: Record<string, string>): boolean {
   return data.paymentUnconfirmed !== 'yes' && ['Payé', 'Encaissé'].includes(data.status);
 }
 
+/** An imported invoice whose payment nobody has confirmed yet, declared or not: it is counted nowhere until someone answers. */
+export const paymentToConfirm = (data: Record<string, string>): boolean => !!data.issuedAt && data.paymentUnconfirmed === 'yes';
+/** The payment day a form starts from. For a payment to confirm nobody knows it: left empty, so that an old invoice is not counted in the current period. */
+export const proposedPaidAt = (data: Record<string, string>, today: string): string => data.paidAt || (paymentToConfirm(data) ? '' : today);
+
 export type CollectionState = 'fictive' | 'unsent' | 'paid' | 'unconfirmed' | 'late' | 'due';
 
 /** State of an issued invoice on a given Paris calendar day, or null for a draft. */
@@ -43,7 +48,7 @@ export function collectionSummary(records: CollectionRecord[], today: string) {
     if (kind !== 'invoice') continue;
     const state = collectionState(data, today);
     const cents = invoiceCents(data.amount);
-    if (state === 'unconfirmed') summary.unconfirmedCount += 1;
+    if (paymentToConfirm(data)) summary.unconfirmedCount += 1;
     if (state === 'unsent' && cents !== null) { summary.unsent += cents; summary.unsentCount += 1; }
     if ((state !== 'due' && state !== 'late') || cents === null) continue;
     summary.toCollect += cents; summary.toCollectCount += 1;

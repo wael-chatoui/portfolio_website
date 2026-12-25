@@ -20,7 +20,8 @@ export async function buildInvoicePdf(data: Record<string, string>): Promise<Blo
 /** What the preview prints: the values trimmed as the server stores them, with the number the invoice should get. */
 export function previewData(data: Record<string, string>, suggested: string | null): Record<string, string> {
   const trimmed = Object.fromEntries(Object.entries(data).map(([key, value]) => [key, (value || '').trim()]));
-  const own = data.replacesInvoiceId && !data.issuedAt ? '' : trimmed.invoiceNumber;
+  // The number typed long ago in a draft is not the one it will get.
+  const own = data.issuedAt || data.historical === 'yes' ? trimmed.invoiceNumber : '';
   return { ...trimmed, invoiceNumber: own || suggested || '' };
 }
 

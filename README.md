@@ -74,6 +74,19 @@ Ouvrir une facture remplace la liste par sa page, dans le même composant (affic
 - **Création** : la page garde le même id si l’on clique deux fois ou si la réponse se perd, donc une seule facture est créée. Si elle existait déjà avec d’autres valeurs, les corrections restent dans le formulaire, à enregistrer (sauf pour un import, verrouillé dès sa création).
 - **PDF d’une facture envoyée** : le fichier archivé dans Drive, à l’octet près. Une copie est refaite si la langue a été changée depuis, ou si Drive ne répond pas.
 
+### Numéros et chiffres
+
+Deux règles : les numéros se suivent, et chaque euro est compté une fois.
+
+- **Numéro** : une facture neuve prend toujours le numéro suivant ; il ne se tape pas, et le serveur ignore celui qu’un ancien brouillon enverrait. Seul un import porte le numéro écrit sur son PDF. « Dernier numéro » n’est qu’un point de départ : dès qu’une facture existe, le serveur refuse de l’augmenter.
+- **Numéro sans facture** : il est importé avec son PDF, ou expliqué une fois pour toutes au-dessus de la liste (`numberNotes` dans `Profil.md`).
+- **Même travail facturé deux fois** : `sameWork` (`src/lib/studio-same-work.ts`) reconnaît deux factures comptées qui ont le même client, la même date de prestation et la même première ligne. Le studio prévient pendant la saisie, sur la page de la facture et dans « À faire », et demande avant de compter un second paiement. Une rectificative liée à son originale n’est pas concernée, puisque l’originale ne compte plus. Un import sans date de prestation n’est pas reconnu.
+- **Une seule question à la fois** : `trackingQuestion` (`src/lib/studio-tracking-question.ts`) décide quoi demander avant un changement de paiement ou de déclaration, depuis la liste comme depuis la page.
+- **« À déclarer »** : la case est sur la page de la facture seulement. Décochée, la facture est fictive : ni comptée, ni relancée. Un paiement reçu se déclare toujours.
+- **Paiement à confirmer** : une facture importée sans réponse apparaît dans « À faire », même hors déclaration, et sa date d’encaissement est à saisir : le studio n’en propose pas.
+- **Déclaration à l’Urssaf** : le montant déclaré pour le dernier mois ou le dernier trimestre se note dans la vue d’ensemble (`urssafDeclarations` dans `Profil.md`). Si une facture ou une date change ensuite et que le total bouge d’au moins 1 €, l’écart passe en tête de « À faire ».
+- Une note de `Profil.md` abîmée à la main est ignorée ; elle ne bloque ni le profil ni les factures.
+
 ### Réglages des factures
 
 Dans le studio, Réglages > « Réglages des factures » : délai d’échéance (0 à 60 jours, plafond de l’article L441-10 du Code de commerce), mode de facturation, langue, ligne de paiement, remerciement, escompte, pénalités de retard et indemnité de recouvrement. Ils sont gardés dans `Profil.md` (`invoiceDueDays`, `invoiceBillingMode`, `invoiceLanguage`, `invoicePaymentLine`, `invoiceThanks`, `invoiceDiscountTerms`, `invoiceLatePenalty`, `invoiceRecoveryTerms`). Sans réglage : 30 jours, au jour, en français, textes d’origine. Une échéance saisie à la main dans l’éditeur est refusée au-delà du même plafond, sauf celle qu’une rectificative reprend de sa facture d’origine.

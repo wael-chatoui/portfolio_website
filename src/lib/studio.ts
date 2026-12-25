@@ -38,7 +38,7 @@ export const kinds = ['project', 'contact', 'invoice', 'expense', 'gain'] as con
 export type Kind = typeof kinds[number];
 export const fields: Record<Kind, string[]> = {
   project: ['name', 'category', 'status', 'priority', 'next', 'nextDate', 'url', 'notes', 'rates', 'daysPerWeek', 'weeksPerYear', 'missionEnd', 'marketRate', 'achievements', 'workedDays'],
-  contact: ['name', 'company', 'email', 'phone', 'status', 'next', 'nextDate', 'notes', 'legalName', 'registeredAddress', 'billingAddress', 'billingEmail', 'billingWarning', 'siren', 'siret', 'vatNumber', 'role', 'iban', 'invoiceSequence', 'invoiceLastNumber', 'driveFolder', 'urssafActivity', 'activityStart', 'acre', 'incomeTaxOption', 'alertRed', 'alertOrange', 'alertCoverage', 'daysPerWeek', 'weeksPerYear', 'marketRate', 'marketSource', 'marketDate', 'dollarValue', ...invoiceSettingKeys],
+  contact: ['name', 'company', 'email', 'phone', 'status', 'next', 'nextDate', 'notes', 'legalName', 'registeredAddress', 'billingAddress', 'billingEmail', 'billingWarning', 'siren', 'siret', 'vatNumber', 'role', 'iban', 'invoiceSequence', 'invoiceLastNumber', 'driveFolder', 'urssafActivity', 'activityStart', 'acre', 'incomeTaxOption', 'alertRed', 'alertOrange', 'alertCoverage', 'daysPerWeek', 'weeksPerYear', 'marketRate', 'marketSource', 'marketDate', 'dollarValue', 'numberNotes', 'urssafDeclarations', ...invoiceSettingKeys],
   invoice: ['name', 'invoiceNumber', 'issueDate', 'issuedAt', 'dueDate', 'serviceDate', 'billingMode', 'language', 'declared', 'historical', 'numberConflict', 'clientId', 'client', 'clientAddress', 'clientAddressSource', 'clientEmail', 'clientWarning', 'clientSiren', 'clientSiret', 'clientVatNumber', 'projectId', 'items', 'amountBeforeTax', 'vat', 'amount', 'date', 'status', 'paidAt', 'paymentUnconfirmed', 'unsent', 'sentAt', 'sendHistory', 'reminderHistory', 'issuedDigest', 'sourceName', 'sourceSha256', 'sourcePdf', 'pdfFileId', 'pdfSha256', 'pdfDigest', 'taxRegime', 'discountTerms', 'latePenalty', 'recoveryTerms', 'purchaseOrder', 'seller', 'sellerAddress', 'siren', 'sellerSiret', 'iban', 'replacesInvoiceId', 'replacesInvoiceNumber', 'replacesInvoiceDate', 'replacesInvoiceDueDate', 'paymentTerms', 'paymentLine', 'thanks', 'paymentMethod', 'notes'],
   expense: ['name', 'category', 'amount', 'date', 'status', 'paymentMode', 'receipt', 'notes'],
   gain: ['name', 'projectId', 'type', 'proof', 'state', 'startedAt', 'endedAt', 'before', 'after', 'unit', 'unitValue', 'period', 'share', 'includedIn', 'workDays', 'hours', 'measuredAt', 'method', 'deadline', 'incident', 'quote', 'quoteAuthor', 'quoteDate', 'publicOk', 'approvedBy', 'approvedAt', 'notes'],
@@ -46,7 +46,8 @@ export const fields: Record<Kind, string[]> = {
 /** Largest accepted length of each field; everything not listed is capped at 300 characters. */
 export function fieldLimit(field: string): number {
   if (field === 'sourcePdf') return 2800000;
-  if (['items', 'sendHistory', 'reminderHistory', 'rates', 'achievements'].includes(field)) return 30000;
+  // The notes of the billing profile are not checked here: a value broken by hand in Drive must not block the invoices.
+  if (['items', 'sendHistory', 'reminderHistory', 'rates', 'achievements', 'numberNotes', 'urssafDeclarations'].includes(field)) return 30000;
   if (field === 'notes') return 4000;
   if (field === 'method' || field === 'quote') return 1000;
   if (field === 'workedDays') return 30;
