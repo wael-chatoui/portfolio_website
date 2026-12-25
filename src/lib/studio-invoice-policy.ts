@@ -132,7 +132,8 @@ export function invoiceReplacementLinksProblem(records: InvoiceRecord[]): string
   return null;
 }
 
-export function invoiceIssueProblem(data: Record<string, string>): InvoiceFieldError | null {
+/** What every document needs, invoice or credit note: who it comes from and who it is for. */
+export function invoicePartiesProblem(data: Record<string, string>): InvoiceFieldError | null {
   if (!data.seller || !data.sellerAddress || !/\bEI\b|entrepreneur individuel/i.test(data.seller)) {
     return { field: 'seller', message: 'Complète le nom avec la mention EI et l’adresse dans « Mes coordonnées de facturation ».' };
   }
@@ -145,6 +146,12 @@ export function invoiceIssueProblem(data: Record<string, string>): InvoiceFieldE
       ? 'Renseigne l’adresse de facturation dans la fiche de ce client.'
       : 'Renseigne l’adresse de facturation du client.' };
   }
+  return null;
+}
+
+export function invoiceIssueProblem(data: Record<string, string>): InvoiceFieldError | null {
+  const parties = invoicePartiesProblem(data);
+  if (parties) return parties;
   const dates = {
     issueDate: 'Vérifie la date de facture.',
     serviceDate: 'Vérifie la date de prestation.',

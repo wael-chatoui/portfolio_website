@@ -1,7 +1,7 @@
 /** The studio section, the invoice filter and the open invoice, kept in the URL hash: « #facturation/retard », « #facturation/facture/<id> ». */
 
-/** What the page of one invoice shows: a created one, a new one (for a contact or not), an old PDF to import, or the correction of a sent one. */
-export type InvoiceTarget = { page: 'open'; id: string } | { page: 'new'; contactId?: string } | { page: 'import' } | { page: 'correct'; id: string };
+/** What the page of one invoice shows: a created one, a new one (for a contact or not), an old PDF to import, the correction of a sent one, or a credit note to make on a paid one. */
+export type InvoiceTarget = { page: 'open'; id: string } | { page: 'new'; contactId?: string } | { page: 'import' } | { page: 'correct'; id: string } | { page: 'credit'; id: string };
 /** `invoice` is absent when a section or the list of invoices is shown. */
 export type Route = { section: string; filter: string; invoice?: InvoiceTarget };
 
@@ -19,7 +19,7 @@ function parseInvoice([word, id, ...rest]: string[]): InvoiceTarget | undefined 
   if (word === 'nouvelle') return id ? { page: 'new', contactId: id } : { page: 'new' };
   if (word === 'importer') return id ? undefined : { page: 'import' };
   if (!id) return undefined;
-  return word === 'facture' ? { page: 'open', id } : word === 'rectifier' ? { page: 'correct', id } : undefined;
+  return word === 'facture' ? { page: 'open', id } : word === 'rectifier' ? { page: 'correct', id } : word === 'avoir' ? { page: 'credit', id } : undefined;
 }
 
 function invoiceHash(target: InvoiceTarget): string {
@@ -28,6 +28,7 @@ function invoiceHash(target: InvoiceTarget): string {
     case 'new': return target.contactId ? `nouvelle/${target.contactId}` : 'nouvelle';
     case 'import': return 'importer';
     case 'correct': return `rectifier/${target.id}`;
+    case 'credit': return `avoir/${target.id}`;
   }
 }
 

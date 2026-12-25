@@ -24,3 +24,5 @@ export function sameWork<T extends WorkRecord>(invoice: { id?: string; data: Dat
     && !replaced.has(other.id) && other.data.serviceDate === data.serviceDate && sameClient(data, other.data) && firstLine(other.data) === line)
     .sort((a, b) => Number(invoicePaid(b.data)) - Number(invoicePaid(a.data)));
 }
+/** The invoice that was already paid for the same work, if any. */
+export const paidTwin = <T extends WorkRecord>(invoice: { id?: string; data: Data }, records: T[]): T | undefined => sameWork(invoice, records).find(other => invoicePaid(other.data));

@@ -1,4 +1,4 @@
-import { invoiceTerms } from './studio-invoice-policy';
+import { invoiceTerms, isCredit } from './studio-invoice-policy';
 
 export type InvoiceLanguage = 'fr' | 'en';
 export const invoiceLanguage = (value?: string): InvoiceLanguage => value === 'en' ? 'en' : 'fr';
@@ -28,6 +28,7 @@ const fr = {
   importNumberHelp:'Numéro exact du document d’origine.', originalDownload:'Le téléchargement restitue le PDF original conservé.',
   paymentConfirm:'État du paiement à confirmer.', missingContact:'Fiche client introuvable', addressWarning:'Adresse du siège : vérifie qu’elle convient pour la facturation.',
   numberHelp:'Donné automatiquement à la création.',
+  credit:'Avoir', cancelsInvoice:'Annule la facture n°', cancelsPart:'Annule en partie la facture n°', creditTotal:'Total de l’avoir', partialCredit:'Avoir partiel sur la facture', nothingToPay:'Rien à payer.',
 };
 const en: Record<keyof typeof fr, string> = {
   invoice:'Invoice', preview:'PREVIEW', replacesInvoice:'Cancels and replaces invoice no.', dated:'dated', number:'Invoice number', numberPrefix:'No.', from:'From', to:'Bill to',
@@ -55,6 +56,7 @@ const en: Record<keyof typeof fr, string> = {
   importNumberHelp:'Exact number on the original document.', originalDownload:'Downloading returns the original PDF stored.',
   paymentConfirm:'Payment status needs confirmation.', missingContact:'Client record not found', addressWarning:'Registered address: check it is suitable for billing.',
   numberHelp:'Assigned automatically on creation.',
+  credit:'Credit note', cancelsInvoice:'Cancels invoice no.', cancelsPart:'Partially cancels invoice no.', creditTotal:'Credit total', partialCredit:'Partial credit on invoice', nothingToPay:'Nothing to pay.',
 };
 export const invoiceText = { fr, en };
 /** The language a PDF made by the studio is printed in, read in its title. Null for a file made elsewhere. */
@@ -93,6 +95,18 @@ export function invoiceReplacementText(data: Record<string, string>, language: I
   const t = invoiceText[language];
   return `${t.replacesInvoice} ${data.replacesInvoiceNumber} ${t.dated} ${invoiceDate(data.replacesInvoiceDate, language)}.`;
 }
+/** The one line of a credit note that does not cancel the whole price. */
+export const partialCreditLine = (invoiceNumber: string, language: InvoiceLanguage) => `${invoiceText[language].partialCredit} ${invoiceNumber}`;
+export const isPartialCredit = (data: Record<string, string>) => isCredit(data) && data.name === partialCreditLine(data.creditsInvoiceNumber, invoiceLanguage(data.language));
+/** « Annule la facture n° INV010 du 07/12/2026. » A credit note names its invoice by number and date, and says that it cancels it. */
+export function creditText(data: Record<string, string>, language: InvoiceLanguage): string {
+  if (!isCredit(data)) return '';
+  const t = invoiceText[language];
+  return `${isPartialCredit(data) ? t.cancelsPart : t.cancelsInvoice} ${data.creditsInvoiceNumber} ${t.dated} ${invoiceDate(data.creditsInvoiceDate, language)}.`;
+}
+/** « Avoir AV001 du 25/12/2026 », beside the amount that it takes off the invoice. */
+export const deductionText = (data: Record<string, string>, language: InvoiceLanguage): string => data.deductsCreditNumber
+  ? `${invoiceText[language].credit} ${data.deductsCreditNumber} ${invoiceText[language].dated} ${invoiceDate(data.deductsCreditDate, language)}` : '';
 export function invoiceQuantity(value: string, language: InvoiceLanguage): string {
   return new Intl.NumberFormat(language === 'en' ? 'en-GB' : 'fr-FR',{maximumFractionDigits:2}).format(Number(value.replace(',','.')));
 }

@@ -1,15 +1,20 @@
 import { jsPDF } from 'jspdf';
 import { displayCents, invoiceBillingMode, lineTotal, linesForDraft, linesTotal } from './studio-invoice-lines';
-import { invoicePdfFilename } from './studio-invoice-policy';
+import { dueCents, invoiceCents } from './studio-collection';
+import { invoicePdfFilename, isCredit } from './studio-invoice-policy';
 import { formatIban } from './studio-iban';
 
-import { invoiceLanguage, invoiceText, invoiceDate, invoiceQuantity, invoiceReplacementText, invoiceTermsText } from './studio-invoice-i18n';
+import { creditText, deductionText, invoiceLanguage, invoiceText, invoiceDate, invoiceQuantity, invoiceReplacementText, invoiceTermsText } from './studio-invoice-i18n';
 
-/** Create a selectable, paginated PDF from the recorded invoice and an embedded font. */
+/** Create a selectable, paginated PDF from the recorded invoice, or credit note, and an embedded font. */
 export function createInvoicePdf(data: Record<string, string>, font: Uint8Array, { preview = false }: { preview?: boolean } = {}): ArrayBuffer {
   const lines = linesForDraft(data);
   const language = invoiceLanguage(data.language); const t = invoiceText[language];
-  const replaces = invoiceReplacementText(data, language);
+  const credit = isCredit(data); const title = credit ? t.credit : t.invoice;
+  const deduction = deductionText(data, language);
+  // Nothing is asked for by a credit note, nor by an invoice that a credit note pays entirely.
+  const toPay = !credit && !(deduction && dueCents(data) === 0);
+  const reference = creditText(data, language) || invoiceReplacementText(data, language);
   const terms = invoiceTermsText(data, language);
   const daily = invoiceBillingMode(data.billingMode) === 'daily';
   const supplied = (value?: string) => value || t.missing;
@@ -20,7 +25,7 @@ export function createInvoicePdf(data: Record<string, string>, font: Uint8Array,
   doc.addFileToVFS('NotoSans.ttf', btoa(binary));
   doc.addFont('NotoSans.ttf', 'NotoSans', 'normal');
   doc.setFont('NotoSans');
-  doc.setProperties({ title: `${preview ? `${t.preview} - ` : ''}${t.invoice} ${data.invoiceNumber || ''}`.trim() });
+  doc.setProperties({ title: `${preview ? `${t.preview} - ` : ''}${title} ${data.invoiceNumber || ''}`.trim() });
   const width = doc.internal.pageSize.getWidth(); const height = doc.internal.pageSize.getHeight();
   const left = 46; const right = width - left; const contentWidth = right - left;
   const ink = '#243022'; const muted = '#65745f'; const lineColor = '#cbd2c7';
@@ -34,11 +39,11 @@ export function createInvoicePdf(data: Record<string, string>, font: Uint8Array,
     doc.text(parts, x, yy, { lineHeightFactor: 1.35 });
     return yy + parts.length * size * 1.35;
   };
-  doc.setTextColor(ink); doc.setFontSize(22); doc.text(t.invoice, left, y + 28);
+  doc.setTextColor(ink); doc.setFontSize(22); doc.text(title, left, y + 28);
   doc.setFontSize(10); doc.setTextColor(muted); doc.text(formatDate(data.issueDate), right, y + 5, { align: 'right' });
   if (data.invoiceNumber) { doc.setFontSize(11); doc.setTextColor(ink); doc.text(`${t.numberPrefix} ${data.invoiceNumber}`, right, y + 27, { align: 'right' }); }
   y += 50; rule(y); y += 26;
-  if (replaces) y = wrapped(replaces, left, y, contentWidth) + 18;
+  if (reference) y = wrapped(reference, left, y, contentWidth) + 18;
   const columnWidth = (contentWidth - 28) / 2;
   smallHeading(t.from, left, y); smallHeading(t.to, left + columnWidth + 28, y);
   const seller = [supplied(data.seller), supplied(data.sellerAddress), data.sellerSiret ? `SIRET : ${data.sellerSiret}` : data.siren ? `SIREN : ${data.siren}` : `SIRET : ${t.missing}`].join('\n');
@@ -67,31 +72,39 @@ export function createInvoicePdf(data: Record<string, string>, font: Uint8Array,
   // Custom wordings may take more lines than the default ones: keep the whole block on one page.
   const rowsOf = (value: string | undefined, size: number) => { if (!value) return 1; doc.setFontSize(size); return (doc.splitTextToSize(value, contentWidth) as string[]).length; };
   const extra = (rowsOf(data.paymentLine, 9) - 1) * 13 + (rowsOf(data.thanks, 10) - 1) * 14;
-  ensure(270 + extra); y += 12; doc.setFontSize(10); doc.setTextColor(ink); doc.text(t.subtotal, left, y); doc.text(displayCents(linesTotal(lines), language), right, y, { align: 'right' });
-  y += 22; doc.setFontSize(14); doc.text(t.amountDue, left, y); doc.text(displayCents(linesTotal(lines), language), right, y, { align: 'right' });
+  const amountRow = (label: string, cents: number | null, size: number) => { doc.setFontSize(size); doc.setTextColor(ink); doc.text(label, left, y); doc.text(displayCents(cents, language), right, y, { align: 'right' }); };
+  ensure(toPay ? 270 + extra + (deduction ? 22 : 0) : 160); y += 12;
+  if (!credit) { amountRow(t.subtotal, linesTotal(lines), 10); y += 22; }
+  if (deduction) { amountRow(deduction, -(invoiceCents(data.deductedAmount) ?? 0), 10); y += 22; }
+  amountRow(credit ? t.creditTotal : t.amountDue, deduction ? dueCents(data) : linesTotal(lines), 14);
   y = wrapped(t.exemption, left, y + 23, contentWidth, 9);
-  y += 34; smallHeading(t.serviceDate, left, y); smallHeading(t.dueHeading, left + columnWidth + 28, y);
-  doc.setFontSize(10); doc.setTextColor(ink); doc.text(formatDate(data.serviceDate), left, y + 18); doc.text(formatDate(data.dueDate), left + columnWidth + 28, y + 18);
-  y += 48; rule(y); y += 24;
-  if (data.paymentLine) {
-    doc.setFontSize(9); doc.setTextColor(muted);
-    const rows: string[] = doc.splitTextToSize(data.paymentLine, contentWidth);
-    doc.text(rows, left, y, { lineHeightFactor: 1.35 });
-    y += (rows.length - 1) * 12;
-  } else smallHeading(t.bankTransfer, left, y);
-  y = wrapped(`IBAN : ${supplied(formatIban(data.iban))}`, left, y + 18, contentWidth, 10);
-  y = wrapped(data.thanks || t.thanks, left, y + 12, contentWidth, 10) + 20;
-  for (const term of [terms.discountTerms, terms.latePenalty, terms.recoveryTerms].filter(Boolean)) {
-    doc.setFontSize(8);
-    const rows: string[] = doc.splitTextToSize(term, contentWidth);
-    ensure(rows.length * 11 + 9);
-    doc.setTextColor(muted); doc.text(rows, left, y, { lineHeightFactor: 1.375 });
-    y += rows.length * 11 + 9;
+  if (!toPay && !credit) y = wrapped(t.nothingToPay, left, y + 6, contentWidth, 10);
+  if (!credit) {
+    y += 34; smallHeading(t.serviceDate, left, y); if (toPay) smallHeading(t.dueHeading, left + columnWidth + 28, y);
+    doc.setFontSize(10); doc.setTextColor(ink); doc.text(formatDate(data.serviceDate), left, y + 18); if (toPay) doc.text(formatDate(data.dueDate), left + columnWidth + 28, y + 18);
+  }
+  if (toPay) {
+    y += 48; rule(y); y += 24;
+    if (data.paymentLine) {
+      doc.setFontSize(9); doc.setTextColor(muted);
+      const rows: string[] = doc.splitTextToSize(data.paymentLine, contentWidth);
+      doc.text(rows, left, y, { lineHeightFactor: 1.35 });
+      y += (rows.length - 1) * 12;
+    } else smallHeading(t.bankTransfer, left, y);
+    y = wrapped(`IBAN : ${supplied(formatIban(data.iban))}`, left, y + 18, contentWidth, 10);
+    y = wrapped(data.thanks || t.thanks, left, y + 12, contentWidth, 10) + 20;
+    for (const term of [terms.discountTerms, terms.latePenalty, terms.recoveryTerms].filter(Boolean)) {
+      doc.setFontSize(8);
+      const rows: string[] = doc.splitTextToSize(term, contentWidth);
+      ensure(rows.length * 11 + 9);
+      doc.setTextColor(muted); doc.text(rows, left, y, { lineHeightFactor: 1.375 });
+      y += rows.length * 11 + 9;
+    }
   }
   const pages = doc.getNumberOfPages();
   for (let page = 1; page <= pages; page++) {
     doc.setPage(page); doc.setFontSize(8); doc.setTextColor(muted);
-    doc.text(`${t.invoice} ${data.invoiceNumber || ''}`, left, height - 34);
+    doc.text(`${title} ${data.invoiceNumber || ''}`, left, height - 34);
     doc.text(`${page} / ${pages}`, right, height - 34, { align: 'right' });
   }
   // The preview is the same document with a mark across every page, so that it cannot pass for an issued invoice.

@@ -1,12 +1,13 @@
 'use client';
 
 import { useId } from 'react';
-import { invoiceDate, invoiceDueDelayText, invoiceLanguage, invoiceReplacementText, invoiceText, invoiceTermsText } from '@/lib/studio-invoice-i18n';
+import { deductionText, invoiceDate, invoiceDueDelayText, invoiceLanguage, invoiceReplacementText, invoiceText, invoiceTermsText } from '@/lib/studio-invoice-i18n';
 import InvoiceOriginalUpload from './invoice-original-upload';
 import { invoicePaymentMethod, invoicePaymentMethods } from '@/lib/studio-registers';
 import { paymentStatus } from '@/lib/studio-profile';
 import { formatIban } from '@/lib/studio-iban';
 import { parisDate } from '@/lib/studio-invoice-policy';
+import { invoiceCents } from '@/lib/studio-collection';
 import { displayCents, emptyLine, invoiceBillingMode, lineTotal, linesForDraft, linesTotal, type InvoiceLine } from '@/lib/studio-invoice-lines';
 
 type Contact = { id: string; data: Record<string, string> };
@@ -46,6 +47,7 @@ export default function InvoiceEditor({ data, contacts, projects, onChange, onSe
   const terms = invoiceTermsText(data, language);
   const daily = invoiceBillingMode(data.billingMode) === 'daily';
   const lines = linesForDraft(data);
+  const taken = invoiceCents(data.deductedAmount) ?? 0; const price = linesTotal(lines);
   const changeLine = (index: number, field: keyof InvoiceLine, value: string) => onLinesChange(lines.map((line, i) => i === index ? { ...line, [field]: value } : line));
   const legacyTax = !!data.vat && Number(data.vat.replace(',', '.')) !== 0;
   const input = (key: string, label: string, placeholder: string, options?: { type?: string; required?: boolean; disabled?: boolean }) => (
@@ -81,7 +83,8 @@ export default function InvoiceEditor({ data, contacts, projects, onChange, onSe
         {!locked && lines.length > 1 && <button type="button" className="invoice-remove-line" onClick={() => onLinesChange(lines.filter((_, i) => i !== index))}>{daily ? t.removeMission : t.removeService}</button>}
       </fieldset>)}
       {!locked && lines.length < 30 && <button type="button" className="invoice-add-line" onClick={() => onLinesChange([...lines, emptyLine()])}>{daily ? t.addMission : t.addService}</button>}
-      <div className="invoice-grand-total"><span>{t.total}</span><strong>{displayCents(linesTotal(lines), language)}</strong></div>
+      <div className="invoice-grand-total"><span>{t.total}</span><strong>{displayCents(price, language)}</strong></div>
+      {taken > 0 && <><div className="invoice-grand-total invoice-deduction"><span>{deductionText(data, language)}</span><span>{displayCents(-taken, language)}</span></div><div className="invoice-grand-total invoice-deduction"><span>{t.amountDue}</span><strong>{displayCents(price === null ? null : price - taken, language)}</strong></div></>}
       </>}
     </div>
     <div className="invoice-dates">

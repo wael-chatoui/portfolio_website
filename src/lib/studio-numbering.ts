@@ -73,6 +73,13 @@ export function nextInvoiceNumber(sources: NumberSources, after = lastInvoiceNum
   return candidate;
 }
 
+/** `AV001`, `AV002`…: the credit notes have their own series, without a gap either. It never touches the counter of the invoices. */
+export function nextCreditNumber(sources: NumberSources): string | null {
+  const recorded = sources.recordNumbers.map(number => { const parts = invoiceNumberParts(number.trim()); return parts && /^AV[^A-Za-z0-9]*$/i.test(parts.prefix) ? parts.number : 0; });
+  const highest = Math.max(0, ...recorded, ...sources.pdfNames.map(name => Number(name.match(/^AV-?(\d{3,8})\.pdf$/)?.[1] || 0)));
+  return nextInvoiceNumber(sources, `AV${String(highest).padStart(3, '0')}`);
+}
+
 /** Numbers of the series from 1 to the current sequence that no record and no PDF carries (INV010...). */
 export function missingInvoiceNumbers(sources: NumberSources): string[] {
   const present = presentSeriesNumbers(sources);

@@ -31,7 +31,7 @@ export function matchesSearch(data: Record<string, string>, query: string): bool
 }
 
 /** What an invoice shows: hidden fields (the seller, the terms, the ids, the « yes » marks) would match every search. */
-const invoiceFields = ['invoiceNumber', 'client', 'name', 'amount', 'issueDate', 'date', 'serviceDate', 'dueDate', 'paidAt', 'sentAt', 'purchaseOrder', 'replacesInvoiceNumber', 'notes'];
+const invoiceFields = ['invoiceNumber', 'client', 'name', 'amount', 'issueDate', 'date', 'serviceDate', 'dueDate', 'paidAt', 'sentAt', 'purchaseOrder', 'replacesInvoiceNumber', 'creditsInvoiceNumber', 'deductsCreditNumber', 'notes'];
 export function invoiceSearchFields(data: Record<string, string>): Record<string, string> {
   const lines = (data.items && parseLines(data.items)) || [];
   return { ...Object.fromEntries(invoiceFields.map(key => [key, data[key] || ''])), lines: lines.map(line => `${line.name} ${line.description}`).join(' ') };

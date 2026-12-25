@@ -58,6 +58,15 @@ describe('save queue', () => {
     assert.equal(queue.pending().length, 0);
   });
 
+  test('what must follow a change follows the one that replaces it', async () => {
+    const queue = createSaveQueue(1); const s = sender(); const follow = job('credit', '2026-01-02', 'send');
+    queue.add(job('a'), s.run); await tick();
+    queue.add(job('b', 'Non payé', 'payment', { follow }), s.run); queue.add(job('b', 'Payé', 'payment', { follow: undefined }), s.run);
+    await s.ok('a:Payé');
+    assert.deepEqual([s.jobs.at(-1)!.value, s.jobs.at(-1)!.follow], ['Payé', follow]);
+    assert.equal(JSON.stringify(saveRequest(s.jobs.at(-1)!, record('b'))).includes('credit'), false, 'the server is told of one change at a time');
+  });
+
   test('two edits waiting on one record are sent together, and nothing typed is lost', async () => {
     const queue = createSaveQueue(1); const s = sender();
     queue.add(job('a'), s.run); await tick();

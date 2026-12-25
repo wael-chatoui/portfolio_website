@@ -1,13 +1,13 @@
 // Background saving of everything the studio writes: the page shows a change at once and the queue sends it.
 // Two changes on one record are sent one after the other, because each write changes the token the next one needs.
-import { invoiceSendDates } from './studio-invoice-policy';
+import { invoiceSendDates, isCredit } from './studio-invoice-policy';
 import { reminderDates, withReminder } from './studio-reminder';
 
 export type RecordKind = 'project' | 'contact' | 'invoice' | 'expense' | 'gain';
 /** `base` is the token of the file as last read (never part of `data`). `problem` marks a file to fix in Google Drive. `creating` marks a record shown before its file exists. */
 export type RecordItem = { id: string; kind: RecordKind; data: Record<string, string>; updated_at: string; created_at?: string; base: string; problem?: string; driveUrl?: string; pdfMissing?: boolean; creating?: boolean };
 
-export type SaveAction = 'payment' | 'declaration' | 'edit' | 'create' | 'send' | 'reminder' | 'delete' | 'pdf';
+export type SaveAction = 'payment' | 'declaration' | 'edit' | 'create' | 'send' | 'reminder' | 'delete' | 'pdf' | 'deduct';
 /** How a form changes an existing record: its tracking only (sent invoice), the content of an unsent invoice, an old draft to issue, or any other record. */
 export type EditMode = 'tracking' | 'content' | 'issue' | 'record';
 export type SaveJob = {
@@ -17,7 +17,7 @@ export type SaveJob = {
   action: SaveAction;
   /** Shown to the user: the invoice number or the name. */
   label: string;
-  /** The payment state, « yes » or nothing for the declaration, the send date, or the edit mode. */
+  /** The payment state, « yes » or nothing for the declaration, the send date, the edit mode, or the credit note to deduct (nothing takes it back). */
   value: string;
   /** What was typed in the form: the changed fields of an edit, every field of a creation. */
   fields: Record<string, string>;
@@ -26,6 +26,8 @@ export type SaveJob = {
   /** Jobs of one lane are never sent together: invoice numbers are given one at a time. */
   lane?: string;
   confirmUnpaid?: boolean;
+  /** What to save next, only once this change is saved: the credit note that leaves with its invoice. */
+  follow?: SaveJob;
 };
 export type SaveFailure = { job: SaveJob; reason: string; field?: string };
 type Queued = { job: SaveJob; run: (job: SaveJob) => Promise<void>; running: boolean };
@@ -58,7 +60,11 @@ export function createSaveQueue(limit = 3) {
       const waiting = (item: Queued) => !item.running && item.job.id === job.id;
       let added = job;
       if (job.action === 'delete') items = items.filter(item => !waiting(item));
-      else if (job.action === 'payment' || job.action === 'declaration') items = items.filter(item => !waiting(item) || item.job.action !== job.action);
+      else if (job.action === 'payment' || job.action === 'declaration') {
+        const older = items.find(item => waiting(item) && item.job.action === job.action);
+        if (older?.job.follow) added = { ...job, follow: job.follow || older.job.follow };
+        items = items.filter(item => !waiting(item) || item.job.action !== job.action);
+      }
       else if (job.action === 'edit') {
         const last = items.filter(item => item.job.id === job.id).at(-1);
         if (last && !last.running && last.job.action === 'edit' && last.job.value === job.value) {
@@ -125,6 +131,7 @@ export function saveRequest(job: SaveJob, record: RecordItem | undefined): { met
     case 'payment': return post({ update: 'payment', data: { name: data.name, status: job.value, ...(job.fields.paidAt ? { paidAt: job.fields.paidAt } : {}), ...(job.fields.paymentMethod ? { paymentMethod: job.fields.paymentMethod } : {}) } });
     case 'declaration': return post({ update: 'declaration', data: { name: data.name, declared: job.value } });
     case 'send': return post({ update: 'send', sentOn: job.value, data: { name: data.name } });
+    case 'deduct': return post({ update: 'deduct', creditId: job.value, data: { name: data.name } });
     case 'reminder': return post({ update: 'meta', data: { name: data.name, reminderHistory: withReminder(data, job.value) } });
     case 'edit':
       if (job.value === 'tracking') return post({ issue: true, data: { name: data.name, ...job.fields } });
@@ -140,9 +147,10 @@ export function alreadySaved(record: RecordItem | undefined, job: SaveJob): bool
   const { data } = record;
   switch (job.action) {
     case 'create': return true;
-    case 'payment': return data.status === job.value && data.paymentUnconfirmed !== 'yes' && data.unsent !== 'yes' && (!job.fields.paidAt || data.paidAt === job.fields.paidAt) && (!job.fields.paymentMethod || data.paymentMethod === job.fields.paymentMethod);
+    case 'payment': return data.status === job.value && data.paymentUnconfirmed !== 'yes' && (data.unsent !== 'yes' || isCredit(data)) && (!job.fields.paidAt || data.paidAt === job.fields.paidAt) && (!job.fields.paymentMethod || data.paymentMethod === job.fields.paymentMethod);
     case 'declaration': return (data.declared || '') === job.value;
     case 'send': return invoiceSendDates(data).includes(job.value);
+    case 'deduct': return (data.deductsCreditId || '') === job.value;
     case 'reminder': return reminderDates(data).includes(job.value);
     case 'edit': return (job.value !== 'issue' || !!data.issuedAt) && Object.entries(job.fields).every(([key, value]) => (data[key] || '') === value.trim());
     default: return false;

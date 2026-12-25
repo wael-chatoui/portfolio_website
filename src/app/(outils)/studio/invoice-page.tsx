@@ -5,6 +5,7 @@ import { ArrowLeft } from 'lucide-react';
 import { invoiceLanguage } from '@/lib/studio-invoice-i18n';
 import { contentLocked } from '@/lib/studio-invoice-form';
 import { displayCents, linesForDraft, linesTotal, type InvoiceLine } from '@/lib/studio-invoice-lines';
+import { invoiceCents } from '@/lib/studio-collection';
 import type { InvoiceView } from '@/lib/studio-invoice-page';
 import type { InvoiceFieldError } from '@/lib/studio-invoice-policy';
 import type { SaveFailure } from '@/lib/studio-save-queue';
@@ -48,9 +49,9 @@ const formId = 'studio-invoice-form';
 const hiddenFields = ['replacesInvoiceId', 'confirmUnpaid'];
 const refusalOf = (failure?: SaveFailure): InvoiceFieldError | null => failure ? { field: hiddenFields.includes(failure.field || '') ? '' : failure.field || '', message: failure.reason } : null;
 
-function pageTitle({ status, data }: InvoiceView): string {
+function pageTitle({ status, data, original }: InvoiceView): string {
   if (status === 'missing') return 'Facture introuvable';
-  if (status === 'blocked') return 'Rectificative impossible';
+  if (status === 'blocked') return original ? 'Avoir impossible' : 'Rectificative impossible';
   if (data.issuedAt || status === 'problem') return `${data.replacesInvoiceId ? 'Rectificative' : 'Facture'} ${data.invoiceNumber || 'à corriger'}`;
   return data.historical === 'yes' ? 'Importer une facture' : data.replacesInvoiceId ? 'Nouvelle facture rectificative' : 'Nouvelle facture';
 }
@@ -77,7 +78,9 @@ export default function InvoicePage({ view, backLabel, tracking, revisions, edit
   const previewable = ready && editable && !historical && !replaced;
   const notice = view.stuck ? `Ta dernière modification n’a pas été enregistrée. ${contentLocked}` : error && !error.field ? error.message : view.failure ? 'Pas encore enregistré.' : '';
   const refused = notice && <p className="studio-error studio-form-error" role="alert" tabIndex={-1}>{notice}</p>;
-  const total = displayCents(linesTotal(linesForDraft(data)), invoiceLanguage(data.language));
+  const price = linesTotal(linesForDraft(data)); const taken = invoiceCents(data.deductedAmount) ?? 0;
+  const written = (cents: number | null) => displayCents(cents, invoiceLanguage(data.language));
+  const total = written(price === null ? null : price - taken);
 
   useEffect(() => {
     if (!error) return;
@@ -112,7 +115,7 @@ export default function InvoicePage({ view, backLabel, tracking, revisions, edit
     <button type="button" className="studio-invoice-back" onClick={onBack}><ArrowLeft size={16} aria-hidden="true"/>{backLabel}</button>
     <div>
       <div><h1 id="studio-invoice-title" tabIndex={-1}>{pageTitle(view)}</h1>{issued && data.client && <p>{data.client}</p>}</div>
-      {issued && <strong>{data.amount ? total : ''}</strong>}
+      {issued && <div><strong>{data.amount ? total : ''}</strong>{taken > 0 && <p>{written(price)} moins l’avoir {data.deductsCreditNumber}</p>}</div>}
     </div>
   </header>;
 
@@ -156,7 +159,7 @@ export default function InvoicePage({ view, backLabel, tracking, revisions, edit
       </div> : pending ? <div className="studio-invoice-bar" data-new={!issued && !view.failure ? '' : undefined}>
         {refused}
         {caution && <p className="studio-invoice-caution" role="status">{caution}</p>}
-        {editable && !historical && <p className="studio-invoice-bar-total"><span>Total</span><strong>{total}</strong></p>}
+        {editable && !historical && <p className="studio-invoice-bar-total"><span>{taken ? 'Reste à payer' : 'Total'}</span><strong>{total}</strong></p>}
         <button type="submit" form={formId} className="studio-primary">{issued ? 'Enregistrer' : historical ? 'Importer la facture' : correcting ? 'Créer la rectificative' : 'Créer la facture'}</button>
         {previewable && previewButton}
         <button type="button" className="studio-invoice-cancel" onClick={!issued && !view.failure ? onBack : discard}>{issued ? <>Annuler<span className="studio-invoice-cancel-what"> les modifications</span></> : view.failure ? 'Abandonner' : 'Annuler'}</button>

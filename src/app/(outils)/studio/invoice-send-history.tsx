@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { invoiceDate } from '@/lib/studio-invoice-i18n';
-import { invoiceSendDates } from '@/lib/studio-invoice-policy';
+import { invoiceSendDates, isCredit } from '@/lib/studio-invoice-policy';
 
 type Props = {
   data: Record<string, string>;
@@ -19,6 +19,7 @@ export default function InvoiceSendHistory({ data, latestDate, disabled, onSend 
   const [problem, setProblem] = useState('');
   const dates = invoiceSendDates(data);
   const unsent = data.unsent === 'yes';
+  const credit = isCredit(data); const sent = credit ? 'Envoyé' : 'Envoyée';
   const valid = sendDate && sendDate <= latestDate && (!data.issueDate || sendDate >= data.issueDate);
   const last = dates.at(-1);
 
@@ -29,17 +30,17 @@ export default function InvoiceSendHistory({ data, latestDate, disabled, onSend 
         const refused = onSend(sendDate);
         setProblem(refused);
         if (!refused) setRecordedDate(sendDate);
-      }}>{unsent ? 'Marquer comme envoyée' : 'Noter cet envoi'}</button>
+      }}>{unsent ? `Marquer comme ${sent.toLowerCase()}` : 'Noter cet envoi'}</button>
     </div>
     {problem && <p className="studio-error" role="alert">{problem}</p>}
   </>;
 
   if (unsent) return <div className="studio-send-history">
-    <p>Une fois le PDF envoyé, note-le ici. Le contenu de la facture ne changera plus.</p>
+    <p>Une fois le PDF envoyé, note-le ici. {credit ? 'L’avoir ne pourra plus être supprimé.' : 'Le contenu de la facture ne changera plus.'}</p>
     {controls}
   </div>;
   return <details className="studio-send-history">
-    <summary>{!last ? 'Date d’envoi non notée' : dates.length > 1 ? `Envoyée ${dates.length} fois, la dernière le ${invoiceDate(last, 'fr')}` : `Envoyée le ${invoiceDate(last, 'fr')}`}</summary>
+    <summary>{!last ? 'Date d’envoi non notée' : dates.length > 1 ? `${sent} ${dates.length} fois, la dernière le ${invoiceDate(last, 'fr')}` : `${sent} le ${invoiceDate(last, 'fr')}`}</summary>
     {dates.length > 1 && <ul>{[...dates].reverse().map(date => <li key={date}><time dateTime={date}>{invoiceDate(date, 'fr')}</time></li>)}</ul>}
     <p>Note ici un envoi que tu as déjà fait.</p>
     {controls}

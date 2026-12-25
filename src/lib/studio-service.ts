@@ -2,12 +2,12 @@ import { randomUUID } from 'node:crypto';
 import { clean, kinds, type Kind } from './studio';
 import { billingProfileId } from './studio-profile';
 import { nameKey, safeFileName } from './studio-format';
-import { invoiceIssueProblem, invoiceNumberKey, invoiceNumberParts, invoicePdfFilename, parisDate, deletableInvoiceId, rewoundSequence, validInvoiceDate, invoiceReplacementLinksProblem, invoiceReplacementProblem, invoiceSendDates, invoiceSendUpdate, isCredit } from './studio-invoice-policy';
-import { nextPaidAt } from './studio-collection';
-import { creditLock, creditsOn, deductionProblem } from './studio-credit';
+import { invoiceIssueProblem, invoiceNumberKey, invoiceNumberParts, invoicePartiesProblem, invoicePdfFilename, parisDate, deletableInvoiceId, rewoundSequence, validInvoiceDate, invoiceReplacementLinksProblem, invoiceReplacementProblem, invoiceSendDates, invoiceSendUpdate, isCredit } from './studio-invoice-policy';
+import { invoiceCents, invoicePaid, nextPaidAt } from './studio-collection';
+import { correctionLock, creditAmountProblem, creditLeft, creditLinksHold, creditLock, creditProblem, creditsOn, deductedBy, deductionProblem, deletableCreditId, newCredit, unreadableCredit } from './studio-credit';
 import { newExpenseProblem } from './studio-expense';
 import { invoiceDigest, modifiedAfterSendProblem, withIssuedDigest } from './studio-invoice-digest';
-import { currentSequence, lastInvoiceNumber, missingInvoiceNumbers, mustGiveUp, nextInvoiceNumber, usedNumberKeys, type NumberSources, type NumberedFile } from './studio-numbering';
+import { currentSequence, lastInvoiceNumber, missingInvoiceNumbers, mustGiveUp, nextCreditNumber, nextInvoiceNumber, usedNumberKeys, type NumberSources, type NumberedFile } from './studio-numbering';
 import { projectGainsSection, projectRollup } from './studio-project-rollup';
 import { gainAncestors, gainProblem } from './studio-gains';
 import { ConflictError, StoreError, createMutex, maxPdfBytes, readOnlyMessage, sha256Hex, type Entry, type PdfInfo, type StudioStore } from './studio-store';
@@ -19,6 +19,8 @@ export type Result = { status: number; body: Record<string, unknown> };
 export type ServiceOptions = {
   /** Pause before the duplicate check that follows the creation of a numbered invoice (ms). */
   wait?: (ms: number) => Promise<void>;
+  /** What the page that made a PDF knows how to print. 2: credit notes. */
+  pdfVersion?: number;
   /** Link to the file in the storage, for the records that live in Drive. */
   driveUrl?: (entry: Entry) => string | undefined;
 };
@@ -217,7 +219,8 @@ export function saveRecord(store: StudioStore, rawBody: unknown, options: Servic
     const paymentOnly = body.update === 'payment';
     const sendOnly = body.update === 'send';
     const metaOnly = body.update === 'meta';
-    if ((sendOnly || metaOnly) && (kind !== 'invoice' || !body.id)) return reject(400, 'Choisis une facture déjà créée.');
+    const deductOnly = body.update === 'deduct';
+    if ((sendOnly || metaOnly || deductOnly) && (kind !== 'invoice' || !body.id)) return reject(400, 'Choisis une facture déjà créée.');
     if (paymentOnly && (kind !== 'invoice' || !body.id || !['Payé', 'Non payé'].includes(data.status))) return reject(400, 'Choisis un état de paiement valide.');
     if (body.id !== undefined && body.id !== null && body.id !== '' && typeof body.id !== 'string') return reject(400, 'Identifiant invalide.');
     // The page chooses the id of what it creates: a creation sent twice, because its answer was lost, gives back the first file.
@@ -257,13 +260,13 @@ export function saveRecord(store: StudioStore, rawBody: unknown, options: Servic
       const entry = existing ? await store.update({ ...existing, data }, base, { computed }) : await store.create(kind, data, { id, computed });
       return saved(entry, options);
     }
-    return saveInvoice({ store, options, entries, existing, id, base, body, bodyData, data, paymentOnly, sendOnly, metaOnly });
+    return saveInvoice({ store, options, entries, existing, id, base, body, bodyData, data, paymentOnly, sendOnly, metaOnly, deductOnly });
   });
 }
 
 type InvoiceContext = {
   store: StudioStore; options: ServiceOptions; entries: Entry[]; existing: Entry | undefined; id: string; base: string;
-  body: Record<string, unknown>; bodyData: Record<string, unknown>; data: Invoice; paymentOnly: boolean; sendOnly: boolean; metaOnly: boolean;
+  body: Record<string, unknown>; bodyData: Record<string, unknown>; data: Invoice; paymentOnly: boolean; sendOnly: boolean; metaOnly: boolean; deductOnly: boolean;
 };
 
 async function saveInvoice(c: InvoiceContext): Promise<Result> {
@@ -274,7 +277,18 @@ async function saveInvoice(c: InvoiceContext): Promise<Result> {
   const profile = profileEntry?.data;
   const persist = async (updated: Invoice) => saved(await store.update({ ...existing!, data: updated }, base), options);
   const successor = invoices.find(entry => entry.data.issuedAt && entry.data.replacesInvoiceId === id);
-  if (previous && isCredit(previous)) return reject(409, 'Un avoir ne se modifie pas. S’il n’a jamais été envoyé, supprime-le et refais-le.');
+  if (!previous && typeof bodyData.creditsInvoiceId === 'string' && bodyData.creditsInvoiceId) return issueCredit(c);
+  if (previous && isCredit(previous)) {
+    if (c.paymentOnly) return persist({ ...previous, ...refund(id, previous, data, invoices) });
+    if (!c.sendOnly) return reject(409, 'Un avoir ne se modifie pas. S’il n’a jamais été envoyé, supprime-le et refais-le.');
+  }
+  if (c.deductOnly) {
+    if (!previous!.issuedAt || previous!.unsent !== 'yes') return reject(409, 'Cette facture a été envoyée : on ne peut plus en déduire un avoir.');
+    const credit = body.creditId ? invoices.find(entry => entry.id === String(body.creditId).toLowerCase()) : undefined;
+    const problem = body.creditId ? deductionProblem({ id, data: previous! }, credit, invoices) : null;
+    if (problem) return reject(409, problem);
+    return persist({ ...previous!, ...creditLinks(credit ? { deductsCreditId: credit.id, deductsCreditNumber: credit.data.invoiceNumber, deductsCreditDate: credit.data.issueDate, deductedAmount: credit.data.amount } : {}) });
+  }
 
   // Only the project link and the notes: they are not part of what was sent, so they stay editable on a sent invoice.
   if (c.metaOnly) {
@@ -342,7 +356,8 @@ async function saveInvoice(c: InvoiceContext): Promise<Result> {
       pdfFileId: previous.pdfFileId || '', pdfSha256: previous.pdfSha256 || '', pdfDigest: previous.pdfDigest || '', issuedDigest: '',
     });
     const deduction = updated.deductsCreditId && deductionProblem({ id, data: updated }, invoices.find(entry => entry.id === updated.deductsCreditId), invoices);
-    if (deduction) return reject(409, `${deduction} Retire d’abord l’avoir ${updated.deductsCreditNumber}.`);
+    // The page hides the credit note while something is typed.
+    if (deduction) return reject(409, `${deduction} Annule tes modifications, retire l’avoir ${updated.deductsCreditNumber}, puis recommence.`);
     const locked = creditLock(updated, []);
     if (locked) return reject(409, locked);
     return persist(updated);
@@ -374,13 +389,64 @@ async function saveInvoice(c: InvoiceContext): Promise<Result> {
       if (Object.hasOwn(bodyData, 'projectId')) updated.projectId = data.projectId;
       if (Object.hasOwn(bodyData, 'notes')) updated.notes = data.notes;
     }
-    const locked = creditLock(updated, creditsOn(id, invoices));
+    // Its credit note may be the one that cannot be read.
+    const undone = invoicePaid(previous) && (!invoicePaid(updated) || (previous.declared === 'yes' && updated.declared !== 'yes'));
+    const locked = creditLock(updated, creditsOn(id, invoices)) || (undone && unreadableCredit(invoices));
     if (locked) return reject(409, locked);
     return persist(updated);
   }
   if (c.paymentOnly) return reject(409, 'Crée d’abord cette facture.');
 
   return issueInvoice({ ...c, replacementId, profileEntry, profile });
+}
+
+/** Money given back to the client, or a mistake taken back. It does not say that the credit note was sent. */
+function refund(id: string, credit: Invoice, asked: Invoice, invoices: Entry[]): Invoice {
+  if (asked.status !== 'Payé') return { status: 'Non payé', paidAt: '', paymentMethod: '' };
+  const user = deductedBy(id, invoices);
+  if (user) return reject(409, `Cet avoir est déduit de ${user.data.invoiceNumber} : l’argent n’est pas à rendre.`);
+  const original = invoices.find(entry => entry.id === credit.creditsInvoiceId)?.data;
+  const received = original?.paidAt || credit.creditsInvoiceDate;
+  if (!validInvoiceDate(asked.paidAt) || asked.paidAt < received || asked.paidAt > parisDate()) return reject(400, `Choisis un jour entre le ${received.split('-').reverse().join('/')}, date de l’encaissement, et aujourd’hui.`, 'paidAt');
+  return { status: 'Payé', paidAt: asked.paidAt, paymentMethod: asked.paymentMethod };
+}
+
+/** Creates the file, then checks that nobody took the same number at the same moment: the oldest file keeps it. Null after three tries. */
+async function createNumbered(store: StudioStore, options: ServiceOptions, id: string, first: string | null, sources: NumberSources, record: (number: string) => Invoice): Promise<Entry | null> {
+  let number = first;
+  for (let attempt = 0; attempt < 3 && number; attempt += 1) {
+    const created = await store.create('invoice', record(number), { id });
+    await (options.wait || ((ms: number) => new Promise<void>(resolve => setTimeout(resolve, ms))))(800);
+    const files: NumberedFile[] = (await store.list()).filter(carriesNumber).map(entry => ({ id: entry.id, fileId: entry.fileId, number: entry.data.invoiceNumber, createdTime: entry.createdTime }));
+    const mine = files.find(file => file.id === id);
+    if (!mine || !mustGiveUp(mine, files)) return created;
+    await store.trash(created, created.token);
+    number = nextInvoiceNumber(sources, number);
+  }
+  return null;
+}
+
+/** Makes a credit note. The page only says on which invoice and how much: all the rest comes from the records. */
+async function issueCredit({ store, options, entries, id, body, bodyData }: InvoiceContext): Promise<Result> {
+  if (body.issue !== true) return reject(400, 'Recharge le Studio avant de créer un avoir.');
+  const invoices = entries.filter(entry => entry.kind === 'invoice');
+  const profile = profileOf(entries);
+  if (!profile) return reject(400, 'Renseigne tes coordonnées de facturation.', 'seller');
+  if (profile.problem) return reject(422, readOnlyMessage);
+  const original = invoices.find(entry => entry.id === String(bodyData.creditsInvoiceId).toLowerCase());
+  const problem = creditProblem(original, invoices);
+  if (!original || problem) return reject(409, problem || 'Facture introuvable.');
+  const cents = invoiceCents(typeof bodyData.amount === 'string' ? bodyData.amount : '');
+  const wrong = creditAmountProblem(cents, creditLeft(original, invoices));
+  if (cents === null || wrong) return reject(400, wrong || 'Vérifie le montant.', 'amount');
+  const data = newCredit(original, profile.data, cents, parisDate(), entries.filter(entry => entry.kind === 'contact' && !entry.problem));
+  const incomplete = invoicePartiesProblem(data);
+  // The invoice was sent: only the contact can still be completed.
+  if (incomplete?.field === 'clientAddress') return reject(400, `L’adresse du client manque sur ${original.data.invoiceNumber}. Écris-la dans la fiche contact de « ${data.client} » (crée-la au besoin), puis réessaie.`);
+  if (incomplete) return reject(400, incomplete.message, incomplete.field);
+  const sources = numberSources(entries, await store.pdfNames(), profile.data);
+  const created = await createNumbered(store, options, id, nextCreditNumber(sources), sources, invoiceNumber => ({ ...data, invoiceNumber, issuedAt: new Date().toISOString(), unsent: 'yes' }));
+  return created ? saved(created, options) : reject(409, 'Un autre numéro a été pris au même moment. Réessaie.');
 }
 
 async function issueInvoice(c: InvoiceContext & { replacementId: string; profileEntry: Entry | undefined; profile: Invoice | undefined }): Promise<Result> {
@@ -442,29 +508,15 @@ async function issueInvoice(c: InvoiceContext & { replacementId: string; profile
     data.pdfFileId = file.fileId; data.pdfSha256 = file.sha256;
   }
 
-  // Create the file, then check that nobody took the same number at the same moment: the oldest file keeps it.
-  let created: Entry | null = null;
-  for (let attempt = 0; attempt < 3 && !created; attempt += 1) {
-    data.invoiceNumber = number;
-    const record = historical ? withIssuedDigest(data) : { ...data };
-    if (existing) created = await store.update({ ...existing, data: record }, c.base);
-    else created = await store.create('invoice', record, { id });
-    if (existing || historical) break;
-    await (options.wait || ((ms: number) => new Promise<void>(resolve => setTimeout(resolve, ms))))(800);
-    const files: NumberedFile[] = (await store.list()).filter(carriesNumber).map(entry => ({ id: entry.id, fileId: entry.fileId, number: entry.data.invoiceNumber, createdTime: entry.createdTime }));
-    const mine = files.find(file => file.id === id);
-    if (mine && mustGiveUp(mine, files)) {
-      await store.trash(created, created.token);
-      created = null;
-      number = nextInvoiceNumber(sources, number) || '';
-      if (!number) return reject(400, 'Numérotation indisponible.');
-    }
-  }
+  const record = (invoiceNumber: string) => historical ? withIssuedDigest({ ...data, invoiceNumber }) : { ...data, invoiceNumber };
+  const created = existing ? await store.update({ ...existing, data: record(number) }, c.base)
+    : historical ? await store.create('invoice', record(number), { id })
+    : await createNumbered(store, options, id, number, sources, record);
   if (!created) return reject(409, 'Un autre numéro a été pris au même moment. Réessaie.');
-  const chosen = invoiceNumberParts(number)!;
+  const chosen = invoiceNumberParts(created.data.invoiceNumber)!;
   const currentLast = invoiceNumberParts(last);
   const inSeries = !!currentLast && sameSeries(chosen.prefix, currentLast.prefix);
-  if (inSeries && chosen.number > currentLast!.number) last = number;
+  if (inSeries && chosen.number > currentLast!.number) last = created.data.invoiceNumber;
   const sequence = sameSeries(chosen.prefix, 'INV') ? Math.max(maxInv, chosen.number) : maxInv;
   await updateProfileNumbering(store, sequence, last);
   return saved(created, options);
@@ -484,14 +536,21 @@ export function deleteRecord(store: StudioStore, rawBody: unknown): Promise<Resu
     if (entry.problem) return reject(422, readOnlyMessage);
     const invoices = entries.filter(item => item.kind === 'invoice').map(item => ({ id: item.id, data: item.data }));
     const issued = entry.kind === 'invoice' && !!entry.data.issuedAt;
-    if (issued && (invoices.some(item => item.data.issuedAt && item.data.replacesInvoiceId === id) || deletableInvoiceId(invoices) !== id)) {
+    const credit = issued && isCredit(entry.data);
+    if (credit && deletableCreditId(invoices) !== id) {
+      const user = invoices.find(item => item.data.deductsCreditId === id);
+      return reject(409, user ? `Cet avoir est déduit de ${user.data.invoiceNumber} : retire-le d’abord.` : 'Seul le dernier avoir, jamais envoyé ni remboursé, peut être supprimé.');
+    }
+    if (issued && !credit && (invoices.some(item => item.data.issuedAt && item.data.replacesInvoiceId === id) || deletableInvoiceId(invoices) !== id)) {
       return reject(409, 'Seule la dernière facture, jamais envoyée ni payée, peut être supprimée. Les autres sont conservées pour la numérotation.');
     }
+    const kept = issued && !credit && correctionLock({ id, data: entry.data }, entries);
+    if (kept) return reject(409, kept);
     await store.trash(entry, base);
     if (issued) {
       if (entry.data.pdfFileId) { try { await store.trashPdf(entry.data.pdfFileId); } catch { /* The record is already gone; the PDF can be removed in Drive. */ } }
       const profile = profileOf(entries);
-      if (profile && !profile.problem) { try { await store.update({ ...profile, data: rewoundSequence(profile.data, entry.data.invoiceNumber) }, profile.token); } catch { /* Self-healing: numbers come from every source. */ } }
+      if (profile && !profile.problem && !credit) { try { await store.update({ ...profile, data: rewoundSequence(profile.data, entry.data.invoiceNumber) }, profile.token); } catch { /* Self-healing: numbers come from every source. */ } }
     }
     return ok({ ok: true });
   });
@@ -510,6 +569,8 @@ export function saveInvoicePdf(store: StudioStore, id: string, bytes: Uint8Array
     if (!entry.data.issuedAt || entry.data.historical === 'yes') return reject(409, 'Crée d’abord cette facture.');
     if (entry.problem) return reject(422, readOnlyMessage);
     const data = entry.data;
+    // A tab opened before the credit notes existed would print this document without them.
+    if ((isCredit(data) || data.deductsCreditId) && (options.pdfVersion || 1) < 2) return reject(409, 'Recharge la page avant d’envoyer ce PDF.');
     const sha256 = sha256Hex(bytes);
     // The browser builds the PDF from the saved record, so it is made for exactly this content.
     const digest = invoiceDigest(data);
@@ -579,6 +640,7 @@ export function importBackup(store: StudioStore, raw: string): Promise<Result> {
     const restored = items.filter(item => !existingIds.has(item.id));
     const linkProblem = invoiceReplacementLinksProblem([...entries.filter(isRecord).map(entry => ({ id: entry.id, kind: entry.kind, data: entry.data })), ...restored]);
     if (linkProblem) return reject(409, linkProblem);
+    if (!creditLinksHold([...entries.filter(isRecord).map(entry => ({ id: entry.id, kind: entry.kind as string, data: entry.data, problem: entry.problem })), ...restored])) return reject(409, 'Lien d’avoir invalide dans la sauvegarde. Aucun élément ajouté.');
     for (const item of restored) {
       if (item.kind !== 'invoice' || !item.data.sendHistory) continue;
       const dates = invoiceSendDates(item.data);

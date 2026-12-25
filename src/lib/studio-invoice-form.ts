@@ -101,7 +101,7 @@ const contentFields = [
  * content is locked as soon as it is created.
  */
 export function lostCorrections(job: SaveJob, record: RecordItem): SaveFailure | null {
-  if (job.action !== 'create' || job.kind !== 'invoice' || record.data.unsent !== 'yes') return null;
+  if (job.action !== 'create' || job.kind !== 'invoice' || job.fields.creditsInvoiceId || record.data.unsent !== 'yes') return null;
   const fields = Object.fromEntries(contentFields.filter(field => field in job.fields && (record.data[field] || '') !== job.fields[field].trim()).map(field => [field, job.fields[field].trim()]));
   if (!Object.keys(fields).length) return null;
   return {

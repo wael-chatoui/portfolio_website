@@ -68,7 +68,7 @@ Une suppression envoie le fichier dans la corbeille de Drive. Drive garde aussi 
 
 Ouvrir une facture remplace la liste par sa page, dans le même composant (affichage conditionnel, pas de route Next). À gauche le document ; à droite, au-dessus sur téléphone, où elle en est et ce qu’il reste à faire : télécharger, marquer comme envoyée ou payée, relancer, corriger. Les projets, contacts, dépenses et gains gardent leur fenêtre.
 
-- **Adresse** : `#facturation/facture/<id>`, `#facturation/nouvelle` (suivi de l’id d’un contact pour partir de lui), `#facturation/importer`, `#facturation/rectifier/<id>`. L’adresse porte l’id et non le numéro : deux factures d’origine peuvent avoir le même. Une page se recharge, et le bouton retour du navigateur ramène à la liste, avec son filtre, sa recherche et sa position.
+- **Adresse** : `#facturation/facture/<id>`, `#facturation/nouvelle` (suivi de l’id d’un contact pour partir de lui), `#facturation/importer`, `#facturation/rectifier/<id>`, `#facturation/avoir/<id>`. L’adresse porte l’id et non le numéro : deux factures d’origine peuvent avoir le même. Une page se recharge, et le bouton retour du navigateur ramène à la liste, avec son filtre, sa recherche et sa position.
 - **Rien n’est copié à l’ouverture** : `invoiceView` (`src/lib/studio-invoice-page.ts`) recalcule la page depuis les fiches à chaque affichage, et ce qui est tapé est un calque par-dessus. Un enregistrement, un refus ou une relecture de Drive ne laisse donc ni ancien montant à l’écran, ni saisie effacée. Quitter une saisie non enregistrée pose toujours la question.
 - **Suivi enregistré au clic** : envoi, paiement, déclaration et relance partent tout de suite. Le formulaire ne s’enregistre qu’avec son bouton ; tant qu’il est modifié, le suivi attend. L’envoi et le paiement attendent aussi, ici comme dans la liste, que le nouveau contenu soit bien dans Drive : si Drive le refuse, la facture n’est pas verrouillée avec l’ancien.
 - **Création** : la page garde le même id si l’on clique deux fois ou si la réponse se perd, donc une seule facture est créée. Si elle existait déjà avec d’autres valeurs, les corrections restent dans le formulaire, à enregistrer (sauf pour un import, verrouillé dès sa création).
@@ -86,6 +86,18 @@ Deux règles : les numéros se suivent, et chaque euro est compté une fois.
 - **Paiement à confirmer** : une facture importée sans réponse apparaît dans « À faire », même hors déclaration, et sa date d’encaissement est à saisir : le studio n’en propose pas.
 - **Déclaration à l’Urssaf** : le montant déclaré pour le dernier mois ou le dernier trimestre se note dans la vue d’ensemble (`urssafDeclarations` dans `Profil.md`). Si une facture ou une date change ensuite et que le total bouge d’au moins 1 €, l’écart passe en tête de « À faire ».
 - Une note de `Profil.md` abîmée à la main est ignorée ; elle ne bloque ni le profil ni les factures.
+
+### Avoirs
+
+Une facture payée ne se modifie ni ne se remplace : sa correction passe par un avoir (fiche F23208 d’entreprendre.service-public.gouv.fr). Le studio en fait un sur une facture payée et cochée « À déclarer », pour tout ou partie de l’argent reçu.
+
+- **Contenu** : la page dit seulement quelle facture et combien ; `newCredit` (`src/lib/studio-credit.ts`) fait le reste depuis les fiches, côté serveur. Numéros `AV001`, `AV002`…, une série à part, continue elle aussi. Un avoir ne se modifie pas : jamais envoyé et dernier de sa série, il se supprime et se refait.
+- **Usage** : il est déduit d’une seule facture non envoyée du même client, ou l’argent est rendu. La facture garde son prix ; son PDF ajoute la ligne de l’avoir et le reste à payer. La marquer comme envoyée marque aussi l’avoir.
+- **Argent** : l’argent déjà reçu reste compté à son jour. Une facture vaut son prix moins l’avoir déduit (`dueCents`), partout où un montant est réclamé ou additionné. Un remboursement diminue la période de l’encaissement d’origine, comme le demande l’Urssaf (« Déterminer mon chiffre d’affaires », étape 5), et prend sa propre ligne, à son jour, dans le livre des recettes.
+- **Verrous** : une facture qui a un avoir reste payée et « À déclarer » ; une facture qui en déduit un reste « À déclarer ». Une rectificative ne se supprime plus quand l’avoir déduit par la facture d’origine a servi ailleurs. Tant qu’un fichier d’avoir est illisible, aucun avoir n’est créé et aucun paiement n’est annulé.
+- **Empreintes** : les champs des avoirs n’entrent dans `invoiceDigest` que lorsqu’ils sont remplis, pour que les factures envoyées avant gardent la leur.
+- **Hors sujet pour l’instant** : paiement en plusieurs fois, acompte, avoir sur une facture non payée (faire une rectificative), avoir plus grand que la facture qui le déduit, import d’un ancien avoir.
+- **Retour arrière** : une fois un avoir créé, ne pas revenir à une version qui ne sait pas les lire. Le premier des deux commits qui les ajoutent les lit et les compte sans pouvoir en créer.
 
 ### Réglages des factures
 

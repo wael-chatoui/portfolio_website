@@ -1,7 +1,10 @@
 import assert from 'node:assert/strict';
 import { describe, test } from 'node:test';
 import { cancelledInvoiceIds, collectionState, collectionSummary, declarableRevenue, declaredPayments, dueCents, potentialRevenue } from '../src/lib/studio-collection';
-import { creditLock, creditState, creditsOn, deductedBy, deductionProblem } from '../src/lib/studio-credit';
+import { correctionLock, creditLock, creditProblem, creditState, creditTakers, creditToDeduct, creditToSend, creditsOn, deductedBy, deductionProblem, duplicateOf, newCredit } from '../src/lib/studio-credit';
+import { todoList } from '../src/lib/studio-todo';
+import { sendingQuestion, trackingQuestion } from '../src/lib/studio-tracking-question';
+import { invoiceView } from '../src/lib/studio-invoice-page';
 import { invoiceDigest } from '../src/lib/studio-invoice-digest';
 import { projectRollup } from '../src/lib/studio-project-rollup';
 import { csvValue, revenueRegister } from '../src/lib/studio-registers';
@@ -101,7 +104,10 @@ describe('what credit notes change around them', () => {
   });
   test('the state of a credit note follows its use, and a replaced invoice frees it', () => {
     const unsent = { ...C, data: { ...C.data, unsent: 'yes' } };
-    assert.equal(creditState(unsent, [A, unsent]), 'unsent');
+    assert.equal(creditState(unsent, [A, unsent]), 'open');
+    assert.equal(creditToSend(unsent, [A, unsent]), true);
+    assert.equal(creditToSend(unsent, [A, unsent, B]), true, 'the invoice left without it');
+    assert.equal(creditToSend(unsent, [A, unsent, { ...B, data: { ...B.data, unsent: 'yes' } }]), false, 'they go together');
     assert.equal(creditState(C, [A, C]), 'open');
     assert.equal(creditState(C, [A, C, B]), 'deducted');
     assert.equal(creditState({ ...C, data: { ...C.data, ...paid('2026-12-26') } }, [A, C]), 'refunded');
@@ -127,6 +133,100 @@ describe('what credit notes change around them', () => {
     const back = { ...C, data: { ...C.data, ...paid('2026-12-26') } };
     assert.match(creditLock({ ...data, paidAt: '2026-12-27' }, [back])!, /après le remboursement de AV001/);
     assert.match(creditLock({ ...B.data, declared: '' }, [])!, /déduit un avoir/);
+  });
+});
+
+describe('what the studio says about them', () => {
+  const unsentC = { ...C, data: { ...C.data, unsent: 'yes' } };
+  const next = invoice('INV012', '130.00', { unsent: 'yes' });
+  const credits = (...records: Rec[]) => todoList(records, '2026-12-25').credits.map(item => [item.id, item.state]);
+  test('a credit note is something to do until it is sent, and deducted or given back', () => {
+    assert.deepEqual(credits(A, unsentC), [['AV001', 'unsent']]);
+    assert.deepEqual(credits(A, C), [['AV001', 'open']]);
+    assert.deepEqual(credits(A, C, B), []);
+    assert.deepEqual(credits(A, unsentC, { ...B, data: { ...B.data, unsent: 'yes' } }), []);
+    assert.deepEqual(credits(A, { ...unsentC, data: { ...unsentC.data, ...paid('2026-12-26') } }), [['AV001', 'unsent']]);
+    const { late, unsent } = todoList([A, C, next], '2027-06-01');
+    assert.deepEqual([late.length, unsent.map(item => item.credit)], [0, ['AV001']]);
+  });
+  test('an unsent invoice is asked to deduct it first, the oldest that fits', () => {
+    const big = credit('AV002', A, '500.00', { issuedAt: '2026-12-20T10:00:00Z' });
+    assert.deepEqual([creditToDeduct(next, [A, C, big, next])?.credit.id, creditToDeduct(next, [A, C, big, next])?.fits], ['AV001', true]);
+    assert.equal(creditToDeduct(next, [A, big, next])?.fits, false);
+    for (const change of [{ unsent: '' }, { declared: '' }, { clientId: 'c-2', client: 'Autre' }, deducts(C)] as Record<string, string>[]) assert.equal(creditToDeduct({ ...next, data: { ...next.data, ...change } }, [A, C]), undefined);
+    assert.match(trackingQuestion(next, [A, C, next], 'payment', 'Payé'), /^AV001 n’est pas déduit/);
+    assert.match(sendingQuestion(next, [A, C, next]), /^AV001 n’est pas déduit/);
+    assert.equal(sendingQuestion({ ...next, data: { ...next.data, ...deducts(C) } }, [A, unsentC, next]), 'As-tu envoyé INV012 et l’avoir AV001 ? Tu ne pourras plus les modifier.');
+    assert.equal(sendingQuestion({ ...next, data: { ...next.data, ...deducts(C) } }, [A, C, next]), 'Marquer INV012 comme envoyée ? Elle ne pourra plus être modifiée.');
+  });
+  test('the credit note that leaves with an invoice is named, wherever it is marked as sent or paid', () => {
+    const both = { ...next, data: { ...next.data, ...deducts(C) } };
+    assert.equal(trackingQuestion(both, [A, unsentC, both], 'payment', 'Non payé'), 'As-tu envoyé INV012 et l’avoir AV001 ? Tu ne pourras plus les modifier.');
+    assert.equal(trackingQuestion(both, [A, unsentC, both], 'payment', 'Payé'), 'As-tu envoyé INV012 et l’avoir AV001 ? Tu ne pourras plus les modifier.');
+  });
+  describe('a work already paid at a higher price, brought down by a credit note', () => {
+    const dear = invoice('INV010', '1000.00', paid('2026-12-07'));
+    const again = invoice('INV012', '600.00', { unsent: 'yes' });
+    const note = credit('AV001', dear, '400.00', { unsent: 'yes' });
+    test('the credit note it needs is what is billed in excess, whatever was already credited or deducted', () => {
+      const advice = (price: string, ...records: Rec[]) => { const { excess, corrected } = duplicateOf(records[0], { ...again.data, amount: price, ...(price === '1000.00' ? deducts(note) : {}) }, records); return [excess, corrected]; };
+      assert.deepEqual(advice('600.00', dear), [40000, undefined]);
+      assert.deepEqual(advice('600.00', dear, credit('AV001', dear, '300.00', paid('2026-12-20'))), [10000, undefined]);
+      assert.deepEqual(advice('600.00', dear, note), [0, 'AV001']);
+      assert.deepEqual(advice('1000.00', dear), [0, undefined], 'same price: a credit note from elsewhere, deducted here, changes nothing');
+      assert.deepEqual(advice('1200.00', dear), [0, undefined]);
+      const net = { ...dear, data: { ...dear.data, ...deducts(credit('AV009', A, '800.00')) } };
+      assert.deepEqual(advice('600.00', net), [0, undefined], 'a credit note cannot take that much off: no amount is advised');
+      assert.deepEqual(advice('850.00', net), [15000, undefined]);
+    });
+    test('the second invoice is a duplicate: nothing pushes to deduct the credit note from it', () => {
+      const all = [dear, note, again];
+      assert.deepEqual(creditTakers(note, all), []);
+      assert.deepEqual(creditTakers(note, [dear, note, { ...again, data: { ...again.data, serviceDate: '2026-12-15' } }]).map(item => item.id), ['INV012']);
+      assert.deepEqual(todoList(all, '2026-12-25').unsent.map(item => item.twin), ['INV010']);
+      assert.match(trackingQuestion(again, all, 'payment', 'Payé'), /^INV010 est déjà payée pour le même travail\. As-tu reçu un deuxième paiement/);
+      assert.match(sendingQuestion(again, all), /^INV010 est déjà payée pour le même travail\. AV001 n’est pas déduit/);
+      assert.match(sendingQuestion(again, [dear, again]), /^INV010 est déjà payée pour le même travail\. Marquer INV012 comme envoyée/);
+    });
+  });
+  test('a correction goes back only if its original can deduct its credit note again', () => {
+    const correction = invoice('INV013', '140.00', { replacesInvoiceId: 'INV012', unsent: 'yes' });
+    const other = invoice('INV011', '200.00', { unsent: 'yes', ...deducts(C) });
+    assert.equal(correctionLock(correction, [A, C, B, correction]), null);
+    assert.equal(correctionLock({ ...correction, data: { ...correction.data, ...deducts(C) } }, [A, C, B, { ...correction, data: { ...correction.data, ...deducts(C) } }]), null);
+    assert.match(correctionLock(correction, [A, C, B, correction, other])!, /INV012 compterait de nouveau avec l’avoir AV001, déjà déduit de INV011/);
+    assert.match(correctionLock(correction, [A, { ...C, data: { ...C.data, ...paid('2026-12-26') } }, B, correction])!, /déjà remboursé/);
+    assert.equal(correctionLock(next, [A, C, next]), null);
+  });
+  test('an old import without the address of its client takes it from the contact', () => {
+    const contacts: { id: string; data: Record<string, string> }[] = [{ id: 'c-9', data: { name: 'Paul', legalName: 'ATELIER  NORD', billingAddress: '2 rue du Client', siret: '12345678900099' } }, { id: 'c-1', data: { name: 'Autre nom', registeredAddress: '7 rue du Siège' } }];
+    const made = (data: Record<string, string>) => { const { clientId, client, clientAddress, clientAddressSource, clientSiret } = newCredit({ id: A.id, data: { ...A.data, ...data } }, null, 10000, '2026-12-25', contacts); return [clientId, client, clientAddress, clientAddressSource, clientSiret]; };
+    assert.deepEqual(made({}), ['c-1', 'Atelier Nord', '7 rue du Siège', 'registered', ''], 'its own contact comes before another one of the same name');
+    assert.deepEqual(made({ clientId: '' }), ['c-9', 'Atelier Nord', '2 rue du Client', 'billing', '12345678900099']);
+    assert.deepEqual(made({ clientId: 'c-1', client: 'Ancien nom' }), ['c-1', 'Ancien nom', '7 rue du Siège', 'registered', '']);
+    assert.deepEqual(made({ clientId: '', client: 'Inconnu' }), ['', 'Inconnu', '', '', '']);
+    assert.deepEqual(made({ clientId: '', client: 'paul' }).slice(0, 3), ['c-9', 'paul', '2 rue du Client'], 'any name of the contact will do');
+    assert.deepEqual(made({ clientAddress: '1 rue Imprimée' }), ['c-1', 'Atelier Nord', '1 rue Imprimée', '', ''], 'what the invoice says is never completed');
+  });
+  test('a credit note that cannot be read holds the next one', () => {
+    const lost = { id: 'x', kind: 'invoice', problem: 'Le fichier n’a pas pu être lu.', data: { name: 'AV001', invoiceNumber: 'AV001' } };
+    assert.match(creditProblem(A, [A, lost])!, /L’avoir AV001 est illisible/);
+    assert.equal(creditProblem(A, [A, { ...lost, data: { name: 'INV004', invoiceNumber: 'INV004' } }]), null);
+  });
+  test('giving the money back is asked twice over: to do it, and to undo it', () => {
+    assert.match(trackingQuestion(C, [A, C], 'payment', 'Payé'), /As-tu vraiment rendu 100,00/);
+    assert.match(trackingQuestion({ ...C, data: { ...C.data, ...paid('2026-12-26') } }, [A, C], 'payment', 'Non payé'), /^Annuler le remboursement de AV001/);
+  });
+  test('the page of a new credit note says why it cannot be made, and comes back after a refusal', () => {
+    const records = (list: Rec[]) => list.map(({ id, data }) => ({ id, kind: 'invoice' as const, data, updated_at: '', base: 'b' }));
+    const see = (list: Rec[], failures: Parameters<typeof invoiceView>[1]['failures'] = [], target: Parameters<typeof invoiceView>[0] = { page: 'credit', id: 'INV010' }) => invoiceView(target, { records: records(list), replacements: new Map(), profile: null, jobs: [], failures, draft: null });
+    assert.deepEqual([see([A]).status, see([A]).original?.id], ['ready', 'INV010']);
+    assert.match(see([next], [], { page: 'credit', id: 'INV012' }).reason!, /n’est pas payée/);
+    assert.match(see([A, C]).reason!, /déjà entièrement annulée/);
+    assert.equal(see([]).status, 'missing');
+    const failure = { job: { id: 'new', kind: 'invoice' as const, action: 'create' as const, label: 'Avoir', value: '', fields: { name: 'Avoir', creditsInvoiceId: 'INV010', amount: '40.00' }, changes: {} }, reason: 'La connexion a été coupée.' };
+    const back = see([A], [failure], { page: 'open', id: 'new' });
+    assert.deepEqual([back.status, back.original?.id, back.failure?.reason], ['ready', 'INV010', 'La connexion a été coupée.']);
   });
 });
 

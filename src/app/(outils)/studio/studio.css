@@ -679,3 +679,28 @@ p.studio-todo-more { color:var(--s-muted); }
 .studio-invoice-caution { margin:0; padding:10px 12px; border:1px solid #5f4e29; border-radius:8px; background:#2e2718; color:#e7c98f; font-size:12px; line-height:1.5; }
 @media(max-width:1199px) { .studio-invoice-caution { flex-basis:100%; } }
 @media(max-width:650px) { .studio-numbers input,.studio-declared input { font-size:16px; } .studio-declared label,.studio-declared input,.studio-declared form button { width:100%; } }
+
+/* ---------- Credit notes ---------- */
+.studio-credit-form { display:grid; gap:14px; justify-items:start; max-width:640px; padding:24px; font-size:14px; }
+.studio-credit-form > p { margin:0; color:var(--s-muted); font-size:13px; line-height:1.55; }
+.studio-credit-form > .studio-error { color:#f2b8a0; }
+.studio-credit-form > label { display:flex; align-items:center; gap:10px; min-height:44px; cursor:pointer; }
+.studio-credit-form input[type="radio"] { flex:none; width:20px; height:20px; margin:0; accent-color:#c9d9b4; }
+.studio-credit-form > .studio-credit-amount { display:grid; gap:6px; color:var(--s-muted); font-size:12px; }
+.studio-credit-amount input { width:200px; min-height:44px; padding:0 12px; background:#0f1113; color:var(--s-text); border:1px solid #393d40; border-radius:7px; font:inherit; font-size:14px; }
+.studio-credit-form > div { display:flex; flex-wrap:wrap; gap:8px; }
+.studio-credit-form > div button { min-height:44px; }
+.studio-credit-sheet { min-width:0; padding:24px; font-size:14px; }
+.studio-credit-sheet > p { margin:0; line-height:1.5; }
+.studio-credit-sheet > p:last-child { margin-top:18px; color:var(--s-muted); font-size:13px; }
+.studio-credit-sheet ul { margin:18px 0 0; padding:0; list-style:none; }
+.studio-credit-sheet li { display:flex; justify-content:space-between; gap:16px; padding:12px 0; border-top:1px solid var(--s-line); overflow-wrap:anywhere; }
+.studio-credit-sheet li small { display:block; margin-top:4px; color:var(--s-muted); font-size:12px; white-space:pre-line; }
+.studio-credit-sheet li > span:last-child { flex:none; font-variant-numeric:tabular-nums; }
+.studio-credit-sheet > .studio-credit-total { display:flex; justify-content:space-between; gap:16px; padding-top:14px; border-top:1px solid var(--s-line); }
+.studio-invoice-side section > .studio-side-link { display:block; }
+.studio-invoice-head div > div:last-child:has(strong) { text-align:right; }
+.invoice-grand-total.invoice-deduction { margin-top:0; padding:10px 0 4px; }
+.invoice-grand-total.invoice-deduction > span:last-child { font-weight:400; }
+@media(min-width:1200px) { .studio-credit-sheet { grid-column:1; grid-row:1 / span 2; } }
+@media(max-width:650px) { .studio-invoice-head div > div:last-child:has(strong) { text-align:left; } .studio-credit-amount input { font-size:16px; } .studio-credit-form > div button { flex:1 1 100%; } }

@@ -1,5 +1,6 @@
 import { copyClientToInvoice } from './studio-billing';
 import { collectionState } from './studio-collection';
+import { creditProblem } from './studio-credit';
 import { routeHash, type InvoiceTarget } from './studio-hash';
 import { invoiceRectificationProblem } from './studio-invoice-policy';
 import { editableInvoice, newImportedInvoice, newInvoice, newRectifyingInvoice, type BillingProfile } from './studio-profile';
@@ -22,6 +23,8 @@ export type InvoiceView = {
   /** The id of the record, or the one that a refused creation will use again. */
   id?: string;
   item?: RecordItem;
+  /** The paid invoice on which a credit note is being made. */
+  original?: RecordItem;
   /** What is saved or being saved, or the starting values of a new invoice. */
   base: Data;
   /** `base` with the values of a refused save on top. */
@@ -73,9 +76,15 @@ export function invoiceView(target: InvoiceTarget, { records, replacements, prof
     const reason = item.problem || invoiceRectificationProblem(item.data);
     return reason ? view('blocked', {}, { reason, linkedId: id }) : view('ready', newRectifyingInvoice(id, item.data, profile));
   }
+  const credit = (original: RecordItem | undefined, rest: Partial<InvoiceView> = {}): InvoiceView => {
+    const reason = creditProblem(original, records);
+    return !original ? view('missing', {}, { id }) : reason && !rest.failure ? view('blocked', {}, { reason, linkedId: original.id, original }) : view('ready', { creditsInvoiceId: original.id }, { ...rest, original });
+  };
+  if (target.page === 'credit') return credit(item);
   if (!item) {
     // A refused creation has no record: the form comes back with everything that was typed.
     const failure = failures.find(({ job }) => job.id === id && job.kind === 'invoice' && job.action === 'create');
+    if (failure?.job.fields.creditsInvoiceId) return credit(invoice(failure.job.fields.creditsInvoiceId), { id, failure });
     return failure ? view('ready', failure.job.fields, { id, failure }) : view('missing', {}, { id });
   }
   if (item.problem) return view('problem', item.data, { id, item });
