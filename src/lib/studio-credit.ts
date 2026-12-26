@@ -1,7 +1,7 @@
 import { copyClientToInvoice, type StudioContact } from './studio-billing';
 import { dueCents, invoiceCents, invoicePaid } from './studio-collection';
 import { invoiceLanguage, partialCreditLine } from './studio-invoice-i18n';
-import { displayCents, formatCents, linesForDraft } from './studio-invoice-lines';
+import { displayCents, formatCents, linesForDraft, linesTotal } from './studio-invoice-lines';
 import { invoiceNumberParts, isCredit, supersededInvoiceIds, validInvoiceDate } from './studio-invoice-policy';
 import { newInvoice, type BillingProfile } from './studio-profile';
 import { paidTwin, sameClient } from './studio-same-work';
@@ -54,12 +54,15 @@ function clientOf(data: Data, contacts: StudioContact[]): Data {
 export function newCredit({ id, data }: { id: string; data: Data }, profile: BillingProfile | null, cents: number, day: string, contacts: StudioContact[]): Data {
   const seller = newInvoice(profile);
   const whole = cents === invoiceCents(data.amount);
-  const lines = whole ? linesForDraft(data) : [{ name: partialCreditLine(data.invoiceNumber, invoiceLanguage(data.language)), description: '', quantity: '1', unitPrice: formatCents(cents) }];
+  const own = linesForDraft(data);
+  // The lines of an old import may not add up to its price: the credit note then says it in one line.
+  const lines = whole && linesTotal(own) === cents ? own : [{ name: whole ? data.name : partialCreditLine(data.invoiceNumber, invoiceLanguage(data.language)), description: '', quantity: '1', unitPrice: formatCents(cents) }];
   const copy = (from: Data, ...fields: string[]) => Object.fromEntries(fields.map(field => [field, from[field] || '']));
   return {
     ...copy(seller, 'seller', 'sellerAddress', 'siren', 'sellerSiret', 'taxRegime'),
     ...copy(clientOf(data, contacts), 'language', 'clientId', 'client', 'clientAddress', 'clientAddressSource', 'clientEmail', 'clientSiret', 'clientSiren', 'clientVatNumber', 'purchaseOrder'),
-    billingMode: whole ? data.billingMode || '' : 'services', name: lines[0].name, items: JSON.stringify(lines), amount: formatCents(cents),
+    // Nobody chose the billing mode of an import, and it may not be the one printed on it: « quantity » and « price » are always true.
+    billingMode: whole && data.historical !== 'yes' ? data.billingMode || '' : 'services', name: lines[0].name, items: JSON.stringify(lines), amount: formatCents(cents),
     issueDate: day, status: 'Non payé', declared: '', creditsInvoiceId: id, creditsInvoiceNumber: data.invoiceNumber, creditsInvoiceDate: data.issueDate,
   };
 }

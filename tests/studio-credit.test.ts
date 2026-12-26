@@ -208,6 +208,13 @@ describe('what the studio says about them', () => {
     assert.deepEqual(made({ clientId: '', client: 'paul' }).slice(0, 3), ['c-9', 'paul', '2 rue du Client'], 'any name of the contact will do');
     assert.deepEqual(made({ clientAddress: '1 rue Imprimée' }), ['c-1', 'Atelier Nord', '1 rue Imprimée', '', ''], 'what the invoice says is never completed');
   });
+  test('it repeats the lines and the headings of the invoice, but never guesses those of an import', () => {
+    const made = (data: Record<string, string>, cents = 10000) => { const { billingMode, items, amount } = newCredit({ id: A.id, data: { ...A.data, clientAddress: '2 rue du Client', ...data } }, null, cents, '2026-12-25', []); return [billingMode, items, amount]; };
+    assert.deepEqual(made({}), ['daily', A.data.items, '100.00']);
+    assert.deepEqual(made({ historical: 'yes' }), ['services', A.data.items, '100.00']);
+    assert.deepEqual(made({ historical: 'yes', items: lines('90.00') }), ['services', lines('100.00'), '100.00'], 'lines that do not add up are not printed');
+    assert.equal(made({}, 4000)[0], 'services');
+  });
   test('a credit note that cannot be read holds the next one', () => {
     const lost = { id: 'x', kind: 'invoice', problem: 'Le fichier n’a pas pu être lu.', data: { name: 'AV001', invoiceNumber: 'AV001' } };
     assert.match(creditProblem(A, [A, lost])!, /L’avoir AV001 est illisible/);
