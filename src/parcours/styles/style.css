@@ -613,7 +613,7 @@ html.sc-pin .sf-gros{display:none} /* épinglé, ce titre a déjà eu sa page, j
 
 /* gestes de chaque outil, pilotés par --l (0 à 1) */
 .sf-t1 .ruban{transform-origin:80px 70px;transform:scaleX(var(--l));transform-box:view-box}
-.sf-t1 .crochet{transform:translateX(calc(var(--l)*34px));opacity:min(1,calc(var(--l)*6));transform-box:view-box}
+.sf-t1 .crochet{transform:translateX(calc((var(--l) - 1)*32px)); /* au bout du ruban, qui fait 32 de long */opacity:min(1,calc(var(--l)*6));transform-box:view-box}
 .sf-t2 .jg{transform-origin:60px 26px;transform:rotate(calc(var(--l)*-17deg))}
 .sf-t2 .jd{transform-origin:60px 26px;transform:rotate(calc(var(--l)*17deg))}
 .sf-t2 .arc{stroke-dasharray:100;stroke-dashoffset:calc((1 - var(--l))*100)}
@@ -643,7 +643,7 @@ html.sc-pin .sf-gros{display:none} /* épinglé, ce titre a déjà eu sa page, j
   html.sc-pin .sf-scene{flex:1;min-height:0;margin:0 calc(var(--pad)*-1)}
   html.sc-pin .sf-rail{display:block;position:absolute;left:var(--pad);right:var(--pad);top:6px;height:1px;background:linear-gradient(90deg,transparent,rgba(238,240,238,.22) 8%,rgba(238,240,238,.22) 92%,transparent);opacity:var(--e,0)}
   html.sc-pin .sf-lampe{display:block;position:absolute;top:0;left:var(--lx,50%);width:0;z-index:3;opacity:var(--e,0);transform:translateY(calc((1 - var(--e,0))*-40px));will-change:left}
-  html.sc-pin .sf-lampe svg{position:absolute;left:-30px;top:0;width:60px;height:58px;overflow:visible}
+  html.sc-pin .sf-lampe svg{position:absolute;left:-30px;top:0;width:60px;max-width:none;height:58px;overflow:visible}
   html.sc-pin .sf-cone{display:block;position:absolute;top:50px;bottom:var(--plaque-h);left:var(--lx,50%);width:min(430px,38vw);transform:translateX(-50%);clip-path:polygon(44% 0,56% 0,100% 100%,0 100%);
     background:linear-gradient(180deg,rgba(255,190,120,.34),rgba(255,190,120,.04));opacity:var(--e,0);mix-blend-mode:screen;pointer-events:none;will-change:left}
   html.sc-pin .sf-planche{display:block;position:absolute;left:0;right:0;bottom:0;height:var(--plaque-h);
