@@ -48,7 +48,8 @@ export async function Barre({ avecLangue = true, theme = 'sombre' }: { avecLangu
         </nav>
         <nav className="barre-liens" aria-label={t('liensSections')}>
           <a href="#savoir-faire">{t('liens.savoirFaire')}</a>
-          <a href="#realisations">{t('liens.realisations')}</a>
+          {/* The only one kept under 900 px, with its short name (styles/style.css). */}
+          <a href="#realisations"><span className="bl-long">{t('liens.realisations')}</span><span className="bl-court">{t('liens.projets')}</span></a>
           <a href="#produits">{t('liens.produits')}</a>
           <a href="#deroule">{t('liens.deroule')}</a>
           <a href="#contact">{t('liens.contact')}</a>

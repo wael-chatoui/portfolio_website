@@ -76,6 +76,8 @@ html.pj-pin .pj-calque{position:sticky;top:0;height:100vh;height:100svh;padding:
 .pj-fin-w .btn-ink:hover{background:#fff;color:var(--ink)}
 .pj-fin-w .btn-ligne:hover{background:var(--ink);color:var(--fin-bg)}
 .pj-fin-w .etiquette{max-width:36ch;color:rgba(11,12,14,.86)}
+.pj-fin-offre{margin:10px 0 0}
+.pj-fin-offre .lien{font-size:16px}
 .pj-fin-cal{width:21px;height:21px;flex:none}
 .pj-fin-fleche{width:13px;height:13px;flex:none}
 /* anneau : un lien vers la même action que le bouton principal ; le texte tourne avec le défilement (--rot). Sa taille suit la largeur, comme le titre :

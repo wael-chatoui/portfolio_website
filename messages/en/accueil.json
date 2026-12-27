@@ -74,7 +74,8 @@
       "ecran": {
         "description": "Illustration, fictional data: a city map and a tracking board with four companies scored out of 100. The first one moves from New to Contacted."
       },
-      "voirSr": " of Lead Generation CRM"
+      "voirSr": " of Lead Generation CRM",
+      "offre": "See the CRM offer"
     },
     "02": {
       "titre": "SaaS and AI applications",

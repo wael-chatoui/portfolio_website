@@ -39,7 +39,7 @@ export function demarrerOuverture(P: any, T: any, R: any): () => void {
   var pin = doc.getElementById('sc-pin'), canvas = doc.getElementById('sc-gl'), scr = doc.getElementById('sc-scr');
   var h1 = doc.getElementById('sc-h1'), veille = doc.getElementById('sc-veille');
   var arts = [].slice.call(sec.querySelectorAll('.sc-b'));
-  var AR = arts.map(function (a) { return { txt: a.querySelector('.sc-b-txt'), rel: a.querySelector('.sc-b-rel'), num: a.querySelector('.sc-b-num'), fig: a.querySelector('.sc-b-fig-ec') }; });
+  var AR = arts.map(function (a) { return { txt: a.querySelector('.sc-b-txt'), rel: a.querySelector('.sc-b-rel'), num: a.querySelector('.sc-b-num'), fig: a.querySelector('.sc-b-fig-ec'), titre: a.querySelector('.sc-b-t'), vu: false }; });
   var EC = [];   /* interfaces des besoins 01 et 04, sur l'écran épinglé (effets/ecrans.ts) ; rien pour les deux sites */
   var plaf = doc.getElementById('sc-plaf'), tubeOn = false;   /* page du titre « Cinq savoir-faire » ; son plafonnier est allumé */
   var live = doc.getElementById('sc-live'), chipT = doc.getElementById('sc-chip-t'), chip = doc.getElementById('sc-chip'), img = doc.getElementById('sc-scr-img');
@@ -485,7 +485,7 @@ export function demarrerOuverture(P: any, T: any, R: any): () => void {
       if (jumping) vi = 0;
       put(a, 'opacity', vi.toFixed(3));
       put(a, 'visibility', vi < .02 ? 'hidden' : 'visible');
-      var inert = vi < .35; if (a.inert !== inert) a.inert = inert;
+      var vu = vi >= .35; if (AR[i].vu !== vu) { AR[i].vu = vu; a.classList.toggle('sc-b-vu', vu); }   /* ses liens répondent au pointeur (style.css) */
       if (i === idx) S.vi = vi;
       if (vi > .01) {
         var tt = AR[i].txt, rr = AR[i].rel;
@@ -606,18 +606,21 @@ export function demarrerOuverture(P: any, T: any, R: any): () => void {
   function cancelJump() { if (!jumpSt) return; cancelAnimationFrame(jumpRaf); finishJump(false); }
   function finishJump(arrived) {
     if (!jumpSt) return;
-    var to = jumpSt.i; jumpSt = null; jumping = false;
+    var st = jumpSt; jumpSt = null; jumping = false;
     lastIdx = null; E.prev = E.cur;
     dirty = true; P.refresh();
+    if (arrived && st.clavier) suite(st.i);
   }
-  function jumpTo(i, instant) {
+  /* demandé au clavier : le focus passe sur le titre du besoin, et Tab continue sur ses liens */
+  function suite(i) { update(); try { AR[i].titre.focus({ preventScroll: true }); } catch (x) {} }
+  function jumpTo(i, instant, clavier) {
     var y = targetY(i), from = window.pageYOffset;
     if (BE[i] && BE[i].tex) loadPhoto(BE[i].tex);
     if (jumpSt) { cancelAnimationFrame(jumpRaf); jumpSt = null; }
-    if (instant || Math.abs(y - from) < 4) { window.scrollTo(0, y); lastIdx = null; dirty = true; P.refresh(); return; }
+    if (instant || Math.abs(y - from) < 4) { window.scrollTo(0, y); lastIdx = null; dirty = true; P.refresh(); if (clavier) suite(i); return; }
     jumping = true; lastWrite = -1; startOff();
     P.repere.set(i, .7);
-    jumpSt = { i: i, from: from, to: y, t0: performance.now(), dur: 650 + Math.min(900, Math.abs(y - from) / H * 150) };
+    jumpSt = { i: i, clavier: clavier, from: from, to: y, t0: performance.now(), dur: 650 + Math.min(900, Math.abs(y - from) / H * 150) };
     (function step(now) {
       if (!jumpSt) return;
       if (lastWrite >= 0 && Math.abs(window.pageYOffset - lastWrite) > 2) { cancelJump(); return; }
@@ -636,9 +639,19 @@ export function demarrerOuverture(P: any, T: any, R: any): () => void {
     var m = /^#besoin-0([1-4])$/.exec(a.getAttribute('href'));
     if (!m) return;
     e.preventDefault();
-    jumpTo(+m[1] - 1);
+    jumpTo(+m[1] - 1, false, !e.detail);   /* detail vaut 0 quand le clic vient du clavier */
     try { history.pushState(null, '', a.getAttribute('href')); } catch (x) {}
   }, true);
+
+  /* touche Tab : le lien qui reçoit le focus fait venir son besoin, sinon il resterait invisible. Pas au retour dans la fenêtre, où le navigateur rend le focus sans qu'on ait rien demandé. */
+  var quitte = null;
+  on(window, 'blur', function () { quitte = doc.activeElement; });
+  on(window, 'focus', function () { later(function () { quitte = null; }, 0); });
+  on(sec, 'focusin', function (e) {
+    var i = arts.indexOf(e.target.closest('.sc-b')), ui = S.u0 - i;
+    if (i < 0 || e.target === quitte || !e.target.matches('a:focus-visible') || (S.idx === i && ui > .26 && ui < .9)) return;
+    jumpTo(i, true);
+  });
 
   /* ---------------------------------------------------------------- démarrage */
   glReady = initGL();

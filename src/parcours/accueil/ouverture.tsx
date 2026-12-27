@@ -19,7 +19,7 @@ async function Besoin({ b }: { b: BesoinDonnee }) {
       <p className="sc-b-num t-chiffre" aria-hidden="true">{b.cle}</p>
       <div className="sc-b-txt">
         <p className="sc-b-k etiquette">{c('etiquette', { n: b.cle })}</p>
-        <h2 className="sc-b-t" id={`sc-b${b.n}-t`}>{t(`${k}.titre` as never)}</h2>
+        <h2 className="sc-b-t" id={`sc-b${b.n}-t`} tabIndex={-1}>{t(`${k}.titre` as never)}</h2>
         <p className="sc-b-d">{t(`${k}.description` as never)}</p>
       </div>
       {b.type === 'outil' ? (
@@ -38,6 +38,7 @@ async function Besoin({ b }: { b: BesoinDonnee }) {
       <div className="sc-b-rel">
         <p className="sc-b-a">
           <a className="btn" href={`/projets/${b.slug}`} data-vers="droite" data-projet={b.slug}>{c('voir')}<span className="sr-only">{t(`${k}.voirSr` as never)}</span></a>
+          {b.offre && <a className="lien" href={b.offre} data-vers="droite">{t(`${k}.offre` as never)}</a>}
           <span className="sc-b-proj etiquette" aria-hidden="true">{projet}</span>
         </p>
       </div>
@@ -61,7 +62,7 @@ export default async function Ouverture() {
   const titre = t.raw('ouverture.titre') as string[];
   return (
     <section id="ouverture" className="sc" data-theme="sombre" aria-label={t('ouverture.label')}>
-      <a className="skip" href="#besoins">{t('arrivee.passer')}</a>
+      <a className="skip" href="#besoin-01">{t('arrivee.passer')}</a>
       <Arrivee />
       <div className="sc-pin" id="sc-pin">
         <canvas className="sc-gl" id="sc-gl" aria-hidden="true" />

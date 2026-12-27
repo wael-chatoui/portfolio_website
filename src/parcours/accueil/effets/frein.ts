@@ -1,6 +1,6 @@
 // @ts-nocheck -- imperative DOM code in the style of the other effect modules of the home
 /* FREIN : en haut de l'accueil, la page ne défile jamais plus vite que PLAFOND.
-   Zone : tout ce qui est épinglé, de l'arrivée à la fin du savoir-faire (à son début sur téléphone, où il est une liste).
+   Zone : tout ce qui est épinglé, de l'arrivée à la fin du savoir-faire (à son début sur téléphone et tablette, où il est une liste).
    La page suit le geste, et ce qu'il demande au-delà du plafond est perdu : sinon elle continuerait longtemps après lui. Aucun point d'arrêt, elle
    s'arrête là où le geste la laisse. Sous la zone, la vitesse permise augmente avec la distance : on y entre et on en sort sans à-coup.
      molette, pavé tactile   le geste est repris dès son départ, car le navigateur ne rend plus la main en cours de route. Sous la zone, un geste qui
@@ -26,7 +26,7 @@ export function demarrerFrein(P: any): () => void {
   var stops = [];
   function on(cible, ev, fn, opts) { cible.addEventListener(ev, fn, opts); stops.push(function () { cible.removeEventListener(ev, fn, opts); }); }
 
-  var large = matchMedia('(min-width:761px)');
+  var large = matchMedia('(min-width:900px)');
   var H = 1, outils = 0, fin = 0;                          /* hauteur d'écran, début du savoir-faire, fin de la zone */
   var y = 0, lu = 0, reste = 0, allure = 0;                /* position voulue, position relue, distance demandée pas encore parcourue, vitesse de la page */
   var elan = 0, page = 0, lisse = LISSE;                   /* ce qui avance après le geste : élan du doigt (px/s), distance demandée au clavier (px) */

@@ -26,10 +26,12 @@ export type Besoin = {
   slug: string;
   type: 'site' | 'outil';
   image?: { src: string; largeur: number; hauteur: number };
+  /** Service page of this need, when it has one. */
+  offre?: string;
 };
 
 export const BESOINS: Besoin[] = [
-  { n: 1, cle: '01', slug: 'leads', type: 'outil' },
+  { n: 1, cle: '01', slug: 'leads', type: 'outil', offre: '/prestations/outils-metier-crm' },
   { n: 2, cle: '02', slug: 'notifai', type: 'site', image: { src: '/parcours/projects/notifai.jpg', largeur: 1440, hauteur: 900 } },
   { n: 3, cle: '03', slug: 'phoenix', type: 'site', image: { src: '/parcours/projects/phoenix/hero-accueil.jpg', largeur: 1800, hauteur: 1125 } },
   { n: 4, cle: '04', slug: 'attio', type: 'outil' },

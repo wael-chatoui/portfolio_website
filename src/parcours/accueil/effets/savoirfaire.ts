@@ -1,7 +1,7 @@
 // @ts-nocheck -- imperative DOM code in the style of the other effect modules of the home
 /* SAVOIR-FAIRE : la scène des cinq outils sur l'établi.
-   Épinglée sur ordinateur (html.sc-pin et fenêtre > 760 px) : tout est calculé depuis la position de défilement dans #savoir-faire.
-   Sinon (téléphone, ?flat, mouvement réduit) : une liste, où la ligne qui passe au milieu de l'écran s'allume (téléphone seulement).
+   Épinglée sur ordinateur (html.sc-pin et fenêtre d'au moins 900 px) : tout est calculé depuis la position de défilement dans #savoir-faire.
+   Sinon (téléphone, tablette, ?flat, mouvement réduit) : une liste, où la ligne qui passe au milieu de l'écran s'allume (téléphone et tablette).
    Variables CSS écrites : --e (pièce allumée), --lx (lampe), sur chaque outil --l (0 à 1) et data-lit, sur le chiffre --fill.
    demarrerSavoirFaire(P) renvoie stop(). */
 
@@ -21,7 +21,7 @@ export function demarrerSavoirFaire(P: any): () => void {
   var pas = [].slice.call(sec.querySelectorAll('.sf-pas'));
   var outils = [].slice.call(sec.querySelectorAll('.sf-outil'));
   var banc = sec.querySelector('.sf-banc');
-  var mq = matchMedia('(min-width:761px)');
+  var mq = matchMedia('(min-width:900px)');
   var clamp = P.clamp, lerp = P.lerp, sm = P.smooth;
   var actif = -1, mode = '';   /* '' | 'pin' | 'liste' */
   var U0 = .02, UL = .78;      /* les cinq savoir-faire, dans la course épinglée (0 à 1) : leur début, leur longueur */
@@ -53,7 +53,7 @@ export function demarrerSavoirFaire(P: any): () => void {
     if (r.bottom < -80 || r.top > vh + 80) return;
 
     if (m === 'liste') {
-      /* téléphone : la ligne la plus proche du milieu de l'écran s'allume */
+      /* téléphone, tablette : la ligne la plus proche du milieu de l'écran s'allume */
       var best = -1, bd = 1e9;
       outils.forEach(function (o, i) {
         var b = o.getBoundingClientRect(), d = Math.abs(b.top + b.height / 2 - vh * .52);

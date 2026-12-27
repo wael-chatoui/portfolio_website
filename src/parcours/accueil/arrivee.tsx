@@ -43,7 +43,6 @@ export default async function Arrivee() {
           </div>
         </div>
       </div>
-      <div className="arr-apres" id="besoins" tabIndex={-1} />
     </div>
   );
 }

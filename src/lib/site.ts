@@ -9,4 +9,5 @@ export function campaignUrl(base: string, product: string, path = '/') {
   url.searchParams.set('utm_content', product);
   return url.toString();
 }
-export const calendlyUrl = 'https://calendly.com/chatoui-wael';
+/** The 30-minute call itself: the profile page only adds a choice between one option. */
+export const calendlyUrl = 'https://calendly.com/chatoui-wael/30min';

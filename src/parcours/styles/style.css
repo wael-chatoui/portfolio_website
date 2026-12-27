@@ -136,6 +136,7 @@ ol,ul{padding:0;list-style:none}
 .barre-liens a{position:relative;display:inline-flex;align-items:center;min-height:44px;padding:0 11px;font:500 14px/1 var(--sans);text-decoration:none}
 .barre-liens a::after{content:"";position:absolute;left:11px;right:11px;bottom:11px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .3s}
 .barre-liens a:hover::after{transform:scaleX(1)}
+.bl-court{display:none}
 .barre-cta{display:inline-flex;align-items:center;gap:.3em;min-height:44px;padding:0 18px;background:var(--cta-bg);color:var(--cta-fg);font:700 14px/1 var(--sans);text-decoration:none;border-radius:3px;white-space:nowrap;transition:background .3s,color .3s,transform .2s}
 .barre-cta:hover{transform:translateY(-1px)}
 .barre[data-theme="sombre"] .barre-cta:hover{background:#fff}
@@ -145,7 +146,10 @@ ol,ul{padding:0;list-style:none}
   .barre-in{gap:8px;height:var(--barre-h)}
   .marque{font-size:20px}
   .barre-cta{min-height:44px;padding:0 14px;font-size:13px}
-  .barre-liens{display:none}
+  .barre-liens a{padding:0 6px;font-size:13px}
+  .barre-liens a::after{left:6px;right:6px}
+  .barre-liens a:not([href="#realisations"]),.bl-long{display:none}
+  .bl-court{display:inline}
   .repere{gap:5px;margin:0 6px}
   .rp-t{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;opacity:0;padding:0;border:0;top:0;left:0;transform:none}
   .repere a:hover .rp-t,.repere a:focus-visible .rp-t{opacity:0;transform:none}
@@ -156,7 +160,8 @@ ol,ul{padding:0;list-style:none}
   .barre-cta{gap:0}
   .cta-suite{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 }
-@media (max-width:359px){.barre-cta{padding:0 10px;font-size:12px}.repere{gap:4px;margin:0 2px}}
+/* 320 px : les quatre barres gardent 24 px d'un centre à l'autre, pour rester faciles à toucher */
+@media (max-width:359px){.barre-in{gap:6px}.barre-cta{padding:0 10px;font-size:12px}.barre-liens a{padding:0 2px}.barre-liens a::after{left:2px;right:2px}.repere{gap:4px;margin:0 2px}}
 
 /* ---------- mouvement réduit ---------- */
 @media (prefers-reduced-motion:reduce){
@@ -260,7 +265,9 @@ html.sc-pin .sc-b-rel{position:absolute;z-index:2;left:var(--rel-x,var(--scr-x))
 html.sc-pin .sc-b-rel::before{content:"";position:absolute;inset:-26px -44px -22px;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 50% 55%,rgba(7,8,10,.74),rgba(7,8,10,.5) 45%,rgba(7,8,10,0) 74%)}
 html.sc-pin .sc-pin::after{content:none}
 html.sc-pin .sc-pin:before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(7,8,10,.6),rgba(7,8,10,0) 58%)}
-html.sc-pin .sc-b a{pointer-events:auto}
+/* un seul besoin se voit, mais la touche Tab passe par les liens des quatre : celui qui la reçoit fait venir son besoin (effets/ouverture.ts) */
+html.sc-pin .sc-b a{visibility:visible;pointer-events:none}
+html.sc-pin .sc-b-vu a{pointer-events:auto}
 html.sc-pin .sc-b-fig-img{display:none}
 
 /* veille */
@@ -570,7 +577,7 @@ html:not(.js) .fn-step .texte{color:#d0d4d8}
 
 /* ==========================================================================
    SAVOIR-FAIRE : cinq objets sous une lampe (même pièce sombre que les besoins)
-   Base = liste (téléphone, ?flat, mouvement réduit). Épinglé : html.sc-pin et fenêtre > 760 px.
+   Base = liste (téléphone, ?flat, mouvement réduit). Épinglé : html.sc-pin et fenêtre d'au moins 900 px : en dessous, les noms d'outils des cinq colonnes dépassent de l'établi.
    Variables écrites par effets/savoirfaire.ts : --e, --lx, --l (par outil), --fill.
    ========================================================================== */
 .sf{position:relative;color:#eef0ee;padding:clamp(56px,9vw,110px) var(--pad) clamp(36px,6vw,72px);background:var(--room)}
@@ -620,7 +627,7 @@ html.sc-pin .sf-gros{display:none} /* épinglé, ce titre a déjà eu sa page, j
 .sf-t5 .b1{opacity:calc(.35 + var(--l)*.65)}
 .sf-t5 .b2{transform-box:fill-box;transform-origin:100% 100%;transform:scale(max(0,min(1,calc((var(--l) - .3)*2))))}
 
-@media (min-width:761px){
+@media (min-width:900px){
   html.sc-pin .sf{height:calc(100vh*3.25);height:calc(100svh*3.25);margin-top:-30vh;margin-top:-30svh;z-index:2;padding:0;--plaque-h:clamp(104px,19vh,130px);--tool:clamp(84px,23vh,150px)}
   html.sc-pin .sf-piece{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;padding:calc(var(--barre-h) + clamp(12px,2.4vh,26px)) var(--pad) 0;
     background:var(--room)}
@@ -659,6 +666,8 @@ html.sc-pin .sf-gros{display:none} /* épinglé, ce titre a déjà eu sa page, j
   /* épinglée, la liste des réalisations suit la page de son titre : il n'y est plus que lu par les lecteurs d'écran */
   html.sc-pin .rg-t{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 }
+/* colonnes étroites : les noms d'outils passent sur une ligne de plus, l'établi leur laisse la place */
+@media (min-width:900px) and (max-width:1099px){html.sc-pin .sf{--plaque-h:clamp(120px,19vh,146px)}}
 
 /* ==========================================================================
    PRODUITS : Motapli et Fluide, deux lignes au format des réalisations, sur fond sombre
@@ -731,7 +740,7 @@ html.sc-pin .pd-row{--r:0}
   .pd-lien .rg-go{justify-self:start}
 }
 @media (prefers-reduced-motion:reduce){.sf-pas{transition:none}}
-@media (max-width:760px){html.sc-pin .sf{margin-top:-34vh;margin-top:-34svh;z-index:2}}
+@media (max-width:899px){html.sc-pin .sf{margin-top:-34vh;margin-top:-34svh;z-index:2}}
 /* La planche des réalisations glisse sur le bas de l'inondation de papier : pas de page blanche entre les deux. */
-@media (min-width:761px){html.sc-pin .rg{margin-top:-34vh;margin-top:-34svh}}
+@media (min-width:900px){html.sc-pin .rg{margin-top:-34vh;margin-top:-34svh}}
 .sc-b-proj{color:var(--mute)}

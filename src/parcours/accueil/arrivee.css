@@ -11,12 +11,8 @@
 .arr-argent { background: #b4e3c8; }
 .arr-ia { background: #b9a9ff; }
 .arr-f { position: absolute; left: 0; top: 0; max-width: none; }
-/* repère du lien « Passer l'arrivée » : là où la pièce prend la suite */
-.arr-apres { position: absolute; left: 0; top: 100%; width: 1px; height: 1px; }
-.arr-apres:focus { outline: 0; }
 /* liens d'évitement : encre, pour se détacher de l'affiche orange */
 .skip { background: var(--ink); color: #fff; }
-html.sc-pin .arr-apres { top: calc(100% - 100vh); top: calc(100% - 100lvh); }
 
 .arr-gros, .arr-nom > span { font-family: var(--disp); font-weight: 800; line-height: .9; letter-spacing: -.004em; text-transform: uppercase; white-space: nowrap; }
 .arr-gros { position: absolute; z-index: 1; }

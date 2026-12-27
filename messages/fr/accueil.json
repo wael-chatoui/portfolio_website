@@ -75,7 +75,8 @@
       "ecran": {
         "description": "Illustration, données fictives : un plan de ville et un tableau de suivi de quatre entreprises, notées sur 100. La première passe de Nouveau à Contacté."
       },
-      "voirSr": " de Lead Generation CRM"
+      "voirSr": " de Lead Generation CRM",
+      "offre": "Voir l’offre CRM"
     },
     "02": {
       "titre": "SaaS et applications IA",
